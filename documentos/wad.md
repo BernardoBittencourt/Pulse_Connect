@@ -377,13 +377,11 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
+INTELI; PULSE MAIS. TAPI — Termo de Abertura de Projeto Inteli: 1AMD2 — Aplicação Web Pulse Mais. São Paulo: Inteli, 2026.
 
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
+PULSE MAIS. Apresentação Executiva Pulse Mais 2026. São Paulo: Pulse Mais, 2026.
 
-INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
+PULSE MAIS. Apresentação Institucional Pulse Mais 2026. São Paulo: Pulse Mais, 2026.
 
 # <a name="c9"></a>Anexos
 
