@@ -36,13 +36,11 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-*Preencha com até 300 palavras – sem necessidade de fonte*
-
-*Contextualize aqui a problemática trazida pelo parceiro de projeto.*
-
-*Descreva brevemente a solução desenvolvida para o parceiro de negócios. Descreva os aspectos essenciais para a criação de valor do produto, com o objetivo de ajudar a entender melhor a realidade do cliente e entregar uma solução que está alinhado com o que ele espera.*
-
-*Observe a seção 2 e verifique que ali é possível trazer mais detalhes, portanto seja objetivo aqui. Atualize esta descrição até a entrega final, conforme desenvolvimento.*
+  A Pulse Mais é uma organização sem fins lucrativos de impacto social cuja missão consiste em impulsionar jovens talentos de baixa renda a conquistar carreiras em tecnologia. Atendendo jovens entre 17 e 26 anos provenientes de escolas públicas e regiões periféricas de São Paulo, a instituição já formou mais de 130 jovens em seus programas, empregou mais de 75 e atingiu mais de 1.000 pessoas até 2025, por meio de programas de qualificação profissional, mentorias e uma rede de talentos estruturada em quatro pilares: empregabilidade, educação continuada, ecossistema e saúde mental.
+  
+  Apesar do crescimento expressivo, a instituição enfrenta uma problemática crítica em sua gestão interna: os dados dos alunos encontram-se fragmentados em múltiplas planilhas isoladas por projeto e ano, complementadas por registros dispersos em conversas de WhatsApp. Essa dispersão impede a construção de uma visão consolidada da jornada do jovem, gera dependência da memória individual da equipe e compromete a análise precisa de indicadores de impacto social a longo prazo, dificultando, assim, a tomada de decisão estratégica e a identificação precoce de riscos de evasão.
+ 
+  Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicação web centralizada que atuará como a Única Fonte da Verdade (SSOT) da instituição. A plataforma servirá como motor central de dados de alunos e ex-alunos, consolidando desde registros de frequência, mentorias e participação em eventos até indicadores de empregabilidade e renda em dashboards intuitivos. Com isso, espera-se que a equipe passe a atuar de forma mais consultiva, preventiva e baseada em dados históricos acessíveis, otimizando tanto a retenção dos jovens quanto às estratégias de inserção no mercado de trabalho em tecnologia.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
