@@ -60,13 +60,15 @@
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
-*Explique detalhadamente os seguintes aspectos (até 60 palavras por item):*
-1. Problema a ser resolvido
-2. Dados disponíveis (mencionar fonte e conteúdo; se não houver, indicar “não se aplica”)
-3. Solução proposta
-4. Forma de utilização da solução
-5. Benefícios esperados
-6. Critério de sucesso e como será avaliado
+**1- Problema a ser resolvido**
+Identificou-se que os dados dos alunos e ex-alunos da Pulse Mais encontram-se fragmentados em múltiplas planilhas isoladas por projeto e ano, complementadas por registros dispersos em conversas de WhatsApp. Essa fragmentação impede a construção de uma visão consolidada da jornada do jovem, gera dependência da memória individual da equipe e inviabiliza a análise de indicadores de impacto social a longo prazo.
+
+**2- Dados disponíveis:**
+Identificaram-se três fontes de dados existentes na instituição (TAPI, 2026): o "Planilhão de Jovens do Framework", planilha principal de gestão dos alunos; relatórios de atividades exportados em formato .csv pela plataforma de gestão de aulas; e o edital do programa principal, contendo critérios de seleção, perfil do público-alvo e estrutura curricular dos cursos oferecidos.
+
+**3- Solução proposta**
+Propõe-se o desenvolvimento de uma aplicação web centralizada que estabelecerá a Single Source of Truth (SSOT) da instituição (TAPI, 2026). Construída com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados SQLite, a plataforma consolidará perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem.
+
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
 *Sem limite de palavras – usar template do curso*
