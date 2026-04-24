@@ -36,13 +36,11 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-*Preencha com até 300 palavras – sem necessidade de fonte*
-
-*Contextualize aqui a problemática trazida pelo parceiro de projeto.*
-
-*Descreva brevemente a solução desenvolvida para o parceiro de negócios. Descreva os aspectos essenciais para a criação de valor do produto, com o objetivo de ajudar a entender melhor a realidade do cliente e entregar uma solução que está alinhado com o que ele espera.*
-
-*Observe a seção 2 e verifique que ali é possível trazer mais detalhes, portanto seja objetivo aqui. Atualize esta descrição até a entrega final, conforme desenvolvimento.*
+  A Pulse Mais é uma organização sem fins lucrativos de impacto social cuja missão consiste em impulsionar jovens talentos de baixa renda a conquistar carreiras em tecnologia. Atendendo jovens entre 17 e 26 anos provenientes de escolas públicas e regiões periféricas de São Paulo, a instituição já formou mais de 130 jovens em seus programas, empregou mais de 75 e atingiu mais de 1.000 pessoas até 2025, por meio de programas de qualificação profissional, mentorias e uma rede de talentos estruturada em quatro pilares: empregabilidade, educação continuada, ecossistema e saúde mental(INSTITUCIONAL PULSE MAIS, 2026).
+  
+  Apesar do crescimento expressivo, a instituição enfrenta uma problemática crítica em sua gestão interna: os dados dos alunos encontram-se fragmentados em múltiplas planilhas isoladas por projeto e ano, complementadas por registros dispersos em conversas de WhatsApp. Essa dispersão impede a construção de uma visão consolidada da jornada do jovem, gera dependência da memória individual da equipe e compromete a análise precisa de indicadores de impacto social a longo prazo, dificultando, assim, a tomada de decisão estratégica e a identificação precoce de riscos de evasão(TAPI, 2026).
+ 
+  Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicação web centralizada que atuará como a Única Fonte da Verdade (SSOT) da instituição. A plataforma servirá como motor central de dados de alunos e ex-alunos, consolidando desde registros de frequência, mentorias e participação em eventos até indicadores de empregabilidade e renda em dashboards intuitivos. Com isso, espera-se que a equipe passe a atuar de forma mais consultiva, preventiva e baseada em dados históricos acessíveis, otimizando tanto a retenção dos jovens quanto às estratégias de inserção no mercado de trabalho em tecnologia.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -62,13 +60,24 @@
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
-*Explique detalhadamente os seguintes aspectos (até 60 palavras por item):*
-1. Problema a ser resolvido
-2. Dados disponíveis (mencionar fonte e conteúdo; se não houver, indicar “não se aplica”)
-3. Solução proposta
-4. Forma de utilização da solução
-5. Benefícios esperados
-6. Critério de sucesso e como será avaliado
+**1- Problema a ser resolvido**
+Identificou-se que os dados dos alunos e ex-alunos da Pulse Mais encontram-se fragmentados em múltiplas planilhas isoladas por projeto e ano, complementadas por registros dispersos em conversas de WhatsApp. Essa fragmentação impede a construção de uma visão consolidada da jornada do jovem, gera dependência da memória individual da equipe e inviabiliza a análise de indicadores de impacto social a longo prazo.
+
+**2- Dados disponíveis:**
+Identificaram-se três fontes de dados existentes na instituição (TAPI, 2026): o "Planilhão de Jovens do Framework", planilha principal de gestão dos alunos; relatórios de atividades exportados em formato .csv pela plataforma de gestão de aulas; e o edital do programa principal, contendo critérios de seleção, perfil do público-alvo e estrutura curricular dos cursos oferecidos.
+
+**3- Solução proposta**
+Propõe-se o desenvolvimento de uma aplicação web centralizada que estabelecerá a Single Source of Truth (SSOT) da instituição (TAPI, 2026). Construída com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados SQLite, a plataforma consolidará perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem.
+
+**4- Forma de utilização da solução**
+A plataforma será utilizada por dois perfis de usuários (TAPI, 2026): a equipe interna da Pulse Mais, responsável pelo registro de frequências, mentorias, eventos e anotações qualitativas sobre cada jovem; e os próprios alunos e ex-alunos, que acessarão um portal restrito para visualizar e atualizar seus dados cadastrais e de perfil.
+
+**5- Benefícios esperados**
+Espera-se que a solução proporcione centralização de dados, redução do tempo de busca por informações históricas e capacidade de ação preventiva contra riscos de evasão (TAPI, 2026). Adicionalmente, prevê-se melhoria na estratégia de empregabilidade baseada em dados históricos, aumento do engajamento da rede de talentos e personalização do atendimento ao jovem.
+
+**6- Critério de sucesso e como será avaliado**
+Considera-se a solução bem-sucedida quando a equipe da Pulse Mais conseguir registrar e consultar a jornada completa de um jovem em uma única interface, eliminando a dependência das planilhas atuais. A avaliação será realizada pelos pontos focais da instituição por meio de reuniões periódicas de acompanhamento e testes funcionais ao final de cada sprint.
+
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
 *Sem limite de palavras – usar template do curso*
@@ -368,13 +377,11 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
+INTELI; PULSE MAIS. TAPI — Termo de Abertura de Projeto Inteli: 1AMD2 — Aplicação Web Pulse Mais. São Paulo: Inteli, 2026.
 
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
+PULSE MAIS. Apresentação Executiva Pulse Mais 2026. São Paulo: Pulse Mais, 2026.
 
-INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
+PULSE MAIS. Apresentação Institucional Pulse Mais 2026. São Paulo: Pulse Mais, 2026.
 
 # <a name="c9"></a>Anexos
 
