@@ -183,7 +183,7 @@ _Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-_Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste._
+_Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste._ !!
 
 | ID    | Descrição | Prioridade | Status       |
 | ----- | --------- | ---------- | ------------ |
