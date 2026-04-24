@@ -79,7 +79,7 @@
 
 Figura: Ameaças – Matriz de Risco
 
-<img src="../assets/matrizAmeaças.png">
+
 
 Fonte: , Inteli 2025
 
@@ -117,7 +117,7 @@ Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estima
 
 Figura: Oportunidades – Matriz de Risco
 
-<img src="../assets/matrizOportunidades.png">
+
 
 Fonte: , Inteli 2025
 
