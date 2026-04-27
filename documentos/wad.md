@@ -161,9 +161,81 @@ Maior credibilidade externa: Transparência com quem financia a operação. Dado
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-_Sem limite de palavras – usar template do curso_
+Figura: Ameaças – Matriz de Risco
 
-_Registre na matriz os riscos identificados no projeto._
+
+
+Fonte: , Inteli 2025
+
+**1. Vulnerabilidade de dados sensíveis.**
+
+Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, uma vez que o escopo do projeto exclui explicitamente o desenvolvimento de sistemas de autenticação robustos (sign in/log in). O impacto foi classificado como alto porque a plataforma armazenará prontuários de saúde mental e dados pessoais protegidos pela LGPD, cuja exposição comprometeria a segurança dos jovens e a reputação da ONG. A combinação desses fatores resulta em uma classificação geral alta. O projeto lida com relatos de vulnerabilidade psicossocial que exigem sigilo rigoroso. Como plano de ação, a equipe deve implementar rotas protegidas por permissões acadêmicas, utilizar dados anonimizados em ambiente de teste e rotular a plataforma como ferramenta de aprendizado até que passe por auditoria de segurança.
+
+**2.Limitações de escalabilidade e performance do SQLite.**
+
+Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 10%, pois o volume atual de 180 jovens formados é plenamente suportado pela stack definida de Node.js e SQLite para um MVP. O impacto foi classificado como médio porque uma eventual lentidão afetaria a experiência de uso da equipe interna ao consultar dashboards complexos. A classificação final é baixa. O risco reside em um crescimento súbito de acessos simultâneos por alunos e equipe. Como plano de ação, a equipe deve otimizar queries no back-end, monitorar o desempenho durante as sprints e contar com a validação técnica do corpo docente do Inteli.
+
+**3.Perda de integridade na migração de dados** 
+
+Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 70%, visto que as informações estão severamente fragmentadas em múltiplas planilhas isoladas e o projeto não contempla uma migração automática complexa. O impacto foi classificado como alto pois dados inconsistentes invalidariam a proposta de criar uma "Single source of truth" (SSOT). Isso resulta em uma classificação geral alta. A dependência de dados históricos dispersos aumenta a chance de erros no preenchimento do novo banco. Como plano de ação, deve-se realizar o mapeamento e limpeza prévia das planilhas junto à coordenação da Pulse Mais antes de qualquer importação manual.
+
+**4.Falta de autonomia na gestão evolutiva dos dados.**
+
+Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 30%, uma vez que a autonomia para criar novos campos foi listada como um requisito essencial, mas pode ser limitada pela rigidez da arquitetura de software desenvolvida. O impacto foi classificado como médio, pois a incapacidade de adaptar o sistema a novos projetos tornaria a ferramenta obsoleta rapidamente. A classificação final é média. O sistema precisa acompanhar a evolução dos programas da ONG para permanecer útil. Como plano de ação, a equipe deve garantir que a flexibilidade na criação de campos seja testada e validada já na entrega do MVP.
+
+**5.Inconsistência na geração de indicadores de impacto.**
+
+Trata-se de um risco de natureza pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, pois a precisão dos dashboards depende inteiramente da alimentação manual correta de métricas de empregabilidade e renda. O impacto foi classificado como alto, pois indicadores irreais induziriam os gestores a tomadas de decisão equivocadas sobre o impacto social da ONG. A classificação geral é alta. Dashboards mal estruturados falham em demonstrar o valor real do método de formação próprio da Pulse Mais. Como plano de ação, a equipe deve validar os KPIs com o Diretor Executivo e realizar testes de consistência cruzada entre os dados alimentados e os gráficos gerados.
+
+**6.Abandono do registro manual no Prontuário Digital** 
+
+Trata-se de um risco de natureza institucional. Sua probabilidade de ocorrência foi estimada em 50%, devido à ausência de integração com APIs externas como o WhatsApp, onde a maior parte da comunicação ocorre hoje. O impacto foi classificado como médio, gerando perda de histórico qualitativo e memória institucional sobre o atendimento aos jovens. A classificação é média. A equipe pode preferir a agilidade das mensagens instantâneas em vez de registrar atendimentos na plataforma. Como plano de ação, será necessário oferecer treinamento básico para a equipe operacional e simplificar a interface de registro para reduzir o esforço de input manual.
+
+**7.Interface pouco intuitiva para a equipe interna** 
+
+Trata-se de um risco de experiência do usuário (UX/UI). Sua probabilidade de ocorrência foi estimada em 50%, pois substituir processos de planilhas consolidadas por um novo software exige uma mudança de hábito significativa. O impacto foi classificado como alto, pois se a ferramenta for complexa, os gestores resistirão à transição tecnológica, mantendo a fragmentação. A classificação geral é alta. A usabilidade é o fator determinante para que o sistema se torne o centro da gestão. Como plano de ação, a equipe deve realizar sessões de feedback constantes com os usuários primários e iterar protótipos de alta fidelidade antes da implementação final.
+
+**8.Baixa adesão dos alunos ao portal**
+
+Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, dependendo do valor percebido pelo jovem ao acessar o sistema para atualizar seu perfil. O impacto foi classificado como médio, pois a falta de atualizações pelos alunos geraria defasagem nos dados de empregabilidade e renda em longo prazo. A classificação final é média. O engajamento é vital para manter o banco de dados dinâmico e útil para o relacionamento institucional. Como plano de ação, deve-se desenvolver uma interface simplificada e realizar testes de usabilidade com a própria rede de talentos da instituição.
+
+Figura: Oportunidades – Matriz de Risco
+
+
+
+Fonte: , Inteli 2025
+
+**1.Centralização Total da Jornada (SSOT).**
+
+Trata-se de uma oportunidade tecnológica e estratégica. Sua probabilidade de ocorrência foi estimada em 90%, pois este é o núcleo do projeto e o principal entregável acordado para o MVP. O impacto foi classificado como muito alto, pois estabelece uma base de dados unificada que elimina a dependência da memória individual e de planilhas dispersas. A classificação geral é muito alta (Zona Verde). A centralização permite o acompanhamento integral do ciclo de vida do aluno, do ingresso à empregabilidade. Como plano de ação, a equipe deve focar na robustez da arquitetura do banco de dados SQLite e garantir a integração de todos os módulos na interface unificada.
+
+**2.Criação de base para futuras integrações.** 
+
+Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 30%, pois depende de novos ciclos de investimento pós-projeto acadêmico para implementar WebAPIs externas. O impacto foi classificado como moderado, ao garantir que o sistema nasça com uma arquitetura sólida em Node.js preparada para evoluções. A classificação final é moderada (Zona Amarela). Embora fora do escopo atual, a estrutura permite escalabilidade futura para o WhatsApp. Como plano de ação, a equipe deve documentar rigorosamente o back-end para facilitar futuras manutenções e integrações por outros desenvolvedores.
+
+**3.Redução do erro humano via automação de formulários.**
+
+Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, pois a transição de planilhas manuais para um sistema com input estruturado e automação de formulários é um requisito direto. O impacto foi classificado como alto, liberando a equipe de tarefas burocráticas e eliminando falhas de preenchimento que hoje ocorrem em "planilhões" manuais. A classificação é alta (Zona Verde). A automação garante que as respostas dos alunos atualizem a base automaticamente. Como plano de ação, a equipe deve focar no desenvolvimento do módulo de automação de formulários e na migração inicial segura dos dados.
+
+**4.Autonomia da equipe na gestão de dados.**
+
+Trata-se de uma oportunidade operacional. Sua probabilidade de ocorrência foi estimada em 70%, pois a funcionalidade de criação de novos campos é tratada como essencial para a operação. O impacto foi classificado como moderado, gerando flexibilidade para a ONG adaptar a plataforma a novos cursos e eventos sem auxílio técnico externo. A classificação é moderada (Zona Amarela). Essa autonomia reduz o custo de manutenção e aumenta a vida útil do software. Como plano de ação, a interface administrativa deve ser intuitiva o suficiente para que usuários não técnicos gerenciem a estrutura do banco.
+
+**5.Agilidade na tomada de decisão estratégica.** 
+
+Trata-se de uma oportunidade de gestão. Sua probabilidade de ocorrência foi estimada em 70%, dado que a substituição de coletas manuais por dashboards automatizados é uma entrega direta do sistema. O impacto foi classificado como alto, permitindo que gestores identifiquem riscos de evasão e ajam preventivamente. A classificação é alta (Zona Verde). A visualização intuitiva de KPIs transforma a gestão da ONG em um processo orientado por dados. Como plano de ação, deve-se priorizar a criação de filtros avançados e visualizações claras nos dashboards de impacto.
+
+**6.Personalização do atendimento ao aluno.** 
+
+Trata-se de uma oportunidade pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, baseada na facilidade de acesso ao histórico completo de saúde mental e acadêmico em uma única tela. O impacto foi classificado como moderado, resultando em um suporte mais consultivo, preciso e humanizado para cada jovem. A classificação é moderada (Zona Amarela). O prontuário digital centralizado evita que o aluno precise repetir sua história a cada novo atendimento. Como plano de ação, deve-se garantir que a página do aluno exiba de forma organizada tanto os dados quantitativos quanto as anotações qualitativas.
+
+**7.Melhoria na captação de recursos e transparência.**
+
+Trata-se de uma oportunidade estratégica. Sua probabilidade de ocorrência foi estimada em 50%, dependendo da utilização ativa dos dados pela diretoria executiva frente a parceiros. O impacto foi classificado como alto, pois registros históricos robustos e dashboards de impacto (empregabilidade e renda) aumentam a transparência e credibilidade institucional. A classificação geral é alta (Zona Verde). Dados precisos são fundamentais para prestar contas e atrair novos doadores. Como plano de ação, a equipe deve desenvolver relatórios exportáveis que sintetizem o impacto social gerado pela Pulse Mais.
+
+**8.Fortalecimento da rede de ex-alunos e talentos.**
+
+Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, vinculada ao sucesso do Portal do Aluno como canal de atualização cadastral. O impacto foi classificado como alto, facilitando a identificação de "jovens multiplicadores" e a conexão com novas oportunidades de mercado. A classificação geral é alta (Zona Verde). Manter a rede ativa é um dos pilares de prosperidade e redução de desigualdades da Pulse Mais. Como plano de ação, deve-se implementar mecanismos simples de atualização de perfil e visualização de trajetória no portal.
 
 ## 2.2. Personas (sprint 1)
 
