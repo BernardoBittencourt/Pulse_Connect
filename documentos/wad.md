@@ -44,9 +44,19 @@ Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicaç
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-_Preencha com até 400 palavras_
+A rivalidade entre concorrentes é média. O segmento apresenta crescimento e intensificação competitiva, com organizações como Reprograma, Instituto PROA, Laboratória e PrograMaria disputando financiadores, mentores e visibilidade. A Pulse Mais diferencia-se por seu método próprio que integra aulas interativas, mentorias executivas e bolsas, além de histórico comprovado de empregabilidade. A tendência é de aumento da rivalidade conforme diversidade em tecnologia ganha relevância corporativa (ABStartups, 2023; McKinsey, 2020).
 
-_Posicione aqui o modelo de 5 Forças de Porter para sustentar o contexto da indústria._
+A ameaça de novos entrantes é média. Apesar da baixa barreira operacional para criação de programas educacionais, fatores como reputação institucional, rede de mentores, parcerias com empresas e validação pedagógica funcionam como barreiras relevantes. O avanço de iniciativas ESG financiadas por grandes empresas tende a elevar essa ameaça (Porter, 2008; Deloitte, 2022).
+
+O poder de barganha dos fornecedores é baixo a médio. Mentores voluntários e espaços físicos possuem baixo poder devido à ampla oferta e à natureza institucional das relações. Plataformas de ensino digital (LMS) apresentam poder moderado, especialmente quando há dependência tecnológica, embora mitigável com soluções próprias (OECD, 2021).
+
+O poder de barganha dos clientes é médio. Os jovens atendidos possuem baixo poder individual, mas alto impacto coletivo na reputação da organização. Empresas parceiras exercem poder moderado, podendo buscar talentos em outras fontes. A retenção depende da qualidade da formação e dos resultados gerados (Porter, 2008).
+
+A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Coursera, Alura, DIO) e programas públicos oferecem alternativas acessíveis. A diferenciação da Pulse Mais está no modelo gratuito, suporte integral e acompanhamento pós-formação, reduzindo parcialmente essa pressão (HolonIQ, 2023).
+
+Figura 1: Template 5 Forças de Porter
+<img src="../assets/cincoForcasPorter">
+Fonte: Produção dos Autores (2026)
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
