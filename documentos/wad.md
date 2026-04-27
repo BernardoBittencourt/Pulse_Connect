@@ -81,7 +81,7 @@ Figura: Ameaças – Matriz de Risco
 
 <img src="../assets/matrizAmeaças.png">
 
-Fonte: , Inteli 2025
+Fonte: Grupo 1, Inteli 2025
 
 **1. Vulnerabilidade de dados sensíveis.**
 
@@ -119,7 +119,7 @@ Figura: Oportunidades – Matriz de Risco
 
 <img src="../assets/matrizOportunidades.png">
 
-Fonte: , Inteli 2025
+Fonte: Grupo 1, Inteli 2025
 
 **1.Centralização Total da Jornada (SSOT).**
 
