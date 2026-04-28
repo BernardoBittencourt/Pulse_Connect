@@ -55,7 +55,7 @@ O poder de barganha dos clientes é médio. Os jovens atendidos possuem baixo po
 A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Coursera, Alura, DIO) e programas públicos oferecem alternativas acessíveis. A diferenciação da Pulse Mais está no modelo gratuito, suporte integral e acompanhamento pós-formação, reduzindo parcialmente essa pressão (HolonIQ, 2023).
 
 Figura 1: Template 5 Forças de Porter
-<img src="../assets/cincoForcasPorter">
+<img src="../documentos/outros/cincoForcasPorter.png">
 Fonte: Produção dos Autores (2026)
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
@@ -163,9 +163,9 @@ Maior credibilidade externa: Transparência com quem financia a operação. Dado
 
 Figura: Ameaças – Matriz de Risco
 
+<img src="../assets/matrizAmeaças.png">
 
-
-Fonte: , Inteli 2025
+Fonte: Grupo 1, Inteli 2025
 
 **1. Vulnerabilidade de dados sensíveis.**
 
@@ -201,9 +201,9 @@ Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estima
 
 Figura: Oportunidades – Matriz de Risco
 
+<img src="../assets/matrizOportunidades.png">
 
-
-Fonte: , Inteli 2025
+Fonte: Grupo 1, Inteli 2025
 
 **1.Centralização Total da Jornada (SSOT).**
 
@@ -369,12 +369,31 @@ Critério de aceite 3 | CR3: Visualização de indicadores – Dado que os dados
 Critério de aceite 4 | CR4: Atualização dos dados – Dado que novas informações são registradas no sistema, quando os dados forem atualizados, o sistema deve refletir essas mudanças automaticamente ou após recarregamento.
 Critérios INVEST | A US07 é Independente porque a centralização e visualização dos dados pode ser desenvolvida como módulo próprio sem depender de outras funcionalidades específicas; é Negociável porque os tipos de indicadores e formas de visualização podem ser ajustados conforme as necessidades do projeto; é Valorosa porque permite à coordenadora acompanhar individualmente os alunos com mais clareza; é Estimável porque o escopo está bem definido (centralizar, consultar e visualizar dados); é Pequena porque se limita à visualização e consulta de informações; e é Testável porque é possível validar a centralização, a busca de dados, a exibição dos indicadores e a atualização das informações.
 
+Identificação | US08
+
+Persona | Pedro, ex-aluno
+User Story | "Como ex-aluno do programa Pulse Mais, quero atualizar meu perfil com novas conquistas profissionais pelo celular, para manter minha trajetória registrada na plataforma e compartilhá-la como parte do meu portfólio."
+Critério de aceite 1 | CR1: Registro de nova conquista com sucesso — Dado que Pedro acessa seu perfil de ex-aluno pelo celular, quando preenche os campos da nova conquista (título, descrição, data e categoria) e confirma o envio, o sistema deve salvar a conquista no histórico do seu perfil e exibi-la na sua linha do tempo de trajetória.
+Critério de aceite 2 | CR2: Visualização da trajetória completa — Dado que Pedro possui conquistas registradas no sistema, quando acessar a seção de trajetória do seu perfil, o sistema deve exibir todas as suas atividades e conquistas em ordem cronológica, incluindo as registradas durante o programa e as adicionadas após a conclusão.
+Critério de aceite 3 | CR3: CR3: Compartilhamento da trajetória — Dado que Pedro deseja divulgar sua trajetória como parte do portfólio, quando acionar a opção de compartilhamento, o sistema deve gerar um link público ou opção de exportação que permita o acesso externo à sua trajetória registrada.
+Critérios INVEST | A US08 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro inicial, frequência ou dashboard administrativo, tratando exclusivamente da atualização de perfil e trajetória do ex-aluno; é Negociável porque os campos da conquista, formato de compartilhamento e elementos visuais da linha do tempo podem ser ajustados conforme decisões de design e negócio; é Valorosa porque entrega ao Pedro uma forma centralizada de manter seu histórico atualizado mesmo após concluir o programa, fortalecendo seu portfólio profissional e mantendo-o conectado à rede de ex-alunos da Pulse; é Estimável porque possui escopo bem definido envolvendo formulário responsivo, persistência de dados, exibição cronológica e funcionalidade de compartilhamento, permitindo estimativa clara de esforço; é Pequena porque possui foco específico em atualização de perfil e visualização de trajetória, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do registro bem-sucedido de conquistas, da exibição cronológica da trajetória, do compartilhamento externo, da validação de campos obrigatórios e da verificação de responsividade mobile.
+
 
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
 
-_Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais qualidades. Atualize a cada sprint conforme os requisitos evoluem._
+A Pulse Mais é uma organização sem fins lucrativos que forma jovens de baixa renda para carreiras em tecnologia. Hoje, a gestão dos alunos é feita por meio de planilhas isoladas por projeto e ano, complementadas por conversas de WhatsApp, o que gera fragmentação dos dados, dependência da memória individual da equipe e dificulta a análise de impacto a longo prazo. Para resolver esse cenário, propõe-se o desenvolvimento de uma aplicação web que centralize todas as informações dos alunos e ex-alunos em um único banco de dados estruturado, atuando como a Single Source of Truth (SSOT) da instituição.
+
+O sistema é utilizado por quatro perfis distintos, cada um com permissões específicas. O coordenador e o professor compõem o perfil da equipe Pulse e são responsáveis por cadastrar alunos, registrar a jornada de cada um (frequência, eventos, mentorias e atividades) e consultar a página individual com o histórico consolidado. O psicólogo possui um perfil próprio, com acesso exclusivo aos registros de saúde mental e bem-estar dos jovens, área que nenhum outro perfil pode visualizar, nem mesmo coordenadores. O aluno acessa a plataforma por meio do Portal do Aluno, onde pode atualizar seus dados cadastrais (nome, contato, endereço), mas não pode editar histórico, indicadores ou observações registradas pela equipe.
+
+O núcleo do sistema é o cadastro de aluno. Cada aluno possui um perfil único no banco, identificado pelo CPF, que não pode ser duplicado. Caso um aluno precise ser removido, o registro não é apagado fisicamente, e sim desativado, preservando todo o histórico para fins de análise institucional. A partir desse cadastro, a equipe Pulse alimenta o sistema com indicadores de acompanhamento (participação, liderança e engajamento), que devem estar sempre vinculados a um programa ou evento existente e ser registrados em escala numérica de 1 a 5, garantindo que o dashboard consiga agregar esses valores corretamente.
+
+A página individual do aluno funciona como prontuário digital. Ela consolida em um só lugar dados pessoais, programas dos quais o jovem participou, eventos, observações e indicadores. Para a equipe Pulse, essa página é somente leitura, e qualquer alteração precisa ser feita por meio dos formulários específicos de cada módulo. Para o aluno, o acesso é ainda mais restrito: ele consegue visualizar seu próprio histórico, mas não pode editá-lo. Já a entrega de atividades segue uma regra simples: só pode ser registrada como entregue se a data de entrega for igual ou anterior à data atual, evitando inconsistências de cronologia.
+
+O dashboard de impacto exibe indicadores agregados como total de jovens empregados, concluintes por programa e taxa de retenção em períodos selecionados. Esses indicadores são calculados dinamicamente a partir dos dados reais do banco, sem cache permanente, garantindo que qualquer alteração feita pela equipe seja refletida imediatamente. Para apoiar buscas mais específicas, o sistema oferece filtros por programa, status de empregabilidade, período e indicadores de risco. Esses filtros respeitam o perfil do usuário logado: um aluno só consegue filtrar dados aos quais tem acesso, sem visualizar informações de outros jovens.
+
+Como funcionalidades complementares, o sistema permite que a equipe Pulse importe dados históricos de planilhas em formato CSV ou Excel, facilitando a transição da estrutura atual para a nova plataforma. Há também um módulo de comunicação, que possibilita o envio de e-mails informativos e convites para eventos diretamente pela interface, sem a necessidade de ferramentas externas. Juntas, essas funcionalidades fazem do sistema o ponto único de gestão da jornada do jovem na Pulse Mais, do primeiro contato à inserção no mercado de trabalho.
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
