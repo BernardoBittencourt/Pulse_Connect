@@ -55,7 +55,7 @@ O poder de barganha dos clientes é médio. Os jovens atendidos possuem baixo po
 A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Coursera, Alura, DIO) e programas públicos oferecem alternativas acessíveis. A diferenciação da Pulse Mais está no modelo gratuito, suporte integral e acompanhamento pós-formação, reduzindo parcialmente essa pressão (HolonIQ, 2023).
 
 Figura 1: Template 5 Forças de Porter
-<img src="../assets/cincoForcasPorter">
+<img src="../documentos/outros/cincoForcasPorter.png">
 Fonte: Produção dos Autores (2026)
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
