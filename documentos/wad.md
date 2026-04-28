@@ -157,7 +157,68 @@ _Registre na matriz os riscos identificados no projeto._
 
 ## 2.2. Personas (sprint 1)
 
-_Posicione aqui suas Personas em forma de texto markdown com imagens, ou como imagem de template preenchido. Atualize esta seção ao longo do módulo se necessário._
+### 👤 Persona 2 — Luana (Aluna ativa)
+
+<img src="./outros/personaAluna.png" alt="Persona Luana" width="700">
+
+*Fonte: Autores, 2026*
+
+**Nome:** Luana  
+**Idade:** 21 anos  
+**Localização:** Periferia da zona sul de São Paulo  
+**Perfil:** Jovem de baixa renda, aluna ativa do programa Pulse Mais  
+
+---
+
+### Contexto
+
+Luana é uma estudante engajada que está em busca da sua primeira oportunidade na área de tecnologia. Atualmente, enfrenta dificuldades por não ter suas informações de trajetória centralizadas, o que torna o acompanhamento do seu progresso mais complexo e cansativo.
+
+---
+
+### Dores
+As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
+
+- Informações sobre progresso dispersas e pouco claras  
+- Dificuldade em identificar sua etapa atual e próximos passos  
+- Insegurança sobre sua preparação para o mercado  
+- Dificuldade em encontrar oportunidades compatíveis  
+
+---
+
+### Objetivos
+Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
+
+- Acompanhar sua evolução no programa  
+- Entender em qual etapa da jornada se encontra  
+- Conseguir uma oportunidade na área de tecnologia  
+- Manter seus dados atualizados  
+
+---
+
+### Necessidades
+As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
+
+- Visualização clara e centralizada do progresso  
+- Acesso ao histórico completo da trajetória  
+- Facilidade para atualização de dados  
+- Recomendação de oportunidades compatíveis  
+- Indicação objetiva dos próximos passos  
+
+---
+
+### Sobre o Usuário
+O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
+
+- Engajada  
+- Prática  
+- Objetiva  
+- Impaciente com complexidade  
+- Focada em resultados  
+
+Luana representa uma jovem em início de carreira que busca clareza, direção e oportunidades no setor de tecnologia. Seu perfil evidencia a necessidade de soluções simples, organizadas e orientadas a resultados, que facilitem o acompanhamento de sua evolução e apoiem sua entrada no mercado de trabalho. Sua jornada é marcada pela motivação, mas também por desafios estruturais que podem ser minimizados com ferramentas mais intuitivas e centralizadas.
+
+---
 
 ## 2.3. User Stories (sprints 1 a 5)
 
