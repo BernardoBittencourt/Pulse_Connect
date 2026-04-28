@@ -269,12 +269,12 @@ Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que �
 
 Identificação | US03
 --- | ---
-Persona | nome da Persona
-User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
-Critério de aceite 1 | CR1: descrever cenário + testes de aceite
-Critério de aceite 2 | CR2: descrever cenário + testes de aceite
-Critério de aceite ... | CR...
-Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
+Persona | Camila, coordenadora de projetos
+User Story | “Como coordenadora de projetos, quero visualizar em uma única tela o histórico completo de um aluno, para que eu possa consultá-lo sem precisar buscar informações em planilhas separadas.”
+Critério de aceite 1 | CR1: Exibição de histórico consolidado — Dado que Camila busca um aluno na plataforma, quando acessa seu perfil, o sistema deve exibir dados pessoais, frequência, eventos participados e anotações em uma única interface organizada.
+Critério de aceite 2 | CR2: Controle de acesso a dados sensíveis — Dado que há registros de saúde mental vinculados ao aluno, quando o perfil é acessado, o sistema deve exibir esses dados apenas para perfis autorizados.
+Critério de aceite 3 | CR3: Tratamento para ausência de dados — Dado que alguma seção do perfil não possua registros, quando Camila acessar o aluno, o sistema deve exibir estado vazio informativo sem comprometer a navegação.
+Critérios INVEST | A US03 é Independente porque trata da consolidação e visualização das informações do aluno, podendo ser implementada como módulo próprio; é Negociável porque os dados exibidos, a organização da interface e filtros podem ser ajustados conforme decisões do projeto; é Valorosa porque reduz o tempo de consulta e melhora a tomada de decisão com visão centralizada do aluno; é Estimável porque possui escopo definido envolvendo exibição de histórico e permissões; é Pequena porque se limita à visualização de dados sem contemplar edição; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela exibição correta dos dados, pelo controle de acesso e pelo tratamento para ausência de registros.
 
 
 
