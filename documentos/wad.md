@@ -280,12 +280,12 @@ Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que �
 
 Identificação | US04
 --- | ---
-Persona | nome da Persona
-User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
-Critério de aceite 1 | CR1: descrever cenário + testes de aceite
-Critério de aceite 2 | CR2: descrever cenário + testes de aceite
-Critério de aceite ... | CR...
-Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
+Persona | Camila, coordenadora de projetos
+User Story | “Como coordenadora de projetos, quero visualizar um painel com indicadores consolidados da instituição, para que eu possa tomar decisões estratégicas com base em dados reais sem depender de relatórios manuais.”
+Critério de aceite 1 | CR1: Exibição de indicadores consolidados — Dado que Camila acessa o dashboard, quando há dados cadastrados no sistema, o painel deve exibir indicadores como total de alunos ativos, taxa de empregabilidade e número de formados.
+Critério de aceite 2 | CR2: Aplicação de filtros por período — Dado que Camila aplica um filtro de período, quando confirma a seleção, o sistema deve atualizar os indicadores para refletir apenas os dados do intervalo escolhido.
+Critério de aceite 3 | CR3: Tratamento para ausência de dados no filtro — Dado que não existam dados no período selecionado, quando Camila aplica o filtro, o sistema deve exibir indicadores zerados ou mensagem informativa sem erro.
+Critérios INVEST | A US04 é Independente porque pode ser desenvolvida como módulo separado de visualização e análise de indicadores; é Negociável porque indicadores, filtros e formatos de exibição podem ser ajustados conforme decisões do negócio; é Valorosa porque apoia decisões estratégicas baseadas em dados reais; é Estimável porque possui escopo definido envolvendo consolidação e filtragem de indicadores; é Pequena porque se limita a um conjunto inicial de métricas e filtros; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela exibição dos indicadores, aplicação dos filtros e comportamento em cenários sem dados.
 
 
 Identificação | US05   
