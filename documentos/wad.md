@@ -247,12 +247,12 @@ Nesta seção estão listadas todas as User Stories levantadas para o projeto, o
 As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério INVEST.
 Identificação | US01
 --- | ---
-Persona | Camila, coordenadora de projetos
-User Story | "Como coordenadora de projetos, quero cadastrar um novo aluno na plataforma com seus dados pessoais e acadêmicos, para que todas as informações fiquem centralizadas em um único sistema."
-Critério de aceite 1 | CR1: Cadastro de aluno com sucesso — Dado que Camila acessa o formulário de cadastro, quando preenche os campos obrigatórios e confirma o envio, o sistema deve salvar o aluno no banco de dados e exibi-lo na listagem da plataforma.
-Critério de aceite 2 | CR2: Validação de CPF duplicado — Dado que Camila tenta cadastrar um aluno com CPF já existente, quando confirma o envio, o sistema deve exibir mensagem de erro informando conflito de cadastro.
-Critério de aceite 3 | CR3: Validação de campos obrigatórios — Dado que Camila deixa campos obrigatórios em branco, quando tenta confirmar o envio, o sistema deve impedir o cadastro e exibir mensagens de validação.
-Critérios INVEST | A US01 é Independente porque pode ser implementada separadamente das funcionalidades de frequência, perfil ou dashboard, tratando apenas do cadastro inicial de alunos; é Negociável porque campos obrigatórios, regras de validação e formato do cadastro podem ser ajustados conforme decisões do negócio; é Valorosa porque centraliza informações dos alunos em um único sistema e reduz controles paralelos; é Estimável porque possui escopo claro envolvendo formulário, persistência e validações, permitindo estimativa de esforço; é Pequena porque possui foco específico e pode ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do cadastro bem-sucedido, da rejeição de CPF duplicado e da validação dos campos obrigatórios.
+Persona | nome da Persona
+User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
+Critério de aceite 1 | CR1: descrever cenário + testes de aceite
+Critério de aceite 2 | CR2: descrever cenário + testes de aceite
+Critério de aceite ... | CR...
+Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
 
 
 
@@ -269,12 +269,12 @@ Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que �
 
 Identificação | US03
 --- | ---
-Persona | Pedro, ex-aluno
-User Story | "Como ex-aluno do programa Pulse Mais, quero atualizar meu perfil com novas conquistas profissionais pelo celular, para manter minha trajetória registrada na plataforma e compartilhá-la como parte do meu portfólio."
-Critério de aceite 1 | CR1: Registro de nova conquista com sucesso — Dado que Pedro acessa seu perfil de ex-aluno pelo celular, quando preenche os campos da nova conquista (título, descrição, data e categoria) e confirma o envio, o sistema deve salvar a conquista no histórico do seu perfil e exibi-la na sua linha do tempo de trajetória.
-Critério de aceite 2 | CR2: Visualização da trajetória completa — Dado que Pedro possui conquistas registradas no sistema, quando acessar a seção de trajetória do seu perfil, o sistema deve exibir todas as suas atividades e conquistas em ordem cronológica, incluindo as registradas durante o programa e as adicionadas após a conclusão.
-Critério de aceite 3 | CR3: CR3: Compartilhamento da trajetória — Dado que Pedro deseja divulgar sua trajetória como parte do portfólio, quando acionar a opção de compartilhamento, o sistema deve gerar um link público ou opção de exportação que permita o acesso externo à sua trajetória registrada.
-Critérios INVEST | A US08 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro inicial, frequência ou dashboard administrativo, tratando exclusivamente da atualização de perfil e trajetória do ex-aluno; é Negociável porque os campos da conquista, formato de compartilhamento e elementos visuais da linha do tempo podem ser ajustados conforme decisões de design e negócio; é Valorosa porque entrega ao Pedro uma forma centralizada de manter seu histórico atualizado mesmo após concluir o programa, fortalecendo seu portfólio profissional e mantendo-o conectado à rede de ex-alunos da Pulse; é Estimável porque possui escopo bem definido envolvendo formulário responsivo, persistência de dados, exibição cronológica e funcionalidade de compartilhamento, permitindo estimativa clara de esforço; é Pequena porque possui foco específico em atualização de perfil e visualização de trajetória, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do registro bem-sucedido de conquistas, da exibição cronológica da trajetória, do compartilhamento externo, da validação de campos obrigatórios e da verificação de responsividade mobile.
+Persona | nome da Persona
+User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
+Critério de aceite 1 | CR1: descrever cenário + testes de aceite
+Critério de aceite 2 | CR2: descrever cenário + testes de aceite
+Critério de aceite ... | CR...
+Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
 
 
 
@@ -298,6 +298,16 @@ Critério de aceite 3 | CR3: Atualização automática do progresso – Dado que
 Critério de aceite 4 | CR4: Indicador visual de progresso – Dado que a aluna possui progresso registrado, quando acessar sua evolução, o sistema deve exibir um indicador visual (barra, porcentagem ou status) representando seu avanço no programa.
 Critérios INVEST | A US05 é Independente porque pode ser implementada sem depender diretamente das funcionalidades de cadastro ou edição, exigindo apenas acesso autenticado e leitura de dados; é Negociável porque a forma de apresentação do progresso (barra, porcentagem ou etapas) pode ser ajustada conforme decisões de design sem impactar o objetivo principal; é Valorosa porque entrega à aluna Luana uma visão clara da sua evolução no programa Pulse Mais, ajudando-a a entender seu progresso e aumentar suas chances de inserção profissional; é Estimável porque possui escopo bem definido (visualização de progresso, histórico e indicador), permitindo estimativa precisa de esforço de desenvolvimento e testes; é Pequena porque se limita à exibição e acompanhamento de informações, sem regras complexas ou integrações adicionais; e é Testável porque todos os critérios de aceite podem ser validados objetivamente, verificando a exibição correta da etapa, do histórico, da atualização de progresso e do indicador visual.
 
+Identificação | US08
+
+Persona | Pedro, ex-aluno
+User Story | "Como ex-aluno do programa Pulse Mais, quero atualizar meu perfil com novas conquistas profissionais pelo celular, para manter minha trajetória registrada na plataforma e compartilhá-la como parte do meu portfólio."
+Critério de aceite 1 | CR1: Registro de nova conquista com sucesso — Dado que Pedro acessa seu perfil de ex-aluno pelo celular, quando preenche os campos da nova conquista (título, descrição, data e categoria) e confirma o envio, o sistema deve salvar a conquista no histórico do seu perfil e exibi-la na sua linha do tempo de trajetória.
+Critério de aceite 2 | CR2: Visualização da trajetória completa — Dado que Pedro possui conquistas registradas no sistema, quando acessar a seção de trajetória do seu perfil, o sistema deve exibir todas as suas atividades e conquistas em ordem cronológica, incluindo as registradas durante o programa e as adicionadas após a conclusão.
+Critério de aceite 3 | CR3: CR3: Compartilhamento da trajetória — Dado que Pedro deseja divulgar sua trajetória como parte do portfólio, quando acionar a opção de compartilhamento, o sistema deve gerar um link público ou opção de exportação que permita o acesso externo à sua trajetória registrada.
+Critérios INVEST | A US08 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro inicial, frequência ou dashboard administrativo, tratando exclusivamente da atualização de perfil e trajetória do ex-aluno; é Negociável porque os campos da conquista, formato de compartilhamento e elementos visuais da linha do tempo podem ser ajustados conforme decisões de design e negócio; é Valorosa porque entrega ao Pedro uma forma centralizada de manter seu histórico atualizado mesmo após concluir o programa, fortalecendo seu portfólio profissional e mantendo-o conectado à rede de ex-alunos da Pulse; é Estimável porque possui escopo bem definido envolvendo formulário responsivo, persistência de dados, exibição cronológica e funcionalidade de compartilhamento, permitindo estimativa clara de esforço; é Pequena porque possui foco específico em atualização de perfil e visualização de trajetória, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do registro bem-sucedido de conquistas, da exibição cronológica da trajetória, do compartilhamento externo, da validação de campos obrigatórios e da verificação de responsividade mobile.
+
+
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
@@ -316,21 +326,12 @@ Como funcionalidades complementares, o sistema permite que a equipe Pulse import
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-_Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste._ !!
+_Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste._
 
 | ID    | Descrição | Prioridade | Status       |
 | ----- | --------- | ---------- | ------------ |
-| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse mais)      | Alta       | Planejado |
-| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento      | Alta      | Planejado    |
-| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno      | Alta      | Planejado    |
-| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores      | Alta      | Planejado    |
-| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil      | Alta      | Planejado    |
-| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos      | Alta      | Planejado    |
-| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma      | Alta      | Planejado    |
-| RF008 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma      | Alta      | Planejado    |
-| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco      | moderada      | Planejado    |
-| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)     | baixa      | Planejado    |
-| RF011 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar vinculadas ao aluno, com acesso restrito por perfil     | moderada      | Planejado    |
+| RF001 | ...       | Alta       | Implementado |
+| RF002 | ...       | Média      | Planejado    |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -338,16 +339,8 @@ _Numere e redija as RN de forma implementável e testável. Toda RN deve ter pel
 
 | ID   | Descrição | RF associado |
 | ---- | --------- | ------------ |
-| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF       | RF001        |
-| RN02 | A exclusão de um aluno não deve remover seus dados do banco — o registro deve ser desativado (exclusão lógica), preservando o histórico       | RF002        |
-| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento cadastrado no sistema       | RF003        |
-| RN04 | Uma atividade só pode ser registrada como entregue se houver uma data de entrega igual ou anterior à data atual       | RF004       |
-| RN05 |A página do aluno deve ser somente leitura para o perfil Coordenador/Professor — edições só são permitidas via formulários específicos de cada módulo       | RF005       |
-| RN06 |Durante a importação, se um CPF da planilha já existir no banco, o sistema deve ignorar aquela linha e registrar o conflito em um relatório de importação, sem interromper o processo inteiro       | RF006       |
-| RN07 |O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador — não para professores, psicólogos ou alunos       | RF006       |
-| RN08 | O sistema deve validar o formato da planilha antes de importar — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema        | RF006       |
-| RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores        | RF011      |
-| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso — um aluno não pode filtrar dados de outros alunos       | RF010     |
+| RN01 | ...       | RF001        |
+| RN02 | ...       | RF001        |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
