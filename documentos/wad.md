@@ -610,6 +610,18 @@ PULSE MAIS. Apresentação Institucional Pulse Mais 2026. São Paulo: Pulse Mais
 
 STRATEGYZER. https://www.strategyzer.com/library/the-value-proposition-canvas. São Paulo: strategyzer.com ,2026.
 
+PORTER, Michael E. The Five Competitive Forces That Shape Strategy. Harvard Business Review, 2008.
+
+MCKINSEY & COMPANY. Diversity wins: How inclusion matters, 2020.
+
+DELOITTE. Global Human Capital Trends, 2022.
+
+OECD. Digital Education Outlook, 2021.
+
+HOLONIQ. Global EdTech Market Trends, 2023.
+
+ABSTARTUPS. Relatório do Ecossistema de Startups no Brasil, 2023.
+
 # <a name="c9"></a>Anexos
 
 _Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)_
