@@ -359,6 +359,16 @@ Critério de aceite 3 | CR3: Atualização automática do progresso – Dado que
 Critério de aceite 4 | CR4: Indicador visual de progresso – Dado que a aluna possui progresso registrado, quando acessar sua evolução, o sistema deve exibir um indicador visual (barra, porcentagem ou status) representando seu avanço no programa.
 Critérios INVEST | A US05 é Independente porque pode ser implementada sem depender diretamente das funcionalidades de cadastro ou edição, exigindo apenas acesso autenticado e leitura de dados; é Negociável porque a forma de apresentação do progresso (barra, porcentagem ou etapas) pode ser ajustada conforme decisões de design sem impactar o objetivo principal; é Valorosa porque entrega à aluna Luana uma visão clara da sua evolução no programa Pulse Mais, ajudando-a a entender seu progresso e aumentar suas chances de inserção profissional; é Estimável porque possui escopo bem definido (visualização de progresso, histórico e indicador), permitindo estimativa precisa de esforço de desenvolvimento e testes; é Pequena porque se limita à exibição e acompanhamento de informações, sem regras complexas ou integrações adicionais; e é Testável porque todos os critérios de aceite podem ser validados objetivamente, verificando a exibição correta da etapa, do histórico, da atualização de progresso e do indicador visual.
 
+Identificação | US06
+--- | ---
+Persona | Camila Rocha (Coordenadora de projetos)
+User Story | “Como coordenadora de projetos, quero centralizar os dados dos alunos e acompanhar seus indicadores no programa Pulse Mais para melhorar o acompanhamento individual.”
+Critério de aceite 1 | CR1: Centralização de dados – Dado que existem informações dos alunos em diferentes fontes, quando acessar o sistema, ele deve exibir os dados consolidados em um único ambiente.
+Critério de aceite 2 | CR2: Consulta de dados dos alunos – Dado que a coordenadora precisa acessar informações específicas, quando realizar uma busca, o sistema deve retornar os dados de forma organizada e rápida.
+Critério de aceite 3 | CR3: Visualização de indicadores – Dado que os dados estão disponíveis, quando acessar o painel, o sistema deve exibir indicadores de acompanhamento (ex: progresso, participação).
+Critério de aceite 4 | CR4: Atualização dos dados – Dado que novas informações são registradas no sistema, quando os dados forem atualizados, o sistema deve refletir essas mudanças automaticamente ou após recarregamento.
+Critérios INVEST | A US07 é Independente porque a centralização e visualização dos dados pode ser desenvolvida como módulo próprio sem depender de outras funcionalidades específicas; é Negociável porque os tipos de indicadores e formas de visualização podem ser ajustados conforme as necessidades do projeto; é Valorosa porque permite à coordenadora acompanhar individualmente os alunos com mais clareza; é Estimável porque o escopo está bem definido (centralizar, consultar e visualizar dados); é Pequena porque se limita à visualização e consulta de informações; e é Testável porque é possível validar a centralização, a busca de dados, a exibição dos indicadores e a atualização das informações.
+
 
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
