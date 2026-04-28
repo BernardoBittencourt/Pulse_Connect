@@ -163,9 +163,9 @@ Maior credibilidade externa: Transparência com quem financia a operação. Dado
 
 Figura: Ameaças – Matriz de Risco
 
+<img src="../assets/matrizAmeaças.png">
 
-
-Fonte: , Inteli 2025
+Fonte: Grupo 1, Inteli 2025
 
 **1. Vulnerabilidade de dados sensíveis.**
 
@@ -201,9 +201,9 @@ Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estima
 
 Figura: Oportunidades – Matriz de Risco
 
+<img src="../assets/matrizOportunidades.png">
 
-
-Fonte: , Inteli 2025
+Fonte: Grupo 1, Inteli 2025
 
 **1.Centralização Total da Jornada (SSOT).**
 
@@ -303,7 +303,17 @@ Critérios INVEST | A US05 é Independente porque pode ser implementada sem depe
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
 
-_Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais qualidades. Atualize a cada sprint conforme os requisitos evoluem._
+A Pulse Mais é uma organização sem fins lucrativos que forma jovens de baixa renda para carreiras em tecnologia. Hoje, a gestão dos alunos é feita por meio de planilhas isoladas por projeto e ano, complementadas por conversas de WhatsApp, o que gera fragmentação dos dados, dependência da memória individual da equipe e dificulta a análise de impacto a longo prazo. Para resolver esse cenário, propõe-se o desenvolvimento de uma aplicação web que centralize todas as informações dos alunos e ex-alunos em um único banco de dados estruturado, atuando como a Single Source of Truth (SSOT) da instituição.
+
+O sistema é utilizado por quatro perfis distintos, cada um com permissões específicas. O coordenador e o professor compõem o perfil da equipe Pulse e são responsáveis por cadastrar alunos, registrar a jornada de cada um (frequência, eventos, mentorias e atividades) e consultar a página individual com o histórico consolidado. O psicólogo possui um perfil próprio, com acesso exclusivo aos registros de saúde mental e bem-estar dos jovens, área que nenhum outro perfil pode visualizar, nem mesmo coordenadores. O aluno acessa a plataforma por meio do Portal do Aluno, onde pode atualizar seus dados cadastrais (nome, contato, endereço), mas não pode editar histórico, indicadores ou observações registradas pela equipe.
+
+O núcleo do sistema é o cadastro de aluno. Cada aluno possui um perfil único no banco, identificado pelo CPF, que não pode ser duplicado. Caso um aluno precise ser removido, o registro não é apagado fisicamente, e sim desativado, preservando todo o histórico para fins de análise institucional. A partir desse cadastro, a equipe Pulse alimenta o sistema com indicadores de acompanhamento (participação, liderança e engajamento), que devem estar sempre vinculados a um programa ou evento existente e ser registrados em escala numérica de 1 a 5, garantindo que o dashboard consiga agregar esses valores corretamente.
+
+A página individual do aluno funciona como prontuário digital. Ela consolida em um só lugar dados pessoais, programas dos quais o jovem participou, eventos, observações e indicadores. Para a equipe Pulse, essa página é somente leitura, e qualquer alteração precisa ser feita por meio dos formulários específicos de cada módulo. Para o aluno, o acesso é ainda mais restrito: ele consegue visualizar seu próprio histórico, mas não pode editá-lo. Já a entrega de atividades segue uma regra simples: só pode ser registrada como entregue se a data de entrega for igual ou anterior à data atual, evitando inconsistências de cronologia.
+
+O dashboard de impacto exibe indicadores agregados como total de jovens empregados, concluintes por programa e taxa de retenção em períodos selecionados. Esses indicadores são calculados dinamicamente a partir dos dados reais do banco, sem cache permanente, garantindo que qualquer alteração feita pela equipe seja refletida imediatamente. Para apoiar buscas mais específicas, o sistema oferece filtros por programa, status de empregabilidade, período e indicadores de risco. Esses filtros respeitam o perfil do usuário logado: um aluno só consegue filtrar dados aos quais tem acesso, sem visualizar informações de outros jovens.
+
+Como funcionalidades complementares, o sistema permite que a equipe Pulse importe dados históricos de planilhas em formato CSV ou Excel, facilitando a transição da estrutura atual para a nova plataforma. Há também um módulo de comunicação, que possibilita o envio de e-mails informativos e convites para eventos diretamente pela interface, sem a necessidade de ferramentas externas. Juntas, essas funcionalidades fazem do sistema o ponto único de gestão da jornada do jovem na Pulse Mais, do primeiro contato à inserção no mercado de trabalho.
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
