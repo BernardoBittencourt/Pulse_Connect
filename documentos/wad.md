@@ -275,12 +275,21 @@ Como funcionalidades complementares, o sistema permite que a equipe Pulse import
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-_Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste._
+_Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste._ !!
 
 | ID    | Descrição | Prioridade | Status       |
 | ----- | --------- | ---------- | ------------ |
-| RF001 | ...       | Alta       | Implementado |
-| RF002 | ...       | Média      | Planejado    |
+| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse mais)      | Alta       | Planejado |
+| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento      | Alta      | Planejado    |
+| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno      | Alta      | Planejado    |
+| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores      | Alta      | Planejado    |
+| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil      | Alta      | Planejado    |
+| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos      | Alta      | Planejado    |
+| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma      | Alta      | Planejado    |
+| RF008 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma      | Alta      | Planejado    |
+| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco      | moderada      | Planejado    |
+| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)     | baixa      | Planejado    |
+| RF011 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar vinculadas ao aluno, com acesso restrito por perfil     | moderada      | Planejado    |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -288,8 +297,16 @@ _Numere e redija as RN de forma implementável e testável. Toda RN deve ter pel
 
 | ID   | Descrição | RF associado |
 | ---- | --------- | ------------ |
-| RN01 | ...       | RF001        |
-| RN02 | ...       | RF001        |
+| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF       | RF001        |
+| RN02 | A exclusão de um aluno não deve remover seus dados do banco — o registro deve ser desativado (exclusão lógica), preservando o histórico       | RF002        |
+| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento cadastrado no sistema       | RF003        |
+| RN04 | Uma atividade só pode ser registrada como entregue se houver uma data de entrega igual ou anterior à data atual       | RF004       |
+| RN05 |A página do aluno deve ser somente leitura para o perfil Coordenador/Professor — edições só são permitidas via formulários específicos de cada módulo       | RF005       |
+| RN06 |Durante a importação, se um CPF da planilha já existir no banco, o sistema deve ignorar aquela linha e registrar o conflito em um relatório de importação, sem interromper o processo inteiro       | RF006       |
+| RN07 |O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador — não para professores, psicólogos ou alunos       | RF006       |
+| RN08 | O sistema deve validar o formato da planilha antes de importar — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema        | RF006       |
+| RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores        | RF011      |
+| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso — um aluno não pode filtrar dados de outros alunos       | RF010     |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
