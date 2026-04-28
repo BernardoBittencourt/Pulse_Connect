@@ -44,9 +44,19 @@ Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicaç
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-_Preencha com até 400 palavras_
+A rivalidade entre concorrentes é média. O segmento apresenta crescimento e intensificação competitiva, com organizações como Reprograma, Instituto PROA, Laboratória e PrograMaria disputando financiadores, mentores e visibilidade. A Pulse Mais diferencia-se por seu método próprio que integra aulas interativas, mentorias executivas e bolsas, além de histórico comprovado de empregabilidade. A tendência é de aumento da rivalidade conforme diversidade em tecnologia ganha relevância corporativa (ABStartups, 2023; McKinsey, 2020).
 
-_Posicione aqui o modelo de 5 Forças de Porter para sustentar o contexto da indústria._
+A ameaça de novos entrantes é média. Apesar da baixa barreira operacional para criação de programas educacionais, fatores como reputação institucional, rede de mentores, parcerias com empresas e validação pedagógica funcionam como barreiras relevantes. O avanço de iniciativas ESG financiadas por grandes empresas tende a elevar essa ameaça (Porter, 2008; Deloitte, 2022).
+
+O poder de barganha dos fornecedores é baixo a médio. Mentores voluntários e espaços físicos possuem baixo poder devido à ampla oferta e à natureza institucional das relações. Plataformas de ensino digital (LMS) apresentam poder moderado, especialmente quando há dependência tecnológica, embora mitigável com soluções próprias (OECD, 2021).
+
+O poder de barganha dos clientes é médio. Os jovens atendidos possuem baixo poder individual, mas alto impacto coletivo na reputação da organização. Empresas parceiras exercem poder moderado, podendo buscar talentos em outras fontes. A retenção depende da qualidade da formação e dos resultados gerados (Porter, 2008).
+
+A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Coursera, Alura, DIO) e programas públicos oferecem alternativas acessíveis. A diferenciação da Pulse Mais está no modelo gratuito, suporte integral e acompanhamento pós-formação, reduzindo parcialmente essa pressão (HolonIQ, 2023).
+
+Figura 1: Template 5 Forças de Porter
+<img src="../assets/cincoForcasPorter">
+Fonte: Produção dos Autores (2026)
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
@@ -151,9 +161,81 @@ Maior credibilidade externa: Transparência com quem financia a operação. Dado
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-_Sem limite de palavras – usar template do curso_
+Figura: Ameaças – Matriz de Risco
 
-_Registre na matriz os riscos identificados no projeto._
+
+
+Fonte: , Inteli 2025
+
+**1. Vulnerabilidade de dados sensíveis.**
+
+Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, uma vez que o escopo do projeto exclui explicitamente o desenvolvimento de sistemas de autenticação robustos (sign in/log in). O impacto foi classificado como alto porque a plataforma armazenará prontuários de saúde mental e dados pessoais protegidos pela LGPD, cuja exposição comprometeria a segurança dos jovens e a reputação da ONG. A combinação desses fatores resulta em uma classificação geral alta. O projeto lida com relatos de vulnerabilidade psicossocial que exigem sigilo rigoroso. Como plano de ação, a equipe deve implementar rotas protegidas por permissões acadêmicas, utilizar dados anonimizados em ambiente de teste e rotular a plataforma como ferramenta de aprendizado até que passe por auditoria de segurança.
+
+**2.Limitações de escalabilidade e performance do SQLite.**
+
+Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 10%, pois o volume atual de 180 jovens formados é plenamente suportado pela stack definida de Node.js e SQLite para um MVP. O impacto foi classificado como médio porque uma eventual lentidão afetaria a experiência de uso da equipe interna ao consultar dashboards complexos. A classificação final é baixa. O risco reside em um crescimento súbito de acessos simultâneos por alunos e equipe. Como plano de ação, a equipe deve otimizar queries no back-end, monitorar o desempenho durante as sprints e contar com a validação técnica do corpo docente do Inteli.
+
+**3.Perda de integridade na migração de dados** 
+
+Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 70%, visto que as informações estão severamente fragmentadas em múltiplas planilhas isoladas e o projeto não contempla uma migração automática complexa. O impacto foi classificado como alto pois dados inconsistentes invalidariam a proposta de criar uma "Single source of truth" (SSOT). Isso resulta em uma classificação geral alta. A dependência de dados históricos dispersos aumenta a chance de erros no preenchimento do novo banco. Como plano de ação, deve-se realizar o mapeamento e limpeza prévia das planilhas junto à coordenação da Pulse Mais antes de qualquer importação manual.
+
+**4.Falta de autonomia na gestão evolutiva dos dados.**
+
+Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 30%, uma vez que a autonomia para criar novos campos foi listada como um requisito essencial, mas pode ser limitada pela rigidez da arquitetura de software desenvolvida. O impacto foi classificado como médio, pois a incapacidade de adaptar o sistema a novos projetos tornaria a ferramenta obsoleta rapidamente. A classificação final é média. O sistema precisa acompanhar a evolução dos programas da ONG para permanecer útil. Como plano de ação, a equipe deve garantir que a flexibilidade na criação de campos seja testada e validada já na entrega do MVP.
+
+**5.Inconsistência na geração de indicadores de impacto.**
+
+Trata-se de um risco de natureza pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, pois a precisão dos dashboards depende inteiramente da alimentação manual correta de métricas de empregabilidade e renda. O impacto foi classificado como alto, pois indicadores irreais induziriam os gestores a tomadas de decisão equivocadas sobre o impacto social da ONG. A classificação geral é alta. Dashboards mal estruturados falham em demonstrar o valor real do método de formação próprio da Pulse Mais. Como plano de ação, a equipe deve validar os KPIs com o Diretor Executivo e realizar testes de consistência cruzada entre os dados alimentados e os gráficos gerados.
+
+**6.Abandono do registro manual no Prontuário Digital** 
+
+Trata-se de um risco de natureza institucional. Sua probabilidade de ocorrência foi estimada em 50%, devido à ausência de integração com APIs externas como o WhatsApp, onde a maior parte da comunicação ocorre hoje. O impacto foi classificado como médio, gerando perda de histórico qualitativo e memória institucional sobre o atendimento aos jovens. A classificação é média. A equipe pode preferir a agilidade das mensagens instantâneas em vez de registrar atendimentos na plataforma. Como plano de ação, será necessário oferecer treinamento básico para a equipe operacional e simplificar a interface de registro para reduzir o esforço de input manual.
+
+**7.Interface pouco intuitiva para a equipe interna** 
+
+Trata-se de um risco de experiência do usuário (UX/UI). Sua probabilidade de ocorrência foi estimada em 50%, pois substituir processos de planilhas consolidadas por um novo software exige uma mudança de hábito significativa. O impacto foi classificado como alto, pois se a ferramenta for complexa, os gestores resistirão à transição tecnológica, mantendo a fragmentação. A classificação geral é alta. A usabilidade é o fator determinante para que o sistema se torne o centro da gestão. Como plano de ação, a equipe deve realizar sessões de feedback constantes com os usuários primários e iterar protótipos de alta fidelidade antes da implementação final.
+
+**8.Baixa adesão dos alunos ao portal**
+
+Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, dependendo do valor percebido pelo jovem ao acessar o sistema para atualizar seu perfil. O impacto foi classificado como médio, pois a falta de atualizações pelos alunos geraria defasagem nos dados de empregabilidade e renda em longo prazo. A classificação final é média. O engajamento é vital para manter o banco de dados dinâmico e útil para o relacionamento institucional. Como plano de ação, deve-se desenvolver uma interface simplificada e realizar testes de usabilidade com a própria rede de talentos da instituição.
+
+Figura: Oportunidades – Matriz de Risco
+
+
+
+Fonte: , Inteli 2025
+
+**1.Centralização Total da Jornada (SSOT).**
+
+Trata-se de uma oportunidade tecnológica e estratégica. Sua probabilidade de ocorrência foi estimada em 90%, pois este é o núcleo do projeto e o principal entregável acordado para o MVP. O impacto foi classificado como muito alto, pois estabelece uma base de dados unificada que elimina a dependência da memória individual e de planilhas dispersas. A classificação geral é muito alta (Zona Verde). A centralização permite o acompanhamento integral do ciclo de vida do aluno, do ingresso à empregabilidade. Como plano de ação, a equipe deve focar na robustez da arquitetura do banco de dados SQLite e garantir a integração de todos os módulos na interface unificada.
+
+**2.Criação de base para futuras integrações.** 
+
+Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 30%, pois depende de novos ciclos de investimento pós-projeto acadêmico para implementar WebAPIs externas. O impacto foi classificado como moderado, ao garantir que o sistema nasça com uma arquitetura sólida em Node.js preparada para evoluções. A classificação final é moderada (Zona Amarela). Embora fora do escopo atual, a estrutura permite escalabilidade futura para o WhatsApp. Como plano de ação, a equipe deve documentar rigorosamente o back-end para facilitar futuras manutenções e integrações por outros desenvolvedores.
+
+**3.Redução do erro humano via automação de formulários.**
+
+Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, pois a transição de planilhas manuais para um sistema com input estruturado e automação de formulários é um requisito direto. O impacto foi classificado como alto, liberando a equipe de tarefas burocráticas e eliminando falhas de preenchimento que hoje ocorrem em "planilhões" manuais. A classificação é alta (Zona Verde). A automação garante que as respostas dos alunos atualizem a base automaticamente. Como plano de ação, a equipe deve focar no desenvolvimento do módulo de automação de formulários e na migração inicial segura dos dados.
+
+**4.Autonomia da equipe na gestão de dados.**
+
+Trata-se de uma oportunidade operacional. Sua probabilidade de ocorrência foi estimada em 70%, pois a funcionalidade de criação de novos campos é tratada como essencial para a operação. O impacto foi classificado como moderado, gerando flexibilidade para a ONG adaptar a plataforma a novos cursos e eventos sem auxílio técnico externo. A classificação é moderada (Zona Amarela). Essa autonomia reduz o custo de manutenção e aumenta a vida útil do software. Como plano de ação, a interface administrativa deve ser intuitiva o suficiente para que usuários não técnicos gerenciem a estrutura do banco.
+
+**5.Agilidade na tomada de decisão estratégica.** 
+
+Trata-se de uma oportunidade de gestão. Sua probabilidade de ocorrência foi estimada em 70%, dado que a substituição de coletas manuais por dashboards automatizados é uma entrega direta do sistema. O impacto foi classificado como alto, permitindo que gestores identifiquem riscos de evasão e ajam preventivamente. A classificação é alta (Zona Verde). A visualização intuitiva de KPIs transforma a gestão da ONG em um processo orientado por dados. Como plano de ação, deve-se priorizar a criação de filtros avançados e visualizações claras nos dashboards de impacto.
+
+**6.Personalização do atendimento ao aluno.** 
+
+Trata-se de uma oportunidade pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, baseada na facilidade de acesso ao histórico completo de saúde mental e acadêmico em uma única tela. O impacto foi classificado como moderado, resultando em um suporte mais consultivo, preciso e humanizado para cada jovem. A classificação é moderada (Zona Amarela). O prontuário digital centralizado evita que o aluno precise repetir sua história a cada novo atendimento. Como plano de ação, deve-se garantir que a página do aluno exiba de forma organizada tanto os dados quantitativos quanto as anotações qualitativas.
+
+**7.Melhoria na captação de recursos e transparência.**
+
+Trata-se de uma oportunidade estratégica. Sua probabilidade de ocorrência foi estimada em 50%, dependendo da utilização ativa dos dados pela diretoria executiva frente a parceiros. O impacto foi classificado como alto, pois registros históricos robustos e dashboards de impacto (empregabilidade e renda) aumentam a transparência e credibilidade institucional. A classificação geral é alta (Zona Verde). Dados precisos são fundamentais para prestar contas e atrair novos doadores. Como plano de ação, a equipe deve desenvolver relatórios exportáveis que sintetizem o impacto social gerado pela Pulse Mais.
+
+**8.Fortalecimento da rede de ex-alunos e talentos.**
+
+Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, vinculada ao sucesso do Portal do Aluno como canal de atualização cadastral. O impacto foi classificado como alto, facilitando a identificação de "jovens multiplicadores" e a conexão com novas oportunidades de mercado. A classificação geral é alta (Zona Verde). Manter a rede ativa é um dos pilares de prosperidade e redução de desigualdades da Pulse Mais. Como plano de ação, deve-se implementar mecanismos simples de atualização de perfil e visualização de trajetória no portal.
 
 ## 2.2. Personas (sprint 1)
 
@@ -222,12 +304,9 @@ Luana representa uma jovem em início de carreira que busca clareza, direção e
 
 ## 2.3. User Stories (sprints 1 a 5)
 
-_Posicione aqui a lista de User Stories levantadas para o projeto. Siga o template de User Stories e utilize a mesma referência USXX no roadmap de seu quadro Kanban. Indique todas as User Stories mapeadas, mesmo aquelas que não forem implementadas ao longo do projeto. Não se esqueça de explicar o INVEST das 5 User Stories prioritárias_
-
-_ATUALIZE ESTA SEÇÃO SEMPRE QUE ALGUMA DEMANDA MUDAR EM SEU PROJETO_
-
-_Template de User Story_
-Identificação | USXX (troque XX por numeração ordenada das User Stories)
+Nesta seção estão listadas todas as User Stories levantadas para o projeto, organizadas de forma sequencial (US01 a US10). Todas as histórias seguem o modelo padrão e estão vinculadas ao quadro Kanban do projeto.
+As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério INVEST.
+Identificação | US01
 --- | ---
 Persona | nome da Persona
 User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
@@ -235,6 +314,51 @@ Critério de aceite 1 | CR1: descrever cenário + testes de aceite
 Critério de aceite 2 | CR2: descrever cenário + testes de aceite
 Critério de aceite ... | CR...
 Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
+
+
+
+Identificação | US02
+--- | ---
+Persona | nome da Persona
+User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
+Critério de aceite 1 | CR1: descrever cenário + testes de aceite
+Critério de aceite 2 | CR2: descrever cenário + testes de aceite
+Critério de aceite ... | CR...
+Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
+
+
+
+Identificação | US03
+--- | ---
+Persona | nome da Persona
+User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
+Critério de aceite 1 | CR1: descrever cenário + testes de aceite
+Critério de aceite 2 | CR2: descrever cenário + testes de aceite
+Critério de aceite ... | CR...
+Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
+
+
+
+Identificação | US04
+--- | ---
+Persona | nome da Persona
+User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
+Critério de aceite 1 | CR1: descrever cenário + testes de aceite
+Critério de aceite 2 | CR2: descrever cenário + testes de aceite
+Critério de aceite ... | CR...
+Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
+
+
+Identificação | US05   
+--- | ---
+Persona | Luana Santos
+User Story | “Como aluna ativa, quero acompanhar minha evolução no programa Pulse Mais para ter clareza do meu progresso e aumentar minhas chances de inserção profissional.”
+Critério de aceite 1 | CR1: Exibição da etapa atual no programa – Dado que a aluna possui progresso registrado no sistema, quando acessar sua evolução, o sistema deve exibir corretamente sua etapa atual (início, em andamento, avançado ou concluído).
+Critério de aceite 2 | CR2: Exibição do histórico de atividades – Dado que a aluna realizou atividades no programa, quando acessar sua evolução, o sistema deve exibir todas as atividades registradas em ordem cronológica.
+Critério de aceite 3 | CR3: Atualização automática do progresso – Dado que uma nova atividade foi registrada, quando o sistema atualizar os dados, o progresso da aluna deve ser recalculado automaticamente ou após recarregamento da página.
+Critério de aceite 4 | CR4: Indicador visual de progresso – Dado que a aluna possui progresso registrado, quando acessar sua evolução, o sistema deve exibir um indicador visual (barra, porcentagem ou status) representando seu avanço no programa.
+Critérios INVEST | A US05 é Independente porque pode ser implementada sem depender diretamente das funcionalidades de cadastro ou edição, exigindo apenas acesso autenticado e leitura de dados; é Negociável porque a forma de apresentação do progresso (barra, porcentagem ou etapas) pode ser ajustada conforme decisões de design sem impactar o objetivo principal; é Valorosa porque entrega à aluna Luana uma visão clara da sua evolução no programa Pulse Mais, ajudando-a a entender seu progresso e aumentar suas chances de inserção profissional; é Estimável porque possui escopo bem definido (visualização de progresso, histórico e indicador), permitindo estimativa precisa de esforço de desenvolvimento e testes; é Pequena porque se limita à exibição e acompanhamento de informações, sem regras complexas ou integrações adicionais; e é Testável porque todos os critérios de aceite podem ser validados objetivamente, verificando a exibição correta da etapa, do histórico, da atualização de progresso e do indicador visual.
+
 
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
