@@ -258,12 +258,12 @@ Critérios INVEST | A US01 é Independente porque pode ser implementada separada
 
 Identificação | US02
 --- | ---
-Persona | nome da Persona
-User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
-Critério de aceite 1 | CR1: descrever cenário + testes de aceite
-Critério de aceite 2 | CR2: descrever cenário + testes de aceite
-Critério de aceite ... | CR...
-Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
+Persona | Camila, coordenadora de projetos
+User Story | “Como coordenadora de projetos, quero registrar a frequência dos alunos em cada aula, para que seja possível monitorar o engajamento e identificar riscos de evasão precocemente.”
+Critério de aceite 1 | CR1: Registro de presença ou ausência — Dado que Camila acessa o módulo de frequência, quando seleciona um aluno e uma aula e marca presença ou ausência, o sistema deve salvar o registro e vinculá-lo ao perfil do aluno.
+Critério de aceite 2 | CR2: Atualização do percentual de frequência — Dado que Camila registra a frequência de um aluno, quando acessa o perfil desse aluno, o sistema deve exibir automaticamente o percentual atualizado.
+Critério de aceite 3 | CR3: Prevenção de registros duplicados — Dado que já existe frequência registrada para um aluno em determinada aula, quando Camila tenta lançar novo registro para a mesma aula, o sistema deve impedir duplicidade ou permitir apenas edição do registro existente.
+Critérios INVEST | A US02 é Independente porque pode ser desenvolvida separadamente de dashboards ou perfis completos, focando apenas no registro de frequência; é Negociável porque a forma de registro (manual, em lote ou outros formatos) pode ser ajustada sem alterar o objetivo da história; é Valorosa porque permite monitorar engajamento dos alunos e identificar riscos de evasão; é Estimável porque o escopo é claro, envolvendo lançamento, armazenamento e cálculo de frequência; é Pequena porque se limita a uma funcionalidade específica e pode ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo registro correto, atualização do percentual e controle de duplicidade.
 
 
 
