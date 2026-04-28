@@ -269,12 +269,12 @@ Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que �
 
 Identificação | US03
 --- | ---
-Persona | nome da Persona
-User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
-Critério de aceite 1 | CR1: descrever cenário + testes de aceite
-Critério de aceite 2 | CR2: descrever cenário + testes de aceite
-Critério de aceite ... | CR...
-Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
+Persona | Pedro, ex-aluno
+User Story | "Como ex-aluno do programa Pulse Mais, quero atualizar meu perfil com novas conquistas profissionais pelo celular, para manter minha trajetória registrada na plataforma e compartilhá-la como parte do meu portfólio."
+Critério de aceite 1 | CR1: Registro de nova conquista com sucesso — Dado que Pedro acessa seu perfil de ex-aluno pelo celular, quando preenche os campos da nova conquista (título, descrição, data e categoria) e confirma o envio, o sistema deve salvar a conquista no histórico do seu perfil e exibi-la na sua linha do tempo de trajetória.
+Critério de aceite 2 | CR2: Visualização da trajetória completa — Dado que Pedro possui conquistas registradas no sistema, quando acessar a seção de trajetória do seu perfil, o sistema deve exibir todas as suas atividades e conquistas em ordem cronológica, incluindo as registradas durante o programa e as adicionadas após a conclusão.
+Critério de aceite 3 | CR3: CR3: Compartilhamento da trajetória — Dado que Pedro deseja divulgar sua trajetória como parte do portfólio, quando acionar a opção de compartilhamento, o sistema deve gerar um link público ou opção de exportação que permita o acesso externo à sua trajetória registrada.
+Critérios INVEST | A US08 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro inicial, frequência ou dashboard administrativo, tratando exclusivamente da atualização de perfil e trajetória do ex-aluno; é Negociável porque os campos da conquista, formato de compartilhamento e elementos visuais da linha do tempo podem ser ajustados conforme decisões de design e negócio; é Valorosa porque entrega ao Pedro uma forma centralizada de manter seu histórico atualizado mesmo após concluir o programa, fortalecendo seu portfólio profissional e mantendo-o conectado à rede de ex-alunos da Pulse; é Estimável porque possui escopo bem definido envolvendo formulário responsivo, persistência de dados, exibição cronológica e funcionalidade de compartilhamento, permitindo estimativa clara de esforço; é Pequena porque possui foco específico em atualização de perfil e visualização de trajetória, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do registro bem-sucedido de conquistas, da exibição cronológica da trajetória, do compartilhamento externo, da validação de campos obrigatórios e da verificação de responsividade mobile.
 
 
 
