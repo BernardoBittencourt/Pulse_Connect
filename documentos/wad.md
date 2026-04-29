@@ -93,7 +93,7 @@ O Value Proposition Canvas (VPC) é uma ferramenta criada por Alexander Osterwal
 <figure style="text-align: center; margin: 1.5rem auto;">
   <img src="./outros/pvc.png" alt="Figura 3: Canvas da proposta de valor" width="620">
   <figcaption>
-     Figura 3: Canvas da proposta de valor da Pulse Mais.
+     Figura 3: Canvas da proposta de valor
     <br>
     Fonte: Produção dos autores (2026).
   </figcaption>
