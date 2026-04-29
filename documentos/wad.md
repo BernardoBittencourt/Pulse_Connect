@@ -251,7 +251,68 @@ Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência fo
 
 ## 2.2. Personas (sprint 1)
 
-_Posicione aqui suas Personas em forma de texto markdown com imagens, ou como imagem de template preenchido. Atualize esta seção ao longo do módulo se necessário._
+### 👤 Persona 2 — Luana (Aluna ativa)
+
+<img src="./outros/personaAluna.png" alt="Persona Luana" width="700">
+
+*Fonte: Autores, 2026*
+
+**Nome:** Luana  
+**Idade:** 21 anos  
+**Localização:** Periferia da zona sul de São Paulo  
+**Perfil:** Jovem de baixa renda, aluna ativa do programa Pulse Mais  
+
+---
+
+### Contexto
+
+Luana é uma estudante engajada que está em busca da sua primeira oportunidade na área de tecnologia. Atualmente, enfrenta dificuldades por não ter suas informações de trajetória centralizadas, o que torna o acompanhamento do seu progresso mais complexo e cansativo.
+
+---
+
+### Dores
+As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
+
+- Informações sobre progresso dispersas e pouco claras  
+- Dificuldade em identificar sua etapa atual e próximos passos  
+- Insegurança sobre sua preparação para o mercado  
+- Dificuldade em encontrar oportunidades compatíveis  
+
+---
+
+### Objetivos
+Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
+
+- Acompanhar sua evolução no programa  
+- Entender em qual etapa da jornada se encontra  
+- Conseguir uma oportunidade na área de tecnologia  
+- Manter seus dados atualizados  
+
+---
+
+### Necessidades
+As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
+
+- Visualização clara e centralizada do progresso  
+- Acesso ao histórico completo da trajetória  
+- Facilidade para atualização de dados  
+- Recomendação de oportunidades compatíveis  
+- Indicação objetiva dos próximos passos  
+
+---
+
+### Sobre o Usuário
+O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
+
+- Engajada  
+- Prática  
+- Objetiva  
+- Impaciente com complexidade  
+- Focada em resultados  
+
+Luana representa uma jovem em início de carreira que busca clareza, direção e oportunidades no setor de tecnologia. Seu perfil evidencia a necessidade de soluções simples, organizadas e orientadas a resultados, que facilitem o acompanhamento de sua evolução e apoiem sua entrada no mercado de trabalho. Sua jornada é marcada pela motivação, mas também por desafios estruturais que podem ser minimizados com ferramentas mais intuitivas e centralizadas.
+
+---
 
 ## 2.3. User Stories (sprints 1 a 5)
 
@@ -309,6 +370,16 @@ Critério de aceite 2 | CR2: Exibição do histórico de atividades – Dado que
 Critério de aceite 3 | CR3: Atualização automática do progresso – Dado que uma nova atividade foi registrada, quando o sistema atualizar os dados, o progresso da aluna deve ser recalculado automaticamente ou após recarregamento da página.
 Critério de aceite 4 | CR4: Indicador visual de progresso – Dado que a aluna possui progresso registrado, quando acessar sua evolução, o sistema deve exibir um indicador visual (barra, porcentagem ou status) representando seu avanço no programa.
 Critérios INVEST | A US05 é Independente porque pode ser implementada sem depender diretamente das funcionalidades de cadastro ou edição, exigindo apenas acesso autenticado e leitura de dados; é Negociável porque a forma de apresentação do progresso (barra, porcentagem ou etapas) pode ser ajustada conforme decisões de design sem impactar o objetivo principal; é Valorosa porque entrega à aluna Luana uma visão clara da sua evolução no programa Pulse Mais, ajudando-a a entender seu progresso e aumentar suas chances de inserção profissional; é Estimável porque possui escopo bem definido (visualização de progresso, histórico e indicador), permitindo estimativa precisa de esforço de desenvolvimento e testes; é Pequena porque se limita à exibição e acompanhamento de informações, sem regras complexas ou integrações adicionais; e é Testável porque todos os critérios de aceite podem ser validados objetivamente, verificando a exibição correta da etapa, do histórico, da atualização de progresso e do indicador visual.
+
+Identificação | US06
+--- | ---
+Persona | Camila Rocha (Coordenadora de projetos)
+User Story | “Como coordenadora de projetos, quero centralizar os dados dos alunos e acompanhar seus indicadores no programa Pulse Mais para melhorar o acompanhamento individual.”
+Critério de aceite 1 | CR1: Centralização de dados – Dado que existem informações dos alunos em diferentes fontes, quando acessar o sistema, ele deve exibir os dados consolidados em um único ambiente.
+Critério de aceite 2 | CR2: Consulta de dados dos alunos – Dado que a coordenadora precisa acessar informações específicas, quando realizar uma busca, o sistema deve retornar os dados de forma organizada e rápida.
+Critério de aceite 3 | CR3: Visualização de indicadores – Dado que os dados estão disponíveis, quando acessar o painel, o sistema deve exibir indicadores de acompanhamento (ex: progresso, participação).
+Critério de aceite 4 | CR4: Atualização dos dados – Dado que novas informações são registradas no sistema, quando os dados forem atualizados, o sistema deve refletir essas mudanças automaticamente ou após recarregamento.
+Critérios INVEST | A US07 é Independente porque a centralização e visualização dos dados pode ser desenvolvida como módulo próprio sem depender de outras funcionalidades específicas; é Negociável porque os tipos de indicadores e formas de visualização podem ser ajustados conforme as necessidades do projeto; é Valorosa porque permite à coordenadora acompanhar individualmente os alunos com mais clareza; é Estimável porque o escopo está bem definido (centralizar, consultar e visualizar dados); é Pequena porque se limita à visualização e consulta de informações; e é Testável porque é possível validar a centralização, a busca de dados, a exibição dos indicadores e a atualização das informações.
 
 Identificação | US08
 
