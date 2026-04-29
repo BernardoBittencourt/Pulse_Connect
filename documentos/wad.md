@@ -101,6 +101,8 @@ Considera-se a solução bem-sucedida quando a equipe da Pulse Mais conseguir re
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
+O Value Proposition Canvas (VPC) é uma ferramenta criada por Alexander Osterwalder que ajuda a alinhar a proposta de valor de um produto às reais necessidades do cliente. Ele se divide em dois lados: o **Perfil do Cliente** (tarefas, dores e ganhos) e a **Proposta de Valor** (produtos e serviços, aliviadores de dor e criadores de ganho). No contexto deste projeto, o VPC foi utilizado para conectar cada funcionalidade da aplicação web às dores reais da equipe gestora da Pulse Mais.
+
 ### Proposta de Valor:
 
 <figure style="text-align: center; margin: 1.5rem auto;">
@@ -108,7 +110,7 @@ Considera-se a solução bem-sucedida quando a equipe da Pulse Mais conseguir re
   <figcaption>
      Canvas da proposta de valor da Pulse Mais.
     <br>
-    Fonte: Elaborado pelo grupo com base em Strategyzer (2026).
+    Fonte: Produção dos autores (2026).
   </figcaption>
 </figure>
 
@@ -174,6 +176,7 @@ Visão longo prazo: Uma visão de longo prazo dos jovens que fazem parte dos pro
 
 Maior credibilidade externa: Transparência com quem financia a operação. Dados consistentes e bem organizados passam credibilidade em reuniões com parceiros e facilitam a captação de novos apoiadores para a ONG.
 
+A análise do VPC mostra que cada funcionalidade da plataforma responde diretamente a uma dor real da equipe gestora da Pulse Mais. A centralização dos dados em um único sistema substitui o trabalho manual de planilhas isoladas, enquanto o registro de jornada e os filtros de busca eliminam a dependência da memória individual. Com isso, a aplicação web se posiciona não apenas como uma ferramenta operacional, mas como base estratégica para decisões consultivas, preventivas e orientadas por dados históricos.
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
 Figura: Ameaças – Matriz de Risco
