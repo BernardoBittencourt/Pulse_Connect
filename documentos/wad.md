@@ -44,6 +44,18 @@ Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicaç
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
+<figure style="text-align: center; margin: 1.5rem auto;">
+  <img src="../documentos/outros/cincoForcasdePorter.png" alt="Cinco Forças de Porter" width="620">
+  <figcaption>
+     Figura 1: Template 5 Forças de Porter
+    <br>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
+
+
+O modelo das 5 Forças de Porter é um framework de análise competitiva desenvolvido por Michael Porter (1979) que avalia o grau de atratividade e competitividade de um setor a partir de cinco forças estruturais: rivalidade entre concorrentes, ameaça de novos entrantes, poder de barganha dos fornecedores, poder de barganha dos clientes e ameaça de produtos substitutos. A seguir, cada força é analisada no contexto da Pulse Mais.
+
 A rivalidade entre concorrentes é média. O segmento apresenta crescimento e intensificação competitiva, com organizações como Reprograma, Instituto PROA, Laboratória e PrograMaria disputando financiadores, mentores e visibilidade. A Pulse Mais diferencia-se por seu método próprio que integra aulas interativas, mentorias executivas e bolsas, além de histórico comprovado de empregabilidade. A tendência é de aumento da rivalidade conforme diversidade em tecnologia ganha relevância corporativa (ABStartups, 2023; McKinsey, 2020).
 
 A ameaça de novos entrantes é média. Apesar da baixa barreira operacional para criação de programas educacionais, fatores como reputação institucional, rede de mentores, parcerias com empresas e validação pedagógica funcionam como barreiras relevantes. O avanço de iniciativas ESG financiadas por grandes empresas tende a elevar essa ameaça (Porter, 2008; Deloitte, 2022).
@@ -54,21 +66,12 @@ O poder de barganha dos clientes é médio. Os jovens atendidos possuem baixo po
 
 A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Coursera, Alura, DIO) e programas públicos oferecem alternativas acessíveis. A diferenciação da Pulse Mais está no modelo gratuito, suporte integral e acompanhamento pós-formação, reduzindo parcialmente essa pressão (HolonIQ, 2023).
 
-<figure style="text-align: center; margin: 1.5rem auto;">
-  <img src="../documentos/outros/cincoForcasdePorter.png" alt="Cinco Forças de Porter" width="620">
-  <figcaption>
-     Figura 1: Template 5 Forças de Porter
-    <br>
-    Fonte: Produção dos Autores (2026)
-  </figcaption>
-</figure>
-
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
 <figure style="text-align: center; margin: 1.5rem auto;">
-  <img src="../documentos/outros/SOWT.png" alt="Análise SOWT" width="620">
+  <img src="../documentos/outros/SWOT.png" alt="Análise SOWT" width="620">
   <figcaption>
-     Figura 2: Template Análise SOWT
+     Figura 2: Template Análise SWOT
     <br>
     Fonte: Produção dos Autores (2026)
   </figcaption>
