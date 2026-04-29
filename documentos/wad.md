@@ -101,7 +101,7 @@ Considera-se a solução bem-sucedida quando a equipe da Pulse Mais conseguir re
 ### Proposta de Valor:
 
 <figure style="text-align: center; margin: 1.5rem auto;">
-  <img src="./outros/pvc.png" alt="Canvas da proposta de valor" width="620">
+  <img src="./outros/pvc.png" alt="Figura 3: Canvas da proposta de valor" width="620">
   <figcaption>
      Canvas da proposta de valor da Pulse Mais.
     <br>
