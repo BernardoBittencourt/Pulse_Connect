@@ -383,14 +383,15 @@ Pedro representa um jovem profissional em ascensão que, mesmo após concluir o 
 
 Nesta seção estão listadas todas as User Stories levantadas para o projeto, organizadas de forma sequencial (US01 a US10). Todas as histórias seguem o modelo padrão e estão vinculadas ao quadro Kanban do projeto.
 As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério INVEST.
+
 Identificação | US01
 --- | ---
-Persona | nome da Persona
-User Story | "como (papel/perfil), posso (ação/meta), para (benefício/razão)"
-Critério de aceite 1 | CR1: descrever cenário + testes de aceite
-Critério de aceite 2 | CR2: descrever cenário + testes de aceite
-Critério de aceite ... | CR...
-Critérios INVEST | _(Por que é Independente? Por que é Negociável? Por que é Valorosa? Por que é Estimável? Por que é Pequena? Por que é Testável?)_
+Persona | Camila, coordenadora de projetos
+User Story | "Como coordenadora de projetos, quero cadastrar um novo aluno na plataforma com seus dados pessoais e acadêmicos, para que todas as informações fiquem centralizadas em um único sistema."
+Critério de aceite 1 | CR1: Cadastro de aluno com sucesso — Dado que Camila acessa o formulário de cadastro, quando preenche os campos obrigatórios e confirma o envio, o sistema deve salvar o aluno no banco de dados e exibi-lo na listagem da plataforma.
+Critério de aceite 2 | CR2: Validação de CPF duplicado — Dado que Camila tenta cadastrar um aluno com CPF já existente, quando confirma o envio, o sistema deve exibir mensagem de erro informando conflito de cadastro.
+Critério de aceite 3 | CR3: Validação de campos obrigatórios — Dado que Camila deixa campos obrigatórios em branco, quando tenta confirmar o envio, o sistema deve impedir o cadastro e exibir mensagens de validação.
+Critérios INVEST | A US01 é Independente porque pode ser implementada separadamente das funcionalidades de frequência, perfil ou dashboard, tratando apenas do cadastro inicial de alunos; é Negociável porque campos obrigatórios, regras de validação e formato do cadastro podem ser ajustados conforme decisões do negócio; é Valorosa porque centraliza informações dos alunos em um único sistema e reduz controles paralelos; é Estimável porque possui escopo claro envolvendo formulário, persistência e validações, permitindo estimativa de esforço; é Pequena porque possui foco específico e pode ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do cadastro bem-sucedido, da rejeição de CPF duplicado e da validação dos campos obrigatórios.
 
 
 
