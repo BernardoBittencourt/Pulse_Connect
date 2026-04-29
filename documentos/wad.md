@@ -81,22 +81,22 @@ A Pulse Mais possui como forças um método pedagógico próprio consolidado, re
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
-**1- Problema a ser resolvido**
+**a- Problema a ser resolvido**
 Identificou-se que os dados dos alunos e ex-alunos da Pulse Mais encontram-se fragmentados em múltiplas planilhas isoladas por projeto e ano, complementadas por registros dispersos em conversas de WhatsApp. Essa fragmentação impede a construção de uma visão consolidada da jornada do jovem, gera dependência da memória individual da equipe e inviabiliza a análise de indicadores de impacto social a longo prazo.
 
-**2- Dados disponíveis:**
+**b- Dados disponíveis:**
 Identificaram-se três fontes de dados existentes na instituição (TAPI, 2026): o "Planilhão de Jovens do Framework", planilha principal de gestão dos alunos; relatórios de atividades exportados em formato .csv pela plataforma de gestão de aulas; e o edital do programa principal, contendo critérios de seleção, perfil do público-alvo e estrutura curricular dos cursos oferecidos.
 
-**3- Solução proposta**
-Propõe-se o desenvolvimento de uma aplicação web centralizada que estabelecerá a Single Source of Truth (SSOT) da instituição (TAPI, 2026). Construída com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados SQLite, a plataforma consolidará perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem.
+**c- Solução proposta**
+Propõe-se o desenvolvimento de uma aplicação web centralizada que estabelecerá a Single Source of Truth (SSOT) da instituição. Construída com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados SQLite, a plataforma consolidará perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem.
 
-**4- Forma de utilização da solução**
-A plataforma será utilizada por dois perfis de usuários (TAPI, 2026): a equipe interna da Pulse Mais, responsável pelo registro de frequências, mentorias, eventos e anotações qualitativas sobre cada jovem; e os próprios alunos e ex-alunos, que acessarão um portal restrito para visualizar e atualizar seus dados cadastrais e de perfil.
+**d- Forma de utilização da solução**
+A plataforma será utilizada por dois perfis de usuários: a equipe interna da Pulse Mais, responsável pelo registro de frequências, mentorias, eventos e anotações qualitativas sobre cada jovem; e os próprios alunos e ex-alunos, que acessarão um portal restrito para visualizar e atualizar seus dados cadastrais e de perfil.
 
-**5- Benefícios esperados**
-Espera-se que a solução proporcione centralização de dados, redução do tempo de busca por informações históricas e capacidade de ação preventiva contra riscos de evasão (TAPI, 2026). Adicionalmente, prevê-se melhoria na estratégia de empregabilidade baseada em dados históricos, aumento do engajamento da rede de talentos e personalização do atendimento ao jovem.
+**e- Benefícios esperados**
+Espera-se que a solução proporcione centralização de dados, redução do tempo de busca por informações históricas e capacidade de ação preventiva contra riscos de evasão. Adicionalmente, prevê-se melhoria na estratégia de empregabilidade baseada em dados históricos, aumento do engajamento da rede de talentos e personalização do atendimento ao jovem.
 
-**6- Critério de sucesso e como será avaliado**
+**f- Critério de sucesso e como será avaliado**
 Considera-se a solução bem-sucedida quando a equipe da Pulse Mais conseguir registrar e consultar a jornada completa de um jovem em uma única interface, eliminando a dependência das planilhas atuais. A avaliação será realizada pelos pontos focais da instituição por meio de reuniões periódicas de acompanhamento e testes funcionais ao final de cada sprint.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
