@@ -257,6 +257,7 @@ Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência fo
 
 *Fonte: Autores, 2026*
 
+Persona #1 Aluno
 **Nome:** Luana  
 **Idade:** 21 anos  
 **Localização:** Periferia da zona sul de São Paulo  
@@ -311,6 +312,64 @@ O perfil do usuário apresenta características comportamentais e traços de per
 - Focada em resultados  
 
 Luana representa uma jovem em início de carreira que busca clareza, direção e oportunidades no setor de tecnologia. Seu perfil evidencia a necessidade de soluções simples, organizadas e orientadas a resultados, que facilitem o acompanhamento de sua evolução e apoiem sua entrada no mercado de trabalho. Sua jornada é marcada pela motivação, mas também por desafios estruturais que podem ser minimizados com ferramentas mais intuitivas e centralizadas.
+
+---------
+
+Persona #2 Ex-Aluno
+**Nome:** Pedro  
+**Idade:** 22 anos  
+**Localização:** Zona Leste, São Paulo – SP  
+**Perfil:** Desenvolvedor júnior, ex-aluno do programa Pulse Mais, faixa salarial de R$2.000 a R$3.500  
+
+---
+
+### Contexto
+
+Pedro é um desenvolvedor júnior que concluiu o programa da Pulse Mais há cerca de um ano. Foi o primeiro da família a ingressar no mercado de tecnologia e atualmente trabalha em uma startup de logística na Zona Leste. Busca continuar crescendo na carreira e sonha em cursar uma faculdade de Análise e Desenvolvimento de Sistemas.
+
+---
+
+### Dores
+As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
+
+- Falta de acesso ao histórico na Pulse após concluir o programa  
+- Perda de oportunidades de eventos e vagas por comunicação dispersa em WhatsApp e Instagram  
+- Dificuldade em registrar suas conquistas profissionais para a Pulse acompanhar  
+- Ausência de um canal único e centralizado de comunicação com a instituição  
+
+---
+
+### Objetivos
+Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
+
+- Visualizar e compartilhar sua trajetória na Pulse como parte do seu portfólio  
+- Manter-se conectado à rede de ex-alunos e oportunidades  
+- Atualizar seu perfil com novas conquistas de forma simples pelo celular  
+- Continuar crescendo na carreira e ingressar em uma faculdade da área  
+
+---
+
+### Necessidades
+As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
+
+- Acesso contínuo ao histórico completo do programa após a conclusão  
+- Plataforma responsiva e otimizada para uso pelo celular  
+- Canal centralizado de comunicação para eventos, vagas e oportunidades  
+- Ferramenta simples para registro e atualização de conquistas profissionais  
+- Compartilhamento da trajetória como parte do portfólio profissional  
+
+---
+
+### Sobre o Usuário
+O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
+
+- Resiliente  
+- Determinado  
+- Curioso  
+- Independente  
+- Comunicativo  
+
+Pedro representa um jovem profissional em ascensão que, mesmo após concluir o programa, busca manter-se conectado à instituição que apoiou seu ingresso no mercado de tecnologia. Seu perfil evidencia a necessidade de soluções móveis, ágeis e centralizadas, que respeitem sua rotina intensa de trabalho e estudos extras e que permitam a continuidade do vínculo com a Pulse. Sua jornada é marcada pela superação e pelo desejo de crescimento contínuo, mas enfrenta desafios práticos como a conciliação entre trabalho, estudos e responsabilidades financeiras em casa, que podem ser amenizados com ferramentas mais conectadas e acessíveis.
 
 ---
 
