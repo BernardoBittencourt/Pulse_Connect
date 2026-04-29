@@ -522,9 +522,10 @@ Como funcionalidades complementares, o sistema permite que a equipe Pulse import
 | RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil      | Alta      | Planejado    |
 | RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos      | Alta      | Planejado    |
 | RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma      | Alta      | Planejado    |
+| RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente      | Alta      | Planejado    |
 | RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco      | Moderada      | Planejado    |
-| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)     | Baixa      | Planejado    |
-| RF011 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar vinculadas ao aluno, com acesso restrito por perfil     | Moderada      | Planejado    |
+| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)     | Moderada      | Planejado    |
+| RF011 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar vinculadas ao aluno, com acesso restrito por perfil     | Alta      | Planejado    |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -540,6 +541,7 @@ Como funcionalidades complementares, o sistema permite que a equipe Pulse import
 | RN08 | O sistema deve validar o formato da planilha antes de importar — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema        | RF006       |
 | RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores        | RF011      |
 | RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso — um aluno não pode filtrar dados de outros alunos       | RF009     |
+| RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema       | RF002     |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
