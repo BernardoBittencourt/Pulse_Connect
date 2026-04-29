@@ -54,15 +54,27 @@ O poder de barganha dos clientes é médio. Os jovens atendidos possuem baixo po
 
 A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Coursera, Alura, DIO) e programas públicos oferecem alternativas acessíveis. A diferenciação da Pulse Mais está no modelo gratuito, suporte integral e acompanhamento pós-formação, reduzindo parcialmente essa pressão (HolonIQ, 2023).
 
-Figura 1: Template 5 Forças de Porter
-<img src="../documentos/outros/cincoForcasPorter.png">
-Fonte: Produção dos Autores (2026)
+<figure style="text-align: center; margin: 1.5rem auto;">
+  <img src="../documentos/outros/cincoForcasdePorter.png" alt="Cinco Forças de Porter" width="620">
+  <figcaption>
+     Figura 1: Template 5 Forças de Porter
+    <br>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-_Preencha com até 100 palavras – sem necessidade de fonte_
+<figure style="text-align: center; margin: 1.5rem auto;">
+  <img src="../documentos/outros/SOWT.png" alt="Análise SOWT" width="620">
+  <figcaption>
+     Figura 2: Template Análise SOWT
+    <br>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
 
-_Apresente uma visão geral da situação do parceiro com base na matriz SWOT (forças, fraquezas, oportunidades e ameaças). Foque na relação com os concorrentes e o posicionamento da instituição._
+A Pulse Mais possui como forças um método pedagógico próprio consolidado, rede de mentores executivos e histórico mensurável de impacto. Suas principais fraquezas residem na fragmentação de dados em planilhas e na ausência de visão integrada da jornada do jovem, lacunas que a plataforma web desenvolvida neste projeto resolve diretamente. Como oportunidades, destacam-se o crescimento de iniciativas ESG e a alta empregabilidade no setor tecnológico, que ampliam o alcance institucional. As ameaças incluem o avanço de substitutos gratuitos e a rotatividade de alunos, mitigáveis pelo monitoramento contínuo que a solução proposta viabiliza.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
@@ -610,6 +622,18 @@ PULSE MAIS. Apresentação Executiva Pulse Mais 2026. São Paulo: Pulse Mais, 20
 PULSE MAIS. Apresentação Institucional Pulse Mais 2026. São Paulo: Pulse Mais, 2026.
 
 STRATEGYZER. https://www.strategyzer.com/library/the-value-proposition-canvas. São Paulo: strategyzer.com ,2026.
+
+PORTER, Michael E. The Five Competitive Forces That Shape Strategy. Harvard Business Review, 2008.
+
+MCKINSEY & COMPANY. Diversity wins: How inclusion matters, 2020.
+
+DELOITTE. Global Human Capital Trends, 2022.
+
+OECD. Digital Education Outlook, 2021.
+
+HOLONIQ. Global EdTech Market Trends, 2023.
+
+ABSTARTUPS. Relatório do Ecossistema de Startups no Brasil, 2023.
 
 # <a name="c9"></a>Anexos
 
