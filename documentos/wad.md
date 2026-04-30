@@ -1,4 +1,4 @@
-<img src="../assets/logointeli.png">
+<img src="../documentos/outros/logointeli.png">
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
@@ -14,7 +14,7 @@
 
 [2. Visão Geral da Aplicação Web](#c2)
 
-[3. Projeto Técnico da Aplicação Web](#c3)
+[3. Projeto da Aplicação Web](#c3)
 
 [4. Desenvolvimento da Aplicação Web](#c4)
 
@@ -24,7 +24,7 @@
 
 [7. Conclusões e trabalhos futuros](#c7)
 
-[8. Referências](c#8)
+[8. Referências](#c8)
 
 [Anexos](#c9)
 
@@ -32,9 +32,9 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-A Pulse Mais é uma organização sem fins lucrativos de impacto social cuja missão consiste em impulsionar jovens talentos de baixa renda a conquistar carreiras em tecnologia. Atendendo jovens entre 17 e 26 anos provenientes de escolas públicas e regiões periféricas de São Paulo, a instituição já formou mais de 130 jovens em seus programas, empregou mais de 75 e atingiu mais de 1.000 pessoas até 2025, por meio de programas de qualificação profissional, mentorias e uma rede de talentos estruturada em quatro pilares: empregabilidade, educação continuada, ecossistema e saúde mental(INSTITUCIONAL PULSE MAIS, 2026).
+A Pulse Mais é uma organização sem fins lucrativos de impacto social cuja missão consiste em impulsionar jovens talentos de baixa renda a conquistar carreiras em tecnologia. Atendendo jovens entre 17 e 26 anos provenientes de escolas públicas e regiões periféricas de São Paulo, a instituição já formou mais de 130 jovens em seus programas, empregou mais de 75 e atingiu mais de 1.000 pessoas até 2025, por meio de programas de qualificação profissional, mentorias e uma rede de talentos estruturada em quatro pilares: empregabilidade, educação continuada, ecossistema e saúde mental (INSTITUCIONAL PULSE MAIS, 2026).
 
-Apesar do crescimento expressivo, a instituição enfrenta uma problemática crítica em sua gestão interna: os dados dos alunos encontram-se fragmentados em múltiplas planilhas isoladas por projeto e ano, complementadas por registros dispersos em conversas de WhatsApp. Essa dispersão impede a construção de uma visão consolidada da jornada do jovem, gera dependência da memória individual da equipe e compromete a análise precisa de indicadores de impacto social a longo prazo, dificultando, assim, a tomada de decisão estratégica e a identificação precoce de riscos de evasão(TAPI, 2026).
+Apesar do crescimento expressivo, a instituição enfrenta uma problemática crítica em sua gestão interna: os dados dos alunos encontram-se fragmentados em múltiplas planilhas isoladas por projeto e ano, complementadas por registros dispersos em conversas de WhatsApp. Essa dispersão impede a construção de uma visão consolidada da jornada do jovem, gera dependência da memória individual da equipe e compromete a análise precisa de indicadores de impacto social a longo prazo, dificultando, assim, a tomada de decisão estratégica e a identificação precoce de riscos de evasão (TAPI, 2026).
 
 Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicação web centralizada que atuará como a Única Fonte da Verdade (SSOT) da instituição. A plataforma servirá como motor central de dados de alunos e ex-alunos, consolidando desde registros de frequência, mentorias e participação em eventos até indicadores de empregabilidade e renda em dashboards intuitivos. Com isso, espera-se que a equipe passe a atuar de forma mais consultiva, preventiva e baseada em dados históricos acessíveis, otimizando tanto a retenção dos jovens quanto às estratégias de inserção no mercado de trabalho em tecnologia.
 
@@ -45,18 +45,18 @@ Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicaç
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
 <figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption> 
+Figura 1: 5 Forças de Porter
+</figcaption>
   <img src="../documentos/outros/cincoForcasdePorter.png" alt="Cinco Forças de Porter" width="620">
   <figcaption>
-     Figura 1: Template 5 Forças de Porter
-    <br>
     Fonte: Produção dos Autores (2026)
   </figcaption>
 </figure>
 
-
 O modelo das 5 Forças de Porter é um framework de análise competitiva desenvolvido por Michael Porter (1979) que avalia o grau de atratividade e competitividade de um setor a partir de cinco forças estruturais: rivalidade entre concorrentes, ameaça de novos entrantes, poder de barganha dos fornecedores, poder de barganha dos clientes e ameaça de produtos substitutos. A seguir, cada força é analisada no contexto da Pulse Mais.
 
-A rivalidade entre concorrentes é média. O segmento apresenta crescimento e intensificação competitiva, com organizações como Reprograma, Instituto PROA, Laboratória e PrograMaria disputando financiadores, mentores e visibilidade. A Pulse Mais diferencia-se por seu método próprio que integra aulas interativas, mentorias executivas e bolsas, além de histórico comprovado de empregabilidade. A tendência é de aumento da rivalidade conforme diversidade em tecnologia ganha relevância corporativa (ABStartups, 2023; McKinsey, 2020).
+A rivalidade entre concorrentes é média. O segmento apresenta crescimento e intensificação competitiva, com organizações como Reprograma, Instituto PROA, Laboratória e PrograMaria disputando financiadores, mentores e visibilidade. A Pulse Mais diferencia-se por seu método próprio que integra aulas interativas, mentorias executivas e bolsas, além de histórico comprovado de empregabilidade. A tendência é de aumento da rivalidade conforme diversidade em tecnologia ganha relevância corporativa (ABSTARTUPS, 2023; McKinsey, 2020).
 
 A ameaça de novos entrantes é média. Apesar da baixa barreira operacional para criação de programas educacionais, fatores como reputação institucional, rede de mentores, parcerias com empresas e validação pedagógica funcionam como barreiras relevantes. O avanço de iniciativas ESG financiadas por grandes empresas tende a elevar essa ameaça (Porter, 2008; Deloitte, 2022).
 
@@ -69,10 +69,11 @@ A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Cours
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
 <figure style="text-align: center; margin: 1.5rem auto;">
-  <img src="../documentos/outros/SWOT.png" alt="Análise SOWT" width="620">
+ <figcaption>
+    Figura 2: Análise SWOT
+  </figcaption>
+  <img src="../documentos/outros/SWOT.png" alt="Análise SWOT" width="620">
   <figcaption>
-     Figura 2: Template Análise SWOT
-    <br>
     Fonte: Produção dos Autores (2026)
   </figcaption>
 </figure>
@@ -81,36 +82,37 @@ A Pulse Mais possui como forças um método pedagógico próprio consolidado, re
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
-**a- Problema a ser resolvido**
+**a- Problema a ser resolvido:**
 Identificou-se que os dados dos alunos e ex-alunos da Pulse Mais encontram-se fragmentados em múltiplas planilhas isoladas por projeto e ano, complementadas por registros dispersos em conversas de WhatsApp. Essa fragmentação impede a construção de uma visão consolidada da jornada do jovem, gera dependência da memória individual da equipe e inviabiliza a análise de indicadores de impacto social a longo prazo.
 
 **b- Dados disponíveis:**
 Identificaram-se três fontes de dados existentes na instituição (TAPI, 2026): o "Planilhão de Jovens do Framework", planilha principal de gestão dos alunos; relatórios de atividades exportados em formato .csv pela plataforma de gestão de aulas; e o edital do programa principal, contendo critérios de seleção, perfil do público-alvo e estrutura curricular dos cursos oferecidos.
 
-**c- Solução proposta**
+**c- Solução proposta:**
 Propõe-se o desenvolvimento de uma aplicação web centralizada que estabelecerá a Single Source of Truth (SSOT) da instituição. Construída com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados SQLite, a plataforma consolidará perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem.
 
-**d- Forma de utilização da solução**
+**d- Forma de utilização da solução:**
 A plataforma será utilizada por dois perfis de usuários: a equipe interna da Pulse Mais, responsável pelo registro de frequências, mentorias, eventos e anotações qualitativas sobre cada jovem; e os próprios alunos e ex-alunos, que acessarão um portal restrito para visualizar e atualizar seus dados cadastrais e de perfil.
 
-**e- Benefícios esperados**
+**e- Benefícios esperados:**
 Espera-se que a solução proporcione centralização de dados, redução do tempo de busca por informações históricas e capacidade de ação preventiva contra riscos de evasão. Adicionalmente, prevê-se melhoria na estratégia de empregabilidade baseada em dados históricos, aumento do engajamento da rede de talentos e personalização do atendimento ao jovem.
 
-**f- Critério de sucesso e como será avaliado**
+**f- Critério de sucesso e como será avaliado:**
 Considera-se a solução bem-sucedida quando a equipe da Pulse Mais conseguir registrar e consultar a jornada completa de um jovem em uma única interface, eliminando a dependência das planilhas atuais. A avaliação será realizada pelos pontos focais da instituição por meio de reuniões periódicas de acompanhamento e testes funcionais ao final de cada sprint.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
-O Value Proposition Canvas (VPC) é uma ferramenta criada por Alexander Osterwalder que ajuda a alinhar a proposta de valor de um produto às reais necessidades do cliente. Ele se divide em dois lados: o **Perfil do Cliente** (tarefas, dores e ganhos) e a **Proposta de Valor** (produtos e serviços, aliviadores de dor e criadores de ganho). No contexto deste projeto, o VPC foi utilizado para conectar cada funcionalidade da aplicação web às dores reais da equipe gestora da Pulse Mais.
+O Value Proposition Canvas (VPC) é uma ferramenta que ajuda a alinhar a proposta de valor de um produto às reais necessidades do cliente. Ele se divide em dois lados: o **Perfil do Cliente** (tarefas, dores e ganhos) e a **Proposta de Valor** (produtos e serviços, aliviadores de dor e criadores de ganho). No contexto deste projeto, o VPC foi utilizado para conectar cada funcionalidade da aplicação web às dores reais da equipe gestora da Pulse Mais.
 
 ### Proposta de Valor:
 
 <figure style="text-align: center; margin: 1.5rem auto;">
-  <img src="./outros/pvc.png" alt="Figura 3: Canvas da proposta de valor" width="620">
+  <p style="margin: 0 0 0.5rem;">
+    Figura 3: Canvas da proposta de valor
+  </p>
+  <img src="../documentos/outros/pvc.png" alt="Figura 3: Canvas da proposta de valor" width="620">
   <figcaption>
-     Canvas da proposta de valor da Pulse Mais.
-    <br>
-    Fonte: Produção dos autores (2026).
+    Fonte: Adaptado de Strategyzer pelos autores (2026).
   </figcaption>
 </figure>
 
@@ -118,9 +120,9 @@ O Value Proposition Canvas (VPC) é uma ferramenta criada por Alexander Osterwal
 
 Plataforma web única: Uma plataforma web que centraliza tudo o que existe hoje espalhado em planilhas e WhatsApp. Oferece um cadastro único para cada jovem, com histórico completo acessível em pouco tempo e em um só lugar.
 
-Painel indicadores automáticos: Dashboard com os indicadores que a equipe já precisa reportar, como quantos jovens estão empregados, em qual empresa e há quanto tempo, permitindo que a equipe não precise montar isso manualmente a cada reunião.
+Painel de indicadores automáticos: Dashboard com os indicadores que a equipe já precisa reportar, como quantos jovens estão empregados, em qual empresa e há quanto tempo, permitindo que a equipe não precise montar isso manualmente a cada reunião.
 
-Registro jornada digital: Módulo de registro de jornada onde qualquer membro da equipe lança frequência, eventos e mentorias. Além disso, o psicólogo registra observações de saúde mental com acesso exclusivo.
+Registro de jornada digital: Módulo de registro de jornada onde qualquer membro da equipe lança frequência, eventos e mentorias. Além disso, o psicólogo registra observações de saúde mental com acesso exclusivo.
 
 Portal do aluno: Portal do próprio aluno, onde ele acessa, atualiza o perfil e acompanha sua trajetória, permitindo também que o jovem preencha sozinho seus dados e sua evolução.
 
@@ -136,9 +138,9 @@ Contextualiza registros antigos: Permite registrar, em tempo real, frequência e
 
 **Criadores de Ganho:**
 
-Jornada tela única: A jornada completa de qualquer aluno aparece em uma única tela, sem a necessidade de abrir planilhas de anos diferentes para montar o histórico de alguém durante uma reunião.
+Jornada em tela única: A jornada completa de qualquer aluno aparece em uma única tela, sem a necessidade de abrir planilhas de anos diferentes para montar o histórico de alguém durante uma reunião.
 
-Filtros busca rápida: Filtros que deixam a equipe encontrar, em pouco tempo, jovens com o perfil certo para uma vaga ou programa, sem depender da memória de quem esteve presente, facilitando a busca.
+Filtros de busca rápida: Filtros que deixam a equipe encontrar, em pouco tempo, jovens com o perfil certo para uma vaga ou programa, sem depender da memória de quem esteve presente, facilitando a busca.
 
 Relatórios de impacto fáceis: Relatórios que trazem impacto e que se montam a partir dos dados já cadastrados, sem precisar consolidar tudo do zero toda vez que um parceiro pede números.
 
@@ -176,98 +178,193 @@ Visão longo prazo: Uma visão de longo prazo dos jovens que fazem parte dos pro
 
 Maior credibilidade externa: Transparência com quem financia a operação. Dados consistentes e bem organizados passam credibilidade em reuniões com parceiros e facilitam a captação de novos apoiadores para a ONG.
 
-A análise do VPC mostra que cada funcionalidade da plataforma responde diretamente a uma dor real da equipe gestora da Pulse Mais. A centralização dos dados em um único sistema substitui o trabalho manual de planilhas isoladas, enquanto o registro de jornada e os filtros de busca eliminam a dependência da memória individual. Com isso, a aplicação web se posiciona não apenas como uma ferramenta operacional, mas como base estratégica para decisões consultivas, preventivas e orientadas por dados históricos.
+A análise do Canvas da Proposta de valor mostra que cada funcionalidade da plataforma responde diretamente a uma dor real da equipe gestora da Pulse Mais. A centralização dos dados em um único sistema substitui o trabalho manual de planilhas isoladas, enquanto o registro de jornada e os filtros de busca eliminam a dependência da memória individual. Com isso, a aplicação web se posiciona não apenas como uma ferramenta operacional, mas como base estratégica para decisões consultivas, preventivas e orientadas por dados históricos.
+
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-Figura: Ameaças – Matriz de Risco
+A Matriz de Riscos é uma ferramenta que auxilia na identificação, análise e priorização dos principais riscos de um projeto, permitindo uma gestão mais estratégica e preventiva. Ela organiza os riscos com base em critérios como probabilidade de ocorrência e impacto, possibilitando classificá-los e definir planos de resposta adequados. No contexto deste projeto, a matriz de riscos foi utilizada para mapear ameaças relacionadas a aspectos tecnológicos, de experiência do usuário e de contexto operacional, garantindo que a equipe da Pulse Mais pudesse antecipar problemas críticos e tomar decisões mais seguras ao longo do desenvolvimento da aplicação web.
 
-<img src="../assets/matrizAmeaças.png">
 
-Fonte: Grupo 1, Inteli 2025
+<div style="text-align: center;">
+  <p><strong>Figura 4: Ameaças – Matriz de Risco</strong></p>
 
-**1. Vulnerabilidade de dados sensíveis.**
+  <img src="../documentos/outros/matrizAmeaças.png" alt="Matriz de Ameaças">
+
+  <p>Fonte: Grupo 1, Inteli 2025</p>
+</div>
+
+**1. Vulnerabilidade de dados sensíveis:**
 
 Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, uma vez que o escopo do projeto exclui explicitamente o desenvolvimento de sistemas de autenticação robustos (sign in/log in). O impacto foi classificado como alto porque a plataforma armazenará prontuários de saúde mental e dados pessoais protegidos pela LGPD, cuja exposição comprometeria a segurança dos jovens e a reputação da ONG. A combinação desses fatores resulta em uma classificação geral alta. O projeto lida com relatos de vulnerabilidade psicossocial que exigem sigilo rigoroso. Como plano de ação, a equipe deve implementar rotas protegidas por permissões acadêmicas, utilizar dados anonimizados em ambiente de teste e rotular a plataforma como ferramenta de aprendizado até que passe por auditoria de segurança.
 
-**2.Limitações de escalabilidade e performance do SQLite.**
+**2. Limitações de escalabilidade e performance do SQLite:**
 
 Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 10%, pois o volume atual de 180 jovens formados é plenamente suportado pela stack definida de Node.js e SQLite para um MVP. O impacto foi classificado como médio porque uma eventual lentidão afetaria a experiência de uso da equipe interna ao consultar dashboards complexos. A classificação final é baixa. O risco reside em um crescimento súbito de acessos simultâneos por alunos e equipe. Como plano de ação, a equipe deve otimizar queries no back-end, monitorar o desempenho durante as sprints e contar com a validação técnica do corpo docente do Inteli.
 
-**3.Perda de integridade na migração de dados** 
+**3. Perda de integridade na migração de dados:**
 
-Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 70%, visto que as informações estão severamente fragmentadas em múltiplas planilhas isoladas e o projeto não contempla uma migração automática complexa. O impacto foi classificado como alto pois dados inconsistentes invalidariam a proposta de criar uma "Single source of truth" (SSOT). Isso resulta em uma classificação geral alta. A dependência de dados históricos dispersos aumenta a chance de erros no preenchimento do novo banco. Como plano de ação, deve-se realizar o mapeamento e limpeza prévia das planilhas junto à coordenação da Pulse Mais antes de qualquer importação manual.
+Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 70%, visto que as informações estão severamente fragmentadas em múltiplas planilhas isoladas e o projeto não contempla uma migração automática complexa. O impacto foi classificado como alto pois dados inconsistentes invalidariam a proposta de criar uma "Single Source of Truth" (SSOT). Isso resulta em uma classificação geral alta. A dependência de dados históricos dispersos aumenta a chance de erros no preenchimento do novo banco. Como plano de ação, deve-se realizar o mapeamento e limpeza prévia das planilhas junto à coordenação da Pulse Mais antes de qualquer importação manual.
 
-**4.Falta de autonomia na gestão evolutiva dos dados.**
+**4. Falta de autonomia na gestão evolutiva dos dados:**
 
 Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 30%, uma vez que a autonomia para criar novos campos foi listada como um requisito essencial, mas pode ser limitada pela rigidez da arquitetura de software desenvolvida. O impacto foi classificado como médio, pois a incapacidade de adaptar o sistema a novos projetos tornaria a ferramenta obsoleta rapidamente. A classificação final é média. O sistema precisa acompanhar a evolução dos programas da ONG para permanecer útil. Como plano de ação, a equipe deve garantir que a flexibilidade na criação de campos seja testada e validada já na entrega do MVP.
 
-**5.Inconsistência na geração de indicadores de impacto.**
+**5. Inconsistência na geração de indicadores de impacto:**
 
 Trata-se de um risco de natureza pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, pois a precisão dos dashboards depende inteiramente da alimentação manual correta de métricas de empregabilidade e renda. O impacto foi classificado como alto, pois indicadores irreais induziriam os gestores a tomadas de decisão equivocadas sobre o impacto social da ONG. A classificação geral é alta. Dashboards mal estruturados falham em demonstrar o valor real do método de formação próprio da Pulse Mais. Como plano de ação, a equipe deve validar os KPIs com o Diretor Executivo e realizar testes de consistência cruzada entre os dados alimentados e os gráficos gerados.
 
-**6.Abandono do registro manual no Prontuário Digital** 
+**6. Abandono do registro manual no Prontuário Digital:**
 
 Trata-se de um risco de natureza institucional. Sua probabilidade de ocorrência foi estimada em 50%, devido à ausência de integração com APIs externas como o WhatsApp, onde a maior parte da comunicação ocorre hoje. O impacto foi classificado como médio, gerando perda de histórico qualitativo e memória institucional sobre o atendimento aos jovens. A classificação é média. A equipe pode preferir a agilidade das mensagens instantâneas em vez de registrar atendimentos na plataforma. Como plano de ação, será necessário oferecer treinamento básico para a equipe operacional e simplificar a interface de registro para reduzir o esforço de input manual.
 
-**7.Interface pouco intuitiva para a equipe interna** 
+**7. Interface pouco intuitiva para a equipe interna:**
 
 Trata-se de um risco de experiência do usuário (UX/UI). Sua probabilidade de ocorrência foi estimada em 50%, pois substituir processos de planilhas consolidadas por um novo software exige uma mudança de hábito significativa. O impacto foi classificado como alto, pois se a ferramenta for complexa, os gestores resistirão à transição tecnológica, mantendo a fragmentação. A classificação geral é alta. A usabilidade é o fator determinante para que o sistema se torne o centro da gestão. Como plano de ação, a equipe deve realizar sessões de feedback constantes com os usuários primários e iterar protótipos de alta fidelidade antes da implementação final.
 
-**8.Baixa adesão dos alunos ao portal**
+**8. Baixa adesão dos alunos ao portal:**
 
 Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, dependendo do valor percebido pelo jovem ao acessar o sistema para atualizar seu perfil. O impacto foi classificado como médio, pois a falta de atualizações pelos alunos geraria defasagem nos dados de empregabilidade e renda em longo prazo. A classificação final é média. O engajamento é vital para manter o banco de dados dinâmico e útil para o relacionamento institucional. Como plano de ação, deve-se desenvolver uma interface simplificada e realizar testes de usabilidade com a própria rede de talentos da instituição.
 
-Figura: Oportunidades – Matriz de Risco
 
-<img src="../assets/matrizOportunidades.png">
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 5: Matriz de Risco - Oportunidades
+  </figcaption>
+  <img src="../documentos/outros/matrizOportunidades.png" alt="Matriz de Risco - Oportunidades" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
 
-Fonte: Grupo 1, Inteli 2025
-
-**1.Centralização Total da Jornada (SSOT).**
+**1. Centralização Total da Jornada (SSOT):**
 
 Trata-se de uma oportunidade tecnológica e estratégica. Sua probabilidade de ocorrência foi estimada em 90%, pois este é o núcleo do projeto e o principal entregável acordado para o MVP. O impacto foi classificado como muito alto, pois estabelece uma base de dados unificada que elimina a dependência da memória individual e de planilhas dispersas. A classificação geral é muito alta (Zona Verde). A centralização permite o acompanhamento integral do ciclo de vida do aluno, do ingresso à empregabilidade. Como plano de ação, a equipe deve focar na robustez da arquitetura do banco de dados SQLite e garantir a integração de todos os módulos na interface unificada.
 
-**2.Criação de base para futuras integrações.** 
+**2. Criação de base para futuras integrações:**
 
 Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 30%, pois depende de novos ciclos de investimento pós-projeto acadêmico para implementar WebAPIs externas. O impacto foi classificado como moderado, ao garantir que o sistema nasça com uma arquitetura sólida em Node.js preparada para evoluções. A classificação final é moderada (Zona Amarela). Embora fora do escopo atual, a estrutura permite escalabilidade futura para o WhatsApp. Como plano de ação, a equipe deve documentar rigorosamente o back-end para facilitar futuras manutenções e integrações por outros desenvolvedores.
 
-**3.Redução do erro humano via automação de formulários.**
+**3. Redução do erro humano via automação de formulários:**
 
 Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, pois a transição de planilhas manuais para um sistema com input estruturado e automação de formulários é um requisito direto. O impacto foi classificado como alto, liberando a equipe de tarefas burocráticas e eliminando falhas de preenchimento que hoje ocorrem em "planilhões" manuais. A classificação é alta (Zona Verde). A automação garante que as respostas dos alunos atualizem a base automaticamente. Como plano de ação, a equipe deve focar no desenvolvimento do módulo de automação de formulários e na migração inicial segura dos dados.
 
-**4.Autonomia da equipe na gestão de dados.**
+**4. Autonomia da equipe na gestão de dados:**
 
 Trata-se de uma oportunidade operacional. Sua probabilidade de ocorrência foi estimada em 70%, pois a funcionalidade de criação de novos campos é tratada como essencial para a operação. O impacto foi classificado como moderado, gerando flexibilidade para a ONG adaptar a plataforma a novos cursos e eventos sem auxílio técnico externo. A classificação é moderada (Zona Amarela). Essa autonomia reduz o custo de manutenção e aumenta a vida útil do software. Como plano de ação, a interface administrativa deve ser intuitiva o suficiente para que usuários não técnicos gerenciem a estrutura do banco.
 
-**5.Agilidade na tomada de decisão estratégica.** 
+**5. Agilidade na tomada de decisão estratégica:**
 
 Trata-se de uma oportunidade de gestão. Sua probabilidade de ocorrência foi estimada em 70%, dado que a substituição de coletas manuais por dashboards automatizados é uma entrega direta do sistema. O impacto foi classificado como alto, permitindo que gestores identifiquem riscos de evasão e ajam preventivamente. A classificação é alta (Zona Verde). A visualização intuitiva de KPIs transforma a gestão da ONG em um processo orientado por dados. Como plano de ação, deve-se priorizar a criação de filtros avançados e visualizações claras nos dashboards de impacto.
 
-**6.Personalização do atendimento ao aluno.** 
+**6. Personalização do atendimento ao aluno:**
 
 Trata-se de uma oportunidade pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, baseada na facilidade de acesso ao histórico completo de saúde mental e acadêmico em uma única tela. O impacto foi classificado como moderado, resultando em um suporte mais consultivo, preciso e humanizado para cada jovem. A classificação é moderada (Zona Amarela). O prontuário digital centralizado evita que o aluno precise repetir sua história a cada novo atendimento. Como plano de ação, deve-se garantir que a página do aluno exiba de forma organizada tanto os dados quantitativos quanto as anotações qualitativas.
 
-**7.Melhoria na captação de recursos e transparência.**
+**7. Melhoria na captação de recursos e transparência:**
 
 Trata-se de uma oportunidade estratégica. Sua probabilidade de ocorrência foi estimada em 50%, dependendo da utilização ativa dos dados pela diretoria executiva frente a parceiros. O impacto foi classificado como alto, pois registros históricos robustos e dashboards de impacto (empregabilidade e renda) aumentam a transparência e credibilidade institucional. A classificação geral é alta (Zona Verde). Dados precisos são fundamentais para prestar contas e atrair novos doadores. Como plano de ação, a equipe deve desenvolver relatórios exportáveis que sintetizem o impacto social gerado pela Pulse Mais.
 
-**8.Fortalecimento da rede de ex-alunos e talentos.**
+**8. Fortalecimento da rede de ex-alunos e talentos:**
 
 Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, vinculada ao sucesso do Portal do Aluno como canal de atualização cadastral. O impacto foi classificado como alto, facilitando a identificação de "jovens multiplicadores" e a conexão com novas oportunidades de mercado. A classificação geral é alta (Zona Verde). Manter a rede ativa é um dos pilares de prosperidade e redução de desigualdades da Pulse Mais. Como plano de ação, deve-se implementar mecanismos simples de atualização de perfil e visualização de trajetória no portal.
 
+---
+
+Portanto, baseado na matriz de riscos apresentada, é possível concluir que a análise estruturada dos riscos, considerando tanto ameaças quanto oportunidades, permite uma visão mais clara das prioridades do projeto, contribuindo para um desenvolvimento mais consciente, organizado e alinhado aos objetivos do projeto e da parceria com a Pulse Mais.
+
 ## 2.2. Personas (sprint 1)
+#### Persona 1: 
 
-### 👤 Persona 2 — Luana (Aluna ativa)
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 6: Persona 1 - Coordenadora de projetos e relacionamentos
+  </figcaption>
+<img src="./outros/personaUsuarioPrimario.png" alt="Persona Camila Rocha" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
 
-<img src="./outros/personaAluna.png" alt="Persona Luana" width="700">
+**Nome:** Camila Rocha  
+**Idade:** 31 anos  
+**Localização:** São Paulo – SP  
+**Perfil:** Coordenadora de Projetos e Relacionamento, responsável pelo acompanhamento da jornada dos alunos da Pulse Mais desde a seleção até a empregabilidade
 
-*Fonte: Autores, 2026*
+---
 
-Persona #1 Aluno
+### Contexto
+
+Camila é coordenadora de projetos e relacionamento e acompanha a jornada dos alunos desde a seleção até a empregabilidade. No dia a dia, gerencia frequência, eventos e históricos consolidando dados manualmente em planilhas. É organizada e orientada a resultados, mas enfrenta dificuldades recorrentes com informações dispersas e retrabalho operacional que comprometem a eficiência do seu trabalho.
+
+---
+
+### Dores
+
+As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
+
+- Informações dos alunos espalhadas em várias planilhas, dificultando o acesso rápido e confiável aos dados
+- Dificuldade para consultar o histórico completo dos alunos de forma ágil e centralizada
+- Retrabalho constante na geração de relatórios devido à falta de automação e integração entre fontes
+- Ausência de uma visão centralizada que permita acompanhar todos os alunos de forma simultânea
+- Risco de inconsistência nos dados causado pela dependência de registros manuais e descentralizados
+- Dificuldade em identificar e acompanhar com atenção especial os alunos em situação de risco de evasão
+
+---
+
+### Objetivos
+
+Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
+
+- Centralizar os dados dos alunos em uma única plataforma confiável e de fácil acesso
+- Gerar indicadores precisos e confiáveis para embasar decisões estratégicas
+- Identificar riscos de evasão de forma antecipada para agir com mais efetividade
+- Melhorar o acompanhamento individual de cada aluno ao longo de toda a jornada
+- Apoiar decisões institucionais com dados mais claros, atualizados e organizados
+
+---
+
+### Necessidades
+
+As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
+
+- Plataforma centralizada para consolidação e consulta de todos os dados dos alunos
+- Agilidade nos registros e nas consultas, reduzindo a dependência de planilhas manuais
+- Geração automatizada de relatórios e indicadores de acompanhamento
+- Funcionalidade de alerta ou identificação de alunos com risco de evasão ou atenção especial
+- Histórico completo e acessível da trajetória de cada aluno dentro do programa
+
+---
+
+### Sobre o Usuário
+
+O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
+
+- Organizada
+- Analítica
+- Colaborativa
+- Orientada a resultados
+- Familiaridade básica com sistemas
+
+Camila representa uma profissional comprometida com o sucesso dos alunos e com a qualidade operacional do programa. Seu perfil evidencia a necessidade de soluções centralizadas, confiáveis e com boa usabilidade, que eliminem o retrabalho manual e permitam uma gestão mais estratégica e eficiente da jornada dos alunos. Sua rotina é marcada pelo volume elevado de informações a serem controladas e pela responsabilidade de garantir que nenhum aluno passe despercebido, desafios que podem ser significativamente reduzidos com ferramentas integradas, automatizadas e orientadas a dados.
+
+---
+
+#### Persona 2: Luana (Aluna ativa)
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 7: Persona 2 - Aluna Ativa
+  </figcaption>
+<img src="../documentos/outros/personaAluna.png" alt="Persona Luana" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
+
 **Nome:** Luana  
 **Idade:** 21 anos  
 **Localização:** Periferia da zona sul de São Paulo  
-**Perfil:** Jovem de baixa renda, aluna ativa do programa Pulse Mais  
+**Perfil:** Jovem de baixa renda, aluna ativa do programa Pulse Mais
 
 ---
 
@@ -278,54 +375,69 @@ Luana é uma estudante engajada que está em busca da sua primeira oportunidade 
 ---
 
 ### Dores
+
 As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
 
-- Informações sobre progresso dispersas e pouco claras  
-- Dificuldade em identificar sua etapa atual e próximos passos  
-- Insegurança sobre sua preparação para o mercado  
-- Dificuldade em encontrar oportunidades compatíveis  
+- Informações sobre progresso dispersas e pouco claras
+- Dificuldade em identificar sua etapa atual e próximos passos
+- Insegurança sobre sua preparação para o mercado
+- Dificuldade em encontrar oportunidades compatíveis
 
 ---
 
 ### Objetivos
+
 Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
 
-- Acompanhar sua evolução no programa  
-- Entender em qual etapa da jornada se encontra  
-- Conseguir uma oportunidade na área de tecnologia  
-- Manter seus dados atualizados  
+- Acompanhar sua evolução no programa
+- Entender em qual etapa da jornada se encontra
+- Conseguir uma oportunidade na área de tecnologia
+- Manter seus dados atualizados
 
 ---
 
 ### Necessidades
+
 As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
 
-- Visualização clara e centralizada do progresso  
-- Acesso ao histórico completo da trajetória  
-- Facilidade para atualização de dados  
-- Recomendação de oportunidades compatíveis  
-- Indicação objetiva dos próximos passos  
+- Visualização clara e centralizada do progresso
+- Acesso ao histórico completo da trajetória
+- Facilidade para atualização de dados
+- Recomendação de oportunidades compatíveis
+- Indicação objetiva dos próximos passos
 
 ---
 
 ### Sobre o Usuário
+
 O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
 
-- Engajada  
-- Prática  
-- Objetiva  
-- Impaciente com complexidade  
-- Focada em resultados  
+- Engajada
+- Prática
+- Objetiva
+- Impaciente com complexidade
+- Focada em resultados
 
 Luana representa uma jovem em início de carreira que busca clareza, direção e oportunidades no setor de tecnologia. Seu perfil evidencia a necessidade de soluções simples, organizadas e orientadas a resultados, que facilitem o acompanhamento de sua evolução e apoiem sua entrada no mercado de trabalho. Sua jornada é marcada pela motivação, mas também por desafios estruturais que podem ser minimizados com ferramentas mais intuitivas e centralizadas.
 
----------
+---
 
-Persona #2 Ex-Aluno
+#### Persona 3: Pedro (Ex-Aluno)
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption> 
+Figura 8: Persona 3 - Ex-Aluno
+</figcaption>
+  <img src="../documentos/outros/personaExAluno.png" alt="Persona Ex-Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
+
 **Nome:** Pedro  
 **Idade:** 22 anos  
 **Localização:** Zona Leste, São Paulo – SP  
-**Perfil:** Desenvolvedor júnior, ex-aluno do programa Pulse Mais, faixa salarial de R$2.000 a R$3.500  
+**Perfil:** Desenvolvedor júnior, ex-aluno do programa Pulse Mais, faixa salarial de R$2.000 a R$3.500
 
 ---
 
@@ -336,44 +448,48 @@ Pedro é um desenvolvedor júnior que concluiu o programa da Pulse Mais há cerc
 ---
 
 ### Dores
+
 As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
 
-- Falta de acesso ao histórico na Pulse após concluir o programa  
-- Perda de oportunidades de eventos e vagas por comunicação dispersa em WhatsApp e Instagram  
-- Dificuldade em registrar suas conquistas profissionais para a Pulse acompanhar  
-- Ausência de um canal único e centralizado de comunicação com a instituição  
+- Falta de acesso ao histórico na Pulse após concluir o programa
+- Perda de oportunidades de eventos e vagas por comunicação dispersa em WhatsApp e Instagram
+- Dificuldade em registrar suas conquistas profissionais para a Pulse acompanhar
+- Ausência de um canal único e centralizado de comunicação com a instituição
 
 ---
 
 ### Objetivos
+
 Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
 
-- Visualizar e compartilhar sua trajetória na Pulse como parte do seu portfólio  
-- Manter-se conectado à rede de ex-alunos e oportunidades  
-- Atualizar seu perfil com novas conquistas de forma simples pelo celular  
-- Continuar crescendo na carreira e ingressar em uma faculdade da área  
+- Visualizar e compartilhar sua trajetória na Pulse como parte do seu portfólio
+- Manter-se conectado à rede de ex-alunos e oportunidades
+- Atualizar seu perfil com novas conquistas de forma simples pelo celular
+- Continuar crescendo na carreira e ingressar em uma faculdade da área
 
 ---
 
 ### Necessidades
+
 As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
 
-- Acesso contínuo ao histórico completo do programa após a conclusão  
-- Plataforma responsiva e otimizada para uso pelo celular  
-- Canal centralizado de comunicação para eventos, vagas e oportunidades  
-- Ferramenta simples para registro e atualização de conquistas profissionais  
-- Compartilhamento da trajetória como parte do portfólio profissional  
+- Acesso contínuo ao histórico completo do programa após a conclusão
+- Plataforma responsiva e otimizada para uso pelo celular
+- Canal centralizado de comunicação para eventos, vagas e oportunidades
+- Ferramenta simples para registro e atualização de conquistas profissionais
+- Compartilhamento da trajetória como parte do portfólio profissional
 
 ---
 
 ### Sobre o Usuário
+
 O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
 
-- Resiliente  
-- Determinado  
-- Curioso  
-- Independente  
-- Comunicativo  
+- Resiliente
+- Determinado
+- Curioso
+- Independente
+- Comunicativo
 
 Pedro representa um jovem profissional em ascensão que, mesmo após concluir o programa, busca manter-se conectado à instituição que apoiou seu ingresso no mercado de tecnologia. Seu perfil evidencia a necessidade de soluções móveis, ágeis e centralizadas, que respeitem sua rotina intensa de trabalho e estudos extras e que permitam a continuidade do vínculo com a Pulse. Sua jornada é marcada pela superação e pelo desejo de crescimento contínuo, mas enfrenta desafios práticos como a conciliação entre trabalho, estudos e responsabilidades financeiras em casa, que podem ser amenizados com ferramentas mais conectadas e acessíveis.
 
@@ -384,180 +500,168 @@ Pedro representa um jovem profissional em ascensão que, mesmo após concluir o 
 Nesta seção estão listadas todas as User Stories levantadas para o projeto, organizadas de forma sequencial (US01 a US10). Todas as histórias seguem o modelo padrão e estão vinculadas ao quadro Kanban do projeto.
 As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério INVEST.
 
-Identificação | US01
---- | ---
-Persona | Camila, coordenadora de projetos
-User Story | "Como coordenadora de projetos, quero cadastrar um novo aluno na plataforma com seus dados pessoais e acadêmicos, para que todas as informações fiquem centralizadas em um único sistema."
-Critério de aceite 1 | CR1: Cadastro de aluno com sucesso — Dado que Camila acessa o formulário de cadastro, quando preenche os campos obrigatórios e confirma o envio, o sistema deve salvar o aluno no banco de dados e exibi-lo na listagem da plataforma.
-Critério de aceite 2 | CR2: Validação de CPF duplicado — Dado que Camila tenta cadastrar um aluno com CPF já existente, quando confirma o envio, o sistema deve exibir mensagem de erro informando conflito de cadastro.
-Critério de aceite 3 | CR3: Validação de campos obrigatórios — Dado que Camila deixa campos obrigatórios em branco, quando tenta confirmar o envio, o sistema deve impedir o cadastro e exibir mensagens de validação.
-Critérios INVEST | A US01 é Independente porque pode ser implementada separadamente das funcionalidades de frequência, perfil ou dashboard, tratando apenas do cadastro inicial de alunos; é Negociável porque campos obrigatórios, regras de validação e formato do cadastro podem ser ajustados conforme decisões do negócio; é Valorosa porque centraliza informações dos alunos em um único sistema e reduz controles paralelos; é Estimável porque possui escopo claro envolvendo formulário, persistência e validações, permitindo estimativa de esforço; é Pequena porque possui foco específico e pode ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do cadastro bem-sucedido, da rejeição de CPF duplicado e da validação dos campos obrigatórios.
+| Identificação        | US01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Camila, coordenadora de projetos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| User Story           | “Como coordenadora de projetos, quero cadastrar um novo aluno na plataforma com seus dados pessoais e acadêmicos, para que todas as informações fiquem centralizadas em um único sistema.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 1 | CR1: Cadastro de aluno com sucesso — Dado que Camila acessa o formulário de cadastro, quando preenche os campos obrigatórios e confirma o envio, o sistema deve salvar o aluno no banco de dados e exibi-lo na listagem da plataforma.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 2 | CR2: Validação de CPF duplicado — Dado que Camila tenta cadastrar um aluno com CPF já existente, quando confirma o envio, o sistema deve exibir mensagem de erro informando conflito de cadastro.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Critério de aceite 3 | CR3: Validação de campos obrigatórios — Dado que Camila deixa campos obrigatórios em branco, quando tenta confirmar o envio, o sistema deve impedir o cadastro e exibir mensagens de validação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Critérios INVEST     | A US01 é Independente porque pode ser implementada separadamente das funcionalidades de frequência, perfil ou dashboard, tratando apenas do cadastro inicial de alunos; é Negociável porque campos obrigatórios, regras de validação e formato do cadastro podem ser ajustados conforme decisões do negócio; é Valorosa porque centraliza informações dos alunos em um único sistema e reduz controles paralelos; é Estimável porque possui escopo claro envolvendo formulário, persistência e validações, permitindo estimativa de esforço; é Pequena porque possui foco específico e pode ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do cadastro bem-sucedido, da rejeição de CPF duplicado e da validação dos campos obrigatórios. |
 
+| Identificação        | US02                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Camila, coordenadora de projetos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| User Story           | “Como coordenadora de projetos, quero registrar a frequência dos alunos em cada aula, para que seja possível monitorar o engajamento e identificar riscos de evasão precocemente.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critério de aceite 1 | CR1: Registro de presença ou ausência — Dado que Camila acessa o módulo de frequência, quando seleciona um aluno e uma aula e marca presença ou ausência, o sistema deve salvar o registro e vinculá-lo ao perfil do aluno.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 2 | CR2: Atualização do percentual de frequência — Dado que Camila registra a frequência de um aluno, quando acessa o perfil desse aluno, o sistema deve exibir automaticamente o percentual atualizado.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 3 | CR3: Prevenção de registros duplicados — Dado que já existe frequência registrada para um aluno em determinada aula, quando Camila tenta lançar novo registro para a mesma aula, o sistema deve impedir duplicidade ou permitir apenas edição do registro existente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critérios INVEST     | A US02 é Independente porque pode ser desenvolvida separadamente de dashboards ou perfis completos, focando apenas no registro de frequência; é Negociável porque a forma de registro (manual, em lote ou outros formatos) pode ser ajustada sem alterar o objetivo da história; é Valorosa porque permite monitorar engajamento dos alunos e identificar riscos de evasão; é Estimável porque o escopo é claro, envolvendo lançamento, armazenamento e cálculo de frequência; é Pequena porque se limita a uma funcionalidade específica e pode ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo registro correto, atualização do percentual e controle de duplicidade. |
 
+| Identificação        | US03                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Camila, coordenadora de projetos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| User Story           | “Como coordenadora de projetos, quero visualizar em uma única tela o histórico completo de um aluno, para que eu possa consultá-lo sem precisar buscar informações em planilhas separadas.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Critério de aceite 1 | CR1: Exibição de histórico consolidado — Dado que Camila busca um aluno na plataforma, quando acessa seu perfil, o sistema deve exibir dados pessoais, frequência, eventos participados e anotações em uma única interface organizada.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critério de aceite 2 | CR2: Controle de acesso a dados sensíveis — Dado que há registros de saúde mental vinculados ao aluno, quando o perfil é acessado, o sistema deve exibir esses dados apenas para perfis autorizados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 3 | CR3: Tratamento para ausência de dados — Dado que alguma seção do perfil não possua registros, quando Camila acessar o aluno, o sistema deve exibir estado vazio informativo sem comprometer a navegação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Critérios INVEST     | A US03 é Independente porque trata da consolidação e visualização das informações do aluno, podendo ser implementada como módulo próprio; é Negociável porque os dados exibidos, a organização da interface e filtros podem ser ajustados conforme decisões do projeto; é Valorosa porque reduz o tempo de consulta e melhora a tomada de decisão com visão centralizada do aluno; é Estimável porque possui escopo definido envolvendo exibição de histórico e permissões; é Pequena porque se limita à visualização de dados sem contemplar edição; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela exibição correta dos dados, pelo controle de acesso e pelo tratamento para ausência de registros. |
 
-Identificação | US02
---- | ---
-Persona | Camila, coordenadora de projetos
-User Story | “Como coordenadora de projetos, quero registrar a frequência dos alunos em cada aula, para que seja possível monitorar o engajamento e identificar riscos de evasão precocemente.”
-Critério de aceite 1 | CR1: Registro de presença ou ausência — Dado que Camila acessa o módulo de frequência, quando seleciona um aluno e uma aula e marca presença ou ausência, o sistema deve salvar o registro e vinculá-lo ao perfil do aluno.
-Critério de aceite 2 | CR2: Atualização do percentual de frequência — Dado que Camila registra a frequência de um aluno, quando acessa o perfil desse aluno, o sistema deve exibir automaticamente o percentual atualizado.
-Critério de aceite 3 | CR3: Prevenção de registros duplicados — Dado que já existe frequência registrada para um aluno em determinada aula, quando Camila tenta lançar novo registro para a mesma aula, o sistema deve impedir duplicidade ou permitir apenas edição do registro existente.
-Critérios INVEST | A US02 é Independente porque pode ser desenvolvida separadamente de dashboards ou perfis completos, focando apenas no registro de frequência; é Negociável porque a forma de registro (manual, em lote ou outros formatos) pode ser ajustada sem alterar o objetivo da história; é Valorosa porque permite monitorar engajamento dos alunos e identificar riscos de evasão; é Estimável porque o escopo é claro, envolvendo lançamento, armazenamento e cálculo de frequência; é Pequena porque se limita a uma funcionalidade específica e pode ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo registro correto, atualização do percentual e controle de duplicidade.
+| Identificação        | US04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Camila, coordenadora de projetos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| User Story           | “Como coordenadora de projetos, quero visualizar um painel com indicadores consolidados da instituição, para que eu possa tomar decisões estratégicas com base em dados reais sem depender de relatórios manuais.”                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 1 | CR1: Exibição de indicadores consolidados — Dado que Camila acessa o dashboard, quando há dados cadastrados no sistema, o painel deve exibir indicadores como total de alunos ativos, taxa de empregabilidade e número de formados.                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 2 | CR2: Aplicação de filtros por período — Dado que Camila aplica um filtro de período, quando confirma a seleção, o sistema deve atualizar os indicadores para refletir apenas os dados do intervalo escolhido.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 3 | CR3: Tratamento para ausência de dados no filtro — Dado que não existam dados no período selecionado, quando Camila aplica o filtro, o sistema deve exibir indicadores zerados ou mensagem informativa sem erro.                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Critérios INVEST     | A US04 é Independente porque pode ser desenvolvida como módulo separado de visualização e análise de indicadores; é Negociável porque indicadores, filtros e formatos de exibição podem ser ajustados conforme decisões do negócio; é Valorosa porque apoia decisões estratégicas baseadas em dados reais; é Estimável porque possui escopo definido envolvendo consolidação e filtragem de indicadores; é Pequena porque se limita a um conjunto inicial de métricas e filtros; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela exibição dos indicadores, aplicação dos filtros e comportamento em cenários sem dados. |
 
+| Identificação        | US05                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Luana Santos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| User Story           | “Como aluna ativa, quero acompanhar minha evolução no programa Pulse Mais para ter clareza do meu progresso e aumentar minhas chances de inserção profissional.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 1 | CR1: Exibição da etapa atual no programa — Dado que a aluna possui progresso registrado no sistema, quando acessar sua evolução, o sistema deve exibir corretamente sua etapa atual (início, em andamento, avançado ou concluído).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 2 | CR2: Exibição do histórico de atividades — Dado que a aluna realizou atividades no programa, quando acessar sua evolução, o sistema deve exibir todas as atividades registradas em ordem cronológica.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 3 | CR3: Atualização automática do progresso — Dado que uma nova atividade foi registrada, quando o sistema atualizar os dados, o progresso da aluna deve ser recalculado automaticamente ou após recarregamento da página.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Critério de aceite 4 | CR4: Indicador visual de progresso — Dado que a aluna possui progresso registrado, quando acessar sua evolução, o sistema deve exibir um indicador visual (barra, porcentagem ou status) representando seu avanço no programa.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Critérios INVEST     | A US05 é Independente porque pode ser implementada sem depender diretamente das funcionalidades de cadastro ou edição, exigindo apenas acesso autenticado e leitura de dados; é Negociável porque a forma de apresentação do progresso (barra, porcentagem ou etapas) pode ser ajustada conforme decisões de design sem impactar o objetivo principal; é Valorosa porque entrega à aluna Luana uma visão clara da sua evolução no programa Pulse Mais, ajudando-a a entender seu progresso e aumentar suas chances de inserção profissional; é Estimável porque possui escopo bem definido (visualização de progresso, histórico e indicador), permitindo estimativa precisa de esforço de desenvolvimento e testes; é Pequena porque se limita à exibição e acompanhamento de informações, sem regras complexas ou integrações adicionais; e é Testável porque todos os critérios de aceite podem ser validados objetivamente, verificando a exibição correta da etapa, do histórico, da atualização de progresso e do indicador visual. |
 
+| Identificação        | US06                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Camila Rocha (Coordenadora de projetos)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| User Story           | “Como coordenadora de projetos, quero centralizar os dados dos alunos e acompanhar seus indicadores no programa Pulse Mais para melhorar o acompanhamento individual.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critério de aceite 1 | CR1: Centralização de dados — Dado que existem informações dos alunos em diferentes fontes, quando acessar o sistema, ele deve exibir os dados consolidados em um único ambiente.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critério de aceite 2 | CR2: Consulta de dados dos alunos — Dado que a coordenadora precisa acessar informações específicas, quando realizar uma busca, o sistema deve retornar os dados de forma organizada e rápida.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 3 | CR3: Visualização de indicadores — Dado que os dados estão disponíveis, quando acessar o painel, o sistema deve exibir indicadores de acompanhamento (ex: progresso, participação).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 4 | CR4: Atualização dos dados — Dado que novas informações são registradas no sistema, quando os dados forem atualizados, o sistema deve refletir essas mudanças automaticamente ou após recarregamento.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Critérios INVEST     | A US06 é Independente porque a centralização e visualização dos dados pode ser desenvolvida como módulo próprio sem depender de outras funcionalidades específicas; é Negociável porque os tipos de indicadores e formas de visualização podem ser ajustados conforme as necessidades do projeto; é Valorosa porque permite à coordenadora acompanhar individualmente os alunos com mais clareza; é Estimável porque o escopo está bem definido (centralizar, consultar e visualizar dados); é Pequena porque se limita à visualização e consulta de informações; e é Testável porque é possível validar a centralização, a busca de dados, a exibição dos indicadores e a atualização das informações. |
 
-Identificação | US03
---- | ---
-Persona | Camila, coordenadora de projetos
-User Story | “Como coordenadora de projetos, quero visualizar em uma única tela o histórico completo de um aluno, para que eu possa consultá-lo sem precisar buscar informações em planilhas separadas.”
-Critério de aceite 1 | CR1: Exibição de histórico consolidado — Dado que Camila busca um aluno na plataforma, quando acessa seu perfil, o sistema deve exibir dados pessoais, frequência, eventos participados e anotações em uma única interface organizada.
-Critério de aceite 2 | CR2: Controle de acesso a dados sensíveis — Dado que há registros de saúde mental vinculados ao aluno, quando o perfil é acessado, o sistema deve exibir esses dados apenas para perfis autorizados.
-Critério de aceite 3 | CR3: Tratamento para ausência de dados — Dado que alguma seção do perfil não possua registros, quando Camila acessar o aluno, o sistema deve exibir estado vazio informativo sem comprometer a navegação.
-Critérios INVEST | A US03 é Independente porque trata da consolidação e visualização das informações do aluno, podendo ser implementada como módulo próprio; é Negociável porque os dados exibidos, a organização da interface e filtros podem ser ajustados conforme decisões do projeto; é Valorosa porque reduz o tempo de consulta e melhora a tomada de decisão com visão centralizada do aluno; é Estimável porque possui escopo definido envolvendo exibição de histórico e permissões; é Pequena porque se limita à visualização de dados sem contemplar edição; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela exibição correta dos dados, pelo controle de acesso e pelo tratamento para ausência de registros.
+| Identificação        | US07                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Pedro (Ex-aluno)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| User Story           | “Como ex-aluno do programa Pulse Mais, quero me manter conectado à rede de ex-alunos e oportunidades para continuar acessando vagas, eventos e networking.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 1 | CR1: Acesso à rede de ex-alunos — Dado que o usuário concluiu o programa, quando acessar a plataforma, o sistema deve permitir acesso à comunidade de ex-alunos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 2 | CR2: Visualização de oportunidades — Dado que existem vagas ou eventos disponíveis, quando acessar a área de oportunidades, o sistema deve exibir essas informações atualizadas.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 3 | CR3: Notificações de novidades — Dado que novas oportunidades forem cadastradas, quando o sistema atualizar os dados, o usuário deve ser notificado (ex: alerta ou feed atualizado).                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critério de aceite 4 | CR4: Interação com a rede — Dado que o usuário está na rede de ex-alunos, quando acessar a comunidade, o sistema deve permitir visualizar ou interagir com outros ex-alunos (ex: perfis ou contatos).                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critérios INVEST     | A US07 é Independente porque a funcionalidade de rede e oportunidades pode ser desenvolvida separadamente das demais áreas do sistema; é Negociável porque o formato da comunidade (feed, lista ou fórum) pode ser ajustado conforme o projeto; é Valorosa porque mantém o ex-aluno conectado a oportunidades e networking, aumentando seu desenvolvimento profissional; é Estimável porque o escopo é claro (acesso, visualização e notificação); é Pequena porque foca na conexão e acesso à rede; e é Testável porque é possível validar acesso à comunidade, exibição de oportunidades, notificações e interação com outros usuários. |
 
+| Identificação        | US08                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Pedro, ex-aluno                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| User Story           | “Como ex-aluno do programa Pulse Mais, quero atualizar meu perfil com novas conquistas profissionais pelo celular, para manter minha trajetória registrada na plataforma e compartilhá-la como parte do meu portfólio.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 1 | CR1: Registro de nova conquista com sucesso — Dado que Pedro acessa seu perfil de ex-aluno pelo celular, quando preenche os campos da nova conquista (título, descrição, data e categoria) e confirma o envio, o sistema deve salvar a conquista no histórico do seu perfil e exibi-la na sua linha do tempo de trajetória.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 2 | CR2: Visualização da trajetória completa — Dado que Pedro possui conquistas registradas no sistema, quando acessar a seção de trajetória do seu perfil, o sistema deve exibir todas as suas atividades e conquistas em ordem cronológica, incluindo as registradas durante o programa e as adicionadas após a conclusão.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 3 | CR3: Compartilhamento da trajetória — Dado que Pedro deseja divulgar sua trajetória como parte do portfólio, quando acionar a opção de compartilhamento, o sistema deve gerar um link público ou opção de exportação que permita o acesso externo à sua trajetória registrada.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Critérios INVEST     | A US08 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro inicial, frequência ou dashboard administrativo, tratando exclusivamente da atualização de perfil e trajetória do ex-aluno; é Negociável porque os campos da conquista, formato de compartilhamento e elementos visuais da linha do tempo podem ser ajustados conforme decisões de design e negócio; é Valorosa porque entrega ao Pedro uma forma centralizada de manter seu histórico atualizado mesmo após concluir o programa, fortalecendo seu portfólio profissional e mantendo-o conectado à rede de ex-alunos da Pulse; é Estimável porque possui escopo bem definido envolvendo formulário responsivo, persistência de dados, exibição cronológica e funcionalidade de compartilhamento, permitindo estimativa clara de esforço; é Pequena porque possui foco específico em atualização de perfil e visualização de trajetória, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do registro bem-sucedido de conquistas, da exibição cronológica da trajetória, do compartilhamento externo, da validação de campos obrigatórios e da verificação de responsividade mobile. |
 
+| Identificação        | US09                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Camila, coordenadora de projetos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| User Story           | “Como coordenadora de projetos, quero gerar relatórios consolidados sobre o desempenho e a frequência dos alunos, para reduzir o retrabalho com planilhas manuais e apoiar minhas decisões com indicadores confiáveis.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critério de aceite 1 | CR1: Geração de relatório consolidado — Dado que Camila acessa o módulo de relatórios, quando seleciona o tipo de relatório desejado (frequência, desempenho ou histórico geral) e confirma a geração, o sistema deve consolidar automaticamente as informações dos alunos e exibir o relatório formatado na tela.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 2 | CR2: Filtro por período e turma — Dado que Camila precisa analisar dados específicos, quando aplica filtros por período, turma ou status do aluno, o sistema deve atualizar o relatório considerando apenas os dados que atendem aos critérios selecionados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Critério de aceite 3 | CR3: Exportação em formato externo — Dado que Camila deseja compartilhar o relatório com outras áreas, quando aciona a opção de exportação, o sistema deve gerar o arquivo em formatos PDF e Excel, mantendo a formatação e os dados consolidados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 4 | CR4: Identificação de alunos em risco — Dado que existem alunos com baixa frequência ou desempenho insuficiente, quando o relatório for exibido, o sistema deve destacar visualmente esses alunos por meio de indicadores ou alertas, facilitando a identificação para acompanhamento individual.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Critérios INVEST     | A US09 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro ou registro de frequência, focando apenas na consolidação e exibição de dados já existentes no sistema; é Negociável porque os tipos de relatório, formatos de exportação e indicadores visuais podem ser ajustados conforme decisões de negócio e necessidades operacionais da coordenação; é Valorosa porque entrega à Camila uma ferramenta concreta para reduzir o retrabalho com planilhas manuais, gerar indicadores confiáveis e identificar riscos de evasão de forma ágil, alinhando-se diretamente aos seus objetivos e necessidades; é Estimável porque possui escopo bem definido envolvendo consolidação de dados, aplicação de filtros, exportação em múltiplos formatos e destaque visual de alunos em risco, permitindo estimativa clara de esforço; é Pequena porque possui foco específico em geração e exportação de relatórios, podendo ser entregue em uma sprint dedicada; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio da geração correta dos relatórios consolidados, do funcionamento dos filtros aplicados, da exportação adequada nos formatos PDF e Excel e da identificação visual dos alunos em situação de risco. |
 
-Identificação | US04
---- | ---
-Persona | Camila, coordenadora de projetos
-User Story | “Como coordenadora de projetos, quero visualizar um painel com indicadores consolidados da instituição, para que eu possa tomar decisões estratégicas com base em dados reais sem depender de relatórios manuais.”
-Critério de aceite 1 | CR1: Exibição de indicadores consolidados — Dado que Camila acessa o dashboard, quando há dados cadastrados no sistema, o painel deve exibir indicadores como total de alunos ativos, taxa de empregabilidade e número de formados.
-Critério de aceite 2 | CR2: Aplicação de filtros por período — Dado que Camila aplica um filtro de período, quando confirma a seleção, o sistema deve atualizar os indicadores para refletir apenas os dados do intervalo escolhido.
-Critério de aceite 3 | CR3: Tratamento para ausência de dados no filtro — Dado que não existam dados no período selecionado, quando Camila aplica o filtro, o sistema deve exibir indicadores zerados ou mensagem informativa sem erro.
-Critérios INVEST | A US04 é Independente porque pode ser desenvolvida como módulo separado de visualização e análise de indicadores; é Negociável porque indicadores, filtros e formatos de exibição podem ser ajustados conforme decisões do negócio; é Valorosa porque apoia decisões estratégicas baseadas em dados reais; é Estimável porque possui escopo definido envolvendo consolidação e filtragem de indicadores; é Pequena porque se limita a um conjunto inicial de métricas e filtros; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela exibição dos indicadores, aplicação dos filtros e comportamento em cenários sem dados.
-
-
-Identificação | US05   
---- | ---
-Persona | Luana Santos
-User Story | “Como aluna ativa, quero acompanhar minha evolução no programa Pulse Mais para ter clareza do meu progresso e aumentar minhas chances de inserção profissional.”
-Critério de aceite 1 | CR1: Exibição da etapa atual no programa – Dado que a aluna possui progresso registrado no sistema, quando acessar sua evolução, o sistema deve exibir corretamente sua etapa atual (início, em andamento, avançado ou concluído).
-Critério de aceite 2 | CR2: Exibição do histórico de atividades – Dado que a aluna realizou atividades no programa, quando acessar sua evolução, o sistema deve exibir todas as atividades registradas em ordem cronológica.
-Critério de aceite 3 | CR3: Atualização automática do progresso – Dado que uma nova atividade foi registrada, quando o sistema atualizar os dados, o progresso da aluna deve ser recalculado automaticamente ou após recarregamento da página.
-Critério de aceite 4 | CR4: Indicador visual de progresso – Dado que a aluna possui progresso registrado, quando acessar sua evolução, o sistema deve exibir um indicador visual (barra, porcentagem ou status) representando seu avanço no programa.
-Critérios INVEST | A US05 é Independente porque pode ser implementada sem depender diretamente das funcionalidades de cadastro ou edição, exigindo apenas acesso autenticado e leitura de dados; é Negociável porque a forma de apresentação do progresso (barra, porcentagem ou etapas) pode ser ajustada conforme decisões de design sem impactar o objetivo principal; é Valorosa porque entrega à aluna Luana uma visão clara da sua evolução no programa Pulse Mais, ajudando-a a entender seu progresso e aumentar suas chances de inserção profissional; é Estimável porque possui escopo bem definido (visualização de progresso, histórico e indicador), permitindo estimativa precisa de esforço de desenvolvimento e testes; é Pequena porque se limita à exibição e acompanhamento de informações, sem regras complexas ou integrações adicionais; e é Testável porque todos os critérios de aceite podem ser validados objetivamente, verificando a exibição correta da etapa, do histórico, da atualização de progresso e do indicador visual.
-
-
-
-Identificação | US06
---- | ---
-Persona | Camila Rocha (Coordenadora de projetos)
-User Story | “Como coordenadora de projetos, quero centralizar os dados dos alunos e acompanhar seus indicadores no programa Pulse Mais para melhorar o acompanhamento individual.”
-Critério de aceite 1 | CR1: Centralização de dados – Dado que existem informações dos alunos em diferentes fontes, quando acessar o sistema, ele deve exibir os dados consolidados em um único ambiente.
-Critério de aceite 2 | CR2: Consulta de dados dos alunos – Dado que a coordenadora precisa acessar informações específicas, quando realizar uma busca, o sistema deve retornar os dados de forma organizada e rápida.
-Critério de aceite 3 | CR3: Visualização de indicadores – Dado que os dados estão disponíveis, quando acessar o painel, o sistema deve exibir indicadores de acompanhamento (ex: progresso, participação).
-Critério de aceite 4 | CR4: Atualização dos dados – Dado que novas informações são registradas no sistema, quando os dados forem atualizados, o sistema deve refletir essas mudanças automaticamente ou após recarregamento.
-Critérios INVEST | A US07 é Independente porque a centralização e visualização dos dados pode ser desenvolvida como módulo próprio sem depender de outras funcionalidades específicas; é Negociável porque os tipos de indicadores e formas de visualização podem ser ajustados conforme as necessidades do projeto; é Valorosa porque permite à coordenadora acompanhar individualmente os alunos com mais clareza; é Estimável porque o escopo está bem definido (centralizar, consultar e visualizar dados); é Pequena porque se limita à visualização e consulta de informações; e é Testável porque é possível validar a centralização, a busca de dados, a exibição dos indicadores e a atualização das informações.
-
-
-
-Identificação | US07
---- | ---
-Persona | Pedro (Ex-aluno)
-User Story | “Como ex-aluno do programa Pulse Mais, quero me manter conectado à rede de ex-alunos e oportunidades para continuar acessando vagas, eventos e networking.”
-Critério de aceite 1 | CR1: Acesso à rede de ex-alunos – Dado que o usuário concluiu o programa, quando acessar a plataforma, o sistema deve permitir acesso à comunidade de ex-alunos.
-Critério de aceite 2 | CR2: Visualização de oportunidades – Dado que existem vagas ou eventos disponíveis, quando acessar a área de oportunidades, o sistema deve exibir essas informações atualizadas.
-Critério de aceite 3 | CR3: Notificações de novidades – Dado que novas oportunidades forem cadastradas, quando o sistema atualizar os dados, o usuário deve ser notificado (ex: alerta ou feed atualizado).
-Critério de aceite 4 | CR4: Interação com a rede – Dado que o usuário está na rede de ex-alunos, quando acessar a comunidade, o sistema deve permitir visualizar ou interagir com outros ex-alunos (ex: perfis ou contatos).
-Critérios INVEST | A US07 é Independente porque a funcionalidade de rede e oportunidades pode ser desenvolvida separadamente das demais áreas do sistema; é Negociável porque o formato da comunidade (feed, lista ou fórum) pode ser ajustado conforme o projeto; é Valorosa porque mantém o ex-aluno conectado a oportunidades e networking, aumentando seu desenvolvimento profissional; é Estimável porque o escopo é claro (acesso, visualização e notificação); é Pequena porque foca na conexão e acesso à rede; e é Testável porque é possível validar acesso à comunidade, exibição de oportunidades, notificações e interação com outros usuários.
-
-
-
-Identificação | US08
---- | ---
-Persona | Pedro, ex-aluno
-User Story | "Como ex-aluno do programa Pulse Mais, quero atualizar meu perfil com novas conquistas profissionais pelo celular, para manter minha trajetória registrada na plataforma e compartilhá-la como parte do meu portfólio."
-Critério de aceite 1 | CR1: Registro de nova conquista com sucesso — Dado que Pedro acessa seu perfil de ex-aluno pelo celular, quando preenche os campos da nova conquista (título, descrição, data e categoria) e confirma o envio, o sistema deve salvar a conquista no histórico do seu perfil e exibi-la na sua linha do tempo de trajetória.
-Critério de aceite 2 | CR2: Visualização da trajetória completa — Dado que Pedro possui conquistas registradas no sistema, quando acessar a seção de trajetória do seu perfil, o sistema deve exibir todas as suas atividades e conquistas em ordem cronológica, incluindo as registradas durante o programa e as adicionadas após a conclusão.
-Critério de aceite 3 | CR3: CR3: Compartilhamento da trajetória — Dado que Pedro deseja divulgar sua trajetória como parte do portfólio, quando acionar a opção de compartilhamento, o sistema deve gerar um link público ou opção de exportação que permita o acesso externo à sua trajetória registrada.
-Critérios INVEST | A US08 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro inicial, frequência ou dashboard administrativo, tratando exclusivamente da atualização de perfil e trajetória do ex-aluno; é Negociável porque os campos da conquista, formato de compartilhamento e elementos visuais da linha do tempo podem ser ajustados conforme decisões de design e negócio; é Valorosa porque entrega ao Pedro uma forma centralizada de manter seu histórico atualizado mesmo após concluir o programa, fortalecendo seu portfólio profissional e mantendo-o conectado à rede de ex-alunos da Pulse; é Estimável porque possui escopo bem definido envolvendo formulário responsivo, persistência de dados, exibição cronológica e funcionalidade de compartilhamento, permitindo estimativa clara de esforço; é Pequena porque possui foco específico em atualização de perfil e visualização de trajetória, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio do registro bem-sucedido de conquistas, da exibição cronológica da trajetória, do compartilhamento externo, da validação de campos obrigatórios e da verificação de responsividade mobile.
-
-
-
-Identificação | US09
---- | ---
-Persona | Camila, coordenadora de projetos
-User Story | "Como coordenadora de projetos, quero gerar relatórios consolidados sobre o desempenho e a frequência dos alunos, para reduzir o retrabalho com planilhas manuais e apoiar minhas decisões com indicadores confiáveis."
-Critério de aceite 1 | CR1: Geração de relatório consolidado — Dado que Camila acessa o módulo de relatórios, quando seleciona o tipo de relatório desejado (frequência, desempenho ou histórico geral) e confirma a geração, o sistema deve consolidar automaticamente as informações dos alunos e exibir o relatório formatado na tela.
-Critério de aceite 2 | CR2: Filtro por período e turma — Dado que Camila precisa analisar dados específicos, quando aplica filtros por período, turma ou status do aluno, o sistema deve atualizar o relatório considerando apenas os dados que atendem aos critérios selecionados.
-Critério de aceite 3 | CR3: Exportação em formato externo — Dado que Camila deseja compartilhar o relatório com outras áreas, quando aciona a opção de exportação, o sistema deve gerar o arquivo em formatos PDF e Excel, mantendo a formatação e os dados consolidados.
-Critério de aceite 4 | CR4: Identificação de alunos em risco — Dado que existem alunos com baixa frequência ou desempenho insuficiente, quando o relatório for exibido, o sistema deve destacar visualmente esses alunos por meio de indicadores ou alertas, facilitando a identificação para acompanhamento individual.
-Critérios INVEST | A US03 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro ou registro de frequência, focando apenas na consolidação e exibição de dados já existentes no sistema; é Negociável porque os tipos de relatório, formatos de exportação e indicadores visuais podem ser ajustados conforme decisões de negócio e necessidades operacionais da coordenação; é Valorosa porque entrega à Camila uma ferramenta concreta para reduzir o retrabalho com planilhas manuais, gerar indicadores confiáveis e identificar riscos de evasão de forma ágil, alinhando-se diretamente aos seus objetivos e necessidades; é Estimável porque possui escopo bem definido envolvendo consolidação de dados, aplicação de filtros, exportação em múltiplos formatos e destaque visual de alunos em risco, permitindo estimativa clara de esforço; é Pequena porque possui foco específico em geração e exportação de relatórios, podendo ser entregue em uma sprint dedicada; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio da geração correta dos relatórios consolidados, do funcionamento dos filtros aplicados, da exportação adequada nos formatos PDF e Excel e da identificação visual dos alunos em situação de risco.
-
-
-
-Identificação | US10
---- | ---
-Persona | Luana, aluna ativa
-User Story | "Como aluna ativa do programa Pulse Mais, quero receber recomendações de oportunidades compatíveis com meu perfil e etapa do programa, para conseguir minha primeira inserção profissional na área de tecnologia."
-Critério de aceite 1 | CR1: Exibição de oportunidades compatíveis — Dado que Luana acessa a área de oportunidades, quando o sistema identificar seu perfil e etapa atual no programa, deve exibir uma lista personalizada de vagas, eventos e processos seletivos compatíveis com seu nível de preparação e área de interesse.
-Critério de aceite 2 | CR2: Filtros e ordenação por compatibilidade — Dado que Luana deseja refinar as oportunidades exibidas, quando aplicar filtros por tipo de oportunidade, modalidade ou localização, o sistema deve atualizar a listagem mantendo a ordenação por grau de compatibilidade com seu perfil.
-Critério de aceite 3 | CR3: Indicação dos próximos passos — Dado que Luana visualiza uma oportunidade compatível, quando acessar os detalhes da vaga ou evento, o sistema deve exibir orientações claras sobre os próximos passos a serem seguidos, como requisitos pendentes, materiais necessários e prazos de inscrição.
-Critério de aceite 4 | CR4: Notificação de novas oportunidades — Dado que uma nova oportunidade compatível foi cadastrada na plataforma, quando o sistema identificar a correspondência com o perfil de Luana, deve enviar uma notificação dentro da plataforma destacando a oportunidade na sua área pessoal.
-Critérios INVEST | A US06 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro, frequência ou registro de progresso, tratando exclusivamente da recomendação personalizada de oportunidades para o aluno; é Negociável porque os critérios de compatibilidade, formatos de filtros, tipos de notificação e elementos visuais da listagem podem ser ajustados conforme decisões de negócio e design sem comprometer o objetivo principal; é Valorosa porque entrega à Luana uma forma direta e organizada de encontrar oportunidades alinhadas ao seu perfil, resolvendo a sua dor de dificuldade em encontrar oportunidades compatíveis e aumentando suas chances de inserção profissional na área de tecnologia; é Estimável porque possui escopo bem definido envolvendo lógica de compatibilidade, listagem personalizada, aplicação de filtros, exibição de detalhes e disparo de notificações, permitindo estimativa clara de esforço de desenvolvimento; é Pequena porque possui foco específico em recomendação e visualização de oportunidades, podendo ser entregue em uma sprint dedicada; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio da exibição correta das oportunidades compatíveis, do funcionamento dos filtros aplicados, da apresentação clara dos próximos passos e do envio adequado das notificações de novas oportunidades.
+| Identificação        | US10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Luana, aluna ativa                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| User Story           | “Como aluna ativa do programa Pulse Mais, quero receber recomendações de oportunidades compatíveis com meu perfil e etapa do programa, para conseguir minha primeira inserção profissional na área de tecnologia.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Critério de aceite 1 | CR1: Exibição de oportunidades compatíveis — Dado que Luana acessa a área de oportunidades, quando o sistema identificar seu perfil e etapa atual no programa, deve exibir uma lista personalizada de vagas, eventos e processos seletivos compatíveis com seu nível de preparação e área de interesse.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 2 | CR2: Filtros e ordenação por compatibilidade — Dado que Luana deseja refinar as oportunidades exibidas, quando aplicar filtros por tipo de oportunidade, modalidade ou localização, o sistema deve atualizar a listagem mantendo a ordenação por grau de compatibilidade com seu perfil.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 3 | CR3: Indicação dos próximos passos — Dado que Luana visualiza uma oportunidade compatível, quando acessar os detalhes da vaga ou evento, o sistema deve exibir orientações claras sobre os próximos passos a serem seguidos, como requisitos pendentes, materiais necessários e prazos de inscrição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 4 | CR4: Notificação de novas oportunidades — Dado que uma nova oportunidade compatível foi cadastrada na plataforma, quando o sistema identificar a correspondência com o perfil de Luana, deve enviar uma notificação dentro da plataforma destacando a oportunidade na sua área pessoal.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critérios INVEST     | A US10 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro, frequência ou registro de progresso, tratando exclusivamente da recomendação personalizada de oportunidades para o aluno; é Negociável porque os critérios de compatibilidade, formatos de filtros, tipos de notificação e elementos visuais da listagem podem ser ajustados conforme decisões de negócio e design sem comprometer o objetivo principal; é Valorosa porque entrega à Luana uma forma direta e organizada de encontrar oportunidades alinhadas ao seu perfil, resolvendo a sua dor de dificuldade em encontrar oportunidades compatíveis e aumentando suas chances de inserção profissional na área de tecnologia; é Estimável porque possui escopo bem definido envolvendo lógica de compatibilidade, listagem personalizada, aplicação de filtros, exibição de detalhes e disparo de notificações, permitindo estimativa clara de esforço de desenvolvimento; é Pequena porque possui foco específico em recomendação e visualização de oportunidades, podendo ser entregue em uma sprint dedicada; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio da exibição correta das oportunidades compatíveis, do funcionamento dos filtros aplicados, da apresentação clara dos próximos passos e do envio adequado das notificações de novas oportunidades. |
 
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
 
+# Minimundo — Sistema Pulse Mais
+
 A Pulse Mais é uma organização sem fins lucrativos que forma jovens de baixa renda para carreiras em tecnologia. Hoje, a gestão dos alunos é feita por meio de planilhas isoladas por projeto e ano, complementadas por conversas de WhatsApp, o que gera fragmentação dos dados, dependência da memória individual da equipe e dificulta a análise de impacto a longo prazo. Para resolver esse cenário, propõe-se o desenvolvimento de uma aplicação web que centralize todas as informações dos alunos e ex-alunos em um único banco de dados estruturado, atuando como a Single Source of Truth (SSOT) da instituição.
 
-O sistema é utilizado por três perfis distintos, cada um com permissões específicas. O coordenador e o professor compõem o perfil da equipe Pulse e são responsáveis por cadastrar alunos, registrar a jornada de cada um (frequência, eventos, mentorias e atividades) e consultar a página individual com o histórico consolidado. O psicólogo possui um perfil próprio, com acesso exclusivo aos registros de saúde mental e bem-estar dos jovens, área que nenhum outro perfil pode visualizar, nem mesmo coordenadores. O aluno acessa a plataforma por meio do Portal do Aluno, onde pode atualizar seus dados cadastrais (nome, contato, endereço), mas não pode editar histórico, indicadores ou observações registradas pela equipe.
+O sistema é utilizado por três perfis distintos, cada um com permissões específicas. O Coordenador é o perfil com maior nível de acesso: cadastra alunos, registra a jornada de cada um, importa planilhas históricas e envia comunicados pela plataforma. O Professor compartilha parte dessas permissões, podendo registrar indicadores, atividades e consultar perfis, mas não tem acesso ao módulo de importação de dados. O Psicólogo possui um perfil próprio, com acesso exclusivo aos registros de saúde mental e bem-estar dos jovens, área que nenhum outro perfil pode visualizar, nem mesmo coordenadores. O Aluno acessa a plataforma por meio do Portal do Aluno, onde pode atualizar seus dados cadastrais (nome, contato, endereço), mas não pode editar histórico, indicadores ou observações registradas pela equipe.
 
-O núcleo do sistema é o cadastro de aluno. Cada aluno possui um perfil único no banco, identificado pelo CPF, que não pode ser duplicado. Caso um aluno precise ser removido, o registro não é apagado fisicamente, e sim desativado, preservando todo o histórico para fins de análise institucional. A partir desse cadastro, a equipe Pulse alimenta o sistema com indicadores de acompanhamento (participação, liderança e engajamento), que devem estar sempre vinculados a um programa ou evento existente e ser registrados em escala numérica de 1 a 5, garantindo que o dashboard consiga agregar esses valores corretamente.
+O núcleo do sistema é o cadastro de aluno. Cada aluno possui um perfil único no banco, identificado pelo CPF, que não pode ser duplicado. Caso um aluno precise ser removido, o registro não é apagado fisicamente, e sim desativado, preservando todo o histórico para fins de análise institucional. A partir desse cadastro, a equipe Pulse alimenta o sistema com indicadores de acompanhamento — participação, liderança e engajamento —, que devem estar sempre vinculados a um programa ou evento existente e ser registrados em escala numérica de 1 a 5, garantindo que o dashboard consiga agregar esses valores corretamente. Valores fora desse intervalo são rejeitados pelo sistema.
 
-A página individual do aluno funciona como prontuário digital. Ela consolida em um só lugar dados pessoais, programas dos quais o jovem participou, eventos, observações e indicadores. Para a equipe Pulse, essa página é somente leitura, e qualquer alteração precisa ser feita por meio dos formulários específicos de cada módulo. Para o aluno, o acesso é ainda mais restrito: ele consegue visualizar seu próprio histórico, mas não pode editá-lo. Já a entrega de atividades segue uma regra simples: só pode ser registrada como entregue se a data de entrega for igual ou anterior à data atual, evitando inconsistências de cronologia.
+A página individual do aluno funciona como prontuário digital. Ela consolida em um só lugar dados pessoais, programas dos quais o jovem participou, eventos, observações e indicadores. Para a equipe Pulse, essa página é somente leitura, e qualquer alteração precisa ser feita por meio dos formulários específicos de cada módulo. Para o aluno, o acesso é ainda mais restrito: ele consegue visualizar seu próprio histórico, mas não pode editá-lo. A entrega de atividades segue uma regra de cronologia: só pode ser registrada como entregue se a data informada for igual ou anterior à data atual, evitando inconsistências no histórico.
 
-O dashboard de impacto exibe indicadores agregados como total de jovens empregados, concluintes por programa e taxa de retenção em períodos selecionados. Esses indicadores são calculados dinamicamente a partir dos dados reais do banco, sem cache permanente, garantindo que qualquer alteração feita pela equipe seja refletida imediatamente. Para apoiar buscas mais específicas, o sistema oferece filtros por programa, status de empregabilidade, período e indicadores de risco. Esses filtros respeitam o perfil do usuário logado: um aluno só consegue filtrar dados aos quais tem acesso, sem visualizar informações de outros jovens.
+O sistema também permite o acompanhamento da trajetória profissional do jovem após a formação. A equipe Pulse registra indicadores de empregabilidade como conquista de emprego, cargo, tipo de vínculo, renda e acesso ao ensino superior. Esses dados alimentam diretamente o dashboard de impacto, que exibe indicadores agregados como total de jovens empregados, concluintes por programa e taxa de retenção em períodos selecionados. Os indicadores são calculados dinamicamente a partir dos dados reais do banco, sem cache permanente, garantindo que qualquer alteração feita pela equipe seja refletida imediatamente.
 
-Como funcionalidades complementares, o sistema permite que a equipe Pulse importe dados históricos de planilhas em formato CSV ou Excel, facilitando a transição da estrutura atual para a nova plataforma. Há também um módulo de comunicação, que possibilita o envio de e-mails informativos e convites para eventos diretamente pela interface, sem a necessidade de ferramentas externas. Juntas, essas funcionalidades fazem do sistema o ponto único de gestão da jornada do jovem na Pulse Mais, do primeiro contato à inserção no mercado de trabalho.
+Para apoiar buscas mais específicas, o sistema oferece filtros por programa, status de empregabilidade, período e indicadores de risco. Esses filtros respeitam dois níveis de controle: o perfil do usuário logado, garantindo que um aluno só consiga acessar seus próprios dados; e o identificador da organização, garantindo que, em uma eventual expansão do sistema para múltiplas unidades ou projetos, um coordenador de um projeto não visualize dados de outro.
+
+Como funcionalidades complementares, o sistema permite que o Coordenador importe dados históricos de planilhas em formato CSV ou Excel, facilitando a transição da estrutura atual para a nova plataforma. Antes de importar, o sistema valida o formato do arquivo — arquivos com colunas ausentes ou incompatíveis são rejeitados com uma mensagem de erro descritiva. Registros com CPF já existente no banco são ignorados e listados em um relatório de conflitos gerado automaticamente, sem interromper a importação dos demais registros. Há também um módulo de comunicação que possibilita o envio de e-mails informativos e convites para eventos diretamente pela interface, sem a necessidade de ferramentas externas.
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-| ID    | Descrição | Prioridade | Status       |
-| ----- | --------- | ---------- | ------------ |
-| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse mais)      | Alta       | Planejado |
-| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento      | Alta      | Planejado    |
-| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno      | Alta      | Planejado    |
-| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores      | Alta      | Planejado    |
-| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil      | Alta      | Planejado    |
-| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos      | Alta      | Planejado    |
-| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma      | Alta      | Planejado    |
-| RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente      | Alta      | Planejado    |
-| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco      | Moderada      | Planejado    |
-| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)     | Moderada      | Planejado    |
-| RF011 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar vinculadas ao aluno, com acesso restrito por perfil     | Alta      | Planejado    |
+| ID    | Descrição                                                                                                                                                                                                                           | Prioridade | Status    |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
+| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse Mais)                                                                         | Alta       | Planejado |
+| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento                                                           | Alta       | Planejado |
+| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno                                                                                                                                                     | Alta       | Planejado |
+| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores                                                                                                     | Alta       | Planejado |
+| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil                                                                                                               | Alta       | Planejado |
+| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos                                                                                                                               | Alta       | Planejado |
+| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma                                                                                                                         | Alta       | Planejado |
+| RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente | Alta       | Planejado |
+| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Moderada   | Planejado |
+| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Moderada   | Planejado |
+| RF011 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar vinculadas ao aluno, com acesso restrito por perfil                                                                               | Alta       | Planejado |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-| ID   | Descrição | RF associado |
-| ---- | --------- | ------------ |
-| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF       | RF001        |
-| RN02 | A exclusão de um aluno não deve remover seus dados do banco — o registro deve ser desativado (exclusão lógica), preservando o histórico       | RF001        |
-| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento cadastrado no sistema       | RF002        |
-| RN04 | Uma atividade só pode ser registrada como entregue se houver uma data de entrega igual ou anterior à data atual       | RF003       |
-| RN05 |A página do aluno deve ser somente leitura para o perfil Coordenador/Professor — edições só são permitidas via formulários específicos de cada módulo       | RF004       |
-| RN06 |Durante a importação, se um CPF da planilha já existir no banco, o sistema deve ignorar aquela linha e registrar o conflito em um relatório de importação, sem interromper o processo inteiro       | RF006       |
-| RN07 |O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador — não para professores, psicólogos ou alunos       | RF006       |
-| RN08 | O sistema deve validar o formato da planilha antes de importar — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema        | RF006       |
-| RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores        | RF011      |
-| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso — um aluno não pode filtrar dados de outros alunos       | RF009     |
-| RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema       | RF002     |
+| ID   | Descrição                                                                                                                                                                                     | RF associado |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                              | RF001        |
+| RN02 | A exclusão de um aluno não deve remover seus dados do banco, o registro deve ser desativado (exclusão lógica), preservando o histórico                                                        | RF001        |
+| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento cadastrado no sistema                                                            | RF002        |
+| RN04 | Uma atividade só pode ser registrada como entregue se houver uma data de entrega igual ou anterior à data atual                                                                               | RF003        |
+| RN05 | A página do aluno deve ser somente leitura para o perfil Coordenador/Professor — edições só são permitidas via formulários específicos de cada módulo                                         | RF004        |
+| RN06 | Durante a importação, se um CPF da planilha já existir no banco, o sistema deve ignorar aquela linha e registrar o conflito em um relatório de importação, sem interromper o processo inteiro | RF006        |
+| RN07 | O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador, não para professores, psicólogos ou alunos                                                              | RF006        |
+| RN08 | O sistema deve validar o formato da planilha antes de importar, arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema      | RF006        |
+| RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores                      | RF011        |
+| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso, um aluno não pode filtrar dados de outros alunos                                                | RF009        |
+| RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5, valores fora desse intervalo devem ser rejeitados pelo sistema    | RF002        |
+| RN12 | Toda consulta ao banco de dados deve ser filtrada pelo ID da organização/unidade, garantindo que um coordenador de um projeto não veja dados de outro, caso o sistema cresça                  | RF009        |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
 _Preencha os 8 eixos. Cada eixo deve ter ao menos um RNF verificável (com métrica, limite ou critério concreto) ou justificativa explícita de ausência. Evolua do conceitual (sprint 1) ao técnico mensurável (sprint 5)._
 
-| Eixo                    | Requisito | Métrica / Critério | Como atendido |
-| ------------------------ | --------- | ------------------ | ------------- |
-| USAB — Usabilidade       | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio     | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal                |     Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação       |
-| CONF — Confiabilidade    | O sistema não deve perder dados de alunos em caso de falha durante operações de escrita       |  Zero perda de registros confirmados, operações de cadastro e atualização devem ser atômicas: tudo é salvo ou nada é salvo            | Uso de transações no banco SQLite garantindo que falhas parciais não resultem em dados inconsistentes ou incompletos          |
-| DES — Desempenho         | As páginas do aluno e o dashboard de indicadores devem carregar em tempo aceitável para uso cotidiano da equipe interna     | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros simultâneos         | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end          |
-| SUP — Suportabilidade    | O sistema deve ser acessível em qualquer computador ou dispositivo móvel da equipe Pulse Mais sem instalação de software adicional além do navegador     |  Compatível com as duas versões mais recentes dos navegadores Chrome e Firefox em desktop e mobile; interface responsiva que se adapta a telas a partir de 360px de largura, sem perda de funcionalidade          |  Aplicação web acessada exclusivamente via navegador, com layout responsivo implementado em CSS e front-end em HTML, CSS e JavaScript sem dependências de instalação local          |
-| SEG — Segurança          | Todas as rotas da aplicação devem verificar o perfil do usuário no back-end antes de processar qualquer requisição, sem depender do front-end para controle de acesso       | 100% das rotas protegidas por middleware de perfil no servidor Node.js, nenhuma regra de autorização implementada exclusivamente no lado do cliente               | Middleware de verificação de perfil aplicado em todas as rotas do Node.js antes do processamento da lógica de negócio           |
-| CAP — Capacidade         | O banco de dados deve suportar o volume atual e projetado de alunos e registros da Pulse Mais sem degradação de desempenho perceptível       | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais              | Estrutura relacional no SQLite com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)           |
-| REST — Restrições Design | A plataforma deve ser construída exclusivamente com HTML, CSS e JavaScript no front-end, Node.js no back-end e SQLite como banco de dados, sem uso de frameworks front-end ou serviços externos pagos       | Ausência de qualquer dependência fora da stack definida, verificável pelo arquivo package.json e pela estrutura de pastas do repositório               | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, garantindo que qualquer membro do grupo consiga executar o projeto localmente sem custos adicionais           |
-| ORG — Organizacionais    | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint       | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal                | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais          |
+| Eixo                     | Requisito                                                                                                                                                                                                     | Métrica / Critério                                                                                                                                                                                                          | Como atendido                                                                                                                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| USAB — Usabilidade       | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio                                                       | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal                                                           | Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação                                                                               |
+| CONF — Confiabilidade    | O sistema não deve perder dados de alunos em caso de falha durante operações de escrita                                                                                                                       | Zero perda de registros confirmados, operações de cadastro e atualização devem ser atômicas: tudo é salvo ou nada é salvo                                                                                                   | Uso de transações no banco SQLite garantindo que falhas parciais não resultem em dados inconsistentes ou incompletos                                                                                                |
+| DES — Desempenho         | As páginas do aluno e o dashboard de indicadores devem carregar em tempo aceitável para uso cotidiano da equipe interna                                                                                       | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros simultâneos                                                                                                                   | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                                    |
+| SUP — Suportabilidade    | O sistema deve ser acessível em qualquer computador ou dispositivo móvel da equipe Pulse Mais sem instalação de software adicional além do navegador                                                          | Compatível com as duas versões mais recentes dos navegadores Chrome e Firefox em desktop e mobile; interface responsiva que se adapta a telas a partir de 360px de largura, sem perda de funcionalidade                     | Aplicação web acessada exclusivamente via navegador, com layout responsivo implementado em CSS e front-end em HTML, CSS e JavaScript sem dependências de instalação local                                           |
+| SEG — Segurança          | Todas as rotas da aplicação devem verificar o perfil do usuário no back-end antes de processar qualquer requisição, sem depender do front-end para controle de acesso                                         | 100% das rotas protegidas por middleware de perfil no servidor Node.js, nenhuma regra de autorização implementada exclusivamente no lado do cliente                                                                         | Middleware de verificação de perfil aplicado em todas as rotas do Node.js antes do processamento da lógica de negócio                                                                                               |
+| CAP — Capacidade         | O banco de dados deve suportar o volume atual e projetado de alunos e registros da Pulse Mais sem degradação de desempenho perceptível                                                                        | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais                                                                                                          | Estrutura relacional no SQLite com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                                                                  |
+| REST — Restrições Design | A plataforma deve ser construída exclusivamente com HTML, CSS e JavaScript no front-end, Node.js no back-end e SQLite como banco de dados, sem uso de frameworks front-end ou serviços externos pagos         | Ausência de qualquer dependência fora da stack definida, verificável pelo arquivo package.json e pela estrutura de pastas do repositório                                                                                    | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, garantindo que qualquer membro do grupo consiga executar o projeto localmente sem custos adicionais |
+| ORG — Organizacionais    | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                                       |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
@@ -575,11 +679,161 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
-_Apresente o diagrama de casos de uso com atores (boneco), casos (elipse) e as relações `<<include>>` / `<<extend>>` com semântica correta. Consulte a notação de referência em `in02/suporte/use-case_3.0_v1.0.pdf`._
+O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ator e nível de acesso. Três atores humanos foram identificados: Coordenador/Professor, Psicólogo e Aluno, além do ator de sistema Planilha, utilizado no fluxo de importação de dados históricos.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 9: Diagrama de Casos de Uso
+  </figcaption>
+<img src="../documentos/outros/diagramaDeCasos.png" alt="Diagrama de Casos de Uso" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
+
+---
+
+### UC01 — Cadastrar / Editar Aluno (RF001)
+
+| Campo              | Descrição                                                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador/Professor                                                                                                 |
+| Atores secundários | Não se aplica                                                                                                         |
+| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador/Professor                                                     |
+| Fluxo principal    | O coordenador acessa o formulário de cadastro, preenche os dados pessoais e acadêmicos do aluno e confirma o registro |
+| Include            | Validar CPF único: o sistema verifica se o CPF informado já existe no banco antes de concluir o cadastro (RN01)       |
+| Restrição          | A exclusão de um aluno não remove seus dados do banco. O registro é desativado, preservando o histórico (RN02)        |
+| Pós-condições      | O aluno é registrado no banco de dados e passa a aparecer nas buscas e filtros do sistema                             |
+
+---
+
+### UC02 — Registrar Indicadores (RF002)
+
+| Campo              | Descrição                                                                                                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador/Professor                                                                                                                                               |
+| Atores secundários | Não se aplica                                                                                                                                                       |
+| Pré-condições      | O aluno deve estar cadastrado no sistema; o programa ou evento ao qual o registro será vinculado deve existir no sistema (RN03)                                     |
+| Fluxo principal    | O coordenador seleciona o aluno, escolhe o programa ou evento e registra os indicadores de participação, liderança e engajamento em escala numérica de 1 a 5 (RN11) |
+| Restrição          | Valores fora do intervalo de 1 a 5 devem ser rejeitados pelo sistema (RN11)                                                                                         |
+| Pós-condições      | Os indicadores ficam vinculados ao aluno e ao programa, disponíveis para agregação no dashboard (RF008)                                                             |
+
+---
+
+### UC03 — Registrar Entrega de Atividade (RF003)
+
+| Campo              | Descrição                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador/Professor                                                                                     |
+| Atores secundários | Não se aplica                                                                                             |
+| Pré-condições      | O aluno deve estar cadastrado; a data de entrega informada deve ser igual ou anterior à data atual (RN04) |
+| Fluxo principal    | O coordenador seleciona o aluno e a atividade correspondente, registra a entrega e a avaliação associada  |
+| Pós-condições      | A entrega fica registrada no histórico do aluno, acessível na página individual (RF004)                   |
+
+---
+
+### UC04 — Visualizar Página do Aluno (RF004)
+
+| Campo              | Descrição                                                                                                                                    |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador/Professor                                                                                                                        |
+| Atores secundários | Não se aplica                                                                                                                                |
+| Pré-condições      | O aluno deve estar cadastrado no sistema                                                                                                     |
+| Fluxo principal    | O coordenador busca o aluno e acessa sua página individual, que exibe histórico consolidado de programas, eventos, indicadores e observações |
+| Restrição          | A página é somente leitura para o perfil Coordenador/Professor. Edições só ocorrem via formulários específicos de cada módulo (RN05)         |
+| Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                              |
+
+---
+
+### UC05 — Visualizar Dashboard (RF008)
+
+| Campo              | Descrição                                                                                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador/Professor                                                                                                                                                             |
+| Atores secundários | Não se aplica                                                                                                                                                                     |
+| Pré-condições      | Deve haver ao menos um aluno cadastrado com registros de jornada no sistema                                                                                                       |
+| Fluxo principal    | O coordenador acessa o dashboard e visualiza indicadores de impacto agregados como total de jovens empregados, concluintes por programa e taxa de retenção no período selecionado |
+| Restrição          | Os indicadores devem ser calculados dinamicamente a partir dos dados reais do banco, sem cache permanente, conforme especificado no próprio RF008                                 |
+| Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas visualização                                                                                               |
+
+---
+
+### UC06 — Acessar Portal do Aluno (RF005)
+
+| Campo              | Descrição                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ator principal     | Aluno                                                                                                                                            |
+| Atores secundários | Não se aplica                                                                                                                                    |
+| Pré-condições      | O aluno deve estar cadastrado no sistema                                                                                                         |
+| Fluxo principal    | O aluno acessa o portal, visualiza seus dados cadastrais e atualiza informações de contato, endereço ou nome                                     |
+| Restrição          | O perfil Coordenador/Professor não acessa esse portal. O histórico de jornada, indicadores e observações são somente leitura para o perfil Aluno |
+| Pós-condições      | Os dados cadastrais atualizados são persistidos no banco                                                                                         |
+
+---
+
+### UC07 — Registrar Empregabilidade (RF010)
+
+| Campo              | Descrição                                                                                                                              |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador/Professor                                                                                                                  |
+| Atores secundários | Não se aplica                                                                                                                          |
+| Pré-condições      | O aluno deve estar cadastrado no sistema                                                                                               |
+| Fluxo principal    | O coordenador seleciona o aluno e registra os dados de empregabilidade: conquista de emprego, cargo, renda e acesso ao ensino superior |
+| Pós-condições      | O indicador de empregabilidade fica vinculado ao aluno e passa a alimentar o dashboard (RF008)                                         |
+
+---
+
+### UC08 — Registrar / Consultar Prontuário (RF011)
+
+| Campo              | Descrição                                                                                                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Psicólogo                                                                                                                                                                 |
+| Atores secundários | Não se aplica                                                                                                                                                             |
+| Pré-condições      | O usuário deve estar autenticado com perfil Psicólogo; o aluno deve estar cadastrado no sistema                                                                           |
+| Fluxo principal    | O psicólogo acessa o prontuário do aluno, registra ou consulta anotações de saúde mental e bem-estar                                                                      |
+| Restrição          | Este caso de uso é de acesso exclusivo ao perfil Psicólogo. Nenhum outro perfil, incluindo Coordenador/Professor, pode criar, visualizar ou editar esses registros (RN09) |
+| Pós-condições      | As anotações ficam vinculadas ao aluno, acessíveis apenas pelo Psicólogo                                                                                                  |
+
+---
+
+### UC09 — Buscar / Filtrar Alunos (RF009)
+
+| Campo              | Descrição                                                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador/Professor                                                                                                                          |
+| Atores secundários | Não se aplica                                                                                                                                  |
+| Pré-condições      | Deve haver ao menos um aluno cadastrado no sistema                                                                                             |
+| Fluxo principal    | O coordenador aplica filtros por programa, status de empregabilidade, período ou indicadores de risco e visualiza a lista de alunos resultante |
+| Restrição          | Os filtros operam apenas sobre dados aos quais o perfil do usuário tem acesso. Um aluno não pode filtrar dados de outros alunos (RN10)         |
+| Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                                |
+
+---
+
+### UC10 — Importar Planilha CSV/Excel (RF006)
+
+| Campo              | Descrição                                                                                                                                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador                                                                                                                                                                                                                  |
+| Atores secundários | «sistema» Planilha                                                                                                                                                                                                           |
+| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador (RN07); o arquivo deve estar no formato CSV ou Excel com a estrutura de campos esperada pelo sistema                                                                 |
+| Fluxo principal    | O coordenador realiza o upload do arquivo; o sistema valida o formato e importa os registros válidos para o banco                                                                                                            |
+| Include            | Validar formato do arquivo: o sistema verifica a estrutura e compatibilidade das colunas antes de iniciar a importação. Arquivos com colunas ausentes ou incompatíveis são rejeitados com mensagem de erro descritiva (RN08) |
+| Extend             | Gerar relatório de conflitos: caso existam CPFs duplicados, o sistema ignora aquelas linhas, registra os conflitos em um relatório e continua o processo sem interrompê-lo (RN06)                                            |
+| Pós-condições      | Os registros válidos são importados; registros com conflito são listados no relatório sem sobrescrever dados existentes no banco                                                                                             |
+
+---
+
+### UC11 — Enviar E-mails / Convites (RF007)
+
+| Campo              | Descrição                                                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador/Professor                                                                                                  |
+| Atores secundários | Não se aplica                                                                                                          |
+| Pré-condições      | Deve haver ao menos um aluno cadastrado com e-mail válido no sistema                                                   |
+| Fluxo principal    | O coordenador seleciona os destinatários, redige a mensagem ou convite e realiza o disparo diretamente pela plataforma |
+| Pós-condições      | O e-mail é enviado aos destinatários selecionados e o envio fica registrado no histórico da plataforma                 |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
-
-_Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação._
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
@@ -605,21 +859,21 @@ _Posicione aqui as imagens do wireframe construído para sua solução e, opcion
 
 _Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução_
 
-### 3.4.1 Cores
+### 3.4.1. Cores
 
 _Apresente aqui a paleta de cores, com seus códigos de aplicação e suas respectivas funções_
 
-### 3.4.2 Tipografia
+### 3.4.2. Tipografia
 
 _Apresente aqui a tipografia da solução, com famílias de fontes e suas respectivas funções_
 
-### 3.4.3 Iconografia e imagens
+### 3.4.3. Iconografia e imagens
 
 _(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)_
 
 _posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução_
 
-## 3.5 Protótipo de alta fidelidade (sprint 3)
+## 3.5. Protótipo de alta fidelidade (sprint 3)
 
 _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)_
 
@@ -639,7 +893,7 @@ _Posicione aqui os diagramas de modelos relacionais do banco de dados, apresenta
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
 
-_posicione aqui uma lista de consultas SQL compostas, realizadas pelo back-end da aplicação web, com sua respectiva lógica proposicional, descrita conforme template abaixo. Lembre-se que para usar LaTeX em markdown, basta você colocar as expressões entre $ ou $$_
+_posicione aqui uma lista de consultas SQL compostas, realizadas pelo back-end da aplicação web, com sua respectiva lógica proposicional, descrita conforme template abaixo. Lembre-se de que para usar LaTeX em markdown, basta você colocar as expressões entre $ ou $$_
 
 _Template de SQL + lógica proposicional_
 #1 | ---
@@ -720,13 +974,13 @@ _Posicione aqui o relatório dos testes SUS realizados._
 
 # <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
-## 6.1 Resumo Executivo
+## 6.1. Resumo Executivo
 
 _Preencher com até 300 palavras, sem necessidade de fonte_
 
 _Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos._
 
-## 6.2 Análise de Mercado
+## 6.2. Análise de Mercado
 
 _a) Visão Geral do Setor (até 250 palavras)_
 _Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis._
@@ -737,7 +991,7 @@ _Apresente dados quantitativos sobre o tamanho atual e projeções de cresciment
 _c) Tendências de Mercado (até 300 palavras)_
 _Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis._
 
-## 6.3 Análise da Concorrência
+## 6.3. Análise da Concorrência
 
 _a) Principais Concorrentes (até 250 palavras)_
 _Liste os concorrentes diretos e indiretos, destacando suas principais características e posicionamento no mercado._
@@ -745,15 +999,15 @@ _Liste os concorrentes diretos e indiretos, destacando suas principais caracter�
 _b) Vantagens Competitivas da Aplicação Web (até 250 palavras)_
 _Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes._
 
-## 6.4 Público-Alvo
+## 6.4. Público-Alvo
 
 _a) Segmentação de Mercado (até 250 palavras)_
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.\*
+_Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis._
 
 _b) Perfil do Público-Alvo (até 250 palavras)_
 _Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias._
 
-## 6.5 Posicionamento
+## 6.5. Posicionamento
 
 _a) Proposta de Valor Única (até 250 palavras)_
 _Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado._
@@ -761,7 +1015,7 @@ _Defina de maneira clara o que torna a sua aplicação única e valiosa para o m
 _b) Estratégia de Diferenciação (até 250 palavras)_
 _Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento._
 
-## 6.6 Estratégia de Marketing
+## 6.6. Estratégia de Marketing
 
 _a) Produto/Serviço (até 200 palavras)_
 _Descreva as funcionalidades, benefícios e diferenciais da aplicação_
@@ -791,7 +1045,7 @@ PULSE MAIS. Apresentação Executiva Pulse Mais 2026. São Paulo: Pulse Mais, 20
 
 PULSE MAIS. Apresentação Institucional Pulse Mais 2026. São Paulo: Pulse Mais, 2026.
 
-STRATEGYZER. https://www.strategyzer.com/library/the-value-proposition-canvas. São Paulo: strategyzer.com ,2026.
+STRATEGYZER. https://www.strategyzer.com/library/the-value-proposition-canvas. São Paulo: strategyzer.com, 2026.
 
 PORTER, Michael E. The Five Competitive Forces That Shape Strategy. Harvard Business Review, 2008.
 
