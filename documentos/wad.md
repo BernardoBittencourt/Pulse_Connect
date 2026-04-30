@@ -184,7 +184,6 @@ A análise do Canvas da Proposta de valor mostra que cada funcionalidade da plat
 
 A Matriz de Riscos é uma ferramenta que auxilia na identificação, análise e priorização dos principais riscos de um projeto, permitindo uma gestão mais estratégica e preventiva. Ela organiza os riscos com base em critérios como probabilidade de ocorrência e impacto, possibilitando classificá-los e definir planos de resposta adequados. No contexto deste projeto, a matriz de riscos foi utilizada para mapear ameaças relacionadas a aspectos tecnológicos, de experiência do usuário e de contexto operacional, garantindo que a equipe da Pulse Mais pudesse antecipar problemas críticos e tomar decisões mais seguras ao longo do desenvolvimento da aplicação web.
 
----
 
 <div style="text-align: center;">
   <p><strong>Figura 4: Ameaças – Matriz de Risco</strong></p>
@@ -226,7 +225,6 @@ Trata-se de um risco de experiência do usuário (UX/UI). Sua probabilidade de o
 
 Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, dependendo do valor percebido pelo jovem ao acessar o sistema para atualizar seu perfil. O impacto foi classificado como médio, pois a falta de atualizações pelos alunos geraria defasagem nos dados de empregabilidade e renda em longo prazo. A classificação final é média. O engajamento é vital para manter o banco de dados dinâmico e útil para o relacionamento institucional. Como plano de ação, deve-se desenvolver uma interface simplificada e realizar testes de usabilidade com a própria rede de talentos da instituição.
 
----
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -275,12 +273,87 @@ Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência fo
 Portanto, baseado na matriz de riscos apresentada, é possível concluir que a análise estruturada dos riscos, considerando tanto ameaças quanto oportunidades, permite uma visão mais clara das prioridades do projeto, contribuindo para um desenvolvimento mais consciente, organizado e alinhado aos objetivos do projeto e da parceria com a Pulse Mais.
 
 ## 2.2. Personas (sprint 1)
+#### Persona 1: 
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 6: Persona 1 - Coordenadora de projetos e relacionamentos
+  </figcaption>
+<img src="./outros/personaUsuarioPrimario.png" alt="Persona Camila Rocha" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
+
+**Nome:** Camila Rocha  
+**Idade:** 31 anos  
+**Localização:** São Paulo – SP  
+**Perfil:** Coordenadora de Projetos e Relacionamento, responsável pelo acompanhamento da jornada dos alunos da Pulse Mais desde a seleção até a empregabilidade
+
+---
+
+### Contexto
+
+Camila é coordenadora de projetos e relacionamento e acompanha a jornada dos alunos desde a seleção até a empregabilidade. No dia a dia, gerencia frequência, eventos e históricos consolidando dados manualmente em planilhas. É organizada e orientada a resultados, mas enfrenta dificuldades recorrentes com informações dispersas e retrabalho operacional que comprometem a eficiência do seu trabalho.
+
+---
+
+### Dores
+
+As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
+
+- Informações dos alunos espalhadas em várias planilhas, dificultando o acesso rápido e confiável aos dados
+- Dificuldade para consultar o histórico completo dos alunos de forma ágil e centralizada
+- Retrabalho constante na geração de relatórios devido à falta de automação e integração entre fontes
+- Ausência de uma visão centralizada que permita acompanhar todos os alunos de forma simultânea
+- Risco de inconsistência nos dados causado pela dependência de registros manuais e descentralizados
+- Dificuldade em identificar e acompanhar com atenção especial os alunos em situação de risco de evasão
+
+---
+
+### Objetivos
+
+Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
+
+- Centralizar os dados dos alunos em uma única plataforma confiável e de fácil acesso
+- Gerar indicadores precisos e confiáveis para embasar decisões estratégicas
+- Identificar riscos de evasão de forma antecipada para agir com mais efetividade
+- Melhorar o acompanhamento individual de cada aluno ao longo de toda a jornada
+- Apoiar decisões institucionais com dados mais claros, atualizados e organizados
+
+---
+
+### Necessidades
+
+As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
+
+- Plataforma centralizada para consolidação e consulta de todos os dados dos alunos
+- Agilidade nos registros e nas consultas, reduzindo a dependência de planilhas manuais
+- Geração automatizada de relatórios e indicadores de acompanhamento
+- Funcionalidade de alerta ou identificação de alunos com risco de evasão ou atenção especial
+- Histórico completo e acessível da trajetória de cada aluno dentro do programa
+
+---
+
+### Sobre o Usuário
+
+O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
+
+- Organizada
+- Analítica
+- Colaborativa
+- Orientada a resultados
+- Familiaridade básica com sistemas
+
+Camila representa uma profissional comprometida com o sucesso dos alunos e com a qualidade operacional do programa. Seu perfil evidencia a necessidade de soluções centralizadas, confiáveis e com boa usabilidade, que eliminem o retrabalho manual e permitam uma gestão mais estratégica e eficiente da jornada dos alunos. Sua rotina é marcada pelo volume elevado de informações a serem controladas e pela responsabilidade de garantir que nenhum aluno passe despercebido, desafios que podem ser significativamente reduzidos com ferramentas integradas, automatizadas e orientadas a dados.
+
+---
 
 #### Persona 2: Luana (Aluna ativa)
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 6: Persona 2 - Aluna Ativa
+    Figura 7: Persona 2 - Aluna Ativa
   </figcaption>
 <img src="./outros/personaAluna.png" alt="Persona Luana" width="620">
   <figcaption>
@@ -353,7 +426,7 @@ Luana representa uma jovem em início de carreira que busca clareza, direção e
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption> 
-Figura 7: Persona 3 - Ex-Aluno
+Figura 8: Persona 3 - Ex-Aluno
 </figcaption>
   <img src="../documentos/outros/personaExAluno.png" alt="Persona Ex-Aluno" width="620">
   <figcaption>
@@ -612,7 +685,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 7: Diagrama de Casos de Uso
+    Figura 9: Diagrama de Casos de Uso
   </figcaption>
 <img src="../documentos/outros/diagramaDeCasos.png" alt="Diagrama de Casos de Uso" width="620">
   <figcaption>
