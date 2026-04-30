@@ -554,19 +554,20 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-| ID   | Descrição                                                                                                                                                                                     | RF associado |
-| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                              | RF001        |
-| RN02 | A exclusão de um aluno não deve remover seus dados do banco, o registro deve ser desativado (exclusão lógica), preservando o histórico                                                        | RF001        |
-| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento cadastrado no sistema                                                            | RF002        |
-| RN04 | Uma atividade só pode ser registrada como entregue se houver uma data de entrega igual ou anterior à data atual                                                                               | RF003        |
-| RN05 | A página do aluno deve ser somente leitura para o perfil Coordenador/Professor — edições só são permitidas via formulários específicos de cada módulo                                         | RF004        |
-| RN06 | Durante a importação, se um CPF da planilha já existir no banco, o sistema deve ignorar aquela linha e registrar o conflito em um relatório de importação, sem interromper o processo inteiro | RF006        |
-| RN07 | O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador, não para professores, psicólogos ou alunos                                                              | RF006        |
-| RN08 | O sistema deve validar o formato da planilha antes de importar, arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema      | RF006        |
-| RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores                      | RF011        |
-| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso, um aluno não pode filtrar dados de outros alunos                                                | RF009        |
-| RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5, valores fora desse intervalo devem ser rejeitados pelo sistema    | RF002        |
+| ID   | Descrição | RF associado |
+| ---- | --------- | ------------ |
+| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF       | RF001        |
+| RN02 | A exclusão de um aluno não deve remover seus dados do banco, o registro deve ser desativado (exclusão lógica), preservando o histórico       | RF001        |
+| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento cadastrado no sistema       | RF002        |
+| RN04 | Uma atividade só pode ser registrada como entregue se houver uma data de entrega igual ou anterior à data atual       | RF003       |
+| RN05 |A página do aluno deve ser somente leitura para o perfil Coordenador/Professor — edições só são permitidas via formulários específicos de cada módulo       | RF004       |
+| RN06 |Durante a importação, se um CPF da planilha já existir no banco, o sistema deve ignorar aquela linha e registrar o conflito em um relatório de importação, sem interromper o processo inteiro       | RF006       |
+| RN07 |O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador, não para professores, psicólogos ou alunos       | RF006       |
+| RN08 | O sistema deve validar o formato da planilha antes de importar, arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema        | RF006       |
+| RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores        | RF011      |
+| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso, um aluno não pode filtrar dados de outros alunos       | RF009     |
+| RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5, valores fora desse intervalo devem ser rejeitados pelo sistema       | RF002     |
+| RN12 | Toda consulta ao banco de dados deve ser filtrada pelo ID da organização/unidade, garantindo que um coordenador de um projeto não veja dados de outro, caso o sistema cresça       | RF009     |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
