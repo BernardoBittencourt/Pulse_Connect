@@ -45,10 +45,11 @@ Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicaç
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
 <figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption> 
+Figura 1: 5 Forças de Porter
+</figcaption>
   <img src="../documentos/outros/cincoForcasdePorter.png" alt="Cinco Forças de Porter" width="620">
   <figcaption>
-     Figura 1: Template 5 Forças de Porter
-    <br>
     Fonte: Produção dos Autores (2026)
   </figcaption>
 </figure>
@@ -69,10 +70,11 @@ A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Cours
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
 <figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 2: Análise SWOT
+  </figcaption>
   <img src="../documentos/outros/SWOT.png" alt="Análise SOWT" width="620">
   <figcaption>
-     Figura 2: Template Análise SWOT
-    <br>
     Fonte: Produção dos Autores (2026)
   </figcaption>
 </figure>
