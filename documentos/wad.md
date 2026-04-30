@@ -182,15 +182,17 @@ A análise do Canvas da Proposta de valor mostra que cada funcionalidade da plat
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-<figure style="text-align: center; margin: 1.5rem auto;">
- <figcaption>
-    Figura 4: Matriz de Risco - Ameaças
-  </figcaption>
-  <img src="../documentos/outros/matrizAmeaças.png" alt="Matriz de Risco - Ameaças" width="620">
-  <figcaption>
-    Fonte: Produção dos Autores (2026)
-  </figcaption>
-</figure>
+A Matriz de Riscos é uma ferramenta que auxilia na identificação, análise e priorização dos principais riscos de um projeto, permitindo uma gestão mais estratégica e preventiva. Ela organiza os riscos com base em critérios como probabilidade de ocorrência e impacto, possibilitando classificá-los e definir planos de resposta adequados. No contexto deste projeto, a matriz de riscos foi utilizada para mapear ameaças relacionadas a aspectos tecnológicos, de experiência do usuário e de contexto operacional, garantindo que a equipe da Pulse Mais pudesse antecipar problemas críticos e tomar decisões mais seguras ao longo do desenvolvimento da aplicação web.
+
+---
+
+<div style="text-align: center;">
+  <p><strong>Figura 4: Ameaças – Matriz de Risco</strong></p>
+
+  <img src="../documentos/outros/matrizAmeaças.png" alt="Matriz de Ameaças">
+
+  <p>Fonte: Grupo 1, Inteli 2025</p>
+</div>
 
 **1. Vulnerabilidade de dados sensíveis.**
 
@@ -223,6 +225,8 @@ Trata-se de um risco de experiência do usuário (UX/UI). Sua probabilidade de o
 **8.Baixa adesão dos alunos ao portal**
 
 Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, dependendo do valor percebido pelo jovem ao acessar o sistema para atualizar seu perfil. O impacto foi classificado como médio, pois a falta de atualizações pelos alunos geraria defasagem nos dados de empregabilidade e renda em longo prazo. A classificação final é média. O engajamento é vital para manter o banco de dados dinâmico e útil para o relacionamento institucional. Como plano de ação, deve-se desenvolver uma interface simplificada e realizar testes de usabilidade com a própria rede de talentos da instituição.
+
+---
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -265,6 +269,10 @@ Trata-se de uma oportunidade estratégica. Sua probabilidade de ocorrência foi 
 **8.Fortalecimento da rede de ex-alunos e talentos.**
 
 Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, vinculada ao sucesso do Portal do Aluno como canal de atualização cadastral. O impacto foi classificado como alto, facilitando a identificação de "jovens multiplicadores" e a conexão com novas oportunidades de mercado. A classificação geral é alta (Zona Verde). Manter a rede ativa é um dos pilares de prosperidade e redução de desigualdades da Pulse Mais. Como plano de ação, deve-se implementar mecanismos simples de atualização de perfil e visualização de trajetória no portal.
+
+---
+
+Portanto, baseado na matriz de riscos apresentada, é possível concluir que a análise estruturada dos riscos, considerando tanto ameaças quanto oportunidades, permite uma visão mais clara das prioridades do projeto, contribuindo para um desenvolvimento mais consciente, organizado e alinhado aos objetivos do projeto e da parceria com a Pulse Mais.
 
 ## 2.2. Personas (sprint 1)
 
