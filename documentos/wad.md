@@ -441,7 +441,7 @@ Critérios INVEST | A US05 é Independente porque pode ser implementada sem depe
 
 
 Identificação | US06
-
+--- | ---
 Persona | Camila Rocha (Coordenadora de projetos)
 User Story | “Como coordenadora de projetos, quero centralizar os dados dos alunos e acompanhar seus indicadores no programa Pulse Mais para melhorar o acompanhamento individual.”
 Critério de aceite 1 | CR1: Centralização de dados – Dado que existem informações dos alunos em diferentes fontes, quando acessar o sistema, ele deve exibir os dados consolidados em um único ambiente.
@@ -453,7 +453,7 @@ Critérios INVEST | A US07 é Independente porque a centralização e visualiza�
 
 
 Identificação | US07
-
+--- | ---
 Persona | Pedro (Ex-aluno)
 User Story | “Como ex-aluno do programa Pulse Mais, quero me manter conectado à rede de ex-alunos e oportunidades para continuar acessando vagas, eventos e networking.”
 Critério de aceite 1 | CR1: Acesso à rede de ex-alunos – Dado que o usuário concluiu o programa, quando acessar a plataforma, o sistema deve permitir acesso à comunidade de ex-alunos.
@@ -465,7 +465,7 @@ Critérios INVEST | A US07 é Independente porque a funcionalidade de rede e opo
 
 
 Identificação | US08
-
+--- | ---
 Persona | Pedro, ex-aluno
 User Story | "Como ex-aluno do programa Pulse Mais, quero atualizar meu perfil com novas conquistas profissionais pelo celular, para manter minha trajetória registrada na plataforma e compartilhá-la como parte do meu portfólio."
 Critério de aceite 1 | CR1: Registro de nova conquista com sucesso — Dado que Pedro acessa seu perfil de ex-aluno pelo celular, quando preenche os campos da nova conquista (título, descrição, data e categoria) e confirma o envio, o sistema deve salvar a conquista no histórico do seu perfil e exibi-la na sua linha do tempo de trajetória.
@@ -476,7 +476,7 @@ Critérios INVEST | A US08 é Independente porque pode ser implementada separada
 
 
 Identificação | US09
-
+--- | ---
 Persona | Camila, coordenadora de projetos
 User Story | "Como coordenadora de projetos, quero gerar relatórios consolidados sobre o desempenho e a frequência dos alunos, para reduzir o retrabalho com planilhas manuais e apoiar minhas decisões com indicadores confiáveis."
 Critério de aceite 1 | CR1: Geração de relatório consolidado — Dado que Camila acessa o módulo de relatórios, quando seleciona o tipo de relatório desejado (frequência, desempenho ou histórico geral) e confirma a geração, o sistema deve consolidar automaticamente as informações dos alunos e exibir o relatório formatado na tela.
@@ -488,7 +488,7 @@ Critérios INVEST | A US03 é Independente porque pode ser implementada separada
 
 
 Identificação | US10
-
+--- | ---
 Persona | Luana, aluna ativa
 User Story | "Como aluna ativa do programa Pulse Mais, quero receber recomendações de oportunidades compatíveis com meu perfil e etapa do programa, para conseguir minha primeira inserção profissional na área de tecnologia."
 Critério de aceite 1 | CR1: Exibição de oportunidades compatíveis — Dado que Luana acessa a área de oportunidades, quando o sistema identificar seu perfil e etapa atual no programa, deve exibir uma lista personalizada de vagas, eventos e processos seletivos compatíveis com seu nível de preparação e área de interesse.
