@@ -532,7 +532,7 @@ Como funcionalidades complementares, o sistema permite que a equipe Pulse import
 | ID    | Descrição | Prioridade | Status       |
 | ----- | --------- | ---------- | ------------ |
 | RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse mais)      | Alta       | Planejado |
-| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento      | Alta      | Planejado    |
+| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, indicadores de acompanhamento como participação, frequência, liderança e engajamento em cada programa ou evento      | Alta      | Planejado    |
 | RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno      | Alta      | Planejado    |
 | RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores      | Alta      | Planejado    |
 | RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil      | Alta      | Planejado    |
@@ -558,6 +558,7 @@ Como funcionalidades complementares, o sistema permite que a equipe Pulse import
 | RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores        | RF011      |
 | RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso, um aluno não pode filtrar dados de outros alunos       | RF009     |
 | RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5, valores fora desse intervalo devem ser rejeitados pelo sistema       | RF002     |
+| RN12 | Toda consulta ao banco de dados deve ser filtrada pelo ID da organização/unidade, garantindo que um coordenador de um projeto não veja dados de outro, caso o sistema cresça       | RF009     |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
