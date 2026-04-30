@@ -324,6 +324,18 @@ Luana representa uma jovem em início de carreira que busca clareza, direção e
 
 ---------
 
+#### Persona 3: Pedro (Ex-Aluno)
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption> 
+Figura 7: Persona 3 - Ex-Aluno
+</figcaption>
+  <img src="../documentos/outros/personaExAluno.png" alt="Persona Ex-Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
+
 Persona #2 Ex-Aluno
 **Nome:** Pedro  
 **Idade:** 22 anos  
