@@ -1,4 +1,4 @@
-<img src="../assets/logointeli.png">
+<img src="../documentos/outros/logointeli.png">
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
@@ -184,7 +184,7 @@ A análise do Canvas da Proposta de valor mostra que cada funcionalidade da plat
 
 Figura: Ameaças – Matriz de Risco
 
-<img src="../assets/matrizAmeaças.png">
+<img src="../documentos/outros/matrizAmeaças.png">
 
 Fonte: Grupo 1, Inteli 2025
 
@@ -222,7 +222,7 @@ Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estima
 
 Figura: Oportunidades – Matriz de Risco
 
-<img src="../assets/matrizOportunidades.png">
+<img src="../documentos/outros/matrizOportunidades.png">
 
 Fonte: Grupo 1, Inteli 2025
 
@@ -536,16 +536,16 @@ Como funcionalidades complementares, o sistema permite que a equipe Pulse import
 | ID   | Descrição | RF associado |
 | ---- | --------- | ------------ |
 | RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF       | RF001        |
-| RN02 | A exclusão de um aluno não deve remover seus dados do banco — o registro deve ser desativado (exclusão lógica), preservando o histórico       | RF001        |
+| RN02 | A exclusão de um aluno não deve remover seus dados do banco, o registro deve ser desativado (exclusão lógica), preservando o histórico       | RF001        |
 | RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento cadastrado no sistema       | RF002        |
 | RN04 | Uma atividade só pode ser registrada como entregue se houver uma data de entrega igual ou anterior à data atual       | RF003       |
 | RN05 |A página do aluno deve ser somente leitura para o perfil Coordenador/Professor — edições só são permitidas via formulários específicos de cada módulo       | RF004       |
 | RN06 |Durante a importação, se um CPF da planilha já existir no banco, o sistema deve ignorar aquela linha e registrar o conflito em um relatório de importação, sem interromper o processo inteiro       | RF006       |
-| RN07 |O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador — não para professores, psicólogos ou alunos       | RF006       |
-| RN08 | O sistema deve validar o formato da planilha antes de importar — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema        | RF006       |
+| RN07 |O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador, não para professores, psicólogos ou alunos       | RF006       |
+| RN08 | O sistema deve validar o formato da planilha antes de importar, arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema        | RF006       |
 | RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores        | RF011      |
-| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso — um aluno não pode filtrar dados de outros alunos       | RF009     |
-| RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema       | RF002     |
+| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso, um aluno não pode filtrar dados de outros alunos       | RF009     |
+| RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5, valores fora desse intervalo devem ser rejeitados pelo sistema       | RF002     |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
@@ -578,11 +578,155 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
-_Apresente o diagrama de casos de uso com atores (boneco), casos (elipse) e as relações `<<include>>` / `<<extend>>` com semântica correta. Consulte a notação de referência em `in02/suporte/use-case_3.0_v1.0.pdf`._
+O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ator e nível de acesso. Três atores humanos foram identificados: Coordenador/Professor, Psicólogo e Aluno, além do ator de sistema Planilha, utilizado no fluxo de importação de dados históricos.
+<img src="../documentos/outros/diagramaDeCasos.png" alt="Diagrama de Casos de Uso" width="620">
+
+
+---
+
+### UC01 — Cadastrar / Editar Aluno (RF001)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Coordenador/Professor |
+| Atores secundários | Não se aplica |
+| Pré-condições | O usuário deve estar autenticado com perfil Coordenador/Professor |
+| Fluxo principal | O coordenador acessa o formulário de cadastro, preenche os dados pessoais e acadêmicos do aluno e confirma o registro |
+| Include | Validar CPF único: o sistema verifica se o CPF informado já existe no banco antes de concluir o cadastro (RN01) |
+| Restrição | A exclusão de um aluno não remove seus dados do banco. O registro é desativado, preservando o histórico (RN02) |
+| Pós-condições | O aluno é registrado no banco de dados e passa a aparecer nas buscas e filtros do sistema |
+
+---
+
+### UC02 — Registrar Indicadores (RF002)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Coordenador/Professor |
+| Atores secundários | Não se aplica |
+| Pré-condições | O aluno deve estar cadastrado no sistema; o programa ou evento ao qual o registro será vinculado deve existir no sistema (RN03) |
+| Fluxo principal | O coordenador seleciona o aluno, escolhe o programa ou evento e registra os indicadores de participação, liderança e engajamento em escala numérica de 1 a 5 (RN11) |
+| Restrição | Valores fora do intervalo de 1 a 5 devem ser rejeitados pelo sistema (RN11) |
+| Pós-condições | Os indicadores ficam vinculados ao aluno e ao programa, disponíveis para agregação no dashboard (RF008) |
+
+---
+
+### UC03 — Registrar Entrega de Atividade (RF003)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Coordenador/Professor |
+| Atores secundários | Não se aplica |
+| Pré-condições | O aluno deve estar cadastrado; a data de entrega informada deve ser igual ou anterior à data atual (RN04) |
+| Fluxo principal | O coordenador seleciona o aluno e a atividade correspondente, registra a entrega e a avaliação associada |
+| Pós-condições | A entrega fica registrada no histórico do aluno, acessível na página individual (RF004) |
+
+---
+
+### UC04 — Visualizar Página do Aluno (RF004)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Coordenador/Professor |
+| Atores secundários | Não se aplica |
+| Pré-condições | O aluno deve estar cadastrado no sistema |
+| Fluxo principal | O coordenador busca o aluno e acessa sua página individual, que exibe histórico consolidado de programas, eventos, indicadores e observações |
+| Restrição | A página é somente leitura para o perfil Coordenador/Professor. Edições só ocorrem via formulários específicos de cada módulo (RN05) |
+| Pós-condições | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta |
+
+---
+
+### UC05 — Visualizar Dashboard (RF008)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Coordenador/Professor |
+| Atores secundários | Não se aplica |
+| Pré-condições | Deve haver ao menos um aluno cadastrado com registros de jornada no sistema |
+| Fluxo principal | O coordenador acessa o dashboard e visualiza indicadores de impacto agregados como total de jovens empregados, concluintes por programa e taxa de retenção no período selecionado |
+| Restrição | Os indicadores devem ser calculados dinamicamente a partir dos dados reais do banco, sem cache permanente, conforme especificado no próprio RF008 |
+| Pós-condições | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas visualização |
+
+---
+
+### UC06 — Acessar Portal do Aluno (RF005)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Aluno |
+| Atores secundários | Não se aplica |
+| Pré-condições | O aluno deve estar cadastrado no sistema |
+| Fluxo principal | O aluno acessa o portal, visualiza seus dados cadastrais e atualiza informações de contato, endereço ou nome |
+| Restrição | O perfil Coordenador/Professor não acessa esse portal. O histórico de jornada, indicadores e observações são somente leitura para o perfil Aluno |
+| Pós-condições | Os dados cadastrais atualizados são persistidos no banco |
+
+---
+
+### UC07 — Registrar Empregabilidade (RF010)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Coordenador/Professor |
+| Atores secundários | Não se aplica |
+| Pré-condições | O aluno deve estar cadastrado no sistema |
+| Fluxo principal | O coordenador seleciona o aluno e registra os dados de empregabilidade: conquista de emprego, cargo, renda e acesso ao ensino superior |
+| Pós-condições | O indicador de empregabilidade fica vinculado ao aluno e passa a alimentar o dashboard (RF008) |
+
+---
+
+### UC08 — Registrar / Consultar Prontuário (RF011)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Psicólogo |
+| Atores secundários | Não se aplica |
+| Pré-condições | O usuário deve estar autenticado com perfil Psicólogo; o aluno deve estar cadastrado no sistema |
+| Fluxo principal | O psicólogo acessa o prontuário do aluno, registra ou consulta anotações de saúde mental e bem-estar |
+| Restrição | Este caso de uso é de acesso exclusivo ao perfil Psicólogo. Nenhum outro perfil, incluindo Coordenador/Professor, pode criar, visualizar ou editar esses registros (RN09) |
+| Pós-condições | As anotações ficam vinculadas ao aluno, acessíveis apenas pelo Psicólogo |
+
+---
+
+### UC09 — Buscar / Filtrar Alunos (RF009)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Coordenador/Professor |
+| Atores secundários | Não se aplica |
+| Pré-condições | Deve haver ao menos um aluno cadastrado no sistema |
+| Fluxo principal | O coordenador aplica filtros por programa, status de empregabilidade, período ou indicadores de risco e visualiza a lista de alunos resultante |
+| Restrição | Os filtros operam apenas sobre dados aos quais o perfil do usuário tem acesso. Um aluno não pode filtrar dados de outros alunos (RN10) |
+| Pós-condições | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta |
+
+---
+
+### UC10 — Importar Planilha CSV/Excel (RF006)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Coordenador |
+| Atores secundários | «sistema» Planilha |
+| Pré-condições | O usuário deve estar autenticado com perfil Coordenador (RN07); o arquivo deve estar no formato CSV ou Excel com a estrutura de campos esperada pelo sistema |
+| Fluxo principal | O coordenador realiza o upload do arquivo; o sistema valida o formato e importa os registros válidos para o banco |
+| Include | Validar formato do arquivo: o sistema verifica a estrutura e compatibilidade das colunas antes de iniciar a importação. Arquivos com colunas ausentes ou incompatíveis são rejeitados com mensagem de erro descritiva (RN08) |
+| Extend | Gerar relatório de conflitos: caso existam CPFs duplicados, o sistema ignora aquelas linhas, registra os conflitos em um relatório e continua o processo sem interrompê-lo (RN06) |
+| Pós-condições | Os registros válidos são importados; registros com conflito são listados no relatório sem sobrescrever dados existentes no banco |
+
+---
+
+### UC11 — Enviar E-mails / Convites (RF007)
+
+| Campo | Descrição |
+|-------|-----------|
+| Ator principal | Coordenador/Professor |
+| Atores secundários | Não se aplica |
+| Pré-condições | Deve haver ao menos um aluno cadastrado com e-mail válido no sistema |
+| Fluxo principal | O coordenador seleciona os destinatários, redige a mensagem ou convite e realiza o disparo diretamente pela plataforma |
+| Pós-condições | O e-mail é enviado aos destinatários selecionados e o envio fica registrado no histórico da plataforma |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
-_Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação._
+
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
