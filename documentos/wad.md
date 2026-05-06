@@ -935,7 +935,165 @@ Durante a jornada, o aluno entrega Atividades (com título, prazo de entrega e n
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
-_Ao menos um fluxo prioritário, mostrando a interação entre as camadas Controller → Service → Repository → Banco. Linhas de vida verticais, ativação correta, mensagens síncronas e assíncronas diferenciadas, retornos tracejados._
+#### Diagrama 1 — Cadastro de Aluno (RF001 + RN01)
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as AlunoController
+  participant S as AlunoService
+  participant R as AlunoRepository
+  participant B as Banco SQLite
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Cadastro com sucesso
+    Coord->>C: POST /alunos
+    activate C
+    C->>S: criarAluno(dados)
+    activate S
+    Note over S: Valida CPF e campos obrigatorios
+    S->>R: buscarPorCPF(cpf)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE cpf=?
+    activate B
+    B-->>R: null - CPF livre
+    deactivate B
+    R-->>S: null
+    deactivate R
+    S->>R: inserir(aluno)
+    activate R
+    R->>B: INSERT INTO alunos
+    activate B
+    B-->>R: id gerado
+    deactivate B
+    R-->>S: aluno persistido
+    deactivate R
+    S-->>C: aluno criado
+    deactivate S
+    C-->>Coord: HTTP 201 Created
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - CPF ja cadastrado (RN01)
+    Coord->>C: POST /alunos - CPF duplicado
+    activate C
+    C->>S: criarAluno(dados)
+    activate S
+    S->>R: buscarPorCPF(cpf)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE cpf=?
+    activate B
+    B-->>R: aluno existente
+    deactivate B
+    R-->>S: aluno ja existe
+    deactivate R
+    Note over S: Bloqueio - viola RN01
+    S-->>C: erro: CPF duplicado
+    deactivate S
+    C-->>Coord: HTTP 409 Conflict
+    deactivate C
+  end
+```
+#### Diagrama 2 — Acesso a Saúde Mental (RF011 + RN09)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Psi as Psicologo
+  actor Coord as Coordenador
+  participant C as ProntuarioController
+  participant S as ProntuarioService
+  participant R as ProntuarioRepository
+  participant B as Banco SQLite
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Psicologo acessa registros
+    Psi->>C: GET /prontuarios/:alunoId
+    activate C
+    Note over C: Le perfil do usuario da sessao
+    C->>S: listarRegistros(alunoId, perfil)
+    activate S
+    Note over S: Verifica perfil = Psicologo (RN09)
+    S->>R: buscarRegistros(alunoId)
+    activate R
+    R->>B: SELECT * FROM prontuarios WHERE aluno_id=?
+    activate B
+    B-->>R: lista de registros
+    deactivate B
+    R-->>S: registros
+    deactivate R
+    S-->>C: lista filtrada
+    deactivate S
+    C-->>Psi: HTTP 200 + dados
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Coordenador tenta acessar (RN09)
+    Coord->>C: GET /prontuarios/:alunoId
+    activate C
+    C->>S: listarRegistros(alunoId, perfil)
+    activate S
+    Note over S: Perfil != Psicologo - bloqueia (RN09)
+    S-->>C: erro: acesso negado
+    deactivate S
+    C-->>Coord: HTTP 403 Forbidden
+    deactivate C
+  end
+```
+
+#### Diagrama 3 — Filtragem de Alunos (RF009 + RN10)
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as AlunoController
+  participant S as AlunoService
+  participant R as AlunoRepository
+  participant B as Banco SQLite
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Filtro retorna resultados
+    Coord->>C: GET /alunos?status=empregado
+    activate C
+    C->>S: buscarAlunos(filtros, perfil)
+    activate S
+    Note over S: Aplica restricoes do perfil (RN10)
+    S->>R: filtrar(criterios)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE status=?
+    activate B
+    B-->>R: lista de alunos
+    deactivate B
+    R-->>S: alunos
+    deactivate R
+    S-->>C: lista filtrada
+    deactivate S
+    C-->>Coord: HTTP 200 + lista
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Nenhum aluno encontrado
+    Coord->>C: GET /alunos?status=...
+    activate C
+    C->>S: buscarAlunos(filtros, perfil)
+    activate S
+    S->>R: filtrar(criterios)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE ...
+    activate B
+    B-->>R: resultado vazio
+    deactivate B
+    R-->>S: lista vazia
+    deactivate R
+    S-->>C: []
+    deactivate S
+    C-->>Coord: HTTP 200 + lista vazia
+    deactivate C
+  end
+```
 
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
