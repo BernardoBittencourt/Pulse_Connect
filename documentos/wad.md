@@ -836,12 +836,26 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ```mermaid
 classDiagram
+    direction TB
+
     class Usuario {
         +Integer id
         +String nome
         +String email
         +login()
         +logout()
+    }
+
+    class Coordenador {
+        +String area
+        +cadastrarAluno()
+        +gerarRelatorio()
+    }
+
+    class Psicologo {
+        +String crp
+        +registrarSessao()
+        +verProntuario()
     }
 
     class Aluno {
@@ -864,19 +878,6 @@ classDiagram
         +Boolean multiplicador
         +atualizarEmpregabilidade()
         +oferecerMentoria()
-        +participarRede()
-    }
-
-    class Coordenador {
-        +String area
-        +cadastrarAluno()
-        +gerarRelatorio()
-    }
-
-    class Psicologo {
-        +String crp
-        +registrarSessao()
-        +verProntuario()
     }
 
     class Programa {
@@ -924,24 +925,21 @@ classDiagram
         +avaliar()
     }
 
-    Usuario <|-- Aluno
     Usuario <|-- Coordenador
     Usuario <|-- Psicologo
+    Usuario <|-- Aluno
     Aluno <|-- ExAluno
 
-    Aluno "1" *-- "*" Matricula
+    Coordenador "1" --> "*" Programa : gerencia
     Programa "1" o-- "*" Matricula
-    Aluno "*" -- "*" Evento
-    Aluno "1" -- "*" Atividade
-    Aluno "1" -- "*" RegistroSaudeMental
-    Psicologo "1" -- "*" RegistroSaudeMental
-    Coordenador "1" -- "*" Programa
-
-    ExAluno "1" -- "*" Mentoria
-    Aluno "*" -- "1" Mentoria
-    ExAluno "*" -- "*" Evento
+    Aluno "1" *-- "*" Matricula
+    Aluno "1" --> "*" Atividade
+    Aluno "*" --> "*" Evento : participa
+    Aluno "1" --> "*" RegistroSaudeMental
+    Psicologo "1" --> "*" RegistroSaudeMental : registra
+    ExAluno "1" --> "*" Mentoria : oferece
+    Aluno "*" --> "1" Mentoria : recebe
 ```
-
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
