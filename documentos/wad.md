@@ -184,13 +184,12 @@ A análise do Canvas da Proposta de valor mostra que cada funcionalidade da plat
 
 A Matriz de Riscos é uma ferramenta que auxilia na identificação, análise e priorização dos principais riscos de um projeto, permitindo uma gestão mais estratégica e preventiva. Ela organiza os riscos com base em critérios como probabilidade de ocorrência e impacto, possibilitando classificá-los e definir planos de resposta adequados. No contexto deste projeto, a matriz de riscos foi utilizada para mapear ameaças relacionadas a aspectos tecnológicos, de experiência do usuário e de contexto operacional, garantindo que a equipe da Pulse Mais pudesse antecipar problemas críticos e tomar decisões mais seguras ao longo do desenvolvimento da aplicação web.
 
-
 <div style="text-align: center;">
   <p><strong>Figura 4: Ameaças – Matriz de Risco</strong></p>
 
   <img src="../documentos/outros/matrizAmeaças.png" alt="Matriz de Ameaças">
 
-  <p>Fonte: Grupo 1, Inteli 2025</p>
+  <p>Fonte: Produção dos autores (2026) </p>
 </div>
 
 **1. Vulnerabilidade de dados sensíveis:**
@@ -224,7 +223,6 @@ Trata-se de um risco de experiência do usuário (UX/UI). Sua probabilidade de o
 **8. Baixa adesão dos alunos ao portal:**
 
 Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, dependendo do valor percebido pelo jovem ao acessar o sistema para atualizar seu perfil. O impacto foi classificado como médio, pois a falta de atualizações pelos alunos geraria defasagem nos dados de empregabilidade e renda em longo prazo. A classificação final é média. O engajamento é vital para manter o banco de dados dinâmico e útil para o relacionamento institucional. Como plano de ação, deve-se desenvolver uma interface simplificada e realizar testes de usabilidade com a própria rede de talentos da instituição.
-
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -273,7 +271,8 @@ Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência fo
 Portanto, baseado na matriz de riscos apresentada, é possível concluir que a análise estruturada dos riscos, considerando tanto ameaças quanto oportunidades, permite uma visão mais clara das prioridades do projeto, contribuindo para um desenvolvimento mais consciente, organizado e alinhado aos objetivos do projeto e da parceria com a Pulse Mais.
 
 ## 2.2. Personas (sprint 1)
-#### Persona 1: 
+
+#### Persona 1:
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -834,6 +833,95 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Pós-condições      | O e-mail é enviado aos destinatários selecionados e o envio fica registrado no histórico da plataforma                 |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Usuario {
+        +Integer id
+        +String nome
+        +String email
+        +login()
+        +logout()
+    }
+
+    class Coordenador {
+        +String area
+        +cadastrarAluno()
+        +gerarRelatorio()
+    }
+
+    class Aluno {
+        +String cpf
+        +Date dataNascimento
+        +String statusEmprego
+        +Boolean ativo
+        +verHistorico()
+        +atualizarPerfil()
+    }
+
+    class ExAluno {
+        +Date dataFormatura
+        +String empresa
+        +String cargo
+        +Boolean ensinoSuperior
+        +String instituicao
+        +Boolean disponivelMentoria
+        +Boolean multiplicador
+        +atualizarEmpregabilidade()
+        +oferecerMentoria()
+    }
+
+    class Programa {
+        +String titulo
+        +Date inicio
+        +Date fim
+        +abrirInscricoes()
+    }
+
+    class Matricula {
+        +Date dataMatricula
+        +String status
+        +Integer frequencia
+        +confirmar()
+        +cancelar()
+    }
+
+    class Atividade {
+        +String titulo
+        +Date prazoEntrega
+        +Float nota
+        +registrarEntrega()
+    }
+
+    class Evento {
+        +String nome
+        +Date data
+        +String local
+        +registrarPresenca()
+    }
+
+    class Mentoria {
+        +Date data
+        +String tema
+        +String formato
+        +registrar()
+        +avaliar()
+    }
+
+    Usuario <|-- Coordenador
+    Usuario <|-- Aluno
+    Aluno <|-- ExAluno
+
+    Coordenador "1" --> "*" Programa : gerencia
+    Programa "1" o-- "*" Matricula
+    Aluno "1" *-- "*" Matricula
+    Aluno "1" --> "*" Atividade
+    Aluno "*" --> "*" Evento : participa
+    ExAluno "1" --> "*" Mentoria : oferece
+    Aluno "*" --> "1" Mentoria : recebe
+```
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
