@@ -865,7 +865,6 @@ classDiagram
         +Date dataFormatura
         +String empresa
         +String cargo
-        +Float renda
         +Boolean ensinoSuperior
         +String instituicao
         +Boolean disponivelMentoria
