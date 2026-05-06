@@ -852,12 +852,6 @@ classDiagram
         +gerarRelatorio()
     }
 
-    class Psicologo {
-        +String crp
-        +registrarSessao()
-        +verProntuario()
-    }
-
     class Aluno {
         +String cpf
         +Date dataNascimento
@@ -895,13 +889,6 @@ classDiagram
         +cancelar()
     }
 
-    class Evento {
-        +String nome
-        +Date data
-        +String local
-        +registrarPresenca()
-    }
-
     class Atividade {
         +String titulo
         +Date prazoEntrega
@@ -909,12 +896,11 @@ classDiagram
         +registrarEntrega()
     }
 
-    class RegistroSaudeMental {
+    class Evento {
+        +String nome
         +Date data
-        +String observacoes
-        +Integer nivelAtencao
-        +criar()
-        +visualizar()
+        +String local
+        +registrarPresenca()
     }
 
     class Mentoria {
@@ -926,7 +912,6 @@ classDiagram
     }
 
     Usuario <|-- Coordenador
-    Usuario <|-- Psicologo
     Usuario <|-- Aluno
     Aluno <|-- ExAluno
 
@@ -935,8 +920,6 @@ classDiagram
     Aluno "1" *-- "*" Matricula
     Aluno "1" --> "*" Atividade
     Aluno "*" --> "*" Evento : participa
-    Aluno "1" --> "*" RegistroSaudeMental
-    Psicologo "1" --> "*" RegistroSaudeMental : registra
     ExAluno "1" --> "*" Mentoria : oferece
     Aluno "*" --> "1" Mentoria : recebe
 ```
