@@ -853,6 +853,20 @@ classDiagram
         +atualizarPerfil()
     }
 
+    class ExAluno {
+        +Date dataFormatura
+        +String empresa
+        +String cargo
+        +Float renda
+        +Boolean ensinoSuperior
+        +String instituicao
+        +Boolean disponivelMentoria
+        +Boolean multiplicador
+        +atualizarEmpregabilidade()
+        +oferecerMentoria()
+        +participarRede()
+    }
+
     class Coordenador {
         +String area
         +cadastrarAluno()
@@ -902,9 +916,18 @@ classDiagram
         +visualizar()
     }
 
+    class Mentoria {
+        +Date data
+        +String tema
+        +String formato
+        +registrar()
+        +avaliar()
+    }
+
     Usuario <|-- Aluno
     Usuario <|-- Coordenador
     Usuario <|-- Psicologo
+    Aluno <|-- ExAluno
 
     Aluno "1" *-- "*" Matricula
     Programa "1" o-- "*" Matricula
@@ -913,6 +936,10 @@ classDiagram
     Aluno "1" -- "*" RegistroSaudeMental
     Psicologo "1" -- "*" RegistroSaudeMental
     Coordenador "1" -- "*" Programa
+
+    ExAluno "1" -- "*" Mentoria
+    Aluno "*" -- "1" Mentoria
+    ExAluno "*" -- "*" Evento
 ```
 
 
