@@ -628,7 +628,6 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente | Alta       | Planejado |
 | RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Moderada   | Planejado |
 | RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Moderada   | Planejado |
-| RF011 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar vinculadas ao aluno, com acesso restrito por perfil                                                                               | Alta       | Planejado |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -642,10 +641,9 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | RN06 | Durante a importação, se um CPF da planilha já existir no banco, o sistema deve ignorar aquela linha e registrar o conflito em um relatório de importação, sem interromper o processo inteiro | RF006        |
 | RN07 | O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador, não para professores, psicólogos ou alunos                                                              | RF006        |
 | RN08 | O sistema deve validar o formato da planilha antes de importar, arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema      | RF006        |
-| RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores                      | RF011        |
-| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso, um aluno não pode filtrar dados de outros alunos                                                | RF009        |
-| RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5, valores fora desse intervalo devem ser rejeitados pelo sistema    | RF002        |
-| RN12 | Toda consulta ao banco de dados deve ser filtrada pelo ID da organização/unidade, garantindo que um coordenador de um projeto não veja dados de outro, caso o sistema cresça                  | RF009        |
+| RN09 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso, um aluno não pode filtrar dados de outros alunos                                                | RF009        |
+| RN10 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5, valores fora desse intervalo devem ser rejeitados pelo sistema    | RF002        |
+| RN11 | Toda consulta ao banco de dados deve ser filtrada pelo ID da organização/unidade, garantindo que um coordenador de um projeto não veja dados de outro, caso o sistema cresça                  | RF009        |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
