@@ -852,20 +852,20 @@ classDiagram
 
     class Aluno {
         +String cpf
-        +Date dataNascimento
-        +String statusEmprego
+        +Date data_nascimento
+        +String status_emprego
         +Boolean ativo
         +verHistorico()
         +atualizarPerfil()
     }
 
     class ExAluno {
-        +Date dataFormatura
+        +Date data_formatura
         +String empresa
         +String cargo
-        +Boolean ensinoSuperior
+        +Boolean ensino_superior
         +String instituicao
-        +Boolean disponivelMentoria
+        +Boolean disponivel_mentoria
         +Boolean multiplicador
         +atualizarEmpregabilidade()
         +oferecerMentoria()
@@ -879,7 +879,7 @@ classDiagram
     }
 
     class Matricula {
-        +Date dataMatricula
+        +Date data_matricula
         +String status
         +Integer frequencia
         +confirmar()
@@ -888,7 +888,7 @@ classDiagram
 
     class Atividade {
         +String titulo
-        +Date prazoEntrega
+        +Date prazo_entrega
         +Float nota
         +registrarEntrega()
     }
