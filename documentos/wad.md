@@ -995,50 +995,87 @@ sequenceDiagram
     deactivate C
   end
 ```
-#### Diagrama 2 — Acesso a Saúde Mental (RF011 + RN09)
+#### Diagrama 2 — Importação de Planilha (RF006 + RN06 + RN08)
 
 ```mermaid
 sequenceDiagram
   autonumber
-  actor Psi as Psicologo
   actor Coord as Coordenador
-  participant C as ProntuarioController
-  participant S as ProntuarioService
-  participant R as ProntuarioRepository
+  participant C as ImportacaoController
+  participant S as ImportacaoService
+  participant R as ImportacaoRepository
   participant B as Banco SQLite
 
   rect rgb(74, 144, 110)
-    Note over C,B: FLUXO PRINCIPAL - Psicologo acessa registros
-    Psi->>C: GET /prontuarios/:alunoId
+    Note over C,B: FLUXO PRINCIPAL - Importacao com sucesso
+    Coord->>C: POST /importacao (arquivo CSV/Excel)
     activate C
-    Note over C: Le perfil do usuario da sessao
-    C->>S: listarRegistros(alunoId, perfil)
+    C->>S: importarPlanilha(arquivo)
     activate S
-    Note over S: Verifica perfil = Psicologo (RN09)
-    S->>R: buscarRegistros(alunoId)
+    Note over S: Valida formato e colunas obrigatorias (RN08)
+    S->>S: validarFormato(arquivo)
+    Note over S: Processa cada linha da planilha
+    S->>R: buscarPorCPF(cpf)
     activate R
-    R->>B: SELECT * FROM prontuarios WHERE aluno_id=?
+    R->>B: SELECT * FROM alunos WHERE cpf=?
     activate B
-    B-->>R: lista de registros
+    B-->>R: null - CPF livre
     deactivate B
-    R-->>S: registros
+    R-->>S: null
     deactivate R
-    S-->>C: lista filtrada
+    S->>R: inserir(aluno)
+    activate R
+    R->>B: INSERT INTO alunos
+    activate B
+    B-->>R: id gerado
+    deactivate B
+    R-->>S: aluno persistido
+    deactivate R
+    S-->>C: importacao concluida
     deactivate S
-    C-->>Psi: HTTP 200 + dados
+    C-->>Coord: HTTP 201 - registros importados
     deactivate C
   end
 
   rect rgb(6, 108, 108)
-    Note over C,B: FLUXO ALTERNATIVO - Coordenador tenta acessar (RN09)
-    Coord->>C: GET /prontuarios/:alunoId
+    Note over C,B: FLUXO ALTERNATIVO 1 - Formato invalido (RN08)
+    Coord->>C: POST /importacao (arquivo invalido)
     activate C
-    C->>S: listarRegistros(alunoId, perfil)
+    C->>S: importarPlanilha(arquivo)
     activate S
-    Note over S: Perfil != Psicologo - bloqueia (RN09)
-    S-->>C: erro: acesso negado
+    Note over S: Colunas ausentes ou incompativeis
+    S-->>C: erro: formato invalido
     deactivate S
-    C-->>Coord: HTTP 403 Forbidden
+    C-->>Coord: HTTP 400 - Bad Request
+    deactivate C
+  end
+
+  rect rgb(26, 107, 130)
+    Note over C,B: FLUXO ALTERNATIVO 2 - CPF duplicado (RN06)
+    Coord->>C: POST /importacao (arquivo com CPF duplicado)
+    activate C
+    C->>S: importarPlanilha(arquivo)
+    activate S
+    S->>R: buscarPorCPF(cpf)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE cpf=?
+    activate B
+    B-->>R: aluno existente
+    deactivate B
+    R-->>S: CPF ja existe
+    deactivate R
+    Note over S: Ignora linha e registra conflito (RN06)
+    S->>R: registrarConflito(cpf)
+    activate R
+    R->>B: INSERT INTO conflitos
+    activate B
+    B-->>R: conflito salvo
+    deactivate B
+    R-->>S: ok
+    deactivate R
+    S-->>C: importacao parcial + relatorio de conflitos
+    deactivate S
+    C-->>Coord: HTTP 207 - Multi-Status + relatorio
     deactivate C
   end
 ```
