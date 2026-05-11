@@ -688,6 +688,8 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
   </figcaption>
 </figure>
 
+> **Nota sobre o ator Aluno:** O ator Aluno representa tanto alunos ativos quanto ex-alunos da Pulse Mais. A distinção entre os dois perfis é controlada pelo campo `status` na entidade Aluno e não implica diferença de permissões no sistema, ambos acessam exclusivamente o Portal do Aluno (UC06).
+
 ---
 
 ### UC01 — Cadastrar / Editar Aluno (RF001)
