@@ -1172,11 +1172,11 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-_Apresente o modelo ER conceitual com entidades, atributos e relacionamentos. Use notação consistente (Chen ou Crow's Foot — não misture)._
+<div align="center">
+  <img src="../documentos/outros/modeloER.png" alt="Matriz de Ameaças">
 
-### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
-
-_Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada relação e identificação de PK/FK. O DER deve ser coerente com o diagrama de classes (3.2.3)._
+  <p>Fonte: Produção dos autores (2026) </p>
+</div>
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
