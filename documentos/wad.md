@@ -1183,12 +1183,18 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
 <div align="center">
-  <img src="../documentos/outros/modeloER.png" alt="Matriz de Ameaças">
+  <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade Relacionamento">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
+<div align="center">
+  <img src="../documentos/outros/diagramaEntidadeRelacionamento.png" alt="Diagrama de Entidade e Relacionamento">
+
+  <p>Fonte: Produção dos autores (2026) </p>
+</div>
+
 
 _Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário._
 
