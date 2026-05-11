@@ -933,13 +933,13 @@ classDiagram
 
 O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML, com herança, associação, agregação, composição e multiplicidades.
 
-A classe Usuario funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema (id, nome, email, senha) e os métodos básicos de autenticação. A partir dela, herdam três perfis principais: Coordenador, Aluno e Mentor, cada um com seus atributos e comportamentos específicos. O Aluno é classe pai de ExAluno, refletindo a continuidade da jornada do jovem na Pulse Mais — o ex-aluno preserva todo o histórico construído na fase anterior (programas cursados, atividades, eventos), adicionando apenas as informações próprias do pós-formação, como empregabilidade, ensino superior e papel de multiplicador.
+A classe Usuario funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema (id, nome, email, senha) e os métodos básicos de autenticação. A partir dela, herdam três perfis principais: Coordenador, Aluno e Mentor, cada um com seus atributos e comportamentos específicos. O Aluno é classe pai de ExAluno, refletindo a continuidade da jornada do jovem na Pulse Mais, o ex-aluno preserva todo o histórico construído na fase anterior (programas cursados, atividades, eventos), adicionando apenas as informações próprias do pós-formação, como empregabilidade, ensino superior e papel de multiplicador.
 
-O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação direta com a classe Programa. Cada programa possui várias Matrículas (relação de agregação), e cada Aluno se conecta aos programas através dessa mesma classe associativa em uma relação de composição — uma matrícula só faz sentido vinculada a um aluno. A classe Matricula armazena dados específicos da relação aluno-programa, como data, status e frequência.
+O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação direta com a classe Programa. Cada programa possui várias Matrículas (relação de agregação), e cada Aluno se conecta aos programas através dessa mesma classe associativa em uma relação de composição, uma matrícula só faz sentido vinculada a um aluno. A classe Matricula armazena dados específicos da relação aluno-programa, como data, status e frequência.
 
 Durante a jornada, o aluno executa Atividades (com título, prazo de entrega, status e nota) e participa de Eventos organizados pela Pulse Mais. A classe Mentor foi modelada como uma entidade independente, herdando diretamente de Usuario. Essa decisão permite que o sistema cadastre tanto mentores externos (executivos, voluntários, profissionais da rede) quanto ex-alunos que se tornam mentores. O atributo tipo_vinculo diferencia esses dois casos. Cada Mentoria é oferecida por um Mentor e recebida pelo Aluno, formando o ciclo de aprendizado e engajamento da comunidade.
 
-Essa estrutura reflete o objetivo do projeto descrito no TAPI: consolidar uma única fonte de dados que acompanha o jovem em todas as fases, da entrada ao retorno como multiplicador, e ao mesmo tempo abre espaço para o engajamento de mentores externos que enriquecem a rede.
+
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
