@@ -78,7 +78,7 @@ A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Cours
   </figcaption>
 </figure>
 
-A Pulse Mais possui como forças um método pedagógico próprio consolidado, rede de mentores executivos e histórico mensurável de impacto. Suas principais fraquezas residem na fragmentação de dados em planilhas e na ausência de visão integrada da jornada do jovem, lacunas que a plataforma web desenvolvida neste projeto resolve diretamente. Como oportunidades, destacam-se o crescimento de iniciativas ESG e a alta empregabilidade no setor tecnológico, que ampliam o alcance institucional. As ameaças incluem o avanço de substitutos gratuitos e a rotatividade de alunos, mitigáveis pelo monitoramento contínuo que a solução proposta viabiliza.
+A combinação das forças da Pulse Mais (método pedagógico próprio, rede de mentores e histórico mensurável de impacto) constitui sua barreira central contra os substitutos gratuitos. Enquanto Coursera e bootcamps oferecem apenas conteúdo, a Pulse Mais entrega acompanhamento longitudinal humanizado, uma vantagem difícil de se replicar. Contudo, a fraqueza da fragmentação de dados compromete a comunicação dessa vantagem aos financiadores corporativos, ameaçando a captação. A plataforma web atua exatamente dentro desse problema ao consolidar a jornada do jovem em dados auditáveis, converter a oportunidade do crescimento ESG em diferenciação mensurável e transformar a fraqueza atual em um ativo estratégico.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
