@@ -1161,7 +1161,114 @@ _Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc
 
 ## 3.3. Wireframes (sprint 2)
 
-_Posicione aqui as imagens do wireframe construído para sua solução e, opcionalmente, o link para acesso (mantenha o link sempre público para visualização)_
+
+Com base na seleção das principais User Stories e nos requisitos funcionais definidos para a solução da Pulse Mais, foram desenvolvidos os wireframes da plataforma com o objetivo de representar visualmente a estrutura, os fluxos de navegação e a organização das funcionalidades do sistema. Os wireframes consistem em representações simplificadas das interfaces, utilizadas para validar ideias de design, arquitetura da informação e usabilidade antes da aplicação de elementos visuais de alta fidelidade. Sua construção foi orientada pelos conceitos trabalhados nas aulas de UX Design, priorizando clareza, consistência e uma experiência intuitiva para os diferentes perfis de usuário da plataforma.
+
+O processo de elaboração iniciou-se com protótipos de baixa fidelidade desenvolvidos em papel, permitindo estruturar rapidamente os fluxos principais do sistema e validar a lógica de funcionamento da aplicação. A partir desses esboços, foram produzidas versões digitais organizadas com base em sistemas de grid que garantem alinhamento, padronização visual e melhor distribuição dos elementos em tela. Durante o desenvolvimento, houve atenção especial à hierarquia das informações, aos espaçamentos e à consistência entre as diferentes páginas, assegurando uma navegação fluida entre os módulos da plataforma. Além disso, os fluxos foram estruturados considerando os diferentes níveis de acesso existentes no sistema, separando claramente as jornadas do Coordenador, Aluno e Ex-Aluno.
+
+---
+
+### 3.3.1. Wireframes da Solução — Perfil Coordenador
+
+Com base nos requisitos funcionais definidos para a plataforma Pulse Mais, foram desenvolvidos wireframes de média fidelidade com o objetivo de representar visualmente os fluxos de navegação e as principais funcionalidades disponíveis para o perfil Coordenador. As interfaces foram projetadas considerando critérios de usabilidade, clareza visual e organização das informações, buscando facilitar o acompanhamento da jornada dos alunos e a gestão institucional da organização.
+
+Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas para o perfil Coordenador, responsável pelo gerenciamento de alunos, acompanhamento de indicadores, visualização de dashboards e administração geral da plataforma.
+
+---
+
+#### 3.3.1.1. Tela de Login
+
+A tela de login foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+
+#### Wireframe da Tela de Login
+
+<img src="../documentos/outros/wireframes/login.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.1.2. Tela de Boas-vindas
+
+A tela de boas-vindas funciona como ponto inicial de interação do Coordenador com a plataforma. Nela, são exibidas mensagens introdutórias e atalhos para funcionalidades importantes, auxiliando o usuário a navegar rapidamente pelos principais módulos do sistema.
+
+#### Wireframe da Tela de Boas-vindas
+
+<img src="../documentos/outros/wireframes/boas-vindas.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.1.3. Perfil da Coordenadora
+
+A tela de perfil da Coordenadora permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
+
+#### Wireframe do Perfil da Coordenadora
+
+<img src="../documentos/outros/wireframes/perfil-coordenadora.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.1.4. Dashboard Institucional
+
+O dashboard institucional foi desenvolvido para consolidar indicadores e métricas relevantes da Pulse Mais em um único ambiente visual. A tela apresenta gráficos, tabelas e indicadores agregados que auxiliam a coordenação no acompanhamento dos programas e do impacto social da instituição.
+
+#### Wireframe do Dashboard
+
+<img src="../documentos/outros/wireframes/dashboard.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.1.5. Tela de Alunos Pulse Mais
+
+A tela de alunos apresenta uma visualização geral dos estudantes cadastrados na plataforma. O layout foi estruturado para facilitar buscas, consultas e acesso rápido aos perfis individuais dos jovens acompanhados pela organização.
+
+#### Wireframe da Tela de Alunos
+
+<img src="../documentos/outros/wireframes/alunos.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.1.6. Perfil do Aluno
+
+A página individual do aluno funciona como um prontuário digital, consolidando informações pessoais, histórico institucional, participação em programas e indicadores registrados pela equipe Pulse Mais. A estrutura foi organizada de forma hierárquica, facilitando a leitura e consulta das informações.
+
+#### Wireframe do Perfil do Aluno
+
+<img src="../documentos/outros/wireframes/perfil-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.1.7. Tela de Cadastro de Aluno
+
+A tela de cadastro de aluno foi projetada para permitir o registro de novos estudantes no sistema. A interface contempla campos para informações pessoais, dados de contato e demais registros necessários para a criação do perfil institucional do jovem.
+
+#### Wireframe da Tela de Cadastro
+
+<img src="../documentos/outros/wireframes/cadastrar-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.1.8. Tela de Exclusão de Aluno
+
+A tela de exclusão foi desenvolvida para garantir maior segurança durante processos de desativação de registros. Antes da confirmação, o sistema apresenta mensagens de alerta ao usuário, reduzindo riscos de ações acidentais.
+
+### Wireframe da Tela de Exclusão
+
+<img src="../documentos/outros/wireframes/deletar-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
 
 ## 3.4. Guia de estilos (sprint 3)
 
