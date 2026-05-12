@@ -1197,7 +1197,48 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
-_Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário._
+O modelo relacional é a representação lógica das tabelas do banco de dados, mostrando as colunas, chaves primárias, chaves estrangeiras e relacionamentos entre as entidades. Ele é a ponte entre o diagrama de classes (modelo conceitual) e o SQL real (modelo físico), traduzindo as classes em tabelas e os relacionamentos em chaves estrangeiras.
+
+### Modelo Relacional:
+
+**usuario** (id, nome, email, senha, tipo)
+
+**coordenador** (id_usuario, area)
+- id_usuario → usuario(id)
+
+**aluno** (id_usuario, cpf, data_nascimento, status_emprego, ativo)
+- id_usuario → usuario(id)
+
+**ex_aluno** (id_aluno, data_formatura, empresa, cargo, ensino_superior, instituicao, multiplicador)
+- id_aluno → aluno(id_usuario)
+
+**mentor** (id_usuario, especialidade, tipo_vinculo, disponibilidade, id_ex_aluno)
+- id_usuario → usuario(id)
+- id_ex_aluno → ex_aluno(id_aluno)
+
+**programa** (id, titulo, inicio, fim, id_coordenador)
+- id_coordenador → coordenador(id_usuario)
+
+**matricula** (id, id_aluno, id_programa, data_matricula, status, frequencia)
+- id_aluno → aluno(id_usuario)
+- id_programa → programa(id)
+
+**atividade** (id, id_aluno, titulo, prazo_entrega, status, nota)
+- id_aluno → aluno(id_usuario)
+
+**evento** (id, nome, data, local)
+
+**aluno_evento** (id_aluno, id_evento)
+- id_aluno → aluno(id_usuario)
+- id_evento → evento(id)
+
+**mentoria** (id, id_mentor, data, tema, formato)
+- id_mentor → mentor(id_usuario)
+
+**aluno_mentoria** (id_aluno, id_mentoria)
+- id_aluno → aluno(id_usuario)
+- id_mentoria → mentoria(id)
+
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
 
