@@ -869,7 +869,9 @@ classDiagram
         +Boolean ensino_superior
         +String instituicao
         +Boolean multiplicador
+        +Integer anos_experiencia
         +atualizarEmpregabilidade()
+        +tornarSeMentor()
     }
 
     class Mentor {
@@ -923,6 +925,8 @@ classDiagram
     Usuario <|-- Mentor
     Aluno <|-- ExAluno
 
+    ExAluno "1" --> "0..1" Mentor : torna-se (após 4 anos)
+
     Coordenador "1" --> "*" Programa : gerencia
     Programa "1" o-- "*" Matricula
     Aluno "1" *-- "*" Matricula
@@ -931,6 +935,9 @@ classDiagram
     Mentor "1" --> "*" Mentoria : oferece
     Aluno "*" --> "*" Mentoria : recebe
 ```
+
+
+
 ### Descrição do diagrama de classes
 
 O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML, com herança, associação, agregação, composição e multiplicidades.
@@ -939,9 +946,7 @@ A classe Usuario funciona como superclasse e centraliza os atributos comuns a to
 
 O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação direta com a classe Programa. Cada programa possui várias Matrículas (relação de agregação), e cada Aluno se conecta aos programas através dessa mesma classe associativa em uma relação de composição, uma matrícula só faz sentido vinculada a um aluno. A classe Matricula armazena dados específicos da relação aluno-programa, como data, status e frequência.
 
-Durante a jornada, o aluno executa Atividades (com título, prazo de entrega, status e nota) e participa de Eventos organizados pela Pulse Mais. A classe Mentor foi modelada como uma entidade independente, herdando diretamente de Usuario. Essa decisão permite que o sistema cadastre tanto mentores externos (executivos, voluntários, profissionais da rede) quanto ex-alunos que se tornam mentores. O atributo tipo_vinculo diferencia esses dois casos. Cada Mentoria é oferecida por um Mentor e recebida pelo Aluno, formando o ciclo de aprendizado e engajamento da comunidade.
-
-
+Durante a jornada, o aluno executa Atividades (com título, prazo de entrega, status e nota) e participa de Eventos organizados pela Pulse Mais. A classe Mentor foi modelada como uma entidade independente, herdando diretamente de Usuario, o que permite ao sistema cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. Além disso, a classe ExAluno mantém uma associação direta com Mentor, refletindo a regra de negócio que estabelece que ex-alunos podem se tornar mentores após cumprir um período mínimo de quatro anos de experiência pós-formação. Essa transição é opcional, já que nem todo ex-aluno necessariamente assume esse papel. Cada Mentoria é oferecida por um Mentor e recebida pelo Aluno, formando o ciclo de aprendizado e engajamento da comunidade.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
