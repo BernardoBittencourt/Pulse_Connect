@@ -1275,6 +1275,130 @@ A tela de exclusão foi desenvolvida para garantir maior segurança durante proc
 
 Fonte: Autoria própria (2026).
 
+---
+
+### 3.3.2. Wireframes da Solução — Perfil Aluno
+
+Com base nos requisitos funcionais definidos para a plataforma Pulse Mais, foram desenvolvidos wireframes de média fidelidade com o objetivo de representar visualmente os fluxos de navegação e as principais funcionalidades disponíveis para o perfil Aluno. As interfaces foram projetadas considerando critérios de usabilidade, acessibilidade, clareza visual e organização das informações, buscando proporcionar uma experiência intuitiva e simplificada para os jovens acompanhados pela organização.
+
+Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas para o perfil Aluno, responsável por acessar o Portal do Aluno, visualizar seu histórico institucional, acompanhar programas e atividades dos quais participou, está participando e atualizar informações cadastrais autorizadas dentro da plataforma.
+
+---
+
+#### 3.3.2.1. Tela de Login
+
+Assim como para o perfil de coordenadora, a tela de login dos alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+
+#### Wireframe da Tela de Login
+
+<img src="../documentos/outros/wireframes/login.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.2.2. Tela de Boas-vindas
+
+A tela de boas-vindas funciona como ponto inicial de interação do Aluno com a plataforma. Nela, são exibidas mensagens introdutórias e atalhos para funcionalidades importantes, auxiliando o usuário a navegar rapidamente pelos principais módulos do sistema.
+
+#### Wireframe da Tela de Boas-vindas
+
+<img src="../documentos/outros/wireframes/boas-vindas-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.2.3. Perfil do Aluno
+
+A tela de perfil dos alunos permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
+
+#### Wireframe do Perfil da Aluna
+
+<img src="../documentos/outros/wireframes/meu-perfil-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.2.4. Dashboard de Desempenho
+
+O dashboard do aluno foi desenvolvido para centralizar informações relevantes da trajetória do jovem dentro da Pulse Mais em um único ambiente visual. A tela apresenta dados relacionados à participação em programas, atividades realizadas, indicadores de acompanhamento e histórico institucional, permitindo que o aluno acompanhe sua evolução de forma clara e organizada ao longo da jornada na plataforma.
+
+#### Wireframe do Dashboard
+
+<img src="../documentos/outros/wireframes/dashboard-de-desempenho.png" width="80%">  
+
+Fonte: Autoria própria (2026).
+
+---
+
+### 3.3.3. Wireframes da Solução — Perfil Ex-Aluno
+
+Com base nos requisitos funcionais definidos para a plataforma Pulse Mais, foram desenvolvidos wireframes de média fidelidade com o objetivo de representar visualmente os fluxos de navegação e as principais funcionalidades disponíveis para o perfil do Ex-Aluno. As interfaces foram projetadas considerando critérios de usabilidade, acessibilidade, clareza visual e organização das informações, buscando proporcionar uma experiência intuitiva e simplificada para os jovens acompanhados pela organização.
+
+Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas para o perfil de Ex-Aluno, responsável por acessar o Portal do Ex-Aluno, visualizar seu histórico institucional, acompanhar programas, oportunidades, atividades das quais participou e atualizar informações cadastrais autorizadas dentro da plataforma.
+
+---
+
+#### 3.3.3.1. Tela de Login
+
+Assim como para os perfis de coordenadora e aluno, a tela de login dos ex-alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+
+#### Wireframe da Tela de Login
+
+<img src="../documentos/outros/wireframes/login.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.3.2. Tela de Boas-vindas
+
+A tela de boas-vindas funciona como ponto inicial de interação do Ex-Aluno com a plataforma. Nela, são exibidas mensagens introdutórias e atalhos para funcionalidades importantes, auxiliando o usuário a navegar rapidamente pelos principais módulos do sistema.
+
+#### Wireframe da Tela de Boas-vindas
+
+<img src="../documentos/outros/wireframes/boas-vindas-ex-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.3.3. Perfil do Ex-Aluno
+
+A tela de perfil do Ex-Aluno permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais, histórico de participação em programas e demais informações relevantes.
+
+#### Wireframe do Perfil do Ex-Aluno
+
+<img src="../documentos/outros/wireframes/meu-perfil-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.3.4. Tela de Certificados e Conquistas
+
+A tela de certificados e conquistas foi desenvolvida para reunir os principais resultados e reconhecimentos obtidos pelo ex-aluno durante sua trajetória na Pulse Mais. A interface permite visualizar certificados, participações em programas e outras conquistas relevantes de maneira organizada e acessível.
+
+#### Wireframe da Tela de Certificados e Conquistas
+
+<img src="../documentos/outros/wireframes/certificados-conquistas.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+---
+
+#### 3.3.3.5. Tela de Oportunidades Pulse Mais
+
+A tela de oportunidades foi projetada para conectar ex-alunos a novas experiências acadêmicas e profissionais. Nela, os usuários podem visualizar oportunidades disponibilizadas pela Pulse Mais, fortalecendo a continuidade da jornada dos jovens após a formação.
+
+#### Wireframe da Tela de Oportunidades
+
+<img src="../documentos/outros/wireframes/oportunidades-pulsemais.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
 ## 3.3.1 Fluxo de Ação dos Wireframes (sprint 2)
 
 Esta seção apresenta os fluxos de ação dos wireframes de baixa fidelidade desenvolvidos para os três perfis de usuário do sistema Pulse Mais: o Ex-Aluno, o Aluno Ativo e o Usuário Primário (Coordenador). Cada fluxo descreve a navegação entre as telas, e as principais ações executadas por cada perfil.
