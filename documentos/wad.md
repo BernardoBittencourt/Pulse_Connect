@@ -1369,13 +1369,15 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
 
-### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
+### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
+
 <div align="center">
   <img src="../documentos/outros/diagramaEntidadeRelacionamento.png" alt="Diagrama de Entidade e Relacionamento">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
 
+### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
 O modelo relacional é a representação lógica das tabelas do banco de dados, mostrando as colunas, chaves primárias, chaves estrangeiras e relacionamentos entre as entidades. Ele é a ponte entre o diagrama de classes (modelo conceitual) e o SQL real (modelo físico), traduzindo as classes em tabelas e os relacionamentos em chaves estrangeiras.
 
