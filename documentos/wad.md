@@ -1247,6 +1247,38 @@ Exibe os dados cadastrais do aluno, como nome, e-mail, telefone e informações 
 **4. Tela: Dashboard de Desempenho**
 Painel individual do aluno com gráficos de linha exibindo sua evolução ao longo do programa, incluindo indicadores de frequência, engajamento e progresso nas atividades. Relacionada à US05, pois entrega ao jovem uma visão clara e visual do seu avanço no programa, apoiando sua preparação para o mercado de trabalho.
 
+# 3.3.1.3 Wireframe de Baixa Fidelidade - Ex Aluno
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 12: Wireframe Desktop Baixa Fidelidade (Ex Aluno)
+  </figcaption>
+  <img src="../documentos/outros/wireFrameEx.png" alt="Wireframe Ex Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+      <a href="https://www.figma.com/design/VVIoLeZVb6jB3krABCfjhf/Untitled?node-id=0-1&t=eZWQpxvhOP2xK43M-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
+
+**1. Tela: Menu**
+Tela de entrada da plataforma, onde o ex-aluno realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionada às US07 e US08, pois define o perfil de acesso e direciona o ex-aluno às funcionalidades disponíveis para quem já concluiu o programa.
+
+**2. Tela: Boas-Vindas**
+Tela de apresentação exibida logo após o login, com uma saudação personalizada ao ex-aluno ("Bem-vindo, [nome]") e uma breve mensagem sobre o que ele pode fazer na plataforma, como atualizar seu perfil, registrar conquistas e acessar oportunidades. Relacionada à US07 e US08, pois contextualiza o ex-aluno sobre as funcionalidades disponíveis para manutenção do vínculo com a instituição.
+
+**3. Tela: Perfil Ex-Aluno**
+Exibe os dados cadastrais e a trajetória profissional do ex-aluno, incluindo informações de contato e histórico na Pulse Mais, com possibilidade de atualização. Relacionada à US08, pois permite ao jovem registrar novas conquistas profissionais e manter seu perfil atualizado como parte do seu portfólio.
+
+**4. Tela: Certificados e Conquistas**
+Tela dedicada ao registro e visualização das conquistas profissionais e certificados obtidos pelo ex-aluno após a conclusão do programa, organizados em ordem cronológica. Relacionada à US08, pois atende diretamente à necessidade de manter a trajetória registrada na plataforma e compartilhá-la como portfólio profissional.
+
+**5. Tela: Oportunidades Pulse Mais**
+Exibe uma listagem de vagas, eventos e oportunidades disponibilizadas pela Pulse Mais, com campo de busca para facilitar a navegação. Relacionada à US07 e US10, pois mantém o ex-aluno conectado à rede de oportunidades da instituição e permite encontrar chances compatíveis com seu perfil profissional.
+
 ---
 
 ### 3.3.1. Wireframes da Solução — Perfil Coordenador
