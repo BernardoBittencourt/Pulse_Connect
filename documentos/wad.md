@@ -1171,6 +1171,114 @@ Com base na seleção das principais User Stories e nos requisitos funcionais de
 
 O processo de elaboração iniciou-se com protótipos de baixa fidelidade desenvolvidos em papel, permitindo estruturar rapidamente os fluxos principais do sistema e validar a lógica de funcionamento da aplicação. A partir desses esboços, foram produzidas versões digitais organizadas com base em sistemas de grid que garantem alinhamento, padronização visual e melhor distribuição dos elementos em tela. Durante o desenvolvimento, houve atenção especial à hierarquia das informações, aos espaçamentos e à consistência entre as diferentes páginas, assegurando uma navegação fluida entre os módulos da plataforma. Além disso, os fluxos foram estruturados considerando os diferentes níveis de acesso existentes no sistema, separando claramente as jornadas do Coordenador, Aluno e Ex-Aluno.
 
+# 3.3.1. Wireframes de Baixa Fidelidade
+
+Nesta seção, são apresentados os wireframes de baixa fidelidade desenvolvidos para a plataforma desktop, segmentados pelos perfis de Coordenador, Aluno e Ex-aluno. A seguir, detalharemos a função de cada tela, sua utilidade no fluxo da aplicação e a relação direta com as User Stories definidas previamente, garantindo que a solução atenda às necessidades e dores dos usuários mapeados, em especial a centralização dos dados dos alunos, a eliminação da dependência de planilhas isoladas e o acesso autônomo dos jovens à sua própria trajetória.
+
+# 3.3.1.1 Wireframe de Baixa Fidelidade - Coordenador
+
+A seguir, a apresentação do wireframe desktop de baixa fidelidade, referente ao Coordenador, e, em seguida, apresenta-se a descrição de cada tela.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 10: Wireframe Desktop Baixa Fidelidade (Coordenador)
+  </figcaption>
+  <img src="../documentos/outros/wireFrameCoordenador.png" alt="Wireframe Coordenador" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+   <figcaption>
+  <a href="https://www.figma.com/design/VVIoLeZVb6jB3krABCfjhf/Untitled?node-id=0-1&t=eZWQpxvhOP2xK43M-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+</figcaption>
+</figure>
+
+**1. Tela: Menu**
+Tela de entrada da plataforma, onde o coordenador realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionada a todas as User Stories, pois representa o controle de autenticação e perfil de acesso (US01 a US10).
+
+**2. Tela: Boas-Vindas**
+Tela de apresentação exibida logo após o login, com uma saudação personalizada ao coordenador ("Bem-vindo, [nome]") acompanhada de uma breve mensagem explicativa sobre a plataforma e as ações disponíveis para o seu perfil. Relacionada à US06, pois contextualiza o coordenador sobre o sistema e orienta a navegação pelas funcionalidades de gestão de alunos e indicadores.
+
+**3. Tela: Perfil do Coordenador**
+Exibe os dados cadastrais do próprio coordenador (nome, e-mail, telefone), permitindo visualização do perfil institucional. Relacionada à US06, por apoiar a gestão interna dos dados da equipe Pulse Mais.
+
+**4. Tela: Dashboard Geral dos Alunos**
+Painel central de indicadores consolidados, com gráficos de pizza e barras exibindo métricas como alunos ativos, taxa de empregabilidade e concluintes por programa. Relacionada à US04 e US09, pois apoia decisões estratégicas com base em dados reais sem depender de planilhas manuais.
+
+**5. Tela: Perfil dos Alunos**
+Listagem em formato de cards dos alunos cadastrados, permitindo visualização rápida e navegação para perfis individuais. Relacionada à US03 e US06, pois centraliza o acesso aos dados dos alunos de forma organizada e consultável.
+
+**6. Tela: Cadastro de Aluno**
+Formulário de registro de novo aluno, com campos para dados pessoais, acadêmicos e de contato. Relacionada diretamente à US01, atendendo à necessidade de centralizar informações em um único sistema com validações de CPF e campos obrigatórios.
+
+**7. Tela: Perfil do Aluno**
+Página individual do aluno consolidando histórico completo: dados pessoais, participações em programas, eventos, indicadores e observações. Relacionada à US03 e US04, pois elimina a necessidade de buscar informações em planilhas separadas, exibindo tudo em uma única interface.
+
+**8. Tela: Deletar Perfil de Aluno**
+Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com botões de confirmação e cancelamento. Relacionada à RN02, garantindo que o registro não seja apagado fisicamente, mas desativado, preservando o histórico institucional.
+
+# 3.3.1.2 Wireframe de Baixa Fidelidade - Aluno Ativo
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 11: Wireframe Desktop Baixa Fidelidade (Aluno Ativo)
+  </figcaption>
+  <img src="../documentos/outros/wireFrameAluno.png" alt="Wireframe Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+    <a href="https://www.figma.com/design/VVIoLeZVb6jB3krABCfjhf/Untitled?node-id=0-1&t=eZWQpxvhOP2xK43M-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
+
+**1. Tela: Menu**
+Tela de entrada da plataforma, onde o aluno ativo realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionada a todas as User Stories do perfil aluno, pois representa o controle de autenticação e define o nível de acesso disponível (US05 e US10).
+
+**2. Tela: Boas-Vindas**
+Tela de apresentação exibida logo após o login, com uma saudação personalizada ao aluno ("Bem-vindo, [nome]") acompanhada de uma breve mensagem explicativa sobre a plataforma e as ações disponíveis para o seu perfil. Relacionada à US05, pois orienta o jovem sobre como acompanhar sua evolução e navegar pelas funcionalidades do portal.
+
+**3. Tela: Perfil do Aluno**
+Exibe os dados cadastrais do aluno, como nome, e-mail, telefone e informações de contato, permitindo visualização das informações de perfil. Relacionada à US05, pois atende à necessidade do jovem de manter seus dados atualizados e acessíveis em um único lugar.
+
+**4. Tela: Dashboard de Desempenho**
+Painel individual do aluno com gráficos de linha exibindo sua evolução ao longo do programa, incluindo indicadores de frequência, engajamento e progresso nas atividades. Relacionada à US05, pois entrega ao jovem uma visão clara e visual do seu avanço no programa, apoiando sua preparação para o mercado de trabalho.
+
+# 3.3.1.3 Wireframe de Baixa Fidelidade - Ex Aluno
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 12: Wireframe Desktop Baixa Fidelidade (Ex Aluno)
+  </figcaption>
+  <img src="../documentos/outros/wireFrameEx.png" alt="Wireframe Ex Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+      <a href="https://www.figma.com/design/VVIoLeZVb6jB3krABCfjhf/Untitled?node-id=0-1&t=eZWQpxvhOP2xK43M-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
+
+**1. Tela: Menu**
+Tela de entrada da plataforma, onde o ex-aluno realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionada às US07 e US08, pois define o perfil de acesso e direciona o ex-aluno às funcionalidades disponíveis para quem já concluiu o programa.
+
+**2. Tela: Boas-Vindas**
+Tela de apresentação exibida logo após o login, com uma saudação personalizada ao ex-aluno ("Bem-vindo, [nome]") e uma breve mensagem sobre o que ele pode fazer na plataforma, como atualizar seu perfil, registrar conquistas e acessar oportunidades. Relacionada à US07 e US08, pois contextualiza o ex-aluno sobre as funcionalidades disponíveis para manutenção do vínculo com a instituição.
+
+**3. Tela: Perfil Ex-Aluno**
+Exibe os dados cadastrais e a trajetória profissional do ex-aluno, incluindo informações de contato e histórico na Pulse Mais, com possibilidade de atualização. Relacionada à US08, pois permite ao jovem registrar novas conquistas profissionais e manter seu perfil atualizado como parte do seu portfólio.
+
+**4. Tela: Certificados e Conquistas**
+Tela dedicada ao registro e visualização das conquistas profissionais e certificados obtidos pelo ex-aluno após a conclusão do programa, organizados em ordem cronológica. Relacionada à US08, pois atende diretamente à necessidade de manter a trajetória registrada na plataforma e compartilhá-la como portfólio profissional.
+
+**5. Tela: Oportunidades Pulse Mais**
+Exibe uma listagem de vagas, eventos e oportunidades disponibilizadas pela Pulse Mais, com campo de busca para facilitar a navegação. Relacionada à US07 e US10, pois mantém o ex-aluno conectado à rede de oportunidades da instituição e permite encontrar chances compatíveis com seu perfil profissional.
+
 ---
 
 ### 3.3.1. Wireframes da Solução — Perfil Coordenador
