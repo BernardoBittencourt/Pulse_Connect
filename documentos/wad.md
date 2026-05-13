@@ -1218,6 +1218,35 @@ Página individual do aluno consolidando histórico completo: dados pessoais, pa
 **8. Tela: Deletar Perfil de Aluno**
 Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com botões de confirmação e cancelamento. Relacionada à RN02, garantindo que o registro não seja apagado fisicamente, mas desativado, preservando o histórico institucional.
 
+# 3.3.1.2 Wireframe de Baixa Fidelidade - Aluno Ativo
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 11: Wireframe Desktop Baixa Fidelidade (Aluno Ativo)
+  </figcaption>
+  <img src="../documentos/outros/wireFrameAluno.png" alt="Wireframe Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+    <a href="https://www.figma.com/design/VVIoLeZVb6jB3krABCfjhf/Untitled?node-id=0-1&t=eZWQpxvhOP2xK43M-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
+
+**1. Tela: Menu**
+Tela de entrada da plataforma, onde o aluno ativo realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionada a todas as User Stories do perfil aluno, pois representa o controle de autenticação e define o nível de acesso disponível (US05 e US10).
+
+**2. Tela: Boas-Vindas**
+Tela de apresentação exibida logo após o login, com uma saudação personalizada ao aluno ("Bem-vindo, [nome]") acompanhada de uma breve mensagem explicativa sobre a plataforma e as ações disponíveis para o seu perfil. Relacionada à US05, pois orienta o jovem sobre como acompanhar sua evolução e navegar pelas funcionalidades do portal.
+
+**3. Tela: Perfil do Aluno**
+Exibe os dados cadastrais do aluno, como nome, e-mail, telefone e informações de contato, permitindo visualização das informações de perfil. Relacionada à US05, pois atende à necessidade do jovem de manter seus dados atualizados e acessíveis em um único lugar.
+
+**4. Tela: Dashboard de Desempenho**
+Painel individual do aluno com gráficos de linha exibindo sua evolução ao longo do programa, incluindo indicadores de frequência, engajamento e progresso nas atividades. Relacionada à US05, pois entrega ao jovem uma visão clara e visual do seu avanço no programa, apoiando sua preparação para o mercado de trabalho.
+
 ---
 
 ### 3.3.1. Wireframes da Solução — Perfil Coordenador
