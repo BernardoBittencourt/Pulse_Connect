@@ -843,14 +843,12 @@ classDiagram
         +String nome
         +String email
         +String senha
-        +login()
-        +logout()
+        
     }
 
     class Coordenador {
         +String area
-        +cadastrarAluno()
-        +gerarRelatorio()
+        
     }
 
     class Aluno {
@@ -858,8 +856,7 @@ classDiagram
         +Date data_nascimento
         +String status_emprego
         +Boolean ativo
-        +verHistorico()
-        +atualizarPerfil()
+        
     }
 
     class ExAluno {
@@ -871,8 +868,7 @@ classDiagram
         +Boolean multiplicador
         +Integer anos_experiencia
         +Float renda
-        +atualizarEmpregabilidade()
-        +tornarSeMentor()
+        
     }
 
     class Mentor {
@@ -880,23 +876,21 @@ classDiagram
         +String tipo_vinculo
         +Boolean disponibilidade
         +String origem
-        +oferecerMentoria()
-        +avaliarDisponibilidade()
+        
     }
 
     class Programa {
         +String titulo
         +Date inicio
         +Date fim
-        +abrirInscricoes()
+        
     }
 
     class Matricula {
         +Date data_matricula
         +String status
         +Integer frequencia
-        +confirmar()
-        +cancelar()
+        
     }
 
     class Atividade {
@@ -904,7 +898,7 @@ classDiagram
         +Date prazo_entrega
         +String status
         +Float nota
-        +registrarEntrega()
+        
     }
 
     class Evento {
@@ -915,7 +909,7 @@ classDiagram
 
     class ParticipacaoEvento {
         +Boolean presenca
-        +registrarPresenca()
+        
     }
 
     class Mentoria {
@@ -923,8 +917,7 @@ classDiagram
         +String tema
         +String formato
         +String observacoes_privadas
-        +registrar()
-        +avaliar()
+       
     }
 
     Usuario <|-- Coordenador
