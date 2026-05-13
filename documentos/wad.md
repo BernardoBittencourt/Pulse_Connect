@@ -98,7 +98,7 @@ A plataforma será utilizada por dois perfis de usuários: a equipe interna da P
 Espera-se que a solução proporcione centralização de dados, redução do tempo de busca por informações históricas e capacidade de ação preventiva contra riscos de evasão. Adicionalmente, prevê-se melhoria na estratégia de empregabilidade baseada em dados históricos, aumento do engajamento da rede de talentos e personalização do atendimento ao jovem.
 
 **f- Critério de sucesso e como será avaliado:**
-Considera-se a solução bem-sucedida quando a equipe da Pulse Mais conseguir registrar e consultar a jornada completa de um jovem em uma única interface, eliminando a dependência das planilhas atuais. A avaliação será realizada pelos pontos focais da instituição por meio de reuniões periódicas de acompanhamento e testes funcionais ao final de cada sprint.
+Considera-se a solução bem-sucedida quando: (i) o tempo médio de consulta ao histórico de um jovem cair de horas para menos de 2 minutos; (ii) 100% dos jovens ativos tiverem ficha consolidada na SSOT; e (iii) os dashboards gerarem relatórios de empregabilidade auditáveis sem retrabalho manual. A avaliação ocorrerá em reuniões quinzenais com pontos focais da Pulse Mais e testes funcionais por sprint.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
