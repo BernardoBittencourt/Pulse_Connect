@@ -941,9 +941,7 @@ classDiagram
     Evento "1" -- "*" ParticipacaoEvento : contem
     Mentor "1" -- "*" Mentoria : oferece
     Aluno "1" -- "*" Mentoria : recebe
-    ```
-
-
+```
 
 ### Descrição do diagrama de classes
 
