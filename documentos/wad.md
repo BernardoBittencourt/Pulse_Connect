@@ -870,6 +870,7 @@ classDiagram
         +String instituicao
         +Boolean multiplicador
         +Integer anos_experiencia
+        +Float renda
         +atualizarEmpregabilidade()
         +tornarSeMentor()
     }
@@ -878,6 +879,7 @@ classDiagram
         +String especialidade
         +String tipo_vinculo
         +Boolean disponibilidade
+        +String origem
         +oferecerMentoria()
         +avaliarDisponibilidade()
     }
@@ -909,6 +911,10 @@ classDiagram
         +String nome
         +Date data
         +String local
+    }
+
+    class ParticipacaoEvento {
+        +Boolean presenca
         +registrarPresenca()
     }
 
@@ -916,6 +922,7 @@ classDiagram
         +Date data
         +String tema
         +String formato
+        +String observacoes_privadas
         +registrar()
         +avaliar()
     }
@@ -925,18 +932,16 @@ classDiagram
     Usuario <|-- Mentor
     Aluno <|-- ExAluno
 
-    ExAluno "1" --> "0..1" Mentor : torna-se (após 4 anos)
-
-    Coordenador "1" --> "*" Programa : gerencia
-    Programa "1" o-- "*" Matricula
+    ExAluno "1" -- "0..1" Mentor : atua como
+    Coordenador "1" -- "*" Programa : gerencia
+    Programa "1" *-- "*" Matricula
     Aluno "1" *-- "*" Matricula
-    Aluno "1" --> "*" Atividade : executa
-    Aluno "*" --> "*" Evento : participa
-    Mentor "1" --> "*" Mentoria : oferece
-    Aluno "*" --> "*" Mentoria : recebe
+    Aluno "1" -- "*" Atividade : executa
+    Aluno "1" -- "*" ParticipacaoEvento : realiza
+    Evento "1" -- "*" ParticipacaoEvento : contem
+    Mentor "1" -- "*" Mentoria : oferece
+    Aluno "1" -- "*" Mentoria : recebe
 ```
-
-
 
 ### Descrição do diagrama de classes
 
