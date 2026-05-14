@@ -89,7 +89,7 @@ Identificou-se que os dados dos alunos e ex-alunos da Pulse Mais encontram-se fr
 Identificaram-se três fontes de dados existentes na instituição (TAPI, 2026): o "Planilhão de Jovens do Framework", planilha principal de gestão dos alunos; relatórios de atividades exportados em formato .csv pela plataforma de gestão de aulas; e o edital do programa principal, contendo critérios de seleção, perfil do público-alvo e estrutura curricular dos cursos oferecidos.
 
 **c- Solução proposta:**
-Propõe-se o desenvolvimento de uma aplicação web centralizada que estabelecerá a Single Source of Truth (SSOT) da instituição. Construída com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados SQLite, a plataforma consolidará perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem.
+Propõe-se o desenvolvimento de uma aplicação web centralizada que estabelecerá a Single Source of Truth (SSOT) da instituição. Construída com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados PostgreSQL, a plataforma consolidará perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem.
 
 **d- Forma de utilização da solução:**
 A plataforma será utilizada por dois perfis de usuários: a equipe interna da Pulse Mais, responsável pelo registro de frequências, mentorias, eventos e anotações qualitativas sobre cada jovem; e os próprios alunos e ex-alunos, que acessarão um portal restrito para visualizar e atualizar seus dados cadastrais e de perfil.
@@ -868,6 +868,7 @@ classDiagram
         +Boolean multiplicador
         +Integer anos_experiencia
         +Float renda
+        +Boolean disponivel_mentoria
         
     }
 
@@ -927,7 +928,7 @@ classDiagram
 
     ExAluno "1" -- "0..1" Mentor : atua como
     Coordenador "1" -- "*" Programa : gerencia
-    Programa "1" *-- "*" Matricula
+    Programa "1" o-- "*" Matricula
     Aluno "1" *-- "*" Matricula
     Aluno "1" -- "*" Atividade : executa
     Aluno "1" -- "*" ParticipacaoEvento : realiza
@@ -1048,6 +1049,8 @@ sequenceDiagram
     deactivate S
     C-->>Coord: HTTP 201 - registros importados
     deactivate C
+    Note over Coord: mensagem assíncrona — resposta imediata ao coordenador
+    C-)Coord: notificacao: relatorio de importacao disponivel
   end
 
   rect rgb(6, 108, 108)
@@ -1588,6 +1591,12 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
+O Modelo Entidade-Relacionamento (ER) conceitual foi elaborado na notação Crow's Foot, representando as entidades principais do domínio, seus atributos e os relacionamentos com cardinalidades explícitas em ambos os lados.
+
+As entidades centrais do modelo são: **usuario** (superentidade de todos os perfis), **coordenador**, **aluno**, **mentor** e **ex_aluno** (subentidades por herança relacional table-per-subtype). As entidades de domínio são: **programa**, **atividade**, **evento** e **mentoria**. Os relacionamentos many-to-many são resolvidos por entidades associativas: **gerencia** (coordenador × programa), **realiza** (aluno × programa, registrando matrícula com data, status e frequência), **executa** (aluno × atividade), **participa** (aluno × evento, com registro de presença) e **recebe** (aluno × mentoria). A tabela **conflitos** registra CPFs duplicados detectados durante importação de planilhas.
+
+Os relacionamentos de herança são 1:0..1 (cada usuário pode ser exatamente um perfil especializado), e todos os relacionamentos de associação possuem cardinalidades indicadas em ambos os lados conforme a notação Crow's Foot. A chave primária de **ex_aluno** é simultaneamente chave estrangeira para **aluno**, implementando herança por subtype table.
+
 <div align="center">
   <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade Relacionamento">
 
@@ -1595,10 +1604,6 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 </div>
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
-
-# 3.6.1. Modelo Entidade-Relacionamento (ER)
-
-> Cole o bloco abaixo diretamente no WAD. O GitLab renderiza Mermaid nativamente.
 
 ```mermaid
 erDiagram
@@ -1629,10 +1634,10 @@ erDiagram
     mentor {
         int     id_mentor       PK
         int     id_usuario      FK
-        int     id_mentoria     FK
         string  especialidade
         string  tipo_vinculo
         boolean disponibilidade
+        string  origem
     }
 
     %% ── Entidades de domínio ────────────────────────────────────
@@ -1648,6 +1653,7 @@ erDiagram
         string    titulo
         string    status
         timestamp data_entrega
+        numeric   nota
     }
 
     evento {
@@ -1658,9 +1664,12 @@ erDiagram
     }
 
     mentoria {
-        int    id_mentoria PK
-        string formato
-        string tema
+        int       id_mentoria          PK
+        int       id_mentor            FK
+        string    formato
+        string    tema
+        timestamp data
+        text      observacoes_privadas
     }
 
     ex_aluno {
@@ -1681,8 +1690,11 @@ erDiagram
     }
 
     realiza {
-        int id_programa PK "FK → programa"
-        int id_aluno    PK "FK → aluno"
+        int    id_programa    PK "FK → programa"
+        int    id_aluno       PK "FK → aluno"
+        date   data_matricula
+        string status
+        int    frequencia
     }
 
     executa {
@@ -1691,13 +1703,22 @@ erDiagram
     }
 
     participa {
-        int id_evento PK "FK → evento"
-        int id_aluno  PK "FK → aluno"
+        int     id_evento PK "FK → evento"
+        int     id_aluno  PK "FK → aluno"
+        boolean presenca
     }
 
     recebe {
         int id_mentoria PK "FK → mentoria"
         int id_aluno    PK "FK → aluno"
+    }
+
+    conflitos {
+        int       id_conflito   PK
+        string    cpf
+        string    tipo_conflito
+        text      mensagem
+        timestamp criado_em
     }
 
     %% ── Relacionamentos ─────────────────────────────────────────
@@ -1726,7 +1747,7 @@ erDiagram
 
     aluno       ||--o| ex_aluno  : "torna-se"
 
-    %% mentor — CORRIGIDO (antes era ex_aluno → mentoria)
+    %% mentor → mentoria (1:N — FK id_mentor está em mentoria)
     mentor      ||--o{ mentoria  : "oferece"
     ex_aluno    }o--o| mentor    : "orientado por"
 ```
@@ -1761,19 +1782,19 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_usuario → usuario(id_usuario), UNIQUE
 - cpf é UNIQUE
 
-**mentor** (<u>id_mentor</u>, id_usuario\*, id_mentoria, especialidade, tipo_vinculo, disponibilidade)
+**mentor** (<u>id_mentor</u>, id_usuario\*, especialidade, tipo_vinculo, disponibilidade, origem)
 - id_usuario → usuario(id_usuario), UNIQUE
-- id_mentoria → mentoria(id_mentoria)
 
 **ex_aluno** (<u>id_aluno</u>, id_mentor, empresa, data_formatura, ensino_superior, cargo, multiplicador, disponivel_mentoria)
 - id_aluno → aluno(id_aluno) [herança relacional — PK e FK simultâneos]
 - id_mentor → mentor(id_mentor)
 
-**mentoria** (<u>id_mentoria</u>, formato, tema)
+**mentoria** (<u>id_mentoria</u>, id_mentor\*, formato, tema, data, observacoes_privadas)
+- id_mentor → mentor(id_mentor)
 
 **programa** (<u>id_programa</u>, titulo, inicio, fim)
 
-**atividade** (<u>id_atividade</u>, titulo, status, data_entrega)
+**atividade** (<u>id_atividade</u>, titulo, status, data_entrega, nota)
 
 **evento** (<u>id_evento</u>, nome, data, local)
 
@@ -1781,11 +1802,11 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_coordenador → coordenador(id_coordenador)
 - id_programa → programa(id_programa)
 
-**realiza** (<u>id_programa</u>, <u>id_aluno</u>)
+**realiza** (<u>id_programa</u>, <u>id_aluno</u>, data_matricula, status, frequencia)
 - id_programa → programa(id_programa)
 - id_aluno → aluno(id_aluno)
 
-**participa** (<u>id_evento</u>, <u>id_aluno</u>)
+**participa** (<u>id_evento</u>, <u>id_aluno</u>, presenca)
 - id_evento → evento(id_evento)
 - id_aluno → aluno(id_aluno)
 
@@ -1797,11 +1818,17 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_mentoria → mentoria(id_mentoria)
 - id_aluno → aluno(id_aluno)
 
+**conflitos** (<u>id_conflito</u>, cpf, tipo_conflito, mensagem, criado_em)
+
 ### Modelo Físico:
 
 O modelo físico traduz o modelo relacional em DDL (Data Definition Language) PostgreSQL, especificando tipos de dados, restrições de integridade, chaves primárias compostas nas tabelas de junção e índices para as consultas mais frequentes.
 
 ```sql
+
+-- ---------------------------------------------------------------
+-- BLOCO 1: tabelas sem dependências entre si
+-- ---------------------------------------------------------------
 
 CREATE TABLE usuario (
   id_usuario  SERIAL        PRIMARY KEY,
@@ -1809,12 +1836,6 @@ CREATE TABLE usuario (
   email       VARCHAR(150)  NOT NULL,
   senha       VARCHAR(255)  NOT NULL,
   CONSTRAINT uq_usuario_email UNIQUE (email)
-);
-
-CREATE TABLE mentoria (
-  id_mentoria SERIAL       PRIMARY KEY,
-  formato     VARCHAR(50)  NOT NULL,
-  tema        VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE programa (
@@ -1826,13 +1847,15 @@ CREATE TABLE programa (
 );
 
 CREATE TABLE atividade (
-  id_atividade SERIAL        PRIMARY KEY,
-  titulo       VARCHAR(150)  NOT NULL,
-  status       VARCHAR(20)   NOT NULL,
-  data_entrega TIMESTAMP     NOT NULL,
+  id_atividade SERIAL          PRIMARY KEY,
+  titulo       VARCHAR(150)    NOT NULL,
+  status       VARCHAR(20)     NOT NULL,
+  data_entrega TIMESTAMP       NOT NULL,
+  nota         NUMERIC(5, 2),
   CONSTRAINT chk_atividade_status CHECK (
     status IN ('pendente', 'entregue', 'atrasado')
-  )
+  ),
+  CONSTRAINT chk_atividade_nota CHECK (nota IS NULL OR (nota >= 0 AND nota <= 10))
 );
 
 CREATE TABLE evento (
@@ -1869,29 +1892,33 @@ CREATE TABLE aluno (
   CONSTRAINT uq_aluno_usuario UNIQUE (id_usuario)
 );
 
-
--- ---------------------------------------------------------------
--- BLOCO 3: tabelas que dependem de usuario e mentoria
--- ---------------------------------------------------------------
-
 CREATE TABLE mentor (
   id_mentor       SERIAL        PRIMARY KEY,
   id_usuario      INT           NOT NULL,
-  id_mentoria     INT,
   especialidade   VARCHAR(100)  NOT NULL,
   tipo_vinculo    VARCHAR(50)   NOT NULL,
   disponibilidade BOOLEAN       NOT NULL DEFAULT TRUE,
-  CONSTRAINT fk_mentor_usuario  FOREIGN KEY (id_usuario)
-    REFERENCES usuario (id_usuario)   ON DELETE RESTRICT,
-  CONSTRAINT fk_mentor_mentoria FOREIGN KEY (id_mentoria)
-    REFERENCES mentoria (id_mentoria) ON DELETE SET NULL,
-  CONSTRAINT uq_mentor_usuario  UNIQUE (id_usuario)
+  origem          VARCHAR(100),
+  CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
+    REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
+  CONSTRAINT uq_mentor_usuario UNIQUE (id_usuario)
 );
 
 
 -- ---------------------------------------------------------------
--- BLOCO 4: tabelas que dependem de aluno e mentor
+-- BLOCO 3: tabelas que dependem de aluno e/ou mentor
 -- ---------------------------------------------------------------
+
+CREATE TABLE mentoria (
+  id_mentoria          SERIAL        PRIMARY KEY,
+  id_mentor            INT           NOT NULL,
+  formato              VARCHAR(50)   NOT NULL,
+  tema                 VARCHAR(100)  NOT NULL,
+  data                 TIMESTAMP     NOT NULL,
+  observacoes_privadas TEXT,
+  CONSTRAINT fk_mentoria_mentor FOREIGN KEY (id_mentor)
+    REFERENCES mentor (id_mentor) ON DELETE RESTRICT
+);
 
 CREATE TABLE ex_aluno (
   id_aluno            INT     PRIMARY KEY,
@@ -1910,7 +1937,7 @@ CREATE TABLE ex_aluno (
 
 
 -- ---------------------------------------------------------------
--- BLOCO 5: junction tables (todas as dependências já existem)
+-- BLOCO 4: tabelas de junção (todas as dependências já existem)
 -- ---------------------------------------------------------------
 
 CREATE TABLE gerencia (
@@ -1924,18 +1951,26 @@ CREATE TABLE gerencia (
 );
 
 CREATE TABLE realiza (
-  id_programa INT NOT NULL,
-  id_aluno    INT NOT NULL,
+  id_programa    INT         NOT NULL,
+  id_aluno       INT         NOT NULL,
+  data_matricula DATE        NOT NULL DEFAULT CURRENT_DATE,
+  status         VARCHAR(20) NOT NULL DEFAULT 'ativo',
+  frequencia     INT         NOT NULL DEFAULT 0,
   PRIMARY KEY (id_programa, id_aluno),
   CONSTRAINT fk_realiza_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE,
   CONSTRAINT fk_realiza_aluno    FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)    ON DELETE CASCADE
+    REFERENCES aluno (id_aluno)    ON DELETE CASCADE,
+  CONSTRAINT chk_realiza_status CHECK (
+    status IN ('ativo', 'concluido', 'evadido', 'trancado')
+  ),
+  CONSTRAINT chk_realiza_frequencia CHECK (frequencia >= 0)
 );
 
 CREATE TABLE participa (
-  id_evento INT NOT NULL,
-  id_aluno  INT NOT NULL,
+  id_evento INT     NOT NULL,
+  id_aluno  INT     NOT NULL,
+  presenca  BOOLEAN NOT NULL DEFAULT FALSE,
   PRIMARY KEY (id_evento, id_aluno),
   CONSTRAINT fk_participa_evento FOREIGN KEY (id_evento)
     REFERENCES evento (id_evento) ON DELETE CASCADE,
@@ -1960,7 +1995,20 @@ CREATE TABLE recebe (
   CONSTRAINT fk_recebe_mentoria FOREIGN KEY (id_mentoria)
     REFERENCES mentoria (id_mentoria) ON DELETE CASCADE,
   CONSTRAINT fk_recebe_aluno    FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)    ON DELETE CASCADE
+    REFERENCES aluno (id_aluno)       ON DELETE CASCADE
+);
+
+
+-- ---------------------------------------------------------------
+-- BLOCO 5: tabela de suporte operacional (sem FKs)
+-- ---------------------------------------------------------------
+
+CREATE TABLE conflitos (
+  id_conflito   SERIAL       PRIMARY KEY,
+  cpf           CHAR(11)     NOT NULL,
+  tipo_conflito VARCHAR(50)  NOT NULL DEFAULT 'CPF_DUPLICADO',
+  mensagem      TEXT,
+  criado_em     TIMESTAMP    NOT NULL DEFAULT NOW()
 );
 
 
@@ -1976,14 +2024,19 @@ CREATE INDEX idx_aluno_id_usuario       ON aluno (id_usuario);
 CREATE INDEX idx_coordenador_id_usuario ON coordenador (id_usuario);
 CREATE INDEX idx_mentor_id_usuario      ON mentor (id_usuario);
 
+CREATE INDEX idx_mentoria_id_mentor  ON mentoria (id_mentor);
+CREATE INDEX idx_mentoria_data       ON mentoria (data);
+
 CREATE INDEX idx_realiza_id_aluno   ON realiza (id_aluno);
 CREATE INDEX idx_participa_id_aluno ON participa (id_aluno);
 CREATE INDEX idx_executa_id_aluno   ON executa (id_aluno);
 CREATE INDEX idx_recebe_id_aluno    ON recebe (id_aluno);
+
+CREATE INDEX idx_conflitos_cpf ON conflitos (cpf);
 ```
 
 
-### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
+### 3.6.4. Consultas SQL e lógica proposicional (sprint 3)
 
 _posicione aqui uma lista de consultas SQL compostas, realizadas pelo back-end da aplicação web, com sua respectiva lógica proposicional, descrita conforme template abaixo. Lembre-se de que para usar LaTeX em markdown, basta você colocar as expressões entre $ ou $$_
 
