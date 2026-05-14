@@ -631,19 +631,19 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-| ID   | Descrição                                                                                                                                                                                                                                                | RF associado |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                                                                                         | RF001        |
-| RN02 | A exclusão de um aluno não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico institucional                                                                                          | RF001        |
-| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento previamente cadastrado                                                                                                                      | RF002        |
-| RN04 | Uma atividade só pode ser registrada como entregue se a data informada for igual ou anterior à data atual                                                                                                                                                | RF003        |
-| RN05 | As edições de dados do aluno só podem ocorrer por meio dos formulários específicos de cada módulo, garantindo rastreabilidade do que foi alterado e em qual contexto                                                                                     | RF004        |
-| RN06 | Durante a importação, registros com CPF já existente no banco devem ser ignorados, registrados em um relatório de conflitos e a importação dos demais registros deve prosseguir normalmente                                                              | RF006        |
-| RN07 | As rotas administrativas do sistema (cadastro, importação, dashboard) devem ser separadas das rotas do Portal do Aluno por meio de caminhos distintos na aplicação                                                                                       | RF006        |
-| RN08 | O sistema deve validar o formato da planilha antes de iniciar a importação — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva                                                                         | RF006        |
-| RN09 | O Portal do Aluno deve expor apenas os dados cadastrais do próprio aluno, não permitindo consultas a dados de outros alunos                                                                                                                              | RF005        |
-| RN10 | Os indicadores de participação, liderança e engajamento devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema                                                                               | RF002        |
-| RN11 | Todas as entidades principais (Aluno, Programa, Evento, Indicador) devem conter um campo `organizacao_id` no banco de dados, permitindo filtragem por unidade institucional em consultas futuras                                                         | RF001        |
+| ID   | Descrição                                                                                                                                                                                        | RF associado |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                                 | RF001        |
+| RN02 | A exclusão de um aluno não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico institucional                                   | RF001        |
+| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento previamente cadastrado                                                              | RF002        |
+| RN04 | Uma atividade só pode ser registrada como entregue se a data informada for igual ou anterior à data atual                                                                                        | RF003        |
+| RN05 | As edições de dados do aluno só podem ocorrer por meio dos formulários específicos de cada módulo, garantindo rastreabilidade do que foi alterado e em qual contexto                             | RF004        |
+| RN06 | Durante a importação, registros com CPF já existente no banco devem ser ignorados, registrados em um relatório de conflitos e a importação dos demais registros deve prosseguir normalmente      | RF006        |
+| RN07 | As rotas administrativas do sistema (cadastro, importação, dashboard) devem ser separadas das rotas do Portal do Aluno por meio de caminhos distintos na aplicação                               | RF006        |
+| RN08 | O sistema deve validar o formato da planilha antes de iniciar a importação — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva                 | RF006        |
+| RN09 | O Portal do Aluno deve expor apenas os dados cadastrais do próprio aluno, não permitindo consultas a dados de outros alunos                                                                      | RF005        |
+| RN10 | Os indicadores de participação, liderança e engajamento devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema                       | RF002        |
+| RN11 | Todas as entidades principais (Aluno, Programa, Evento, Indicador) devem conter um campo `organizacao_id` no banco de dados, permitindo filtragem por unidade institucional em consultas futuras | RF001        |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
@@ -843,12 +843,12 @@ classDiagram
         +String nome
         +String email
         +String senha
-        
+
     }
 
     class Coordenador {
         +String area
-        
+
     }
 
     class Aluno {
@@ -856,7 +856,7 @@ classDiagram
         +Date data_nascimento
         +String status_emprego
         +Boolean ativo
-        
+
     }
 
     class ExAluno {
@@ -869,7 +869,7 @@ classDiagram
         +Integer anos_experiencia
         +Float renda
         +Boolean disponivel_mentoria
-        
+
     }
 
     class Mentor {
@@ -877,21 +877,21 @@ classDiagram
         +String tipo_vinculo
         +Boolean disponibilidade
         +String origem
-        
+
     }
 
     class Programa {
         +String titulo
         +Date inicio
         +Date fim
-        
+
     }
 
     class Matricula {
         +Date data_matricula
         +String status
         +Integer frequencia
-        
+
     }
 
     class Atividade {
@@ -899,7 +899,7 @@ classDiagram
         +Date prazo_entrega
         +String status
         +Float nota
-        
+
     }
 
     class Evento {
@@ -910,7 +910,7 @@ classDiagram
 
     class ParticipacaoEvento {
         +Boolean presenca
-        
+
     }
 
     class Mentoria {
@@ -918,7 +918,7 @@ classDiagram
         +String tema
         +String formato
         +String observacoes_privadas
-       
+
     }
 
     Usuario <|-- Coordenador
@@ -950,6 +950,7 @@ Durante a jornada, o aluno executa Atividades (com título, prazo de entrega, st
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 #### Diagrama 1 — Cadastro de Aluno (RF001 + RN01)
+
 ```mermaid
 sequenceDiagram
   autonumber
@@ -1009,6 +1010,7 @@ sequenceDiagram
     deactivate C
   end
 ```
+
 #### Diagrama 2 — Importação de Planilha (RF006 + RN06 + RN08)
 
 ```mermaid
@@ -1097,6 +1099,7 @@ sequenceDiagram
 ```
 
 #### Diagrama 3 — Filtragem de Alunos (RF009 + RN10)
+
 ```mermaid
 sequenceDiagram
   autonumber
@@ -1275,6 +1278,7 @@ Tela dedicada ao registro e visualização das conquistas profissionais e certif
 Exibe uma listagem de vagas, eventos e oportunidades disponibilizadas pela Pulse Mais, com campo de busca para facilitar a navegação. Relacionada à US07 e US10, pois mantém o ex-aluno conectado à rede de oportunidades da instituição e permite encontrar chances compatíveis com seu perfil profissional.
 
 ---
+
 ### 3.3.2. Wireframes de Média Fidelidade
 
 Com base nos requisitos funcionais definidos para a plataforma Pulse Mais, foram desenvolvidos wireframes de média fidelidade com o objetivo de representar visualmente os fluxos de navegação e as principais funcionalidades disponíveis para o perfil Coordenador. As interfaces foram projetadas considerando critérios de usabilidade, clareza visual e organização das informações, buscando facilitar o acompanhamento da jornada dos alunos e a gestão institucional da organização.
@@ -1289,7 +1293,7 @@ A tela de login foi projetada para permitir o acesso seguro dos usuários à pla
 
 <div align="center">
 
-Figura 13 – Wireframe da Tela de Login 
+Figura 13 – Wireframe da Tela de Login
 
 <img src="../documentos/outros/wireframes/login.png" width="80%">
 
@@ -1451,7 +1455,7 @@ O dashboard do aluno foi desenvolvido para centralizar informações relevantes 
 
 Figura 23 – Wireframe do Dashboard de Desempenho
 
-<img src="../documentos/outros/wireframes/dashboard-de-desempenho.png" width="80%">  
+<img src="../documentos/outros/wireframes/dashboard-de-desempenho.png" width="80%">
 
 Fonte: Autoria própria (2026).
 
@@ -1597,7 +1601,6 @@ Após a conclusão das ações de cadastrar (#7) ou deletar (#8), o fluxo retorn
 
 **e- Resumo do fluxo:**
 `Menu #1` → `Tela de Boas Vindas #2` → `Perfil Coordenadora #3` / `Dashboard #4` / `Alunos Pulse Mais #5` → `Perfil do Aluno #6` → `Cadastrar Aluno #7` / `Tela de Deletar Aluno #8` → retorno para `Alunos Pulse Mais #5`.e
-
 
 ## 3.4. Guia de estilos (sprint 3)
 
@@ -1790,15 +1793,14 @@ erDiagram
 
 ## Legenda das cardinalidades (notação Crow's Foot)
 
-| Símbolo | Significado |
-|---------|-------------|
-| `\|\|` | Exatamente 1 |
-| `}o` ou `o{` | Zero ou muitos |
-| `}\|` ou `\|{` | Um ou muitos |
-| `o\|` ou `\|o` | Zero ou um |
+| Símbolo        | Significado    |
+| -------------- | -------------- |
+| `\|\|`         | Exatamente 1   |
+| `}o` ou `o{`   | Zero ou muitos |
+| `}\|` ou `\|{` | Um ou muitos   |
+| `o\|` ou `\|o` | Zero ou um     |
 
 ---
-
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
@@ -1807,23 +1809,29 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 ### Modelo Relacional:
 
 **usuario** (<u>id_usuario</u>, nome, email\*, senha)
+
 - email é UNIQUE
 
 **coordenador** (<u>id_coordenador</u>, id_usuario\*, area)
+
 - id_usuario → usuario(id_usuario), UNIQUE
 
 **aluno** (<u>id_aluno</u>, id_usuario\*, data_nascimento, status_emprego, cpf\*, ativo)
+
 - id_usuario → usuario(id_usuario), UNIQUE
 - cpf é UNIQUE
 
 **mentor** (<u>id_mentor</u>, id_usuario\*, especialidade, tipo_vinculo, disponibilidade, origem)
+
 - id_usuario → usuario(id_usuario), UNIQUE
 
 **ex_aluno** (<u>id_aluno</u>, id_mentor, empresa, data_formatura, ensino_superior, cargo, multiplicador, disponivel_mentoria)
+
 - id_aluno → aluno(id_aluno) [herança relacional — PK e FK simultâneos]
 - id_mentor → mentor(id_mentor)
 
 **mentoria** (<u>id_mentoria</u>, id_mentor\*, formato, tema, data, observacoes_privadas)
+
 - id_mentor → mentor(id_mentor)
 
 **programa** (<u>id_programa</u>, titulo, inicio, fim)
@@ -1833,22 +1841,27 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 **evento** (<u>id_evento</u>, nome, data, local)
 
 **gerencia** (<u>id_coordenador</u>, <u>id_programa</u>)
+
 - id_coordenador → coordenador(id_coordenador)
 - id_programa → programa(id_programa)
 
 **realiza** (<u>id_programa</u>, <u>id_aluno</u>, data_matricula, status, frequencia)
+
 - id_programa → programa(id_programa)
 - id_aluno → aluno(id_aluno)
 
 **participa** (<u>id_evento</u>, <u>id_aluno</u>, presenca)
+
 - id_evento → evento(id_evento)
 - id_aluno → aluno(id_aluno)
 
 **executa** (<u>id_aluno</u>, <u>id_atividade</u>)
+
 - id_aluno → aluno(id_aluno)
 - id_atividade → atividade(id_atividade)
 
 **recebe** (<u>id_mentoria</u>, <u>id_aluno</u>)
+
 - id_mentoria → mentoria(id_mentoria)
 - id_aluno → aluno(id_aluno)
 
@@ -1860,10 +1873,10 @@ O modelo físico traduz o modelo relacional em DDL (Data Definition Language) Po
 
 ```sql
 
--- ---------------------------------------------------------------
--- BLOCO 1: tabelas sem dependências entre si
--- ---------------------------------------------------------------
+-- BLOCO 1: tabelas base (cadastros principais, sem dependencias)
 
+
+-- Tabela usuario: guarda dados basicos do usuario
 CREATE TABLE usuario (
   id_usuario  SERIAL        PRIMARY KEY,
   nome        VARCHAR(100)  NOT NULL,
@@ -1872,6 +1885,7 @@ CREATE TABLE usuario (
   CONSTRAINT uq_usuario_email UNIQUE (email)
 );
 
+-- Tabela programa: programas com datas de inicio e fim
 CREATE TABLE programa (
   id_programa SERIAL        PRIMARY KEY,
   titulo      VARCHAR(150)  NOT NULL,
@@ -1880,6 +1894,7 @@ CREATE TABLE programa (
   CONSTRAINT chk_programa_periodo CHECK (fim >= inicio)
 );
 
+-- Tabela atividade: atividades, status e nota
 CREATE TABLE atividade (
   id_atividade SERIAL          PRIMARY KEY,
   titulo       VARCHAR(150)    NOT NULL,
@@ -1892,6 +1907,7 @@ CREATE TABLE atividade (
   CONSTRAINT chk_atividade_nota CHECK (nota IS NULL OR (nota >= 0 AND nota <= 10))
 );
 
+-- Tabela evento: eventos com data e local
 CREATE TABLE evento (
   id_evento SERIAL        PRIMARY KEY,
   nome      VARCHAR(150)  NOT NULL,
@@ -1900,10 +1916,10 @@ CREATE TABLE evento (
 );
 
 
--- ---------------------------------------------------------------
--- BLOCO 2: tabelas que dependem de usuario
--- ---------------------------------------------------------------
+-- BLOCO 2: perfis ligados ao usuario (aluno e coordenador)
 
+
+-- Tabela coordenador: perfil de coordenador ligado ao usuario
 CREATE TABLE coordenador (
   id_coordenador SERIAL        PRIMARY KEY,
   id_usuario     INT           NOT NULL,
@@ -1913,6 +1929,7 @@ CREATE TABLE coordenador (
   CONSTRAINT uq_coordenador_usuario UNIQUE (id_usuario)
 );
 
+-- Tabela aluno: perfil de aluno ligado ao usuario
 CREATE TABLE aluno (
   id_aluno        SERIAL   PRIMARY KEY,
   id_usuario      INT      NOT NULL,
@@ -1926,6 +1943,12 @@ CREATE TABLE aluno (
   CONSTRAINT uq_aluno_usuario UNIQUE (id_usuario)
 );
 
+
+
+-- BLOCO 3: mentor e mentoria ligados ao usuario
+
+
+-- Tabela mentor: perfil de mentor e origem
 CREATE TABLE mentor (
   id_mentor       SERIAL        PRIMARY KEY,
   id_usuario      INT           NOT NULL,
@@ -1933,16 +1956,12 @@ CREATE TABLE mentor (
   tipo_vinculo    VARCHAR(50)   NOT NULL,
   disponibilidade BOOLEAN       NOT NULL DEFAULT TRUE,
   origem          VARCHAR(100),
-  CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
-    REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
-  CONSTRAINT uq_mentor_usuario UNIQUE (id_usuario)
+  CONSTRAINT fk_mentor_usuario  FOREIGN KEY (id_usuario)
+    REFERENCES usuario (id_usuario)   ON DELETE RESTRICT,
+  CONSTRAINT uq_mentor_usuario  UNIQUE (id_usuario)
 );
 
-
--- ---------------------------------------------------------------
--- BLOCO 3: tabelas que dependem de aluno e/ou mentor
--- ---------------------------------------------------------------
-
+-- Tabela mentoria: encontros com mentor, tema e data
 CREATE TABLE mentoria (
   id_mentoria          SERIAL        PRIMARY KEY,
   id_mentor            INT           NOT NULL,
@@ -1954,6 +1973,12 @@ CREATE TABLE mentoria (
     REFERENCES mentor (id_mentor) ON DELETE RESTRICT
 );
 
+
+
+-- BLOCO 4: ex-aluno estende aluno e conecta mentor (opcional)
+
+
+-- Tabela ex_aluno: dados de ex-aluno e relacao com mentor
 CREATE TABLE ex_aluno (
   id_aluno            INT     PRIMARY KEY,
   id_mentor           INT,
@@ -1970,10 +1995,9 @@ CREATE TABLE ex_aluno (
 );
 
 
--- ---------------------------------------------------------------
--- BLOCO 4: tabelas de junção (todas as dependências já existem)
--- ---------------------------------------------------------------
+-- BLOCO 5: tabelas de relacao N:N entre entidades principais
 
+-- Tabela gerencia: ligacao N:N entre coordenador e programa
 CREATE TABLE gerencia (
   id_coordenador INT NOT NULL,
   id_programa    INT NOT NULL,
@@ -1984,6 +2008,7 @@ CREATE TABLE gerencia (
     REFERENCES programa (id_programa)       ON DELETE CASCADE
 );
 
+-- Tabela realiza: ligacao N:N entre programa e aluno
 CREATE TABLE realiza (
   id_programa    INT         NOT NULL,
   id_aluno       INT         NOT NULL,
@@ -2001,6 +2026,7 @@ CREATE TABLE realiza (
   CONSTRAINT chk_realiza_frequencia CHECK (frequencia >= 0)
 );
 
+-- Tabela participa: ligacao N:N entre evento e aluno
 CREATE TABLE participa (
   id_evento INT     NOT NULL,
   id_aluno  INT     NOT NULL,
@@ -2012,6 +2038,7 @@ CREATE TABLE participa (
     REFERENCES aluno (id_aluno)   ON DELETE CASCADE
 );
 
+-- Tabela executa: ligacao N:N entre aluno e atividade
 CREATE TABLE executa (
   id_aluno     INT NOT NULL,
   id_atividade INT NOT NULL,
@@ -2022,6 +2049,7 @@ CREATE TABLE executa (
     REFERENCES atividade (id_atividade) ON DELETE CASCADE
 );
 
+-- Tabela recebe: ligacao N:N entre mentoria e aluno
 CREATE TABLE recebe (
   id_mentoria INT NOT NULL,
   id_aluno    INT NOT NULL,
@@ -2029,14 +2057,13 @@ CREATE TABLE recebe (
   CONSTRAINT fk_recebe_mentoria FOREIGN KEY (id_mentoria)
     REFERENCES mentoria (id_mentoria) ON DELETE CASCADE,
   CONSTRAINT fk_recebe_aluno    FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)       ON DELETE CASCADE
+    REFERENCES aluno (id_aluno)    ON DELETE CASCADE
 );
 
 
--- ---------------------------------------------------------------
--- BLOCO 5: tabela de suporte operacional (sem FKs)
--- ---------------------------------------------------------------
+-- BLOCO 6: tabela de suporte operacional (sem FKs)
 
+-- Tabela conflitos: conflitos gerados na importacao
 CREATE TABLE conflitos (
   id_conflito   SERIAL       PRIMARY KEY,
   cpf           CHAR(11)     NOT NULL,
@@ -2046,9 +2073,9 @@ CREATE TABLE conflitos (
 );
 
 
--- =============================================================
--- ÍNDICES
--- =============================================================
+
+-- INDICES: aceleram consultas em campos usados nos filtros
+
 
 CREATE INDEX idx_aluno_cpf            ON aluno (cpf);
 CREATE INDEX idx_aluno_ativo          ON aluno (ativo);
@@ -2068,7 +2095,6 @@ CREATE INDEX idx_recebe_id_aluno    ON recebe (id_aluno);
 
 CREATE INDEX idx_conflitos_cpf ON conflitos (cpf);
 ```
-
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 3)
 
