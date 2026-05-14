@@ -1213,7 +1213,10 @@ Formulário de registro de novo aluno, com campos para dados pessoais, acadêmic
 **7. Tela: Perfil do Aluno**
 Página individual do aluno consolidando histórico completo: dados pessoais, participações em programas, eventos, indicadores e observações. Relacionada à US03 e US04, pois elimina a necessidade de buscar informações em planilhas separadas, exibindo tudo em uma única interface.
 
-**8. Tela: Deletar Perfil de Aluno**
+**8. Tela: Registro de Frequência**
+Tela dedicada ao lançamento de frequência dos alunos, exibindo uma listagem com o nome de cada aula com a data e campos para marcação de presença ou ausência. Relacionada diretamente à US02, pois permite monitorar o engajamento individual e identificar precocemente alunos com risco de evasão por meio do acompanhamento contínuo da frequência.
+
+**9. Tela: Deletar Perfil de Aluno**
 Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com botões de confirmação e cancelamento. Relacionada à RN02, garantindo que o registro não seja apagado fisicamente, mas desativado, preservando o histórico institucional.
 
 #### 3.3.1.2 Wireframe de Baixa Fidelidade - Aluno Ativo
