@@ -1596,11 +1596,154 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-<div align="center">
-  <img src="../documentos/outros/diagramaEntidadeRelacionamento.png" alt="Diagrama de Entidade e Relacionamento">
+# 3.6.1. Modelo Entidade-Relacionamento (ER)
 
-  <p>Fonte: Produção dos autores (2026) </p>
-</div>
+> Cole o bloco abaixo diretamente no WAD. O GitLab renderiza Mermaid nativamente.
+
+```mermaid
+erDiagram
+
+    %% ── Herança: usuario é a entidade-pai ──────────────────────
+    usuario {
+        int    id_usuario PK
+        string nome
+        string email      UK
+        string senha
+    }
+
+    coordenador {
+        int    id_coordenador PK
+        int    id_usuario     FK
+        string area
+    }
+
+    aluno {
+        int     id_aluno        PK
+        int     id_usuario      FK
+        string  cpf             UK
+        date    data_nascimento
+        boolean status_emprego
+        boolean ativo
+    }
+
+    mentor {
+        int     id_mentor       PK
+        int     id_usuario      FK
+        int     id_mentoria     FK
+        string  especialidade
+        string  tipo_vinculo
+        boolean disponibilidade
+    }
+
+    %% ── Entidades de domínio ────────────────────────────────────
+    programa {
+        int    id_programa PK
+        string titulo
+        date   inicio
+        date   fim
+    }
+
+    atividade {
+        int       id_atividade PK
+        string    titulo
+        string    status
+        timestamp data_entrega
+    }
+
+    evento {
+        int       id_evento PK
+        string    nome
+        timestamp data
+        string    local
+    }
+
+    mentoria {
+        int    id_mentoria PK
+        string formato
+        string tema
+    }
+
+    ex_aluno {
+        int     id_aluno            PK "FK → aluno"
+        int     id_mentor           FK
+        string  empresa
+        date    data_formatura
+        boolean ensino_superior
+        string  cargo
+        boolean multiplicador
+        boolean disponivel_mentoria
+    }
+
+    %% ── Tabelas de associação ───────────────────────────────────
+    gerencia {
+        int id_coordenador PK "FK → coordenador"
+        int id_programa    PK "FK → programa"
+    }
+
+    realiza {
+        int id_programa PK "FK → programa"
+        int id_aluno    PK "FK → aluno"
+    }
+
+    executa {
+        int id_aluno     PK "FK → aluno"
+        int id_atividade PK "FK → atividade"
+    }
+
+    participa {
+        int id_evento PK "FK → evento"
+        int id_aluno  PK "FK → aluno"
+    }
+
+    recebe {
+        int id_mentoria PK "FK → mentoria"
+        int id_aluno    PK "FK → aluno"
+    }
+
+    %% ── Relacionamentos ─────────────────────────────────────────
+
+    %% Herança (table-per-subtype)
+    usuario     ||--o| coordenador : "é"
+    usuario     ||--o| aluno       : "é"
+    usuario     ||--o| mentor      : "é"
+
+    %% coordenador
+    coordenador ||--o{ gerencia  : "gerencia"
+    programa    ||--o{ gerencia  : "gerenciado por"
+
+    %% aluno
+    aluno       }o--o{ realiza   : "realiza"
+    programa    ||--o{ realiza   : "realizado por"
+
+    aluno       }|--o{ executa   : "executa"
+    atividade   ||--o{ executa   : "executada por"
+
+    aluno       }o--o{ participa : "participa"
+    evento      ||--o{ participa : "tem participação"
+
+    aluno       }o--o{ recebe    : "recebe"
+    mentoria    ||--o{ recebe    : "recebida por"
+
+    aluno       ||--o| ex_aluno  : "torna-se"
+
+    %% mentor — CORRIGIDO (antes era ex_aluno → mentoria)
+    mentor      ||--o{ mentoria  : "oferece"
+    ex_aluno    }o--o| mentor    : "orientado por"
+```
+
+---
+
+## Legenda das cardinalidades (notação Crow's Foot)
+
+| Símbolo | Significado |
+|---------|-------------|
+| `\|\|` | Exatamente 1 |
+| `}o` ou `o{` | Zero ou muitos |
+| `}\|` ou `\|{` | Um ou muitos |
+| `o\|` ou `\|o` | Zero ou um |
+
+---
+
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
