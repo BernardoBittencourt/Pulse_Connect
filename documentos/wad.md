@@ -626,8 +626,13 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos                                                                                                                               | Alta       | Planejado |
 | RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma                                                                                                                         | Alta       | Planejado |
 | RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente | Alta       | Planejado |
-| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Moderada   | Planejado |
-| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Moderada   | Planejado |
+| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Alta   | Planejado |
+| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Alta   | Planejado |
+| RF011 | O sistema deve permitir que a equipe Pulse cadastre, edite e inative mentores da rede, registrando nome, e-mail, especialidade, tipo de vínculo e disponibilidade| Alta | Planejado |
+| RF012 | O sistema deve permitir registrar mentorias importadas a partir de relatórios padronizados entregues pelos mentores, vinculando cada registro a um aluno e a um mentor cadastrado e ativo | Alta | Planejado |
+| RF013 | O sistema deve disponibilizar ao mentor uma área de consulta somente leitura com os perfis dos alunos vinculados a ele, exibindo histórico de programas, indicadores e mentorias anteriores, com exclusão de registros de saúde mental | Alta | Planejado |
+| RF014 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar do aluno, com acesso exclusivo a esse perfil | Alta | Planejado |
+ 
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
