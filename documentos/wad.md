@@ -649,6 +649,12 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | RN09 | O Portal do Aluno deve expor apenas os dados cadastrais do próprio aluno, não permitindo consultas a dados de outros alunos                                                                      | RF005        |
 | RN10 | Os indicadores de participação, liderança e engajamento devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema                       | RF002        |
 | RN11 | Todas as entidades principais (Aluno, Programa, Evento, Indicador) devem conter um campo `organizacao_id` no banco de dados, permitindo filtragem por unidade institucional em consultas futuras | RF001        |
+| RN12 | Toda mentoria registrada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor cadastrado e ativo na rede | RF012 |
+| RN13 | A inativação de um mentor não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico de mentorias oferecidas | RF011 |
+| RN14 | Observações qualitativas registradas em mentorias são visíveis apenas para os perfis Coordenador, Professor e o Mentor autor do relato. Alunos não acessam essas observações sobre si próprios | RF012 |
+| RN15 | O Mentor só deve visualizar os perfis dos alunos formalmente vinculados a ele como mentorandos. Tentativas de acesso a perfis de outros alunos devem ser bloqueadas pelo back-end, independentemente da interface | RF013 |
+| RN16 | O acesso do Mentor a perfis de alunos é restrito a modo somente leitura. Operações de escrita (criação, edição ou exclusão de registros) são bloqueadas para este perfil | RF013 |
+| RN17 | Registros de saúde mental não devem ser exibidos para o perfil Mentor em nenhuma circunstância, mesmo quando o aluno consultado for um mentorando vinculado | RF013 |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
