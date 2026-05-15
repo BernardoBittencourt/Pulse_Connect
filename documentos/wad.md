@@ -492,6 +492,79 @@ O perfil do usuário apresenta características comportamentais e traços de per
 
 Pedro representa um jovem profissional em ascensão que, mesmo após concluir o programa, busca manter-se conectado à instituição que apoiou seu ingresso no mercado de tecnologia. Seu perfil evidencia a necessidade de soluções móveis, ágeis e centralizadas, que respeitem sua rotina intensa de trabalho e estudos extras e que permitam a continuidade do vínculo com a Pulse. Sua jornada é marcada pela superação e pelo desejo de crescimento contínuo, mas enfrenta desafios práticos como a conciliação entre trabalho, estudos e responsabilidades financeiras em casa, que podem ser amenizados com ferramentas mais conectadas e acessíveis.
 
+#### Persona 4: Fabrício (Mentor)
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 9: Persona 4 - Mentor
+  </figcaption>
+<img src="../documentos/outros/personaMentor.png" alt="Persona Fabrício" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
+
+**Nome:** Fabrício
+**Idade:** 39 anos
+**Localização:** São Paulo – SP
+**Perfil:** Mentor voluntário da Pulse Mais, profissional do setor de tecnologia que acompanha individualmente jovens em projetos práticos do programa
+
+---
+
+### Contexto
+
+Fabrício acompanha individualmente os alunos durante os projetos práticos do programa. Antes de cada sessão, busca informações sobre o jovem em planilhas ou com a coordenação, e frequentemente entra nas reuniões sem contexto suficiente. Suas observações pós-sessão ficam em anotações pessoais e raramente chegam à equipe de forma organizada, gerando perda de continuidade entre as mentorias realizadas.
+
+---
+
+### Dores
+
+As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
+
+- Falta de acesso ao histórico do aluno antes das sessões de mentoria
+- Dependência da coordenação para obter informações básicas sobre os mentorados
+- Dificuldade em identificar quedas de engajamento sem consultar diretamente a equipe Pulse
+- Relatórios de mentoria enviados por canais informais que se perdem no fluxo da equipe
+- Ausência de visão consolidada da evolução dos mentorados ao longo do tempo
+
+---
+
+### Objetivos
+
+Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
+
+- Acessar o perfil completo do aluno antes de cada sessão de mentoria
+- Acompanhar a evolução dos mentorados ao longo do tempo
+- Personalizar o acompanhamento com base em dados atualizados
+- Identificar mentorandos que precisam de atenção prioritária
+- Garantir que sua contribuição como mentor gere valor real para a trajetória do jovem
+
+---
+
+### Necessidades
+
+As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
+
+- Acesso de consulta ao perfil dos alunos vinculados a ele como mentor
+- Visualização do histórico de mentorias e indicadores de engajamento dos mentorados
+- Sinalização visual de alunos com risco de evasão ou baixo engajamento
+- Canal padronizado para entrega de relatórios de mentoria à equipe Pulse
+- Conciliação entre carga de mentorias e registro organizado das informações
+
+---
+
+### Sobre o Usuário
+
+O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
+
+- Empático
+- Orientado a pessoas
+- Colaborativo
+- Proativo
+- Habilidade básica com tecnologia
+
+Fabrício representa um mentor voluntário comprometido com o desenvolvimento dos jovens da Pulse Mais, que enfrenta dificuldades práticas para personalizar seu acompanhamento devido à falta de visibilidade sobre a jornada dos mentorandos. Seu perfil evidencia a necessidade de uma solução que ofereça acesso controlado de leitura ao histórico dos alunos sob sua responsabilidade, sem comprometer a custódia institucional dos dados sensíveis, que permanece com a equipe Pulse Mais. Sua disponibilidade limitada exige interfaces simples e diretas, focadas em consulta rápida antes das sessões, sem a complexidade operacional de registro extensivo de informações, atividade que continua centralizada na equipe interna da organização.
+
 ---
 
 ## 2.3. User Stories (sprints 1 a 5)
