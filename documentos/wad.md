@@ -102,7 +102,7 @@ Considera-se a solução bem-sucedida quando: (i) o tempo médio de consulta ao 
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
-O Value Proposition Canvas (VPC) é uma ferramenta que ajuda a alinhar a proposta de valor de um produto às reais necessidades do cliente. Ele se divide em dois lados: o **Perfil do Cliente** (tarefas, dores e ganhos) e a **Proposta de Valor** (produtos e serviços, aliviadores de dor e criadores de ganho). No contexto deste projeto, o VPC foi utilizado para conectar cada funcionalidade da aplicação web às dores reais da equipe gestora da Pulse Mais.
+Aplicado ao contexto da Pulse Mais, o Value Proposition Canvas conecta cada funcionalidade da aplicação web às dores concretas dos dois perfis de usuários envolvidos: a equipe gestora (usuário primário) e o jovem participante (usuário secundário). A análise a seguir parte da equipe gestora, núcleo operacional do sistema, e em seguida amplia a perspectiva para o jovem, cuja participação ativa sustenta a saúde do ecossistema da SSOT.
 
 ### Proposta de Valor:
 
@@ -178,7 +178,19 @@ Visão longo prazo: Uma visão de longo prazo dos jovens que fazem parte dos pro
 
 Maior credibilidade externa: Transparência com quem financia a operação. Dados consistentes e bem organizados passam credibilidade em reuniões com parceiros e facilitam a captação de novos apoiadores para a ONG.
 
-A análise do Canvas da Proposta de valor mostra que cada funcionalidade da plataforma responde diretamente a uma dor real da equipe gestora da Pulse Mais. A centralização dos dados em um único sistema substitui o trabalho manual de planilhas isoladas, enquanto o registro de jornada e os filtros de busca eliminam a dependência da memória individual. Com isso, a aplicação web se posiciona não apenas como uma ferramenta operacional, mas como base estratégica para decisões consultivas, preventivas e orientadas por dados históricos.
+**Perspectiva do Jovem (Usuário Secundário):**
+
+Embora a equipe gestora seja o usuário primário, a sustentabilidade da SSOT depende criticamente do engajamento contínuo do jovem com o Portal do Aluno. Ampliar a análise do VPC para esse segundo perfil amplia o escopo estratégico da solução:
+
+*Tarefas do jovem*: Manter o perfil atualizado durante e após a formação, acessar mentorias, acompanhar a própria trajetória dentro do programa e localizar oportunidades de empregabilidade compatíveis com seu repertório.
+
+*Dores*: Perda de vínculo com a Pulse Mais após o término do programa; necessidade de repetir a própria história a cada novo atendimento ou mentor; falta de visibilidade sobre o próprio progresso e sobre como sua jornada se compara à da rede.
+
+*Ganhos esperados*: Pertencimento contínuo à rede de talentos; acesso direto a oportunidades curadas com base em seu perfil; protagonismo no controle dos próprios dados e da própria narrativa profissional.
+
+*Como a plataforma entrega valor ao jovem*: o Portal do Aluno funciona como ponto único de relacionamento pós-formação, garantindo que ele permaneça parte ativa do ecossistema. A centralização do histórico elimina a fricção de "começar do zero" em cada novo contato com a equipe ou mentor, e a visualização da própria trajetória fortalece o senso de progresso e pertencimento.
+
+A análise do Canvas da Proposta de Valor, sob a dupla perspectiva da equipe gestora e do jovem, mostra que cada funcionalidade da plataforma responde a dores reais de ambos os lados do ecossistema. A equipe gera valor para o jovem com base em dados ricos e atualizados, e o jovem alimenta esses dados ao manter a própria trajetória ativa, fechando o ciclo virtuoso que sustenta a SSOT. Com isso, a aplicação web se posiciona não apenas como ferramenta operacional, mas como infraestrutura estratégica do relacionamento longitudinal entre Pulse Mais e seus jovens.
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
