@@ -928,25 +928,25 @@ classDiagram
     Coordenador "*" -- "*" Programa : gerencia
     Programa "1" --> "*" Indicador : possui
     Programa "*" --> "*" Atividade : define
-    
+
     Coordenador "1" --> "*" AnotacaoPrivada : escreve
     AnotacaoPrivada "*" --> "1" Aluno : sobre
-    
+
     Aluno "1" *-- "*" HistoricoProfissional : possui (Composição)
-    
+
     Mentor "0..1" -- "0..1" Aluno : foi_aluno
     Mentor "*" -- "*" Aluno : acompanha
-    
+
     Mentor "1" --> "*" Mentoria : realiza
     Aluno "*" --> "*" Mentoria : participa
 
     %% RESOLUÇÃO DOS RELACIONAMENTOS ASSOCIATIVOS N:M
     Aluno "1" <-- "*" Matricula : tem
     Programa "1" <-- "*" Matricula : contem
-    
+
     Aluno "1" <-- "*" RealizaEntrega : faz
     Atividade "1" <-- "*" RealizaEntrega : recebe
-    
+
     Aluno "1" <-- "*" ParticipacaoEvento : tem
     Evento "1" <-- "*" ParticipacaoEvento : registra
 
@@ -954,8 +954,8 @@ classDiagram
     Avaliacao "*" --> "1" Aluno : avalia
     Avaliacao "*" --> "1" Indicador : baseada_em
     Avaliacao "*" --> "1" Coordenador : aplicada_por
-    
-  ```
+
+```
 
 ### Descrição do diagrama de classes
 
@@ -1327,7 +1327,6 @@ Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas
   </figcaption>
 </figure>
 
-
 **1. Tela: Menu** O Menu foi projetado para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
 
 **2. Tela: Perfil Coordenador** O perfil da Coordenadora permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
@@ -1502,11 +1501,11 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-O Modelo Entidade-Relacionamento (ER) conceitual foi elaborado na notação Crow's Foot, representando as entidades principais do domínio, seus atributos e os relacionamentos com cardinalidades explícitas em ambos os lados.
+O Modelo Entidade-Relacionamento (ER) conceitual foi elaborado na notacao Chen, representando entidades, atributos e relacionamentos com cardinalidades explicitas em ambos os lados.
 
-As entidades centrais do modelo são: **usuario** (superentidade de todos os perfis), **coordenador**, **aluno**, **mentor** e **ex_aluno** (subentidades por herança relacional table-per-subtype). As entidades de domínio são: **programa**, **atividade**, **evento** e **mentoria**. Os relacionamentos many-to-many são resolvidos por entidades associativas: **gerencia** (coordenador × programa), **realiza** (aluno × programa, registrando matrícula com data, status e frequência), **executa** (aluno × atividade), **participa** (aluno × evento, com registro de presença) e **recebe** (aluno × mentoria). A tabela **conflitos** registra CPFs duplicados detectados durante importação de planilhas.
+As entidades centrais do modelo sao: **usuario** (superentidade de todos os perfis), **coordenador**, **aluno** e **mentor** (subentidades por heranca relacional table-per-subtype). As entidades de dominio sao: **programa**, **indicador**, **atividade**, **evento**, **mentoria**, **anotacao_privada** e **historico_profissional**. Os relacionamentos many-to-many sao resolvidos por entidades associativas: **gerencia** (coordenador × programa), **matricula** (aluno × programa, com data_ingresso e status_conclusao), **define** (programa × atividade), **realiza_entrega** (aluno × atividade, com data_entrega), **participa_evento** (aluno × evento, com presenca), **participa_mentoria** (aluno × mentoria) e **acompanha** (mentor × aluno). A entidade associativa **avaliacao** liga **aluno**, **indicador** e **coordenador**, registrando a escala de avaliacao.
 
-Os relacionamentos de herança são 1:0..1 (cada usuário pode ser exatamente um perfil especializado), e todos os relacionamentos de associação possuem cardinalidades indicadas em ambos os lados conforme a notação Crow's Foot. A chave primária de **ex_aluno** é simultaneamente chave estrangeira para **aluno**, implementando herança por subtype table.
+Os relacionamentos de heranca sao 1:0..1 (cada usuario pode ser exatamente um perfil especializado). O relacionamento **cadastra** liga coordenador a mentor, e **foi_aluno** liga mentor a aluno de forma opcional. Todas as associacoes possuem cardinalidades indicadas em ambos os lados conforme a notacao Chen.
 
 <div align="center">
   <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade Relacionamento">
@@ -1519,148 +1518,184 @@ Os relacionamentos de herança são 1:0..1 (cada usuário pode ser exatamente um
 ```mermaid
 erDiagram
 
-    %% ── Herança: usuario é a entidade-pai ──────────────────────
-    usuario {
-        int    id_usuario PK
-        string nome
-        string email      UK
-        string senha
-    }
+  %% ── Heranca: usuario e a entidade-pai ──────────────────────
+  usuario {
+    int    id_usuario PK
+    uuid   id_organizacao
+    string nome
+    string cpf       UK
+    string email     UK
+    string senha
+  }
 
-    coordenador {
-        int    id_coordenador PK
-        int    id_usuario     FK
-        string area
-    }
+  coordenador {
+    int    id_coordenador PK
+    int    id_usuario     FK
+    string area
+  }
 
-    aluno {
-        int     id_aluno        PK
-        int     id_usuario      FK
-        string  cpf             UK
-        date    data_nascimento
-        boolean status_emprego
-        boolean ativo
-    }
+  aluno {
+    int     id_aluno   PK
+    int     id_usuario FK
+    boolean ativo
+  }
 
-    mentor {
-        int     id_mentor       PK
-        int     id_usuario      FK
-        string  especialidade
-        string  tipo_vinculo
-        boolean disponibilidade
-        string  origem
-    }
+  mentor {
+    int     id_mentor       PK
+    int     id_usuario      FK
+    int     id_coordenador  FK
+    int     id_aluno_origem FK
+    string  especialidade
+    string  tipo_vinculo
+    boolean disponibilidade
+  }
 
-    %% ── Entidades de domínio ────────────────────────────────────
-    programa {
-        int    id_programa PK
-        string titulo
-        date   inicio
-        date   fim
-    }
+  %% ── Entidades de dominio ────────────────────────────────────
+  programa {
+    int    id_programa PK
+    string titulo
+    date   inicio
+    date   fim
+  }
 
-    atividade {
-        int       id_atividade PK
-        string    titulo
-        string    status
-        timestamp data_entrega
-        numeric   nota
-    }
+  indicador {
+    int    id_indicador PK
+    int    id_programa  FK
+    string nome_criterio
+  }
 
-    evento {
-        int       id_evento PK
-        string    nome
-        timestamp data
-        string    local
-    }
+  atividade {
+    int    id_atividade PK
+    string status
+  }
 
-    mentoria {
-        int       id_mentoria          PK
-        int       id_mentor            FK
-        string    formato
-        string    tema
-        timestamp data
-        text      observacoes_privadas
-    }
+  evento {
+    int       id_evento PK
+    string    nome
+    timestamp data
+    string    local
+  }
 
-    ex_aluno {
-        int     id_aluno            PK "FK → aluno"
-        int     id_mentor           FK
-        string  empresa
-        date    data_formatura
-        boolean ensino_superior
-        string  cargo
-        boolean multiplicador
-        boolean disponivel_mentoria
-    }
+  mentoria {
+    int       id_mentoria PK
+    int       id_mentor   FK
+    string    tema
+    string    formato
+    timestamp data
+    int       duracao
+  }
 
-    %% ── Tabelas de associação ───────────────────────────────────
-    gerencia {
-        int id_coordenador PK "FK → coordenador"
-        int id_programa    PK "FK → programa"
-    }
+  anotacao_privada {
+    int       id_anotacao PK
+    int       id_coordenador FK
+    int       id_aluno FK
+    text      conteudo_texto
+    timestamp data_registro
+  }
 
-    realiza {
-        int    id_programa    PK "FK → programa"
-        int    id_aluno       PK "FK → aluno"
-        date   data_matricula
-        string status
-        int    frequencia
-    }
+  historico_profissional {
+    int     id_historico PK
+    int     id_aluno FK
+    string  empresa
+    string  cargo
+    numeric renda
+    date    data_inicio
+    date    data_fim
+  }
 
-    executa {
-        int id_aluno     PK "FK → aluno"
-        int id_atividade PK "FK → atividade"
-    }
+  avaliacao {
+    int id_avaliacao PK
+    int id_aluno FK
+    int id_indicador FK
+    int id_coordenador FK
+    int escala
+  }
 
-    participa {
-        int     id_evento PK "FK → evento"
-        int     id_aluno  PK "FK → aluno"
-        boolean presenca
-    }
+  %% ── Tabelas de associacao ───────────────────────────────────
+  gerencia {
+    int id_coordenador PK "FK → coordenador"
+    int id_programa    PK "FK → programa"
+  }
 
-    recebe {
-        int id_mentoria PK "FK → mentoria"
-        int id_aluno    PK "FK → aluno"
-    }
+  define {
+    int id_programa  PK "FK → programa"
+    int id_atividade PK "FK → atividade"
+  }
 
-    conflitos {
-        int       id_conflito   PK
-        string    cpf
-        string    tipo_conflito
-        text      mensagem
-        timestamp criado_em
-    }
+  matricula {
+    int    id_aluno    PK "FK → aluno"
+    int    id_programa PK "FK → programa"
+    date   data_ingresso
+    string status_conclusao
+  }
 
-    %% ── Relacionamentos ─────────────────────────────────────────
+  realiza_entrega {
+    int  id_aluno     PK "FK → aluno"
+    int  id_atividade PK "FK → atividade"
+    date data_entrega
+  }
 
-    %% Herança (table-per-subtype)
-    usuario     ||--o| coordenador : "é"
-    usuario     ||--o| aluno       : "é"
-    usuario     ||--o| mentor      : "é"
+  participa_evento {
+    int     id_evento PK "FK → evento"
+    int     id_aluno  PK "FK → aluno"
+    boolean presenca
+  }
 
-    %% coordenador
-    coordenador ||--o{ gerencia  : "gerencia"
-    programa    ||--o{ gerencia  : "gerenciado por"
+  participa_mentoria {
+    int id_mentoria PK "FK → mentoria"
+    int id_aluno    PK "FK → aluno"
+  }
 
-    %% aluno
-    aluno       }o--o{ realiza   : "realiza"
-    programa    ||--o{ realiza   : "realizado por"
+  acompanha {
+    int id_mentor PK "FK → mentor"
+    int id_aluno  PK "FK → aluno"
+  }
 
-    aluno       }|--o{ executa   : "executa"
-    atividade   ||--o{ executa   : "executada por"
+  %% ── Relacionamentos ─────────────────────────────────────────
 
-    aluno       }o--o{ participa : "participa"
-    evento      ||--o{ participa : "tem participação"
+  %% Heranca (table-per-subtype)
+  usuario     ||--o| coordenador : "e"
+  usuario     ||--o| aluno       : "e"
+  usuario     ||--o| mentor      : "e"
 
-    aluno       }o--o{ recebe    : "recebe"
-    mentoria    ||--o{ recebe    : "recebida por"
+  %% coordenador
+  coordenador ||--o{ mentor    : "cadastra"
+  coordenador ||--o{ gerencia  : "gerencia"
+  programa    ||--o{ gerencia  : "gerenciado por"
 
-    aluno       ||--o| ex_aluno  : "torna-se"
+  %% programa
+  programa    ||--o{ indicador : "possui"
+  programa    ||--o{ define    : "define"
+  atividade   ||--o{ define    : "definida em"
 
-    %% mentor → mentoria (1:N — FK id_mentor está em mentoria)
-    mentor      ||--o{ mentoria  : "oferece"
-    ex_aluno    }o--o| mentor    : "orientado por"
+  %% aluno
+  aluno       ||--o{ matricula       : "tem"
+  programa    ||--o{ matricula       : "contem"
+
+  aluno       ||--o{ realiza_entrega : "faz"
+  atividade   ||--o{ realiza_entrega : "recebe"
+
+  aluno       ||--o{ participa_evento : "participa"
+  evento      ||--o{ participa_evento : "tem participacao"
+
+  aluno       ||--o{ participa_mentoria : "participa"
+  mentoria    ||--o{ participa_mentoria : "tem participante"
+
+  mentor      ||--o{ mentoria : "realiza"
+
+  mentor      ||--o{ acompanha : "acompanha"
+  aluno       ||--o{ acompanha : "acompanhado por"
+
+  mentor      }o--o| aluno : "foi_aluno"
+
+  coordenador ||--o{ anotacao_privada : "escreve"
+  aluno       ||--o{ anotacao_privada : "sobre"
+
+  aluno       ||--o{ historico_profissional : "tem"
+
+  avaliacao   }o--|| aluno       : "avalia"
+  avaliacao   }o--|| indicador   : "baseada_em"
+  avaliacao   }o--|| coordenador : "aplicada_por"
 ```
 
 ---
@@ -1682,81 +1717,106 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 ### Modelo Relacional:
 
-**usuario** (<u>id_usuario</u>, nome, email\*, senha)
+**usuario** (<u>id_usuario</u>, id_organizacao, nome, cpf\*, email\*, senha)
 
-- email é UNIQUE
+- cpf e email sao UNIQUE
 
 **coordenador** (<u>id_coordenador</u>, id_usuario\*, area)
 
 - id_usuario → usuario(id_usuario), UNIQUE
 
-**aluno** (<u>id_aluno</u>, id_usuario\*, data_nascimento, status_emprego, cpf\*, ativo)
-
-- id_usuario → usuario(id_usuario), UNIQUE
-- cpf é UNIQUE
-
-**mentor** (<u>id_mentor</u>, id_usuario\*, especialidade, tipo_vinculo, disponibilidade, origem)
+**aluno** (<u>id_aluno</u>, id_usuario\*, ativo)
 
 - id_usuario → usuario(id_usuario), UNIQUE
 
-**ex_aluno** (<u>id_aluno</u>, id_mentor, empresa, data_formatura, ensino_superior, cargo, multiplicador, disponivel_mentoria)
+**mentor** (<u>id_mentor</u>, id_usuario\*, id_coordenador\*, id_aluno_origem, especialidade, tipo_vinculo, disponibilidade)
 
-- id_aluno → aluno(id_aluno) [herança relacional — PK e FK simultâneos]
-- id_mentor → mentor(id_mentor)
-
-**mentoria** (<u>id_mentoria</u>, id_mentor\*, formato, tema, data, observacoes_privadas)
-
-- id_mentor → mentor(id_mentor)
+- id_usuario → usuario(id_usuario), UNIQUE
+- id_coordenador → coordenador(id_coordenador)
+- id_aluno_origem → aluno(id_aluno), UNIQUE (opcional)
 
 **programa** (<u>id_programa</u>, titulo, inicio, fim)
 
-**atividade** (<u>id_atividade</u>, titulo, status, data_entrega, nota)
+**indicador** (<u>id_indicador</u>, id_programa\*, nome_criterio)
+
+- id_programa → programa(id_programa)
+
+**atividade** (<u>id_atividade</u>, status)
 
 **evento** (<u>id_evento</u>, nome, data, local)
+
+**mentoria** (<u>id_mentoria</u>, id_mentor\*, tema, formato, data, duracao)
+
+- id_mentor → mentor(id_mentor)
+
+**anotacao_privada** (<u>id_anotacao</u>, id_coordenador\*, id_aluno\*, conteudo_texto, data_registro)
+
+- id_coordenador → coordenador(id_coordenador)
+- id_aluno → aluno(id_aluno)
+
+**historico_profissional** (<u>id_historico</u>, id_aluno\*, empresa, cargo, renda, data_inicio, data_fim)
+
+- id_aluno → aluno(id_aluno)
+
+**avaliacao** (<u>id_avaliacao</u>, id_aluno\*, id_indicador\*, id_coordenador\*, escala)
+
+- id_aluno → aluno(id_aluno)
+- id_indicador → indicador(id_indicador)
+- id_coordenador → coordenador(id_coordenador)
 
 **gerencia** (<u>id_coordenador</u>, <u>id_programa</u>)
 
 - id_coordenador → coordenador(id_coordenador)
 - id_programa → programa(id_programa)
 
-**realiza** (<u>id_programa</u>, <u>id_aluno</u>, data_matricula, status, frequencia)
+**define** (<u>id_programa</u>, <u>id_atividade</u>)
 
 - id_programa → programa(id_programa)
+- id_atividade → atividade(id_atividade)
+
+**matricula** (<u>id_aluno</u>, <u>id_programa</u>, data_ingresso, status_conclusao)
+
 - id_aluno → aluno(id_aluno)
+- id_programa → programa(id_programa)
 
-**participa** (<u>id_evento</u>, <u>id_aluno</u>, presenca)
-
-- id_evento → evento(id_evento)
-- id_aluno → aluno(id_aluno)
-
-**executa** (<u>id_aluno</u>, <u>id_atividade</u>)
+**realiza_entrega** (<u>id_aluno</u>, <u>id_atividade</u>, data_entrega)
 
 - id_aluno → aluno(id_aluno)
 - id_atividade → atividade(id_atividade)
 
-**recebe** (<u>id_mentoria</u>, <u>id_aluno</u>)
+**participa_evento** (<u>id_evento</u>, <u>id_aluno</u>, presenca)
+
+- id_evento → evento(id_evento)
+- id_aluno → aluno(id_aluno)
+
+**participa_mentoria** (<u>id_mentoria</u>, <u>id_aluno</u>)
 
 - id_mentoria → mentoria(id_mentoria)
 - id_aluno → aluno(id_aluno)
 
-**conflitos** (<u>id_conflito</u>, cpf, tipo_conflito, mensagem, criado_em)
+**acompanha** (<u>id_mentor</u>, <u>id_aluno</u>)
+
+- id_mentor → mentor(id_mentor)
+- id_aluno → aluno(id_aluno)
 
 ### Modelo Físico:
 
 O modelo físico traduz o modelo relacional em DDL (Data Definition Language) PostgreSQL, especificando tipos de dados, restrições de integridade, chaves primárias compostas nas tabelas de junção e índices para as consultas mais frequentes.
 
 ```sql
-
 -- BLOCO 1: tabelas base (cadastros principais, sem dependencias)
 
 
 -- Tabela usuario: guarda dados basicos do usuario
 CREATE TABLE usuario (
-  id_usuario  SERIAL        PRIMARY KEY,
-  nome        VARCHAR(100)  NOT NULL,
-  email       VARCHAR(150)  NOT NULL,
-  senha       VARCHAR(255)  NOT NULL,
-  CONSTRAINT uq_usuario_email UNIQUE (email)
+  id_usuario     SERIAL        PRIMARY KEY,
+  id_organizacao UUID          NOT NULL,
+  nome           VARCHAR(100)  NOT NULL,
+  cpf            CHAR(11)      NOT NULL,
+  email          VARCHAR(150)  NOT NULL,
+  senha          VARCHAR(255)  NOT NULL,
+  CONSTRAINT uq_usuario_email UNIQUE (email),
+  CONSTRAINT uq_usuario_cpf   UNIQUE (cpf)
 );
 
 -- Tabela programa: programas com datas de inicio e fim
@@ -1768,17 +1828,22 @@ CREATE TABLE programa (
   CONSTRAINT chk_programa_periodo CHECK (fim >= inicio)
 );
 
--- Tabela atividade: atividades, status e nota
+-- Tabela indicador: criterios de avaliacao por programa
+CREATE TABLE indicador (
+  id_indicador  SERIAL        PRIMARY KEY,
+  id_programa   INT           NOT NULL,
+  nome_criterio VARCHAR(100)  NOT NULL,
+  CONSTRAINT fk_indicador_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE
+);
+
+-- Tabela atividade: atividades com status
 CREATE TABLE atividade (
-  id_atividade SERIAL          PRIMARY KEY,
-  titulo       VARCHAR(150)    NOT NULL,
-  status       VARCHAR(20)     NOT NULL,
-  data_entrega TIMESTAMP       NOT NULL,
-  nota         NUMERIC(5, 2),
+  id_atividade SERIAL       PRIMARY KEY,
+  status       VARCHAR(20)  NOT NULL,
   CONSTRAINT chk_atividade_status CHECK (
     status IN ('pendente', 'entregue', 'atrasado')
-  ),
-  CONSTRAINT chk_atividade_nota CHECK (nota IS NULL OR (nota >= 0 AND nota <= 10))
+  )
 );
 
 -- Tabela evento: eventos com data e local
@@ -1790,7 +1855,7 @@ CREATE TABLE evento (
 );
 
 
--- BLOCO 2: perfis ligados ao usuario (aluno e coordenador)
+-- BLOCO 2: perfis ligados ao usuario (coordenador, aluno, mentor)
 
 
 -- Tabela coordenador: perfil de coordenador ligado ao usuario
@@ -1805,71 +1870,97 @@ CREATE TABLE coordenador (
 
 -- Tabela aluno: perfil de aluno ligado ao usuario
 CREATE TABLE aluno (
-  id_aluno        SERIAL   PRIMARY KEY,
-  id_usuario      INT      NOT NULL,
-  data_nascimento DATE     NOT NULL,
-  status_emprego  BOOLEAN  NOT NULL DEFAULT FALSE,
-  cpf             CHAR(11) NOT NULL,
-  ativo           BOOLEAN  NOT NULL DEFAULT TRUE,
+  id_aluno   SERIAL   PRIMARY KEY,
+  id_usuario INT      NOT NULL,
+  ativo      BOOLEAN  NOT NULL DEFAULT TRUE,
   CONSTRAINT fk_aluno_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
-  CONSTRAINT uq_aluno_cpf     UNIQUE (cpf),
   CONSTRAINT uq_aluno_usuario UNIQUE (id_usuario)
 );
 
-
-
--- BLOCO 3: mentor e mentoria ligados ao usuario
-
-
--- Tabela mentor: perfil de mentor e origem
+-- Tabela mentor: perfil de mentor cadastrado por coordenador
 CREATE TABLE mentor (
-  id_mentor       SERIAL        PRIMARY KEY,
-  id_usuario      INT           NOT NULL,
-  especialidade   VARCHAR(100)  NOT NULL,
-  tipo_vinculo    VARCHAR(50)   NOT NULL,
-  disponibilidade BOOLEAN       NOT NULL DEFAULT TRUE,
-  origem          VARCHAR(100),
-  CONSTRAINT fk_mentor_usuario  FOREIGN KEY (id_usuario)
-    REFERENCES usuario (id_usuario)   ON DELETE RESTRICT,
-  CONSTRAINT uq_mentor_usuario  UNIQUE (id_usuario)
+  id_mentor        SERIAL        PRIMARY KEY,
+  id_usuario       INT           NOT NULL,
+  id_coordenador   INT           NOT NULL,
+  id_aluno_origem  INT,
+  especialidade    VARCHAR(100)  NOT NULL,
+  tipo_vinculo     VARCHAR(50)   NOT NULL,
+  disponibilidade  BOOLEAN       NOT NULL DEFAULT TRUE,
+  CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
+    REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
+  CONSTRAINT fk_mentor_coordenador FOREIGN KEY (id_coordenador)
+    REFERENCES coordenador (id_coordenador) ON DELETE RESTRICT,
+  CONSTRAINT fk_mentor_foi_aluno FOREIGN KEY (id_aluno_origem)
+    REFERENCES aluno (id_aluno) ON DELETE SET NULL,
+  CONSTRAINT uq_mentor_usuario  UNIQUE (id_usuario),
+  CONSTRAINT uq_mentor_foi_aluno UNIQUE (id_aluno_origem)
 );
+
+
+-- BLOCO 3: mentoria e registros da jornada
+
 
 -- Tabela mentoria: encontros com mentor, tema e data
 CREATE TABLE mentoria (
-  id_mentoria          SERIAL        PRIMARY KEY,
-  id_mentor            INT           NOT NULL,
-  formato              VARCHAR(50)   NOT NULL,
-  tema                 VARCHAR(100)  NOT NULL,
-  data                 TIMESTAMP     NOT NULL,
-  observacoes_privadas TEXT,
+  id_mentoria SERIAL        PRIMARY KEY,
+  id_mentor   INT           NOT NULL,
+  tema        VARCHAR(100)  NOT NULL,
+  formato     VARCHAR(50)   NOT NULL,
+  data        TIMESTAMP     NOT NULL,
+  duracao     INT           NOT NULL,
   CONSTRAINT fk_mentoria_mentor FOREIGN KEY (id_mentor)
-    REFERENCES mentor (id_mentor) ON DELETE RESTRICT
+    REFERENCES mentor (id_mentor) ON DELETE RESTRICT,
+  CONSTRAINT chk_mentoria_duracao CHECK (duracao > 0)
+);
+
+-- Tabela anotacao_privada: observacoes do coordenador sobre aluno
+CREATE TABLE anotacao_privada (
+  id_anotacao     SERIAL      PRIMARY KEY,
+  id_coordenador  INT         NOT NULL,
+  id_aluno        INT         NOT NULL,
+  conteudo_texto  TEXT        NOT NULL,
+  data_registro   TIMESTAMP   NOT NULL DEFAULT NOW(),
+  CONSTRAINT fk_anotacao_coordenador FOREIGN KEY (id_coordenador)
+    REFERENCES coordenador (id_coordenador) ON DELETE RESTRICT,
+  CONSTRAINT fk_anotacao_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno) ON DELETE CASCADE
+);
+
+-- Tabela historico_profissional: registros de carreira do aluno
+CREATE TABLE historico_profissional (
+  id_historico SERIAL        PRIMARY KEY,
+  id_aluno     INT           NOT NULL,
+  empresa      VARCHAR(150)  NOT NULL,
+  cargo        VARCHAR(100)  NOT NULL,
+  renda        NUMERIC(10,2),
+  data_inicio  DATE          NOT NULL,
+  data_fim     DATE,
+  CONSTRAINT fk_historico_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno) ON DELETE CASCADE,
+  CONSTRAINT chk_historico_periodo CHECK (
+    data_fim IS NULL OR data_fim >= data_inicio
+  )
+);
+
+-- Tabela avaliacao: avaliacao de indicadores por coordenador
+CREATE TABLE avaliacao (
+  id_avaliacao   SERIAL  PRIMARY KEY,
+  id_aluno       INT     NOT NULL,
+  id_indicador   INT     NOT NULL,
+  id_coordenador INT     NOT NULL,
+  escala         INT     NOT NULL,
+  CONSTRAINT fk_avaliacao_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno) ON DELETE CASCADE,
+  CONSTRAINT fk_avaliacao_indicador FOREIGN KEY (id_indicador)
+    REFERENCES indicador (id_indicador) ON DELETE CASCADE,
+  CONSTRAINT fk_avaliacao_coordenador FOREIGN KEY (id_coordenador)
+    REFERENCES coordenador (id_coordenador) ON DELETE RESTRICT,
+  CONSTRAINT chk_avaliacao_escala CHECK (escala BETWEEN 1 AND 5)
 );
 
 
-
--- BLOCO 4: ex-aluno estende aluno e conecta mentor (opcional)
-
-
--- Tabela ex_aluno: dados de ex-aluno e relacao com mentor
-CREATE TABLE ex_aluno (
-  id_aluno            INT     PRIMARY KEY,
-  id_mentor           INT,
-  empresa             VARCHAR(150),
-  data_formatura      DATE    NOT NULL,
-  ensino_superior     BOOLEAN NOT NULL DEFAULT FALSE,
-  cargo               VARCHAR(100),
-  multiplicador       BOOLEAN NOT NULL DEFAULT FALSE,
-  disponivel_mentoria BOOLEAN NOT NULL DEFAULT FALSE,
-  CONSTRAINT fk_ex_aluno_aluno  FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)   ON DELETE CASCADE,
-  CONSTRAINT fk_ex_aluno_mentor FOREIGN KEY (id_mentor)
-    REFERENCES mentor (id_mentor) ON DELETE SET NULL
-);
-
-
--- BLOCO 5: tabelas de relacao N:N entre entidades principais
+-- BLOCO 4: tabelas de relacao N:N entre entidades principais
 
 -- Tabela gerencia: ligacao N:N entre coordenador e programa
 CREATE TABLE gerencia (
@@ -1882,92 +1973,114 @@ CREATE TABLE gerencia (
     REFERENCES programa (id_programa)       ON DELETE CASCADE
 );
 
--- Tabela realiza: ligacao N:N entre programa e aluno
-CREATE TABLE realiza (
-  id_programa    INT         NOT NULL,
-  id_aluno       INT         NOT NULL,
-  data_matricula DATE        NOT NULL DEFAULT CURRENT_DATE,
-  status         VARCHAR(20) NOT NULL DEFAULT 'ativo',
-  frequencia     INT         NOT NULL DEFAULT 0,
-  PRIMARY KEY (id_programa, id_aluno),
-  CONSTRAINT fk_realiza_programa FOREIGN KEY (id_programa)
+-- Tabela define: ligacao N:N entre programa e atividade
+CREATE TABLE define (
+  id_programa  INT NOT NULL,
+  id_atividade INT NOT NULL,
+  PRIMARY KEY (id_programa, id_atividade),
+  CONSTRAINT fk_define_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE,
-  CONSTRAINT fk_realiza_aluno    FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)    ON DELETE CASCADE,
-  CONSTRAINT chk_realiza_status CHECK (
-    status IN ('ativo', 'concluido', 'evadido', 'trancado')
-  ),
-  CONSTRAINT chk_realiza_frequencia CHECK (frequencia >= 0)
+  CONSTRAINT fk_define_atividade FOREIGN KEY (id_atividade)
+    REFERENCES atividade (id_atividade) ON DELETE CASCADE
 );
 
--- Tabela participa: ligacao N:N entre evento e aluno
-CREATE TABLE participa (
+-- Tabela matricula: ligacao N:N entre programa e aluno
+CREATE TABLE matricula (
+  id_aluno         INT         NOT NULL,
+  id_programa      INT         NOT NULL,
+  data_ingresso    DATE        NOT NULL DEFAULT CURRENT_DATE,
+  status_conclusao VARCHAR(20) NOT NULL DEFAULT 'em_andamento',
+  PRIMARY KEY (id_aluno, id_programa),
+  CONSTRAINT fk_matricula_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno)    ON DELETE CASCADE,
+  CONSTRAINT fk_matricula_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE,
+  CONSTRAINT chk_matricula_status CHECK (
+    status_conclusao IN ('em_andamento', 'concluido', 'evadido', 'trancado')
+  )
+);
+
+-- Tabela realiza_entrega: ligacao N:N entre aluno e atividade
+CREATE TABLE realiza_entrega (
+  id_aluno     INT       NOT NULL,
+  id_atividade INT       NOT NULL,
+  data_entrega DATE      NOT NULL,
+  PRIMARY KEY (id_aluno, id_atividade),
+  CONSTRAINT fk_realiza_entrega_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno)         ON DELETE CASCADE,
+  CONSTRAINT fk_realiza_entrega_atividade FOREIGN KEY (id_atividade)
+    REFERENCES atividade (id_atividade) ON DELETE CASCADE
+);
+
+-- Tabela participa_evento: ligacao N:N entre evento e aluno
+CREATE TABLE participa_evento (
   id_evento INT     NOT NULL,
   id_aluno  INT     NOT NULL,
   presenca  BOOLEAN NOT NULL DEFAULT FALSE,
   PRIMARY KEY (id_evento, id_aluno),
-  CONSTRAINT fk_participa_evento FOREIGN KEY (id_evento)
+  CONSTRAINT fk_participa_evento_evento FOREIGN KEY (id_evento)
     REFERENCES evento (id_evento) ON DELETE CASCADE,
-  CONSTRAINT fk_participa_aluno  FOREIGN KEY (id_aluno)
+  CONSTRAINT fk_participa_evento_aluno FOREIGN KEY (id_aluno)
     REFERENCES aluno (id_aluno)   ON DELETE CASCADE
 );
 
--- Tabela executa: ligacao N:N entre aluno e atividade
-CREATE TABLE executa (
-  id_aluno     INT NOT NULL,
-  id_atividade INT NOT NULL,
-  PRIMARY KEY (id_aluno, id_atividade),
-  CONSTRAINT fk_executa_aluno     FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)         ON DELETE CASCADE,
-  CONSTRAINT fk_executa_atividade FOREIGN KEY (id_atividade)
-    REFERENCES atividade (id_atividade) ON DELETE CASCADE
-);
-
--- Tabela recebe: ligacao N:N entre mentoria e aluno
-CREATE TABLE recebe (
+-- Tabela participa_mentoria: ligacao N:N entre mentoria e aluno
+CREATE TABLE participa_mentoria (
   id_mentoria INT NOT NULL,
   id_aluno    INT NOT NULL,
   PRIMARY KEY (id_mentoria, id_aluno),
-  CONSTRAINT fk_recebe_mentoria FOREIGN KEY (id_mentoria)
+  CONSTRAINT fk_participa_mentoria_mentoria FOREIGN KEY (id_mentoria)
     REFERENCES mentoria (id_mentoria) ON DELETE CASCADE,
-  CONSTRAINT fk_recebe_aluno    FOREIGN KEY (id_aluno)
+  CONSTRAINT fk_participa_mentoria_aluno FOREIGN KEY (id_aluno)
     REFERENCES aluno (id_aluno)    ON DELETE CASCADE
 );
 
-
--- BLOCO 6: tabela de suporte operacional (sem FKs)
-
--- Tabela conflitos: conflitos gerados na importacao
-CREATE TABLE conflitos (
-  id_conflito   SERIAL       PRIMARY KEY,
-  cpf           CHAR(11)     NOT NULL,
-  tipo_conflito VARCHAR(50)  NOT NULL DEFAULT 'CPF_DUPLICADO',
-  mensagem      TEXT,
-  criado_em     TIMESTAMP    NOT NULL DEFAULT NOW()
+-- Tabela acompanha: ligacao N:N entre mentor e aluno
+CREATE TABLE acompanha (
+  id_mentor INT NOT NULL,
+  id_aluno  INT NOT NULL,
+  PRIMARY KEY (id_mentor, id_aluno),
+  CONSTRAINT fk_acompanha_mentor FOREIGN KEY (id_mentor)
+    REFERENCES mentor (id_mentor) ON DELETE CASCADE,
+  CONSTRAINT fk_acompanha_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno)  ON DELETE CASCADE
 );
-
 
 
 -- INDICES: aceleram consultas em campos usados nos filtros
 
+CREATE INDEX idx_usuario_cpf            ON usuario (cpf);
+CREATE INDEX idx_usuario_id_organizacao ON usuario (id_organizacao);
 
-CREATE INDEX idx_aluno_cpf            ON aluno (cpf);
-CREATE INDEX idx_aluno_ativo          ON aluno (ativo);
-CREATE INDEX idx_aluno_status_emprego ON aluno (status_emprego);
-
-CREATE INDEX idx_aluno_id_usuario       ON aluno (id_usuario);
 CREATE INDEX idx_coordenador_id_usuario ON coordenador (id_usuario);
+CREATE INDEX idx_aluno_id_usuario       ON aluno (id_usuario);
+CREATE INDEX idx_aluno_ativo            ON aluno (ativo);
+
 CREATE INDEX idx_mentor_id_usuario      ON mentor (id_usuario);
+CREATE INDEX idx_mentor_id_coordenador  ON mentor (id_coordenador);
+CREATE INDEX idx_mentor_id_aluno_origem ON mentor (id_aluno_origem);
 
-CREATE INDEX idx_mentoria_id_mentor  ON mentoria (id_mentor);
-CREATE INDEX idx_mentoria_data       ON mentoria (data);
+CREATE INDEX idx_indicador_id_programa ON indicador (id_programa);
 
-CREATE INDEX idx_realiza_id_aluno   ON realiza (id_aluno);
-CREATE INDEX idx_participa_id_aluno ON participa (id_aluno);
-CREATE INDEX idx_executa_id_aluno   ON executa (id_aluno);
-CREATE INDEX idx_recebe_id_aluno    ON recebe (id_aluno);
+CREATE INDEX idx_mentoria_id_mentor ON mentoria (id_mentor);
+CREATE INDEX idx_mentoria_data      ON mentoria (data);
 
-CREATE INDEX idx_conflitos_cpf ON conflitos (cpf);
+CREATE INDEX idx_anotacao_id_aluno       ON anotacao_privada (id_aluno);
+CREATE INDEX idx_anotacao_id_coordenador ON anotacao_privada (id_coordenador);
+
+CREATE INDEX idx_historico_id_aluno ON historico_profissional (id_aluno);
+
+CREATE INDEX idx_avaliacao_id_aluno       ON avaliacao (id_aluno);
+CREATE INDEX idx_avaliacao_id_indicador   ON avaliacao (id_indicador);
+CREATE INDEX idx_avaliacao_id_coordenador ON avaliacao (id_coordenador);
+
+CREATE INDEX idx_gerencia_id_programa ON gerencia (id_programa);
+CREATE INDEX idx_define_id_atividade  ON define (id_atividade);
+CREATE INDEX idx_matricula_id_programa ON matricula (id_programa);
+CREATE INDEX idx_realiza_entrega_id_atividade ON realiza_entrega (id_atividade);
+CREATE INDEX idx_participa_evento_id_aluno   ON participa_evento (id_aluno);
+CREATE INDEX idx_participa_mentoria_id_aluno ON participa_mentoria (id_aluno);
+CREATE INDEX idx_acompanha_id_aluno          ON acompanha (id_aluno);
 ```
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 3)
