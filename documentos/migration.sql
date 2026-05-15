@@ -187,19 +187,6 @@ CREATE TABLE recebe (
 );
 
 
--- BLOCO 6: tabela de suporte operacional (sem FKs)
-
--- Tabela conflitos: conflitos gerados na importacao
-CREATE TABLE conflitos (
-  id_conflito   SERIAL       PRIMARY KEY,
-  cpf           CHAR(11)     NOT NULL,
-  tipo_conflito VARCHAR(50)  NOT NULL DEFAULT 'CPF_DUPLICADO',
-  mensagem      TEXT,
-  criado_em     TIMESTAMP    NOT NULL DEFAULT NOW()
-);
-
-
-
 -- INDICES: aceleram consultas em campos usados nos filtros
 
 
@@ -219,4 +206,3 @@ CREATE INDEX idx_participa_id_aluno ON participa (id_aluno);
 CREATE INDEX idx_executa_id_aluno   ON executa (id_aluno);
 CREATE INDEX idx_recebe_id_aluno    ON recebe (id_aluno);
 
-CREATE INDEX idx_conflitos_cpf ON conflitos (cpf);
