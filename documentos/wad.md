@@ -1201,7 +1201,7 @@ Tela de apresentação exibida logo após o login, com uma saudação personaliz
 **3. Tela: Perfil do Coordenador**
 Exibe os dados cadastrais do próprio coordenador (nome, e-mail, telefone), permitindo visualização do perfil institucional. Relacionada à US06, por apoiar a gestão interna dos dados da equipe Pulse Mais.
 
-**4. Tela: Dashboard Geral dos Alunos**
+**4. Tela: Dashboard Institucional**
 Painel central de indicadores consolidados, com gráficos de pizza e barras exibindo métricas como alunos ativos, taxa de empregabilidade e concluintes por programa. Relacionada à US04 e US09, pois apoia decisões estratégicas com base em dados reais sem depender de planilhas manuais.
 
 **5. Tela: Perfil dos Alunos**
@@ -1290,259 +1290,110 @@ Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas
 
 ---
 
-#### 3.3.2.1. Tela de Login
+#### 3.3.2.1 Wireframe de Média Fidelidade - Coordenador
 
-A tela de login foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 13: Wireframe Desktop Média Fidelidade (Coordenador)
+  </figcaption>
+  <img src="../documentos/outros/wireframes/wireFrameCoordenadorMed.png" alt="Wireframe Coordenador" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+      <a href="https://www.figma.com/design/qNsmqk15vvCNNhiaNiDH99/Wireframes-M%C3%A9dia-Finalidade?node-id=0-1&t=arc0QitofkhnOl6V-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
 
-<div align="center">
 
-Figura 13 – Wireframe da Tela de Login
+**1. Tela: Menu** O Menu foi projetado para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
 
-<img src="../documentos/outros/wireframes/login.png" width="80%">
+**2. Tela: Perfil Coordenador** O perfil da Coordenadora permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
 
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.3. Perfil da Coordenadora
-
-A tela de perfil da Coordenadora permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
-
-<div align="center">
-
-Figura 14 – Wireframe do Perfil da Coordenadora
-
-<img src="../documentos/outros/wireframes/perfil-coordenadora.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.4. Dashboard Institucional
-
+**4. Tela: Dashboard Institucional**
 O dashboard institucional foi desenvolvido para consolidar indicadores e métricas relevantes da Pulse Mais em um único ambiente visual. A tela apresenta gráficos, tabelas e indicadores agregados que auxiliam a coordenação no acompanhamento dos programas e do impacto social da instituição.
 
-<div align="center">
-
-Figura 15 – Wireframe do Dashboard Institucional
-
-<img src="../documentos/outros/wireframes/dashboard.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.5. Tela de Alunos Pulse Mais
-
+**5. Tela: Perfil dos Alunos**
 A tela de alunos apresenta uma visualização geral dos estudantes cadastrados na plataforma. O layout foi estruturado para facilitar buscas, consultas e acesso rápido aos perfis individuais dos jovens acompanhados pela organização.
 
-<div align="center">
-
-Figura 16 – Wireframe da Tela de Alunos Pulse Mais
-
-<img src="../documentos/outros/wireframes/alunos.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.6. Perfil do Aluno
-
-A página individual do aluno funciona como um prontuário digital, consolidando informações pessoais, histórico institucional, participação em programas e indicadores registrados pela equipe Pulse Mais. A estrutura foi organizada de forma hierárquica, facilitando a leitura e consulta das informações.
-
-<div align="center">
-
-Figura 17 – Wireframe do Perfil do Aluno
-
-<img src="../documentos/outros/wireframes/perfil-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.7. Tela de Cadastro de Aluno
-
+**6. Tela: Cadastro de Aluno**
 A tela de cadastro de aluno foi projetada para permitir o registro de novos estudantes no sistema. A interface contempla campos para informações pessoais, dados de contato e demais registros necessários para a criação do perfil institucional do jovem.
 
-<div align="center">
+**7. Tela: Perfil do Aluno**
+A página individual do aluno funciona como um prontuário digital, consolidando informações pessoais, histórico institucional, participação em programas e indicadores registrados pela equipe Pulse Mais. A estrutura foi organizada de forma hierárquica, facilitando a leitura e consulta das informações.
 
-Figura 18 – Wireframe da Tela de Cadastro de Aluno
+**8. Tela: Registro de Frequência**
+Tela específica para o registro da frequência dos estudantes, apresentando uma lista com o nome de cada aula, a data e espaços para indicar presença ou ausência. Está diretamente vinculada à US02, uma vez que possibilita o monitoramento do engajamento individual e a identificação precoce de estudantes com risco de evasão por meio do acompanhamento constante da frequência.
 
-<img src="../documentos/outros/wireframes/cadastrar-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.8. Tela de Exclusão de Aluno
-
+**9. Tela: Deletar Perfil de Aluno**
 A tela de exclusão foi desenvolvida para garantir maior segurança durante processos de desativação de registros. Antes da confirmação, o sistema apresenta mensagens de alerta ao usuário, reduzindo riscos de ações acidentais.
 
-<div align="center">
-
-Figura 19 – Wireframe da Tela de Exclusão de Aluno
-
-<img src="../documentos/outros/wireframes/deletar-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
 ---
 
-#### 3.3.3.1. Tela de Login
+#### 3.3.2.2 Wireframe de Média Fidelidade - Aluno Ativo
 
-Assim como para o perfil de coordenadora, a tela de login dos alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 14: Wireframe Desktop Média Fidelidade (Aluno Ativo)
+  </figcaption>
+  <img src="../documentos/outros/wireframes/wireFrameAlunoMed.png" alt="Wireframe Coordenador" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+      <a href="https://www.figma.com/design/qNsmqk15vvCNNhiaNiDH99/Wireframes-M%C3%A9dia-Finalidade?node-id=0-1&t=arc0QitofkhnOl6V-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
 
-<div align="center">
+**1. Tela: Menu**
+Assim como para o perfil de coordenadora, a tela de menu dos alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
 
-Figura 20 – Wireframe da Tela de Login do Aluno
-
-<img src="../documentos/outros/wireframes/login.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.3.2. Tela de Boas-vindas
-
+**2. Tela: Boas-Vindas**
 A tela de boas-vindas funciona como ponto inicial de interação do Aluno com a plataforma. Nela, são exibidas mensagens introdutórias e atalhos para funcionalidades importantes, auxiliando o usuário a navegar rapidamente pelos principais módulos do sistema.
 
-<div align="center">
-
-Figura 21 – Wireframe da Tela de Boas-vindas do Aluno
-
-<img src="../documentos/outros/wireframes/boas-vindas-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.3.3. Perfil do Aluno
-
+**3. Tela: Perfil do Aluno**
 A tela de perfil dos alunos permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
 
-<div align="center">
-
-Figura 22 – Wireframe do Perfil do Aluno
-
-<img src="../documentos/outros/wireframes/meu-perfil-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.3.4. Dashboard de Desempenho
-
+**4. Tela: Dashboard de Desempenho**
 O dashboard do aluno foi desenvolvido para centralizar informações relevantes da trajetória do jovem dentro da Pulse Mais em um único ambiente visual. A tela apresenta dados relacionados à participação em programas, atividades realizadas, indicadores de acompanhamento e histórico institucional, permitindo que o aluno acompanhe sua evolução de forma clara e organizada ao longo da jornada na plataforma.
 
-<div align="center">
-
-Figura 23 – Wireframe do Dashboard de Desempenho
-
-<img src="../documentos/outros/wireframes/dashboard-de-desempenho.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
 ---
 
-#### 3.3.4.1. Tela de Login
+#### 3.3.2.3 Wireframe de Média Fidelidade - Ex Aluno
 
-Assim como para os perfis de coordenadora e aluno, a tela de login dos ex-alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 15: Wireframe Desktop Média Fidelidade (Ex Aluno)
+  </figcaption>
+  <img src="../documentos/outros/wireframes/wireFrameExMed.png" alt="Wireframe Ex Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+      <a href="https://www.figma.com/design/qNsmqk15vvCNNhiaNiDH99/Wireframes-M%C3%A9dia-Finalidade?node-id=0-1&t=arc0QitofkhnOl6V-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
 
-<div align="center">
+**1. Tela: Menu**
+Assim como para os perfis de coordenadora e aluno, a tela de menu dos ex-alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
 
-Figura 24 – Wireframe da Tela de Login do Ex-Aluno
-
-<img src="../documentos/outros/wireframes/login.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.4.2. Tela de Boas-vindas
-
+**2. Tela: Boas-Vindas**
 A tela de boas-vindas funciona como ponto inicial de interação do Ex-Aluno com a plataforma. Nela, são exibidas mensagens introdutórias e atalhos para funcionalidades importantes, auxiliando o usuário a navegar rapidamente pelos principais módulos do sistema.
 
-<div align="center">
-
-Figura 25 – Wireframe da Tela de Boas-vindas do Ex-Aluno
-
-<img src="../documentos/outros/wireframes/boas-vindas-ex-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.4.3. Perfil do Ex-Aluno
-
+**3. Tela: Perfil Ex-Aluno**
 A tela de perfil do Ex-Aluno permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais, histórico de participação em programas e demais informações relevantes.
 
-<div align="center">
-
-Figura 26 – Wireframe do Perfil do Ex-Aluno
-
-<img src="../documentos/outros/wireframes/meu-perfil-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.4.4. Tela de Certificados e Conquistas
-
+**4. Tela: Certificados e Conquistas**
 A tela de certificados e conquistas foi desenvolvida para reunir os principais resultados e reconhecimentos obtidos pelo ex-aluno durante sua trajetória na Pulse Mais. A interface permite visualizar certificados, participações em programas e outras conquistas relevantes de maneira organizada e acessível.
 
-<div align="center">
-
-Figura 27 – Wireframe da Tela de Certificados e Conquistas
-
-<img src="../documentos/outros/wireframes/certificados-conquistas.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.4.5. Tela de Oportunidades Pulse Mais
-
+**5. Tela: Oportunidades Pulse Mais**
 A tela de oportunidades foi projetada para conectar ex-alunos a novas experiências acadêmicas e profissionais. Nela, os usuários podem visualizar oportunidades disponibilizadas pela Pulse Mais, fortalecendo a continuidade da jornada dos jovens após a formação.
-
-<div align="center">
-
-Figura 28 – Wireframe da Tela de Oportunidades Pulse Mais
-
-<img src="../documentos/outros/wireframes/oportunidades-pulsemais.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
 
 ## 3.3.1 Fluxo de Ação dos Wireframes (sprint 2)
 
