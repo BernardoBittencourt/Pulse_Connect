@@ -107,9 +107,9 @@ O Value Proposition Canvas (VPC) é uma ferramenta que ajuda a alinhar a propost
 ### Proposta de Valor:
 
 <figure style="text-align: center; margin: 1.5rem auto;">
-  <p style="margin: 0 0 0.5rem;">
+  <figcaption>
     Figura 3: Canvas da proposta de valor
-  </p>
+  </figcaption>
   <img src="../documentos/outros/pvc.png" alt="Figura 3: Canvas da proposta de valor" width="620">
   <figcaption>
     Fonte: Adaptado de Strategyzer pelos autores (2026).
@@ -184,13 +184,17 @@ A análise do Canvas da Proposta de valor mostra que cada funcionalidade da plat
 
 A Matriz de Riscos é uma ferramenta que auxilia na identificação, análise e priorização dos principais riscos de um projeto, permitindo uma gestão mais estratégica e preventiva. Ela organiza os riscos com base em critérios como probabilidade de ocorrência e impacto, possibilitando classificá-los e definir planos de resposta adequados. No contexto deste projeto, a matriz de riscos foi utilizada para mapear ameaças relacionadas a aspectos tecnológicos, de experiência do usuário e de contexto operacional, garantindo que a equipe da Pulse Mais pudesse antecipar problemas críticos e tomar decisões mais seguras ao longo do desenvolvimento da aplicação web.
 
-<div style="text-align: center;">
-  <p><strong>Figura 4: Ameaças – Matriz de Risco</strong></p>
+<figure style="text-align: center; margin: 1.5rem auto;">
+  <figcaption>
+    Figura 4: Ameaças – Matriz de Risco
+  </figcaption>
 
-  <img src="../documentos/outros/matrizAmeaças.png" alt="Matriz de Ameaças">
+  <img src="../documentos/outros/matrizAmeaças.png" alt="Matriz de Ameaças" width="620">
 
-  <p>Fonte: Produção dos autores (2026) </p>
-</div>
+  <figcaption>
+    Fonte: Produção dos autores (2026)
+  </figcaption>
+</figure>
 
 **1. Vulnerabilidade de dados sensíveis:**
 
@@ -1519,11 +1523,15 @@ As entidades centrais do modelo sao: **usuario** (superentidade de todos os perf
 
 Os relacionamentos de heranca sao 1:0..1 (cada usuario pode ser exatamente um perfil especializado). O relacionamento **cadastra** liga coordenador a mentor, e **foi_aluno** liga mentor a aluno de forma opcional. Todas as associacoes possuem cardinalidades indicadas em ambos os lados conforme a notacao Chen.
 
-<div align="center">
-  <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade Relacionamento">
-
-  <p>Fonte: Produção dos autores (2026) </p>
-</div>
+<figure style="text-align: center; margin: 1.5rem auto;">
+  <figcaption>
+    Figura 16: Modelo Entidade-Relacionamento (ER)
+  </figcaption>
+  <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade Relacionamento" width="620">
+  <figcaption>
+    Fonte: Produção dos autores (2026)
+  </figcaption>
+</figure>
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
