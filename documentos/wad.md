@@ -836,106 +836,126 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ```mermaid
 classDiagram
-    direction TB
-
+    %% SUPERCLASSE E HERANÇA
     class Usuario {
-        +Integer id
-        +String nome
-        +String email
-        +String senha
-
+        +id_organizacao : UUID
+        +nome : String
+        +email : String
+        +senha : String
+        +cpf : String
     }
 
     class Coordenador {
-        +String area
-
-    }
-
-    class Aluno {
-        +String cpf
-        +Date data_nascimento
-        +String status_emprego
-        +Boolean ativo
-
-    }
-
-    class ExAluno {
-        +Date data_formatura
-        +String empresa
-        +String cargo
-        +Boolean ensino_superior
-        +String instituicao
-        +Boolean multiplicador
-        +Integer anos_experiencia
-        +Float renda
-        +Boolean disponivel_mentoria
-
+        +area : String
     }
 
     class Mentor {
-        +String especialidade
-        +String tipo_vinculo
-        +Boolean disponibilidade
-        +String origem
-
+        +especialidade : String
+        +disponibilidade : String
+        +tipo_vinculo : String
     }
 
-    class Programa {
-        +String titulo
-        +Date inicio
-        +Date fim
-
-    }
-
-    class Matricula {
-        +Date data_matricula
-        +String status
-        +Integer frequencia
-
-    }
-
-    class Atividade {
-        +String titulo
-        +Date prazo_entrega
-        +String status
-        +Float nota
-
-    }
-
-    class Evento {
-        +String nome
-        +Date data
-        +String local
-    }
-
-    class ParticipacaoEvento {
-        +Boolean presenca
-
-    }
-
-    class Mentoria {
-        +Date data
-        +String tema
-        +String formato
-        +String observacoes_privadas
-
+    class Aluno {
+        +ativo : Boolean
     }
 
     Usuario <|-- Coordenador
-    Usuario <|-- Aluno
     Usuario <|-- Mentor
-    Aluno <|-- ExAluno
+    Usuario <|-- Aluno
 
-    ExAluno "1" -- "0..1" Mentor : atua como
-    Coordenador "1" -- "*" Programa : gerencia
-    Programa "1" o-- "*" Matricula
-    Aluno "1" *-- "*" Matricula
-    Aluno "1" -- "*" Atividade : executa
-    Aluno "1" -- "*" ParticipacaoEvento : realiza
-    Evento "1" -- "*" ParticipacaoEvento : contem
-    Mentor "1" -- "*" Mentoria : oferece
-    Aluno "1" -- "*" Mentoria : recebe
-```
+    %% CLASSES PRINCIPAIS
+    class Programa {
+        +titulo : String
+        +inicio : Date
+        +fim : Date
+    }
+
+    class Indicador {
+        +nome_criterio : String
+    }
+
+    class Atividade {
+        +status : String
+    }
+
+    class Evento {
+        +nome : String
+        +data : Date
+        +local : String
+    }
+
+    class Mentoria {
+        +tema : String
+        +formato : String
+        +data : Date
+        +duracao : Int
+    }
+
+    class HistoricoProfissional {
+        +empresa : String
+        +cargo : String
+        +renda : Float
+        +data_inicio : Date
+        +data_fim : Date
+    }
+
+    class AnotacaoPrivada {
+        +conteudo_texto : String
+        +data_registro : Date
+    }
+
+    %% CLASSES ASSOCIATIVAS (As caixas laranjas do seu ER)
+    class Matricula {
+        +data_ingresso : Date
+        +status_conclusao : String
+    }
+
+    class RealizaEntrega {
+        +data_entrega : Date
+    }
+
+    class ParticipacaoEvento {
+        +presenca : Boolean
+    }
+
+    class Avaliacao {
+        +escala : Int
+        +data_avaliacao : Date
+    }
+
+    %% RELACIONAMENTOS PADRÕES
+    Coordenador "1" --> "*" Mentor : cadastra
+    Coordenador "*" -- "*" Programa : gerencia
+    Programa "1" --> "*" Indicador : possui
+    Programa "*" --> "*" Atividade : define
+    
+    Coordenador "1" --> "*" AnotacaoPrivada : escreve
+    AnotacaoPrivada "*" --> "1" Aluno : sobre
+    
+    Aluno "1" *-- "*" HistoricoProfissional : possui (Composição)
+    
+    Mentor "0..1" -- "0..1" Aluno : foi_aluno
+    Mentor "*" -- "*" Aluno : acompanha
+    
+    Mentor "1" --> "*" Mentoria : realiza
+    Aluno "*" --> "*" Mentoria : participa
+
+    %% RESOLUÇÃO DOS RELACIONAMENTOS ASSOCIATIVOS N:M
+    Aluno "1" <-- "*" Matricula : tem
+    Programa "1" <-- "*" Matricula : contem
+    
+    Aluno "1" <-- "*" RealizaEntrega : faz
+    Atividade "1" <-- "*" RealizaEntrega : recebe
+    
+    Aluno "1" <-- "*" ParticipacaoEvento : tem
+    Evento "1" <-- "*" ParticipacaoEvento : registra
+
+    %% TRIANGULAÇÃO DA AVALIAÇÃO
+    Avaliacao "*" --> "1" Aluno : avalia
+    Avaliacao "*" --> "1" Indicador : baseada_em
+    Avaliacao "*" --> "1" Coordenador : aplicada_por
+    
+  ```
 
 ### Descrição do diagrama de classes
 
