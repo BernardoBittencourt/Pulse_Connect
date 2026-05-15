@@ -751,17 +751,16 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 _Preencha os 8 eixos. Cada eixo deve ter ao menos um RNF verificável (com métrica, limite ou critério concreto) ou justificativa explícita de ausência. Evolua do conceitual (sprint 1) ao técnico mensurável (sprint 5)._
 
-| Eixo                     | Requisito                                                                                                                                                                                                     | Métrica / Critério                                                                                                                                                                                                          | Como atendido                                                                                                                                                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| USAB — Usabilidade       | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio                                                       | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal                                                           | Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação                                                                               |
-| CONF — Confiabilidade    | O sistema não deve perder dados de alunos em caso de falha durante operações de escrita                                                                                                                       | Zero perda de registros confirmados, operações de cadastro e atualização devem ser atômicas: tudo é salvo ou nada é salvo                                                                                                   | Uso de transações no banco SQLite garantindo que falhas parciais não resultem em dados inconsistentes ou incompletos                                                                                                |
-| DES — Desempenho         | As páginas do aluno e o dashboard de indicadores devem carregar em tempo aceitável para uso cotidiano da equipe interna                                                                                       | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros simultâneos                                                                                                                   | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                                    |
-| SUP — Suportabilidade    | O sistema deve ser acessível em qualquer computador ou dispositivo móvel da equipe Pulse Mais sem instalação de software adicional além do navegador                                                          | Compatível com as duas versões mais recentes dos navegadores Chrome e Firefox em desktop e mobile; interface responsiva que se adapta a telas a partir de 360px de largura, sem perda de funcionalidade                     | Aplicação web acessada exclusivamente via navegador, com layout responsivo implementado em CSS e front-end em HTML, CSS e JavaScript sem dependências de instalação local                                           |
-| SEG — Segurança | Todas as rotas da aplicação devem verificar o perfil do usuário no back-end antes de processar qualquer requisição, sem depender do front-end para controle de acesso. Mentores devem ter acesso isolado apenas aos perfis dos alunos formalmente vinculados a eles | 100% das rotas protegidas por middleware de perfil no servidor Node.js, nenhuma regra de autorização implementada exclusivamente no lado do cliente. Zero vazamento de dados de alunos entre mentores distintos em testes de penetração funcional | Middleware de verificação de perfil aplicado em todas as rotas do Node.js antes do processamento da lógica de negócio. Consultas de mentor filtram resultados pelo identificador do mentor autenticado, garantindo isolamento mesmo em caso de manipulação de parâmetros |
-| CAP — Capacidade         | O banco de dados deve suportar o volume atual e projetado de alunos e registros da Pulse Mais sem degradação de desempenho perceptível                                                                        | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais                                                                                                          | Estrutura relacional no SQLite com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                                                                  |
-| REST — Restrições Design | A plataforma deve ser construída exclusivamente com HTML, CSS e JavaScript no front-end, Node.js no back-end e SQLite como banco de dados, sem uso de frameworks front-end ou serviços externos pagos         | Ausência de qualquer dependência fora da stack definida, verificável pelo arquivo package.json e pela estrutura de pastas do repositório                                                                                    | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, garantindo que qualquer membro do grupo consiga executar o projeto localmente sem custos adicionais |
-| ORG — Organizacionais    | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                                       |
-
+| Eixo                        | Requisito                                                                                                                                                                                                                                          | Métrica / Critério                                                                                                                                                                                                                                                | Como atendido                                                                                                                                                                                              |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| USAB — Usabilidade          | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio                                                                                            | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal. Verificável por inspeção de navegação na Sprint 3                                             | Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação                                                                      |
+| CONF — Confiabilidade       | O sistema deve manter a integridade transacional, assegurando que nenhuma alteração parcial permaneça no banco em caso de interrupção abrupta durante operações de escrita                                                                         | 100% de consistência após interrupção simulada de escrita (rollback test). Nenhum registro parcial deve restar no banco após falha forçada                                                                                                                       | Uso de `BEGIN TRANSACTION` e `COMMIT` no SQLite, garantindo rollback automático em caso de falha durante a operação                                                                                        |
+| DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                                                                 | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante os testes funcionais                                                                                             | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                           |
+| SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                                                      | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                                                       | Aplicação web acessada via navegador, layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript sem dependências de instalação local                                                      |
+| SEG — Segurança             |  o sistema não implementará autenticação tradicional: a separação de áreas administrativa e pública será feita por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma             | Rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados sensíveis identificados (saúde mental, e-mails, vulnerabilidades) não devem ser armazenados em produção até auditoria de segurança | Estruturação de rotas separadas no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identificando a plataforma como ambiente de aprendizado                                     |
+| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                                                           | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` na Sprint 4                                                                 | Estrutura relacional no SQLite com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                                                         |
+| REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                                                         | Ausência de qualquer dependência fora da stack definida (HTML, CSS, JavaScript, Node.js, SQLite). Verificável pelo `package.json` e estrutura de pastas do repositório                                                                                          | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, sem dependências externas pagas                                                            |
+| ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint                                       | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal                                       | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                              |
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
 _Matriz de cobertura mostrando quais RN e endpoints implementam cada RF._
@@ -938,106 +937,126 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ```mermaid
 classDiagram
-    direction TB
-
+    %% SUPERCLASSE E HERANÇA
     class Usuario {
-        +Integer id
-        +String nome
-        +String email
-        +String senha
-
+        +id_organizacao : UUID
+        +nome : String
+        +email : String
+        +senha : String
+        +cpf : String
     }
 
     class Coordenador {
-        +String area
-
-    }
-
-    class Aluno {
-        +String cpf
-        +Date data_nascimento
-        +String status_emprego
-        +Boolean ativo
-
-    }
-
-    class ExAluno {
-        +Date data_formatura
-        +String empresa
-        +String cargo
-        +Boolean ensino_superior
-        +String instituicao
-        +Boolean multiplicador
-        +Integer anos_experiencia
-        +Float renda
-        +Boolean disponivel_mentoria
-
+        +area : String
     }
 
     class Mentor {
-        +String especialidade
-        +String tipo_vinculo
-        +Boolean disponibilidade
-        +String origem
-
+        +especialidade : String
+        +disponibilidade : String
+        +tipo_vinculo : String
     }
 
-    class Programa {
-        +String titulo
-        +Date inicio
-        +Date fim
-
-    }
-
-    class Matricula {
-        +Date data_matricula
-        +String status
-        +Integer frequencia
-
-    }
-
-    class Atividade {
-        +String titulo
-        +Date prazo_entrega
-        +String status
-        +Float nota
-
-    }
-
-    class Evento {
-        +String nome
-        +Date data
-        +String local
-    }
-
-    class ParticipacaoEvento {
-        +Boolean presenca
-
-    }
-
-    class Mentoria {
-        +Date data
-        +String tema
-        +String formato
-        +String observacoes_privadas
-
+    class Aluno {
+        +ativo : Boolean
     }
 
     Usuario <|-- Coordenador
-    Usuario <|-- Aluno
     Usuario <|-- Mentor
-    Aluno <|-- ExAluno
+    Usuario <|-- Aluno
 
-    ExAluno "1" -- "0..1" Mentor : atua como
-    Coordenador "1" -- "*" Programa : gerencia
-    Programa "1" o-- "*" Matricula
-    Aluno "1" *-- "*" Matricula
-    Aluno "1" -- "*" Atividade : executa
-    Aluno "1" -- "*" ParticipacaoEvento : realiza
-    Evento "1" -- "*" ParticipacaoEvento : contem
-    Mentor "1" -- "*" Mentoria : oferece
-    Aluno "1" -- "*" Mentoria : recebe
-```
+    %% CLASSES PRINCIPAIS
+    class Programa {
+        +titulo : String
+        +inicio : Date
+        +fim : Date
+    }
+
+    class Indicador {
+        +nome_criterio : String
+    }
+
+    class Atividade {
+        +status : String
+    }
+
+    class Evento {
+        +nome : String
+        +data : Date
+        +local : String
+    }
+
+    class Mentoria {
+        +tema : String
+        +formato : String
+        +data : Date
+        +duracao : Int
+    }
+
+    class HistoricoProfissional {
+        +empresa : String
+        +cargo : String
+        +renda : Float
+        +data_inicio : Date
+        +data_fim : Date
+    }
+
+    class AnotacaoPrivada {
+        +conteudo_texto : String
+        +data_registro : Date
+    }
+
+    %% CLASSES ASSOCIATIVAS (As caixas laranjas do seu ER)
+    class Matricula {
+        +data_ingresso : Date
+        +status_conclusao : String
+    }
+
+    class RealizaEntrega {
+        +data_entrega : Date
+    }
+
+    class ParticipacaoEvento {
+        +presenca : Boolean
+    }
+
+    class Avaliacao {
+        +escala : Int
+        +data_avaliacao : Date
+    }
+
+    %% RELACIONAMENTOS PADRÕES
+    Coordenador "1" --> "*" Mentor : cadastra
+    Coordenador "*" -- "*" Programa : gerencia
+    Programa "1" --> "*" Indicador : possui
+    Programa "*" --> "*" Atividade : define
+    
+    Coordenador "1" --> "*" AnotacaoPrivada : escreve
+    AnotacaoPrivada "*" --> "1" Aluno : sobre
+    
+    Aluno "1" *-- "*" HistoricoProfissional : possui (Composição)
+    
+    Mentor "0..1" -- "0..1" Aluno : foi_aluno
+    Mentor "*" -- "*" Aluno : acompanha
+    
+    Mentor "1" --> "*" Mentoria : realiza
+    Aluno "*" --> "*" Mentoria : participa
+
+    %% RESOLUÇÃO DOS RELACIONAMENTOS ASSOCIATIVOS N:M
+    Aluno "1" <-- "*" Matricula : tem
+    Programa "1" <-- "*" Matricula : contem
+    
+    Aluno "1" <-- "*" RealizaEntrega : faz
+    Atividade "1" <-- "*" RealizaEntrega : recebe
+    
+    Aluno "1" <-- "*" ParticipacaoEvento : tem
+    Evento "1" <-- "*" ParticipacaoEvento : registra
+
+    %% TRIANGULAÇÃO DA AVALIAÇÃO
+    Avaliacao "*" --> "1" Aluno : avalia
+    Avaliacao "*" --> "1" Indicador : baseada_em
+    Avaliacao "*" --> "1" Coordenador : aplicada_por
+    
+  ```
 
 ### Descrição do diagrama de classes
 
@@ -1303,7 +1322,7 @@ Tela de apresentação exibida logo após o login, com uma saudação personaliz
 **3. Tela: Perfil do Coordenador**
 Exibe os dados cadastrais do próprio coordenador (nome, e-mail, telefone), permitindo visualização do perfil institucional. Relacionada à US06, por apoiar a gestão interna dos dados da equipe Pulse Mais.
 
-**4. Tela: Dashboard Geral dos Alunos**
+**4. Tela: Dashboard Institucional**
 Painel central de indicadores consolidados, com gráficos de pizza e barras exibindo métricas como alunos ativos, taxa de empregabilidade e concluintes por programa. Relacionada à US04 e US09, pois apoia decisões estratégicas com base em dados reais sem depender de planilhas manuais.
 
 **5. Tela: Perfil dos Alunos**
@@ -1315,7 +1334,10 @@ Formulário de registro de novo aluno, com campos para dados pessoais, acadêmic
 **7. Tela: Perfil do Aluno**
 Página individual do aluno consolidando histórico completo: dados pessoais, participações em programas, eventos, indicadores e observações. Relacionada à US03 e US04, pois elimina a necessidade de buscar informações em planilhas separadas, exibindo tudo em uma única interface.
 
-**8. Tela: Deletar Perfil de Aluno**
+**8. Tela: Registro de Frequência**
+Tela dedicada ao lançamento de frequência dos alunos, exibindo uma listagem com o nome de cada aula com a data e campos para marcação de presença ou ausência. Relacionada diretamente à US02, pois permite monitorar o engajamento individual e identificar precocemente alunos com risco de evasão por meio do acompanhamento contínuo da frequência.
+
+**9. Tela: Deletar Perfil de Aluno**
 Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com botões de confirmação e cancelamento. Relacionada à RN02, garantindo que o registro não seja apagado fisicamente, mas desativado, preservando o histórico institucional.
 
 #### 3.3.1.2 Wireframe de Baixa Fidelidade - Aluno Ativo
@@ -1389,259 +1411,110 @@ Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas
 
 ---
 
-#### 3.3.2.1. Tela de Login
+#### 3.3.2.1 Wireframe de Média Fidelidade - Coordenador
 
-A tela de login foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 13: Wireframe Desktop Média Fidelidade (Coordenador)
+  </figcaption>
+  <img src="../documentos/outros/wireframes/wireFrameCoordenadorMed.png" alt="Wireframe Coordenador" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+      <a href="https://www.figma.com/design/qNsmqk15vvCNNhiaNiDH99/Wireframes-M%C3%A9dia-Finalidade?node-id=0-1&t=arc0QitofkhnOl6V-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
 
-<div align="center">
 
-Figura 13 – Wireframe da Tela de Login
+**1. Tela: Menu** O Menu foi projetado para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
 
-<img src="../documentos/outros/wireframes/login.png" width="80%">
+**2. Tela: Perfil Coordenador** O perfil da Coordenadora permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
 
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.3. Perfil da Coordenadora
-
-A tela de perfil da Coordenadora permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
-
-<div align="center">
-
-Figura 14 – Wireframe do Perfil da Coordenadora
-
-<img src="../documentos/outros/wireframes/perfil-coordenadora.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.4. Dashboard Institucional
-
+**4. Tela: Dashboard Institucional**
 O dashboard institucional foi desenvolvido para consolidar indicadores e métricas relevantes da Pulse Mais em um único ambiente visual. A tela apresenta gráficos, tabelas e indicadores agregados que auxiliam a coordenação no acompanhamento dos programas e do impacto social da instituição.
 
-<div align="center">
-
-Figura 15 – Wireframe do Dashboard Institucional
-
-<img src="../documentos/outros/wireframes/dashboard.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.5. Tela de Alunos Pulse Mais
-
+**5. Tela: Perfil dos Alunos**
 A tela de alunos apresenta uma visualização geral dos estudantes cadastrados na plataforma. O layout foi estruturado para facilitar buscas, consultas e acesso rápido aos perfis individuais dos jovens acompanhados pela organização.
 
-<div align="center">
-
-Figura 16 – Wireframe da Tela de Alunos Pulse Mais
-
-<img src="../documentos/outros/wireframes/alunos.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.6. Perfil do Aluno
-
-A página individual do aluno funciona como um prontuário digital, consolidando informações pessoais, histórico institucional, participação em programas e indicadores registrados pela equipe Pulse Mais. A estrutura foi organizada de forma hierárquica, facilitando a leitura e consulta das informações.
-
-<div align="center">
-
-Figura 17 – Wireframe do Perfil do Aluno
-
-<img src="../documentos/outros/wireframes/perfil-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.7. Tela de Cadastro de Aluno
-
+**6. Tela: Cadastro de Aluno**
 A tela de cadastro de aluno foi projetada para permitir o registro de novos estudantes no sistema. A interface contempla campos para informações pessoais, dados de contato e demais registros necessários para a criação do perfil institucional do jovem.
 
-<div align="center">
+**7. Tela: Perfil do Aluno**
+A página individual do aluno funciona como um prontuário digital, consolidando informações pessoais, histórico institucional, participação em programas e indicadores registrados pela equipe Pulse Mais. A estrutura foi organizada de forma hierárquica, facilitando a leitura e consulta das informações.
 
-Figura 18 – Wireframe da Tela de Cadastro de Aluno
+**8. Tela: Registro de Frequência**
+Tela específica para o registro da frequência dos estudantes, apresentando uma lista com o nome de cada aula, a data e espaços para indicar presença ou ausência. Está diretamente vinculada à US02, uma vez que possibilita o monitoramento do engajamento individual e a identificação precoce de estudantes com risco de evasão por meio do acompanhamento constante da frequência.
 
-<img src="../documentos/outros/wireframes/cadastrar-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.2.8. Tela de Exclusão de Aluno
-
+**9. Tela: Deletar Perfil de Aluno**
 A tela de exclusão foi desenvolvida para garantir maior segurança durante processos de desativação de registros. Antes da confirmação, o sistema apresenta mensagens de alerta ao usuário, reduzindo riscos de ações acidentais.
 
-<div align="center">
-
-Figura 19 – Wireframe da Tela de Exclusão de Aluno
-
-<img src="../documentos/outros/wireframes/deletar-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
 ---
 
-#### 3.3.3.1. Tela de Login
+#### 3.3.2.2 Wireframe de Média Fidelidade - Aluno Ativo
 
-Assim como para o perfil de coordenadora, a tela de login dos alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 14: Wireframe Desktop Média Fidelidade (Aluno Ativo)
+  </figcaption>
+  <img src="../documentos/outros/wireframes/wireFrameAlunoMed.png" alt="Wireframe Coordenador" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+      <a href="https://www.figma.com/design/qNsmqk15vvCNNhiaNiDH99/Wireframes-M%C3%A9dia-Finalidade?node-id=0-1&t=arc0QitofkhnOl6V-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
 
-<div align="center">
+**1. Tela: Menu**
+Assim como para o perfil de coordenadora, a tela de menu dos alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
 
-Figura 20 – Wireframe da Tela de Login do Aluno
-
-<img src="../documentos/outros/wireframes/login.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.3.2. Tela de Boas-vindas
-
+**2. Tela: Boas-Vindas**
 A tela de boas-vindas funciona como ponto inicial de interação do Aluno com a plataforma. Nela, são exibidas mensagens introdutórias e atalhos para funcionalidades importantes, auxiliando o usuário a navegar rapidamente pelos principais módulos do sistema.
 
-<div align="center">
-
-Figura 21 – Wireframe da Tela de Boas-vindas do Aluno
-
-<img src="../documentos/outros/wireframes/boas-vindas-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.3.3. Perfil do Aluno
-
+**3. Tela: Perfil do Aluno**
 A tela de perfil dos alunos permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
 
-<div align="center">
-
-Figura 22 – Wireframe do Perfil do Aluno
-
-<img src="../documentos/outros/wireframes/meu-perfil-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.3.4. Dashboard de Desempenho
-
+**4. Tela: Dashboard de Desempenho**
 O dashboard do aluno foi desenvolvido para centralizar informações relevantes da trajetória do jovem dentro da Pulse Mais em um único ambiente visual. A tela apresenta dados relacionados à participação em programas, atividades realizadas, indicadores de acompanhamento e histórico institucional, permitindo que o aluno acompanhe sua evolução de forma clara e organizada ao longo da jornada na plataforma.
 
-<div align="center">
-
-Figura 23 – Wireframe do Dashboard de Desempenho
-
-<img src="../documentos/outros/wireframes/dashboard-de-desempenho.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
 ---
 
-#### 3.3.4.1. Tela de Login
+#### 3.3.2.3 Wireframe de Média Fidelidade - Ex Aluno
 
-Assim como para os perfis de coordenadora e aluno, a tela de login dos ex-alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 15: Wireframe Desktop Média Fidelidade (Ex Aluno)
+  </figcaption>
+  <img src="../documentos/outros/wireframes/wireFrameExMed.png" alt="Wireframe Ex Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+      <a href="https://www.figma.com/design/qNsmqk15vvCNNhiaNiDH99/Wireframes-M%C3%A9dia-Finalidade?node-id=0-1&t=arc0QitofkhnOl6V-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
 
-<div align="center">
+**1. Tela: Menu**
+Assim como para os perfis de coordenadora e aluno, a tela de menu dos ex-alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
 
-Figura 24 – Wireframe da Tela de Login do Ex-Aluno
-
-<img src="../documentos/outros/wireframes/login.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.4.2. Tela de Boas-vindas
-
+**2. Tela: Boas-Vindas**
 A tela de boas-vindas funciona como ponto inicial de interação do Ex-Aluno com a plataforma. Nela, são exibidas mensagens introdutórias e atalhos para funcionalidades importantes, auxiliando o usuário a navegar rapidamente pelos principais módulos do sistema.
 
-<div align="center">
-
-Figura 25 – Wireframe da Tela de Boas-vindas do Ex-Aluno
-
-<img src="../documentos/outros/wireframes/boas-vindas-ex-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.4.3. Perfil do Ex-Aluno
-
+**3. Tela: Perfil Ex-Aluno**
 A tela de perfil do Ex-Aluno permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais, histórico de participação em programas e demais informações relevantes.
 
-<div align="center">
-
-Figura 26 – Wireframe do Perfil do Ex-Aluno
-
-<img src="../documentos/outros/wireframes/meu-perfil-aluno.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.4.4. Tela de Certificados e Conquistas
-
+**4. Tela: Certificados e Conquistas**
 A tela de certificados e conquistas foi desenvolvida para reunir os principais resultados e reconhecimentos obtidos pelo ex-aluno durante sua trajetória na Pulse Mais. A interface permite visualizar certificados, participações em programas e outras conquistas relevantes de maneira organizada e acessível.
 
-<div align="center">
-
-Figura 27 – Wireframe da Tela de Certificados e Conquistas
-
-<img src="../documentos/outros/wireframes/certificados-conquistas.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
-
----
-
-#### 3.3.4.5. Tela de Oportunidades Pulse Mais
-
+**5. Tela: Oportunidades Pulse Mais**
 A tela de oportunidades foi projetada para conectar ex-alunos a novas experiências acadêmicas e profissionais. Nela, os usuários podem visualizar oportunidades disponibilizadas pela Pulse Mais, fortalecendo a continuidade da jornada dos jovens após a formação.
-
-<div align="center">
-
-Figura 28 – Wireframe da Tela de Oportunidades Pulse Mais
-
-<img src="../documentos/outros/wireframes/oportunidades-pulsemais.png" width="80%">
-
-Fonte: Autoria própria (2026).
-
-</div>
 
 ## 3.3.1 Fluxo de Ação dos Wireframes (sprint 2)
 
@@ -1730,179 +1603,48 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-O Modelo Entidade-Relacionamento (ER) conceitual foi elaborado na notação Crow's Foot, representando as entidades principais do domínio, seus atributos e os relacionamentos com cardinalidades explícitas em ambos os lados.
+#### Introdução ao Modelo Entidade-Relacionamento (ER)
+O Modelo ER é a representação lógica da estrutura do banco de dados. Ele funciona como uma planta arquitetônica que define como as informações serão organizadas, garantindo que o sistema seja eficiente e confiável. Sua importância reside na capacidade de transformar regras de negócio complexas em uma estrutura de dados padronizada, evitando falhas de comunicação entre a equipe de desenvolvimento e a organização.
 
-As entidades centrais do modelo são: **usuario** (superentidade de todos os perfis), **coordenador**, **aluno**, **mentor** e **ex_aluno** (subentidades por herança relacional table-per-subtype). As entidades de domínio são: **programa**, **atividade**, **evento** e **mentoria**. Os relacionamentos many-to-many são resolvidos por entidades associativas: **gerencia** (coordenador × programa), **realiza** (aluno × programa, registrando matrícula com data, status e frequência), **executa** (aluno × atividade), **participa** (aluno × evento, com registro de presença) e **recebe** (aluno × mentoria). A tabela **conflitos** registra CPFs duplicados detectados durante importação de planilhas.
-
-Os relacionamentos de herança são 1:0..1 (cada usuário pode ser exatamente um perfil especializado), e todos os relacionamentos de associação possuem cardinalidades indicadas em ambos os lados conforme a notação Crow's Foot. A chave primária de **ex_aluno** é simultaneamente chave estrangeira para **aluno**, implementando herança por subtype table.
+#### Função do Modelo no Projeto Pulse Mais
+No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fonte da Verdade" (SSOT). Sua função principal é eliminar a fragmentação de dados atualmente dispersos em planilhas e mensagens de WhatsApp , permitindo que a instituição tenha uma visão consolidada da jornada do jovem, desde o primeiro contato até a sua inserção no mercado de trabalho.
 
 <div align="center">
-  <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade Relacionamento">
+  <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade-Relacionamento">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
 
+#### Explicação das Entidades
+As entidades representam os objetos ou conceitos centrais do sistema:
+
+**Usuário, Aluno, Coordenador e Mentor:** 
+O modelo utiliza uma estrutura de especialização. Todos partem da entidade "Usuário", mas cada um possui papéis e dados distintos.
+
+**Programa, Evento e Mentoria:** Representam as frentes de atuação da ONG. O "Programa" é a estrutura maior (cursos), enquanto "Eventos" e "Mentorias" são as interações práticas da formação.  
+
+**Ex-Aluno:** Uma entidade estratégica para o monitoramento de impacto a longo prazo, focada em empregabilidade e retenção no mercado.  
+#### Significado e Função dos Atributos
+Os atributos são os detalhes que permitem a análise de indicadores de impacto:  Identificação e Acesso: Nome, Email e Senha na entidade Usuário garantem a segurança e personalização do acesso.Perfil Socioeconômico: Atributos como Renda e Status_Emprego no Aluno permitem medir a transformação social gerada pela Pulse Mais.  Histórico Acadêmico e Profissional: No Ex-Aluno, campos como Data_Formatura, Cargo e Empresa são essenciais para gerar os dashboards de empregabilidade desejados pela coordenação.  Dados Qualitativos: O atributo Observacoes_Privadas no Mentor e dados de saúde mental no prontuário permitem um atendimento humanizado e consultivo.  
+#### Relacionamentos e Cardinalidades
+Os relacionamentos definem como as entidades interagem, e as cardinalidades estabelecem as regras dessas trocas:
+
+**Jornada de Formação (N:N):** Um Aluno pode estar matriculado em vários Programas e participar de diversos Eventos. No diagrama, isso é representado pelo símbolo (0,n), indicando que a participação é flexível e acumulativa ao longo dos anos.
+
+**Ciclo de Vida (1:1):** A relação entre Aluno e Ex-Aluno mostra a evolução do jovem. A cardinalidade indica que um aluno, ao concluir sua trajetória, torna-se um único registro de ex-aluno para fins de histórico.
+
+**Gestão e Mentoria (1:N):** Um Coordenador gerencia múltiplos programas, enquanto um Mentor pode oferecer diversas sessões de mentoria. Isso organiza a hierarquia de responsabilidades dentro da plataforma. 
+
+#### Conclusão
+A modelagem apresentada é o que permite que o sistema deixe de ser apenas um repositório de nomes e se torne uma ferramenta de inteligência. Ao estruturar os dados desta forma, a Pulse Mais ganha agilidade na tomada de decisão e a capacidade de agir preventivamente para evitar a evasão de talentos , garantindo que a tecnologia sirva ao propósito de transformar trajetórias por meio da educação.  
+
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-```mermaid
-erDiagram
+<div align="center">
+  <img src="../documentos/outros/diagramaER.png" alt="Diagrama Entidade-Relacionamento">
 
-    %% ── Herança: usuario é a entidade-pai ──────────────────────
-    usuario {
-        int    id_usuario PK
-        string nome
-        string email      UK
-        string senha
-    }
-
-    coordenador {
-        int    id_coordenador PK
-        int    id_usuario     FK
-        string area
-    }
-
-    aluno {
-        int     id_aluno        PK
-        int     id_usuario      FK
-        string  cpf             UK
-        date    data_nascimento
-        boolean status_emprego
-        boolean ativo
-    }
-
-    mentor {
-        int     id_mentor       PK
-        int     id_usuario      FK
-        string  especialidade
-        string  tipo_vinculo
-        boolean disponibilidade
-        string  origem
-    }
-
-    %% ── Entidades de domínio ────────────────────────────────────
-    programa {
-        int    id_programa PK
-        string titulo
-        date   inicio
-        date   fim
-    }
-
-    atividade {
-        int       id_atividade PK
-        string    titulo
-        string    status
-        timestamp data_entrega
-        numeric   nota
-    }
-
-    evento {
-        int       id_evento PK
-        string    nome
-        timestamp data
-        string    local
-    }
-
-    mentoria {
-        int       id_mentoria          PK
-        int       id_mentor            FK
-        string    formato
-        string    tema
-        timestamp data
-        text      observacoes_privadas
-    }
-
-    ex_aluno {
-        int     id_aluno            PK "FK → aluno"
-        int     id_mentor           FK
-        string  empresa
-        date    data_formatura
-        boolean ensino_superior
-        string  cargo
-        boolean multiplicador
-        boolean disponivel_mentoria
-    }
-
-    %% ── Tabelas de associação ───────────────────────────────────
-    gerencia {
-        int id_coordenador PK "FK → coordenador"
-        int id_programa    PK "FK → programa"
-    }
-
-    realiza {
-        int    id_programa    PK "FK → programa"
-        int    id_aluno       PK "FK → aluno"
-        date   data_matricula
-        string status
-        int    frequencia
-    }
-
-    executa {
-        int id_aluno     PK "FK → aluno"
-        int id_atividade PK "FK → atividade"
-    }
-
-    participa {
-        int     id_evento PK "FK → evento"
-        int     id_aluno  PK "FK → aluno"
-        boolean presenca
-    }
-
-    recebe {
-        int id_mentoria PK "FK → mentoria"
-        int id_aluno    PK "FK → aluno"
-    }
-
-    conflitos {
-        int       id_conflito   PK
-        string    cpf
-        string    tipo_conflito
-        text      mensagem
-        timestamp criado_em
-    }
-
-    %% ── Relacionamentos ─────────────────────────────────────────
-
-    %% Herança (table-per-subtype)
-    usuario     ||--o| coordenador : "é"
-    usuario     ||--o| aluno       : "é"
-    usuario     ||--o| mentor      : "é"
-
-    %% coordenador
-    coordenador ||--o{ gerencia  : "gerencia"
-    programa    ||--o{ gerencia  : "gerenciado por"
-
-    %% aluno
-    aluno       }o--o{ realiza   : "realiza"
-    programa    ||--o{ realiza   : "realizado por"
-
-    aluno       }|--o{ executa   : "executa"
-    atividade   ||--o{ executa   : "executada por"
-
-    aluno       }o--o{ participa : "participa"
-    evento      ||--o{ participa : "tem participação"
-
-    aluno       }o--o{ recebe    : "recebe"
-    mentoria    ||--o{ recebe    : "recebida por"
-
-    aluno       ||--o| ex_aluno  : "torna-se"
-
-    %% mentor → mentoria (1:N — FK id_mentor está em mentoria)
-    mentor      ||--o{ mentoria  : "oferece"
-    ex_aluno    }o--o| mentor    : "orientado por"
-```
-
----
-
-## Legenda das cardinalidades (notação Crow's Foot)
-
-| Símbolo        | Significado    |
-| -------------- | -------------- |
-| `\|\|`         | Exatamente 1   |
-| `}o` ou `o{`   | Zero ou muitos |
-| `}\|` ou `\|{` | Um ou muitos   |
-| `o\|` ou `\|o` | Zero ou um     |
-
----
+  <p>Fonte: Produção dos autores (2026) </p>
+</div>
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
