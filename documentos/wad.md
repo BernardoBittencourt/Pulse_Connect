@@ -836,13 +836,14 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ```mermaid
 classDiagram
+  direction LR
     %% SUPERCLASSE E HERANÇA
     class Usuario {
         +id_organizacao : UUID
         +nome : String
+        +cpf : String
         +email : String
         +senha : String
-        +cpf : String
     }
 
     class Coordenador {
@@ -851,8 +852,8 @@ classDiagram
 
     class Mentor {
         +especialidade : String
-        +disponibilidade : String
         +tipo_vinculo : String
+        +disponibilidade : Boolean
     }
 
     class Aluno {
@@ -904,7 +905,9 @@ classDiagram
         +data_registro : Date
     }
 
-    %% CLASSES ASSOCIATIVAS (As caixas laranjas do seu ER)
+    %% CLASSES ASSOCIATIVAS (relacoes N:M)
+    class Gerencia
+    class Define
     class Matricula {
         +data_ingresso : Date
         +status_conclusao : String
@@ -918,27 +921,30 @@ classDiagram
         +presenca : Boolean
     }
 
+    class ParticipaMentoria
+    class Acompanha
+
     class Avaliacao {
         +escala : Int
-        +data_avaliacao : Date
     }
 
     %% RELACIONAMENTOS PADRÕES
     Coordenador "1" --> "*" Mentor : cadastra
-    Coordenador "*" -- "*" Programa : gerencia
+    Coordenador "1" <-- "*" Gerencia : gerencia
+    Programa "1" <-- "*" Gerencia : gerenciado_por
+
     Programa "1" --> "*" Indicador : possui
-    Programa "*" --> "*" Atividade : define
+
+    Programa "1" <-- "*" Define : define
+    Atividade "1" <-- "*" Define : definida_em
 
     Coordenador "1" --> "*" AnotacaoPrivada : escreve
     AnotacaoPrivada "*" --> "1" Aluno : sobre
 
-    Aluno "1" *-- "*" HistoricoProfissional : possui (Composição)
+    Aluno "1" *-- "*" HistoricoProfissional : possui (composicao)
 
     Mentor "0..1" -- "0..1" Aluno : foi_aluno
-    Mentor "*" -- "*" Aluno : acompanha
-
     Mentor "1" --> "*" Mentoria : realiza
-    Aluno "*" --> "*" Mentoria : participa
 
     %% RESOLUÇÃO DOS RELACIONAMENTOS ASSOCIATIVOS N:M
     Aluno "1" <-- "*" Matricula : tem
@@ -949,6 +955,12 @@ classDiagram
 
     Aluno "1" <-- "*" ParticipacaoEvento : tem
     Evento "1" <-- "*" ParticipacaoEvento : registra
+
+    Aluno "1" <-- "*" ParticipaMentoria : participa
+    Mentoria "1" <-- "*" ParticipaMentoria : tem
+
+    Mentor "1" <-- "*" Acompanha : acompanha
+    Aluno "1" <-- "*" Acompanha : acompanhado_por
 
     %% TRIANGULAÇÃO DA AVALIAÇÃO
     Avaliacao "*" --> "1" Aluno : avalia
@@ -961,11 +973,11 @@ classDiagram
 
 O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML, com herança, associação, agregação, composição e multiplicidades.
 
-A classe Usuario funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema (id, nome, email, senha) e os métodos básicos de autenticação. A partir dela, herdam três perfis principais: Coordenador, Aluno e Mentor, cada um com seus atributos e comportamentos específicos. O Aluno é classe pai de ExAluno, refletindo a continuidade da jornada do jovem na Pulse Mais, o ex-aluno preserva todo o histórico construído na fase anterior (programas cursados, atividades, eventos), adicionando apenas as informações próprias do pós-formação, como empregabilidade, ensino superior e papel de multiplicador.
+A classe Usuario funciona como superclasse e centraliza atributos comuns a todos os perfis do sistema (id_organizacao, nome, cpf, email, senha). A partir dela, herdam tres perfis principais: Coordenador, Aluno e Mentor, cada um com seus atributos e comportamentos especificos.
 
-O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação direta com a classe Programa. Cada programa possui várias Matrículas (relação de agregação), e cada Aluno se conecta aos programas através dessa mesma classe associativa em uma relação de composição, uma matrícula só faz sentido vinculada a um aluno. A classe Matricula armazena dados específicos da relação aluno-programa, como data, status e frequência.
+O Coordenador gerencia Programas, cadastra Mentores, escreve Anotacoes Privadas e aplica Avaliacoes. Cada Programa possui Indicadores e define Atividades. A classe Matricula registra a vinculacao aluno-programa com data_ingresso e status_conclusao, e as classes associativas representam relacoes N:M com e sem atributos.
 
-Durante a jornada, o aluno executa Atividades (com título, prazo de entrega, status e nota) e participa de Eventos organizados pela Pulse Mais. A classe Mentor foi modelada como uma entidade independente, herdando diretamente de Usuario, o que permite ao sistema cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. Além disso, a classe ExAluno mantém uma associação direta com Mentor, refletindo a regra de negócio que estabelece que ex-alunos podem se tornar mentores após cumprir um período mínimo de quatro anos de experiência pós-formação. Essa transição é opcional, já que nem todo ex-aluno necessariamente assume esse papel. Cada Mentoria é oferecida por um Mentor e recebida pelo Aluno, formando o ciclo de aprendizado e engajamento da comunidade.
+Durante a jornada, o Aluno realiza entregas de Atividades, participa de Eventos e Mentorias e pode ser acompanhado por Mentores. O HistoricoProfissional registra a trajetoria do aluno. A relacao foi_aluno indica que um Mentor pode ter origem como Aluno, de forma opcional.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
