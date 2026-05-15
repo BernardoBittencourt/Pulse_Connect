@@ -1512,17 +1512,40 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-O Modelo Entidade-Relacionamento (ER) conceitual foi elaborado na notação Crow's Foot, representando as entidades principais do domínio, seus atributos e os relacionamentos com cardinalidades explícitas em ambos os lados.
+#### Introdução ao Modelo Entidade-Relacionamento (ER)
+O Modelo ER é a representação lógica da estrutura do banco de dados. Ele funciona como uma planta arquitetônica que define como as informações serão organizadas, garantindo que o sistema seja eficiente e confiável. Sua importância reside na capacidade de transformar regras de negócio complexas em uma estrutura de dados padronizada, evitando falhas de comunicação entre a equipe de desenvolvimento e a organização.
 
-As entidades centrais do modelo são: **usuario** (superentidade de todos os perfis), **coordenador**, **aluno**, **mentor** e **ex_aluno** (subentidades por herança relacional table-per-subtype). As entidades de domínio são: **programa**, **atividade**, **evento** e **mentoria**. Os relacionamentos many-to-many são resolvidos por entidades associativas: **gerencia** (coordenador × programa), **realiza** (aluno × programa, registrando matrícula com data, status e frequência), **executa** (aluno × atividade), **participa** (aluno × evento, com registro de presença) e **recebe** (aluno × mentoria). A tabela **conflitos** registra CPFs duplicados detectados durante importação de planilhas.
-
-Os relacionamentos de herança são 1:0..1 (cada usuário pode ser exatamente um perfil especializado), e todos os relacionamentos de associação possuem cardinalidades indicadas em ambos os lados conforme a notação Crow's Foot. A chave primária de **ex_aluno** é simultaneamente chave estrangeira para **aluno**, implementando herança por subtype table.
+#### Função do Modelo no Projeto Pulse Mais
+No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fonte da Verdade" (SSOT). Sua função principal é eliminar a fragmentação de dados atualmente dispersos em planilhas e mensagens de WhatsApp , permitindo que a instituição tenha uma visão consolidada da jornada do jovem, desde o primeiro contato até a sua inserção no mercado de trabalho.
 
 <div align="center">
   <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade Relacionamento">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
+
+#### Explicação das Entidades
+As entidades representam os objetos ou conceitos centrais do sistema:
+
+**Usuário, Aluno, Coordenador e Mentor:** 
+O modelo utiliza uma estrutura de especialização. Todos partem da entidade "Usuário", mas cada um possui papéis e dados distintos.
+
+**Programa, Evento e Mentoria:** Representam as frentes de atuação da ONG. O "Programa" é a estrutura maior (cursos), enquanto "Eventos" e "Mentorias" são as interações práticas da formação.  
+
+**Ex-Aluno:** Uma entidade estratégica para o monitoramento de impacto a longo prazo, focada em empregabilidade e retenção no mercado.  
+#### Significado e Função dos Atributos
+Os atributos são os detalhes que permitem a análise de indicadores de impacto:  Identificação e Acesso: Nome, Email e Senha na entidade Usuário garantem a segurança e personalização do acesso.Perfil Socioeconômico: Atributos como Renda e Status_Emprego no Aluno permitem medir a transformação social gerada pela Pulse Mais.  Histórico Acadêmico e Profissional: No Ex-Aluno, campos como Data_Formatura, Cargo e Empresa são essenciais para gerar os dashboards de empregabilidade desejados pela coordenação.  Dados Qualitativos: O atributo Observacoes_Privadas no Mentor e dados de saúde mental no prontuário permitem um atendimento humanizado e consultivo.  
+#### Relacionamentos e Cardinalidades
+Os relacionamentos definem como as entidades interagem, e as cardinalidades estabelecem as regras dessas trocas:
+
+**Jornada de Formação (N:N):** Um Aluno pode estar matriculado em vários Programas e participar de diversos Eventos. No diagrama, isso é representado pelo símbolo (0,n), indicando que a participação é flexível e acumulativa ao longo dos anos.
+
+**Ciclo de Vida (1:1):** A relação entre Aluno e Ex-Aluno mostra a evolução do jovem. A cardinalidade indica que um aluno, ao concluir sua trajetória, torna-se um único registro de ex-aluno para fins de histórico.
+
+**Gestão e Mentoria (1:N):** Um Coordenador gerencia múltiplos programas, enquanto um Mentor pode oferecer diversas sessões de mentoria. Isso organiza a hierarquia de responsabilidades dentro da plataforma. 
+
+#### Conclusão
+A modelagem apresentada é o que permite que o sistema deixe de ser apenas um repositório de nomes e se torne uma ferramenta de inteligência. Ao estruturar os dados desta forma, a Pulse Mais ganha agilidade na tomada de decisão e a capacidade de agir preventivamente para evitar a evasão de talentos , garantindo que a tecnologia sirva ao propósito de transformar trajetórias por meio da educação.  
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
