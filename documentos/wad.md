@@ -706,6 +706,15 @@ As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério
 | Critério de aceite 3 | CR3: Inativação preservando histórico — Dado que Camila inativa um mentor que não atua mais na rede, quando a operação for confirmada, o sistema deve marcar o mentor como inativo sem remover suas mentorias registradas, impedindo apenas novas vinculações futuras. |
 | Critérios INVEST | A US13 é Independente porque o cadastro e gerenciamento de mentores constitui módulo próprio, sem depender de outras funcionalidades de aluno ou dashboard; é Negociável porque os campos do cadastro, os critérios de inativação e a forma de exibição do histórico podem ser ajustados conforme decisões institucionais; é Valorosa porque permite à Pulse Mais ter visibilidade sobre sua rede de mentores e rastrear contribuições individuais, fortalecendo a gestão da rede de talentos; é Estimável porque envolve formulário de cadastro, regras de inativação lógica e listagem de mentorias por mentor, com escopo claro; é Pequena porque se limita à entidade Mentor e seu ciclo de vida; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo cadastro persistido, pela listagem correta do histórico e pela preservação de mentorias após inativação. |
 
+| Identificação | US13 |
+| --- | --- |
+| Persona | Camila, coordenadora de projetos |
+| User Story | "Como coordenadora de projetos, quero cadastrar e gerenciar mentores que atuam na rede Pulse Mais, para que mentorias registradas no sistema possam ser vinculadas a profissionais identificáveis e seu histórico de contribuição seja rastreável institucionalmente." |
+| Critério de aceite 1 | CR1: Cadastro de mentor — Dado que Camila acessa o formulário de cadastro de mentor, quando preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, o sistema deve persistir o mentor no banco e disponibilizá-lo para vinculação em mentorias e atribuição a alunos. |
+| Critério de aceite 2 | CR2: Consulta de histórico por mentor — Dado que existe um mentor cadastrado com mentorias registradas, quando Camila acessar o perfil do mentor, o sistema deve listar todas as mentorias oferecidas com data, tema e aluno atendido. |
+| Critério de aceite 3 | CR3: Inativação preservando histórico — Dado que Camila inativa um mentor que não atua mais na rede, quando a operação for confirmada, o sistema deve marcar o mentor como inativo sem remover suas mentorias registradas, impedindo apenas novas vinculações futuras. |
+| Critérios INVEST | A US13 é Independente porque o cadastro e gerenciamento de mentores constitui módulo próprio, sem depender de outras funcionalidades de aluno ou dashboard; é Negociável porque os campos do cadastro, os critérios de inativação e a forma de exibição do histórico podem ser ajustados conforme decisões institucionais; é Valorosa porque permite à Pulse Mais ter visibilidade sobre sua rede de mentores e rastrear contribuições individuais, fortalecendo a gestão da rede de talentos; é Estimável porque envolve formulário de cadastro, regras de inativação lógica e listagem de mentorias por mentor, com escopo claro; é Pequena porque se limita à entidade Mentor e seu ciclo de vida; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo cadastro persistido, pela listagem correta do histórico e pela preservação de mentorias após inativação. |
+
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
@@ -798,11 +807,11 @@ _Posicione aqui o diagrama de arquitetura da solução, indicando as camadas pri
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
-O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ator e nível de acesso. Três atores humanos foram identificados: Coordenador/Professor, Psicólogo e Aluno, além do ator de sistema Planilha, utilizado no fluxo de importação de dados históricos.
+O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ator e nível de acesso. Quatro atores humanos foram identificados: Coordenador/Professor, Psicólogo, Aluno e Mentor, além do ator de sistema Planilha, utilizado no fluxo de importação de dados históricos e de relatórios de mentoria.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 9: Diagrama de Casos de Uso
+    Figura 10: Diagrama de Casos de Uso
   </figcaption>
 <img src="../documentos/outros/diagramaDeCasos.png" alt="Diagrama de Casos de Uso" width="620">
   <figcaption>
@@ -810,8 +819,12 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
   </figcaption>
 </figure>
 
+> **Nota sobre o ator Coordenador/Professor:** Os perfis Coordenador e Professor compartilham a maior parte das permissões e foram agrupados em um único ator no diagrama para fins de simplicidade visual. A distinção entre eles é estritamente operacional: o Coordenador tem acesso adicional ao módulo de importação de planilhas e ao cadastro de mentores, enquanto o Professor não. Essa diferenciação é controlada por permissões específicas no back-end e não por separação de atores no diagrama.
+>
+
 > **Nota sobre o ator Aluno:** O ator Aluno representa tanto alunos ativos quanto ex-alunos da Pulse Mais. A distinção entre os dois perfis é controlada pelo campo `status` na entidade Aluno e não implica diferença de permissões no sistema, ambos acessam exclusivamente o Portal do Aluno (UC06).
 
+> **Nota sobre o ator Mentor:** O ator Mentor representa profissionais voluntários da rede Pulse Mais que oferecem mentorias aos alunos. O Mentor possui acesso de consulta somente leitura aos perfis dos alunos formalmente vinculados a ele como mentorandos (UC12), não realizando operações de escrita no sistema. Os relatórios de mentoria são produzidos fora da plataforma em template padronizado e importados ao sistema pela equipe Pulse Mais (UC14), preservando a equipe interna como custodiante única dos dados sensíveis.
 ---
 
 ### UC01 — Cadastrar / Editar Aluno (RF001)
@@ -904,7 +917,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-### UC08 — Registrar / Consultar Prontuário (RF011)
+### UC08 — Registrar / Consultar Prontuário (RF014)
 
 | Campo              | Descrição                                                                                                                                                                 |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -912,7 +925,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Atores secundários | Não se aplica                                                                                                                                                             |
 | Pré-condições      | O usuário deve estar autenticado com perfil Psicólogo; o aluno deve estar cadastrado no sistema                                                                           |
 | Fluxo principal    | O psicólogo acessa o prontuário do aluno, registra ou consulta anotações de saúde mental e bem-estar                                                                      |
-| Restrição          | Este caso de uso é de acesso exclusivo ao perfil Psicólogo. Nenhum outro perfil, incluindo Coordenador/Professor, pode criar, visualizar ou editar esses registros (RN09) |
+| Restrição          | Este caso de uso é de acesso exclusivo ao perfil Psicólogo. Nenhum outro perfil, incluindo Coordenador/Professor, pode criar, visualizar ou editar esses registros (RN14) |
 | Pós-condições      | As anotações ficam vinculadas ao aluno, acessíveis apenas pelo Psicólogo                                                                                                  |
 
 ---
@@ -953,6 +966,40 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Pré-condições      | Deve haver ao menos um aluno cadastrado com e-mail válido no sistema                                                   |
 | Fluxo principal    | O coordenador seleciona os destinatários, redige a mensagem ou convite e realiza o disparo diretamente pela plataforma |
 | Pós-condições      | O e-mail é enviado aos destinatários selecionados e o envio fica registrado no histórico da plataforma                 |
+
+#### UC12 — Consultar Perfil de Mentorando (RF013)
+
+| Campo | Descrição |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal | Mentor |
+| Atores secundários | Não se aplica |
+| Pré-condições | O usuário deve estar autenticado com perfil Mentor; o aluno consultado deve estar formalmente vinculado a ele como mentorando |
+| Fluxo principal | O mentor acessa a área de mentorandos e seleciona um aluno vinculado para visualizar seu perfil consolidado, incluindo histórico de programas, indicadores e mentorias anteriores |
+| Restrição | A visualização é estritamente somente leitura (RN16). Registros de saúde mental não são exibidos ao perfil Mentor em nenhuma circunstância (RN17). Mentores não podem consultar perfis de alunos não vinculados a eles (RN15) |
+| Pós-condições | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta |
+
+#### UC13 — Cadastrar / Editar Mentor (RF011)
+
+| Campo | Descrição |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal | Coordenador |
+| Atores secundários | Não se aplica |
+| Pré-condições | O usuário deve estar autenticado com perfil Coordenador |
+| Fluxo principal | O coordenador acessa o formulário de cadastro de mentor, preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, e confirma o registro |
+| Restrição | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN13) |
+| Pós-condições | O mentor é registrado no banco e fica disponível para vinculação em mentorias e atribuição como responsável por mentorandos |
+
+#### UC14 — Importar Relatório de Mentoria (RF012)
+
+| Campo | Descrição |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal | Coordenador/Professor |
+| Atores secundários | «sistema» Planilha |
+| Pré-condições | O usuário deve estar autenticado com perfil Coordenador ou Professor; o aluno e o mentor devem estar cadastrados, com o mentor ativo na rede |
+| Fluxo principal | A equipe Pulse realiza o upload do relatório de mentoria em template padronizado, seleciona o aluno e o mentor responsável, e confirma a importação |
+| Include | Validar formato do template: o sistema verifica a estrutura e os campos obrigatórios do relatório antes de importar. Arquivos fora do padrão são rejeitados com mensagem descritiva |
+| Restrição | A mentoria importada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor ativo (RN12). Tentativas de vincular a mentores inativos são bloqueadas |
+| Pós-condições | A mentoria é registrada no histórico do aluno e fica disponível para visualização pelos perfis Coordenador, Professor e pelo Mentor autor do relato (RN14) |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
@@ -1081,13 +1128,17 @@ classDiagram
 
 ### Descrição do diagrama de classes
 
-O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML, com herança, associação, agregação, composição e multiplicidades.
-
-A classe Usuario funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema (id, nome, email, senha) e os métodos básicos de autenticação. A partir dela, herdam três perfis principais: Coordenador, Aluno e Mentor, cada um com seus atributos e comportamentos específicos. O Aluno é classe pai de ExAluno, refletindo a continuidade da jornada do jovem na Pulse Mais, o ex-aluno preserva todo o histórico construído na fase anterior (programas cursados, atividades, eventos), adicionando apenas as informações próprias do pós-formação, como empregabilidade, ensino superior e papel de multiplicador.
-
-O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação direta com a classe Programa. Cada programa possui várias Matrículas (relação de agregação), e cada Aluno se conecta aos programas através dessa mesma classe associativa em uma relação de composição, uma matrícula só faz sentido vinculada a um aluno. A classe Matricula armazena dados específicos da relação aluno-programa, como data, status e frequência.
-
-Durante a jornada, o aluno executa Atividades (com título, prazo de entrega, status e nota) e participa de Eventos organizados pela Pulse Mais. A classe Mentor foi modelada como uma entidade independente, herdando diretamente de Usuario, o que permite ao sistema cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. Além disso, a classe ExAluno mantém uma associação direta com Mentor, refletindo a regra de negócio que estabelece que ex-alunos podem se tornar mentores após cumprir um período mínimo de quatro anos de experiência pós-formação. Essa transição é opcional, já que nem todo ex-aluno necessariamente assume esse papel. Cada Mentoria é oferecida por um Mentor e recebida pelo Aluno, formando o ciclo de aprendizado e engajamento da comunidade.
+> O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML, com herança, associação, agregação, composição e multiplicidades.
+>
+> A classe Usuario funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema (id_organizacao, nome, email, senha, cpf). A partir dela, herdam três perfis principais: Coordenador, Aluno e Mentor, cada um com atributos próprios. O conceito de "ex-aluno" é representado de forma não-estrutural: um Aluno torna-se ex-aluno conforme registros vinculados na entidade HistoricoProfissional, que armazena empresa, cargo, renda, data de início e data de fim. Essa modelagem evita duplicação de tabelas e permite que o mesmo Aluno transite entre os estados ativo e ex-aluno sem perda de histórico.
+>
+> O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação muitos-para-muitos com a classe Programa por meio da relação `gerencia`. Cada Programa possui várias Matrículas, e cada Aluno se conecta aos programas através da classe associativa Matricula, que armazena data de ingresso e status de conclusão.
+>
+> Durante a jornada, o aluno executa Atividades por meio da classe associativa RealizaEntrega (com data de entrega) e participa de Eventos por meio da classe associativa ParticipacaoEvento (com presença booleana). A avaliação de indicadores é modelada pela classe Avaliacao, que triangula Aluno, Indicador e Coordenador, registrando escala numérica e data da avaliação.
+>
+> A classe Mentor herda diretamente de Usuario, permitindo cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. A relação `acompanha` entre Mentor e Aluno modela o vínculo de mentoria, e a classe Mentoria registra cada encontro com tema, formato, data e duração. A relação opcional `foi_aluno` entre Mentor e Aluno reflete a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após cumprir um período mínimo de experiência pós-formação.
+>
+> Para registros qualitativos da coordenação, a classe AnotacaoPrivada armazena observações textuais escritas por Coordenadores sobre Alunos específicos, preservando memória institucional do acompanhamento individual.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
@@ -1314,7 +1365,7 @@ A seguir, a apresentação do wireframe desktop de baixa fidelidade, referente a
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 10: Wireframe Desktop Baixa Fidelidade (Coordenador)
+    Figura 11: Wireframe Desktop Baixa Fidelidade (Coordenador)
   </figcaption>
   <img src="../documentos/outros/wireframes/wireFrameCoordenador.png" alt="Wireframe Coordenador" width="620">
   <figcaption>
@@ -1358,7 +1409,7 @@ Modal de confirmação exibido quando o coordenador aciona a exclusão de um alu
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 11: Wireframe Desktop Baixa Fidelidade (Aluno Ativo)
+    Figura 12: Wireframe Desktop Baixa Fidelidade (Aluno Ativo)
   </figcaption>
   <img src="../documentos/outros/wireframes/wireFrameAluno.png" alt="Wireframe Aluno" width="620">
   <figcaption>
@@ -1387,7 +1438,7 @@ Painel individual do aluno com gráficos de linha exibindo sua evolução ao lon
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 12: Wireframe Desktop Baixa Fidelidade (Ex Aluno)
+    Figura 13: Wireframe Desktop Baixa Fidelidade (Ex Aluno)
   </figcaption>
   <img src="../documentos/outros/wireframes/wireFrameEx.png" alt="Wireframe Ex Aluno" width="620">
   <figcaption>
@@ -1429,7 +1480,7 @@ Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 13: Wireframe Desktop Média Fidelidade (Coordenador)
+    Figura 14: Wireframe Desktop Média Fidelidade (Coordenador)
   </figcaption>
   <img src="../documentos/outros/wireframes/wireFrameCoordenadorMed.png" alt="Wireframe Coordenador" width="620">
   <figcaption>
@@ -1470,7 +1521,7 @@ A tela de exclusão foi desenvolvida para garantir maior segurança durante proc
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 14: Wireframe Desktop Média Fidelidade (Aluno Ativo)
+    Figura 15: Wireframe Desktop Média Fidelidade (Aluno Ativo)
   </figcaption>
   <img src="../documentos/outros/wireframes/wireFrameAlunoMed.png" alt="Wireframe Coordenador" width="620">
   <figcaption>
@@ -1501,7 +1552,7 @@ O dashboard do aluno foi desenvolvido para centralizar informações relevantes 
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 15: Wireframe Desktop Média Fidelidade (Ex Aluno)
+    Figura 16: Wireframe Desktop Média Fidelidade (Ex Aluno)
   </figcaption>
   <img src="../documentos/outros/wireframes/wireFrameExMed.png" alt="Wireframe Ex Aluno" width="620">
   <figcaption>
