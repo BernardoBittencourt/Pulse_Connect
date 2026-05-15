@@ -182,13 +182,13 @@ Maior credibilidade externa: Transparência com quem financia a operação. Dado
 
 Embora a equipe gestora seja o usuário primário, a sustentabilidade da SSOT depende criticamente do engajamento contínuo do jovem com o Portal do Aluno. Ampliar a análise do VPC para esse segundo perfil amplia o escopo estratégico da solução:
 
-*Tarefas do jovem*: Manter o perfil atualizado durante e após a formação, acessar mentorias, acompanhar a própria trajetória dentro do programa e localizar oportunidades de empregabilidade compatíveis com seu repertório.
+_Tarefas do jovem_: Manter o perfil atualizado durante e após a formação, acessar mentorias, acompanhar a própria trajetória dentro do programa e localizar oportunidades de empregabilidade compatíveis com seu repertório.
 
-*Dores*: Perda de vínculo com a Pulse Mais após o término do programa; necessidade de repetir a própria história a cada novo atendimento ou mentor; falta de visibilidade sobre o próprio progresso e sobre como sua jornada se compara à da rede.
+_Dores_: Perda de vínculo com a Pulse Mais após o término do programa; necessidade de repetir a própria história a cada novo atendimento ou mentor; falta de visibilidade sobre o próprio progresso e sobre como sua jornada se compara à da rede.
 
-*Ganhos esperados*: Pertencimento contínuo à rede de talentos; acesso direto a oportunidades curadas com base em seu perfil; protagonismo no controle dos próprios dados e da própria narrativa profissional.
+_Ganhos esperados_: Pertencimento contínuo à rede de talentos; acesso direto a oportunidades curadas com base em seu perfil; protagonismo no controle dos próprios dados e da própria narrativa profissional.
 
-*Como a plataforma entrega valor ao jovem*: o Portal do Aluno funciona como ponto único de relacionamento pós-formação, garantindo que ele permaneça parte ativa do ecossistema. A centralização do histórico elimina a fricção de "começar do zero" em cada novo contato com a equipe ou mentor, e a visualização da própria trajetória fortalece o senso de progresso e pertencimento.
+_Como a plataforma entrega valor ao jovem_: o Portal do Aluno funciona como ponto único de relacionamento pós-formação, garantindo que ele permaneça parte ativa do ecossistema. A centralização do histórico elimina a fricção de "começar do zero" em cada novo contato com a equipe ou mentor, e a visualização da própria trajetória fortalece o senso de progresso e pertencimento.
 
 A análise do Canvas da Proposta de Valor, sob a dupla perspectiva da equipe gestora e do jovem, mostra que cada funcionalidade da plataforma responde a dores reais de ambos os lados do ecossistema. A equipe gera valor para o jovem com base em dados ricos e atualizados, e o jovem alimenta esses dados ao manter a própria trajetória ativa, fechando o ciclo virtuoso que sustenta a SSOT. Com isso, a aplicação web se posiciona não apenas como ferramenta operacional, mas como infraestrutura estratégica do relacionamento longitudinal entre Pulse Mais e seus jovens.
 
@@ -679,23 +679,32 @@ As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério
 | Critério de aceite 4 | CR4: Notificação de novas oportunidades — Dado que uma nova oportunidade compatível foi cadastrada na plataforma, quando o sistema identificar a correspondência com o perfil de Luana, deve enviar uma notificação dentro da plataforma destacando a oportunidade na sua área pessoal.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Critérios INVEST     | A US10 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro, frequência ou registro de progresso, tratando exclusivamente da recomendação personalizada de oportunidades para o aluno; é Negociável porque os critérios de compatibilidade, formatos de filtros, tipos de notificação e elementos visuais da listagem podem ser ajustados conforme decisões de negócio e design sem comprometer o objetivo principal; é Valorosa porque entrega à Luana uma forma direta e organizada de encontrar oportunidades alinhadas ao seu perfil, resolvendo a sua dor de dificuldade em encontrar oportunidades compatíveis e aumentando suas chances de inserção profissional na área de tecnologia; é Estimável porque possui escopo bem definido envolvendo lógica de compatibilidade, listagem personalizada, aplicação de filtros, exibição de detalhes e disparo de notificações, permitindo estimativa clara de esforço de desenvolvimento; é Pequena porque possui foco específico em recomendação e visualização de oportunidades, podendo ser entregue em uma sprint dedicada; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio da exibição correta das oportunidades compatíveis, do funcionamento dos filtros aplicados, da apresentação clara dos próximos passos e do envio adequado das notificações de novas oportunidades. |
 
-| Identificação | US11 |
-| --- | --- |
-| Persona | Fabrício, mentor |
-| User Story | "Como mentor da Pulse Mais, quero consultar o perfil completo e o histórico dos alunos sob minha mentoria antes de cada sessão, para personalizar o acompanhamento com base em dados atualizados sem depender da coordenação." |
-| Critério de aceite 1 | CR1: Acesso restrito aos mentorandos — Dado que Fabrício acessa a plataforma com seu perfil de mentor, quando navega para a área de mentorandos, o sistema deve exibir apenas os alunos vinculados a ele como mentor, ocultando os demais. |
-| Critério de aceite 2 | CR2: Visualização somente leitura — Dado que Fabrício acessa o perfil de um mentorando, quando visualiza dados pessoais, histórico de programas, indicadores e mentorias anteriores, o sistema deve exibir as informações em modo somente leitura, sem permitir edição. |
-| Critério de aceite 3 | CR3: Restrição a dados sensíveis — Dado que existem registros de saúde mental vinculados ao aluno, quando Fabrício acessa o perfil do mentorando, o sistema não deve exibir essas informações, mantendo-as restritas ao perfil Psicólogo. |
-| Critérios INVEST | A US11 é Independente porque pode ser implementada separadamente das demais funcionalidades, tratando apenas da consulta restrita por perfil de mentor; é Negociável porque o conjunto de informações exibidas e a organização visual podem ser ajustados conforme decisões de design e validações com mentores reais; é Valorosa porque entrega ao Fabrício autonomia para preparar suas mentorias sem depender da coordenação, atendendo diretamente à dor da falta de contexto antes das sessões; é Estimável porque possui escopo bem definido envolvendo controle de acesso por vínculo aluno-mentor, exibição em modo leitura e filtragem de dados sensíveis; é Pequena porque se limita à consulta sem contemplar operações de escrita; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo isolamento entre mentorandos de diferentes mentores, pela impossibilidade de edição e pela ocultação efetiva dos registros de saúde mental. |
+| Identificação        | US11                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Persona              | Fabrício, mentor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| User Story           | "Como mentor da Pulse Mais, quero consultar o perfil completo e o histórico dos alunos sob minha mentoria antes de cada sessão, para personalizar o acompanhamento com base em dados atualizados sem depender da coordenação."                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Critério de aceite 1 | CR1: Acesso restrito aos mentorandos — Dado que Fabrício acessa a plataforma com seu perfil de mentor, quando navega para a área de mentorandos, o sistema deve exibir apenas os alunos vinculados a ele como mentor, ocultando os demais.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Critério de aceite 2 | CR2: Visualização somente leitura — Dado que Fabrício acessa o perfil de um mentorando, quando visualiza dados pessoais, histórico de programas, indicadores e mentorias anteriores, o sistema deve exibir as informações em modo somente leitura, sem permitir edição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 3 | CR3: Restrição a dados sensíveis — Dado que existem registros de saúde mental vinculados ao aluno, quando Fabrício acessa o perfil do mentorando, o sistema não deve exibir essas informações, mantendo-as restritas ao perfil Psicólogo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Critérios INVEST     | A US11 é Independente porque pode ser implementada separadamente das demais funcionalidades, tratando apenas da consulta restrita por perfil de mentor; é Negociável porque o conjunto de informações exibidas e a organização visual podem ser ajustados conforme decisões de design e validações com mentores reais; é Valorosa porque entrega ao Fabrício autonomia para preparar suas mentorias sem depender da coordenação, atendendo diretamente à dor da falta de contexto antes das sessões; é Estimável porque possui escopo bem definido envolvendo controle de acesso por vínculo aluno-mentor, exibição em modo leitura e filtragem de dados sensíveis; é Pequena porque se limita à consulta sem contemplar operações de escrita; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo isolamento entre mentorandos de diferentes mentores, pela impossibilidade de edição e pela ocultação efetiva dos registros de saúde mental. |
 
-| Identificação | US12 |
+| Identificação        | US12                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Camila, coordenadora de projetos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| User Story           | "Como coordenadora de projetos, quero importar relatórios de mentoria entregues pelos mentores em formato padronizado, para que essas informações fiquem vinculadas ao histórico do aluno sem retrabalho manual de digitação."                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 1 | CR1: Importação vinculada a aluno e mentor — Dado que Camila acessa o módulo de importação de mentorias, quando faz o upload de um relatório no template definido e seleciona o aluno e o mentor correspondentes, o sistema deve registrar a mentoria vinculada ao perfil do aluno e ao mentor responsável.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Critério de aceite 2 | CR2: Validação do template — Dado que Camila tenta importar um relatório fora do template padronizado, quando confirma o envio, o sistema deve rejeitar o arquivo com mensagem descritiva indicando os campos ausentes ou mal formatados.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Critério de aceite 3 | CR3: Vinculação obrigatória a mentor cadastrado e ativo — Dado que Camila tenta vincular um relatório a um mentor não cadastrado ou inativo, quando confirma o envio, o sistema deve impedir a operação e sugerir o cadastro ou reativação do mentor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critérios INVEST     | A US12 é Independente porque pode ser desenvolvida separadamente das funcionalidades de cadastro de aluno e dashboard, focando apenas na importação estruturada de mentorias; é Negociável porque o formato do template, os campos obrigatórios e as mensagens de erro podem ser ajustados conforme decisões de negócio sem alterar o objetivo principal; é Valorosa porque elimina retrabalho da equipe Pulse e garante que contribuições de mentores externos sejam efetivamente integradas ao histórico do aluno; é Estimável porque possui escopo definido envolvendo upload de arquivo, validação de formato, verificação de mentor ativo e persistência da mentoria; é Pequena porque se limita ao fluxo de importação de mentorias, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela importação bem-sucedida, rejeição de templates inválidos e bloqueio de vinculações a mentores não cadastrados. |
+
+| Identificação | US13 |
 | --- | --- |
-| Persona | Camila, coordenadora de projetos  |
-| User Story | "Como coordenadora de projetos, quero importar relatórios de mentoria entregues pelos mentores em formato padronizado, para que essas informações fiquem vinculadas ao histórico do aluno sem retrabalho manual de digitação." |
-| Critério de aceite 1 | CR1: Importação vinculada a aluno e mentor — Dado que Camila acessa o módulo de importação de mentorias, quando faz o upload de um relatório no template definido e seleciona o aluno e o mentor correspondentes, o sistema deve registrar a mentoria vinculada ao perfil do aluno e ao mentor responsável. |
-| Critério de aceite 2 | CR2: Validação do template — Dado que Camila tenta importar um relatório fora do template padronizado, quando confirma o envio, o sistema deve rejeitar o arquivo com mensagem descritiva indicando os campos ausentes ou mal formatados. |
-| Critério de aceite 3 | CR3: Vinculação obrigatória a mentor cadastrado e ativo — Dado que Camila tenta vincular um relatório a um mentor não cadastrado ou inativo, quando confirma o envio, o sistema deve impedir a operação e sugerir o cadastro ou reativação do mentor. |
-| Critérios INVEST | A US12 é Independente porque pode ser desenvolvida separadamente das funcionalidades de cadastro de aluno e dashboard, focando apenas na importação estruturada de mentorias; é Negociável porque o formato do template, os campos obrigatórios e as mensagens de erro podem ser ajustados conforme decisões de negócio sem alterar o objetivo principal; é Valorosa porque elimina retrabalho da equipe Pulse e garante que contribuições de mentores externos sejam efetivamente integradas ao histórico do aluno; é Estimável porque possui escopo definido envolvendo upload de arquivo, validação de formato, verificação de mentor ativo e persistência da mentoria; é Pequena porque se limita ao fluxo de importação de mentorias, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela importação bem-sucedida, rejeição de templates inválidos e bloqueio de vinculações a mentores não cadastrados. |
+| Persona | Camila, coordenadora de projetos |
+| User Story | "Como coordenadora de projetos, quero cadastrar e gerenciar mentores que atuam na rede Pulse Mais, para que mentorias registradas no sistema possam ser vinculadas a profissionais identificáveis e seu histórico de contribuição seja rastreável institucionalmente." |
+| Critério de aceite 1 | CR1: Cadastro de mentor — Dado que Camila acessa o formulário de cadastro de mentor, quando preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, o sistema deve persistir o mentor no banco e disponibilizá-lo para vinculação em mentorias e atribuição a alunos. |
+| Critério de aceite 2 | CR2: Consulta de histórico por mentor — Dado que existe um mentor cadastrado com mentorias registradas, quando Camila acessar o perfil do mentor, o sistema deve listar todas as mentorias oferecidas com data, tema e aluno atendido. |
+| Critério de aceite 3 | CR3: Inativação preservando histórico — Dado que Camila inativa um mentor que não atua mais na rede, quando a operação for confirmada, o sistema deve marcar o mentor como inativo sem remover suas mentorias registradas, impedindo apenas novas vinculações futuras. |
+| Critérios INVEST | A US13 é Independente porque o cadastro e gerenciamento de mentores constitui módulo próprio, sem depender de outras funcionalidades de aluno ou dashboard; é Negociável porque os campos do cadastro, os critérios de inativação e a forma de exibição do histórico podem ser ajustados conforme decisões institucionais; é Valorosa porque permite à Pulse Mais ter visibilidade sobre sua rede de mentores e rastrear contribuições individuais, fortalecendo a gestão da rede de talentos; é Estimável porque envolve formulário de cadastro, regras de inativação lógica e listagem de mentorias por mentor, com escopo claro; é Pequena porque se limita à entidade Mentor e seu ciclo de vida; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo cadastro persistido, pela listagem correta do histórico e pela preservação de mentorias após inativação. |
 
 | Identificação | US13 |
 | --- | --- |
@@ -728,60 +737,60 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-| ID    | Descrição                                                                                                                                                                                                                           | Prioridade | Status    |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
-| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse Mais)                                                                         | Alta       | Planejado |
-| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento                                                           | Alta       | Planejado |
-| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno                                                                                                                                                     | Alta       | Planejado |
-| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores                                                                                                     | Alta       | Planejado |
-| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil                                                                                                               | Alta       | Planejado |
-| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos                                                                                                                               | Alta       | Planejado |
-| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma                                                                                                                         | Alta       | Planejado |
-| RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente | Alta       | Planejado |
-| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Alta   | Planejado |
-| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Alta   | Planejado |
-| RF011 | O sistema deve permitir que a equipe Pulse cadastre, edite e inative mentores da rede, registrando nome, e-mail, especialidade, tipo de vínculo e disponibilidade| Alta | Planejado |
-| RF012 | O sistema deve permitir registrar mentorias importadas a partir de relatórios padronizados entregues pelos mentores, vinculando cada registro a um aluno e a um mentor cadastrado e ativo | Alta | Planejado |
-| RF013 | O sistema deve disponibilizar ao mentor uma área de consulta somente leitura com os perfis dos alunos vinculados a ele, exibindo histórico de programas, indicadores e mentorias anteriores, com exclusão de registros de saúde mental | Alta | Planejado |
-| RF014 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar do aluno, com acesso exclusivo a esse perfil | Alta | Planejado |
- 
+| ID    | Descrição                                                                                                                                                                                                                              | Prioridade | Status    |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
+| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse Mais)                                                                            | Alta       | Planejado |
+| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento                                                              | Alta       | Planejado |
+| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno                                                                                                                                                        | Alta       | Planejado |
+| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores                                                                                                        | Alta       | Planejado |
+| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil                                                                                                                  | Alta       | Planejado |
+| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos                                                                                                                                  | Alta       | Planejado |
+| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma                                                                                                                            | Alta       | Planejado |
+| RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente    | Alta       | Planejado |
+| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                           | Alta       | Planejado |
+| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                                 | Alta       | Planejado |
+| RF011 | O sistema deve permitir que a equipe Pulse cadastre, edite e inative mentores da rede, registrando nome, e-mail, especialidade, tipo de vínculo e disponibilidade                                                                      | Alta       | Planejado |
+| RF012 | O sistema deve permitir registrar mentorias importadas a partir de relatórios padronizados entregues pelos mentores, vinculando cada registro a um aluno e a um mentor cadastrado e ativo                                              | Alta       | Planejado |
+| RF013 | O sistema deve disponibilizar ao mentor uma área de consulta somente leitura com os perfis dos alunos vinculados a ele, exibindo histórico de programas, indicadores e mentorias anteriores, com exclusão de registros de saúde mental | Alta       | Planejado |
+| RF014 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar do aluno, com acesso exclusivo a esse perfil                                                                                         | Alta       | Planejado |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-| ID   | Descrição                                                                                                                                                                                        | RF associado |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                                 | RF001        |
-| RN02 | A exclusão de um aluno não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico institucional                                   | RF001        |
-| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento previamente cadastrado                                                              | RF002        |
-| RN04 | Uma atividade só pode ser registrada como entregue se a data informada for igual ou anterior à data atual                                                                                        | RF003        |
-| RN05 | As edições de dados do aluno só podem ocorrer por meio dos formulários específicos de cada módulo, garantindo rastreabilidade do que foi alterado e em qual contexto                             | RF004        |
-| RN06 | Durante a importação, registros com CPF já existente no banco devem ser ignorados, registrados em um relatório de conflitos e a importação dos demais registros deve prosseguir normalmente      | RF006        |
-| RN07 | As rotas administrativas do sistema (cadastro, importação, dashboard) devem ser separadas das rotas do Portal do Aluno por meio de caminhos distintos na aplicação                               | RF006        |
-| RN08 | O sistema deve validar o formato da planilha antes de iniciar a importação — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva                 | RF006        |
-| RN09 | O Portal do Aluno deve expor apenas os dados cadastrais do próprio aluno, não permitindo consultas a dados de outros alunos                                                                      | RF005        |
-| RN10 | Os indicadores de participação, liderança e engajamento devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema                       | RF002        |
-| RN11 | Todas as entidades principais (Aluno, Programa, Evento, Indicador) devem conter um campo `organizacao_id` no banco de dados, permitindo filtragem por unidade institucional em consultas futuras | RF001        |
-| RN12 | Toda mentoria registrada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor cadastrado e ativo na rede | RF012 |
-| RN13 | A inativação de um mentor não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico de mentorias oferecidas | RF011 |
-| RN14 | Observações qualitativas registradas em mentorias são visíveis apenas para os perfis Coordenador, Professor e o Mentor autor do relato. Alunos não acessam essas observações sobre si próprios | RF012 |
-| RN15 | O Mentor só deve visualizar os perfis dos alunos formalmente vinculados a ele como mentorandos. Tentativas de acesso a perfis de outros alunos devem ser bloqueadas pelo back-end, independentemente da interface | RF013 |
-| RN16 | O acesso do Mentor a perfis de alunos é restrito a modo somente leitura. Operações de escrita (criação, edição ou exclusão de registros) são bloqueadas para este perfil | RF013 |
-| RN17 | Registros de saúde mental não devem ser exibidos para o perfil Mentor em nenhuma circunstância, mesmo quando o aluno consultado for um mentorando vinculado | RF013 |
+| ID   | Descrição                                                                                                                                                                                                         | RF associado |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                                                  | RF001        |
+| RN02 | A exclusão de um aluno não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico institucional                                                    | RF001        |
+| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento previamente cadastrado                                                                               | RF002        |
+| RN04 | Uma atividade só pode ser registrada como entregue se a data informada for igual ou anterior à data atual                                                                                                         | RF003        |
+| RN05 | As edições de dados do aluno só podem ocorrer por meio dos formulários específicos de cada módulo, garantindo rastreabilidade do que foi alterado e em qual contexto                                              | RF004        |
+| RN06 | Durante a importação, registros com CPF já existente no banco devem ser ignorados, registrados em um relatório de conflitos e a importação dos demais registros deve prosseguir normalmente                       | RF006        |
+| RN07 | As rotas administrativas do sistema (cadastro, importação, dashboard) devem ser separadas das rotas do Portal do Aluno por meio de caminhos distintos na aplicação                                                | RF006        |
+| RN08 | O sistema deve validar o formato da planilha antes de iniciar a importação — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva                                  | RF006        |
+| RN09 | O Portal do Aluno deve expor apenas os dados cadastrais do próprio aluno, não permitindo consultas a dados de outros alunos                                                                                       | RF005        |
+| RN10 | Os indicadores de participação, liderança e engajamento devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema                                        | RF002        |
+| RN11 | Todas as entidades principais (Aluno, Programa, Evento, Indicador) devem conter um campo `organizacao_id` no banco de dados, permitindo filtragem por unidade institucional em consultas futuras                  | RF001        |
+| RN12 | Toda mentoria registrada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor cadastrado e ativo na rede                                                                                     | RF012        |
+| RN13 | A inativação de um mentor não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico de mentorias oferecidas                                       | RF011        |
+| RN14 | Observações qualitativas registradas em mentorias são visíveis apenas para os perfis Coordenador, Professor e o Mentor autor do relato. Alunos não acessam essas observações sobre si próprios                    | RF012        |
+| RN15 | O Mentor só deve visualizar os perfis dos alunos formalmente vinculados a ele como mentorandos. Tentativas de acesso a perfis de outros alunos devem ser bloqueadas pelo back-end, independentemente da interface | RF013        |
+| RN16 | O acesso do Mentor a perfis de alunos é restrito a modo somente leitura. Operações de escrita (criação, edição ou exclusão de registros) são bloqueadas para este perfil                                          | RF013        |
+| RN17 | Registros de saúde mental não devem ser exibidos para o perfil Mentor em nenhuma circunstância, mesmo quando o aluno consultado for um mentorando vinculado                                                       | RF013        |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
 _Preencha os 8 eixos. Cada eixo deve ter ao menos um RNF verificável (com métrica, limite ou critério concreto) ou justificativa explícita de ausência. Evolua do conceitual (sprint 1) ao técnico mensurável (sprint 5)._
 
-| Eixo                        | Requisito                                                                                                                                                                                                                                          | Métrica / Critério                                                                                                                                                                                                                                                | Como atendido                                                                                                                                                                                              |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| USAB — Usabilidade          | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio                                                                                            | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal. Verificável por inspeção de navegação na Sprint 3                                             | Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação                                                                      |
-| CONF — Confiabilidade       | O sistema deve manter a integridade transacional, assegurando que nenhuma alteração parcial permaneça no banco em caso de interrupção abrupta durante operações de escrita                                                                         | 100% de consistência após interrupção simulada de escrita (rollback test). Nenhum registro parcial deve restar no banco após falha forçada                                                                                                                       | Uso de `BEGIN TRANSACTION` e `COMMIT` no SQLite, garantindo rollback automático em caso de falha durante a operação                                                                                        |
-| DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                                                                 | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante os testes funcionais                                                                                             | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                           |
-| SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                                                      | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                                                       | Aplicação web acessada via navegador, layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript sem dependências de instalação local                                                      |
-| SEG — Segurança             | O sistema não implementará autenticação tradicional: a separação de áreas administrativa e pública será feita por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma                                                    | Rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados sensíveis identificados (saúde mental, e-mails, vulnerabilidades) não devem ser armazenados em produção até auditoria de segurança                          | Estruturação de rotas separadas no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identificando a plataforma como ambiente de aprendizado                                     |
-| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                                                           | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` na Sprint 4                                                                 | Estrutura relacional no SQLite com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                                                         |
-| REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                                                         | Ausência de qualquer dependência fora da stack definida (HTML, CSS, JavaScript, Node.js, SQLite). Verificável pelo `package.json` e estrutura de pastas do repositório                                                                                          | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, sem dependências externas pagas                                                            |
-| ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint                                       | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal                                       | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                              |
+| Eixo                        | Requisito                                                                                                                                                                                                     | Métrica / Critério                                                                                                                                                                                                                      | Como atendido                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| USAB — Usabilidade          | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio                                                       | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal. Verificável por inspeção de navegação na Sprint 3                    | Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação                                  |
+| CONF — Confiabilidade       | O sistema deve manter a integridade transacional, assegurando que nenhuma alteração parcial permaneça no banco em caso de interrupção abrupta durante operações de escrita                                    | 100% de consistência após interrupção simulada de escrita (rollback test). Nenhum registro parcial deve restar no banco após falha forçada                                                                                              | Uso de `BEGIN TRANSACTION` e `COMMIT` no SQLite, garantindo rollback automático em caso de falha durante a operação                                                    |
+| DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                            | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante os testes funcionais                                                                    | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                       |
+| SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                 | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                              | Aplicação web acessada via navegador, layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript sem dependências de instalação local                  |
+| SEG — Segurança             | O sistema não implementará autenticação tradicional: a separação de áreas administrativa e pública será feita por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma               | Rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados sensíveis identificados (saúde mental, e-mails, vulnerabilidades) não devem ser armazenados em produção até auditoria de segurança | Estruturação de rotas separadas no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identificando a plataforma como ambiente de aprendizado |
+| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                      | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` na Sprint 4                                       | Estrutura relacional no SQLite com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                     |
+| REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                    | Ausência de qualquer dependência fora da stack definida (HTML, CSS, JavaScript, Node.js, SQLite). Verificável pelo `package.json` e estrutura de pastas do repositório                                                                  | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, sem dependências externas pagas                        |
+| ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal             | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                          |
+
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
 _Matriz de cobertura mostrando quais RN e endpoints implementam cada RF._
@@ -1002,7 +1011,6 @@ classDiagram
         +nome : String
         +email : String
         +senha : String
-        +cpf : String
     }
 
     class Coordenador {
@@ -1016,6 +1024,7 @@ classDiagram
     }
 
     class Aluno {
+      +cpf : String
         +ativo : Boolean
     }
 
@@ -1088,25 +1097,25 @@ classDiagram
     Coordenador "*" -- "*" Programa : gerencia
     Programa "1" --> "*" Indicador : possui
     Programa "*" --> "*" Atividade : define
-    
+
     Coordenador "1" --> "*" AnotacaoPrivada : escreve
     AnotacaoPrivada "*" --> "1" Aluno : sobre
-    
+
     Aluno "1" *-- "*" HistoricoProfissional : possui (Composição)
-    
+
     Mentor "0..1" -- "0..1" Aluno : foi_aluno
     Mentor "*" -- "*" Aluno : acompanha
-    
+
     Mentor "1" --> "*" Mentoria : realiza
     Aluno "*" --> "*" Mentoria : participa
 
     %% RESOLUÇÃO DOS RELACIONAMENTOS ASSOCIATIVOS N:M
     Aluno "1" <-- "*" Matricula : tem
     Programa "1" <-- "*" Matricula : contem
-    
+
     Aluno "1" <-- "*" RealizaEntrega : faz
     Atividade "1" <-- "*" RealizaEntrega : recebe
-    
+
     Aluno "1" <-- "*" ParticipacaoEvento : tem
     Evento "1" <-- "*" ParticipacaoEvento : registra
 
@@ -1114,8 +1123,8 @@ classDiagram
     Avaliacao "*" --> "1" Aluno : avalia
     Avaliacao "*" --> "1" Indicador : baseada_em
     Avaliacao "*" --> "1" Coordenador : aplicada_por
-    
-  ```
+
+```
 
 ### Descrição do diagrama de classes
 
@@ -1153,7 +1162,7 @@ sequenceDiagram
     Note over S: Valida CPF e campos obrigatorios
     S->>R: buscarPorCPF(cpf)
     activate R
-    R->>B: SELECT * FROM alunos WHERE cpf=?
+    R->>B: SELECT * FROM aluno WHERE cpf=?
     activate B
     B-->>R: null - CPF livre
     deactivate B
@@ -1161,7 +1170,7 @@ sequenceDiagram
     deactivate R
     S->>R: inserir(aluno)
     activate R
-    R->>B: INSERT INTO alunos
+    R->>B: INSERT INTO aluno
     activate B
     B-->>R: id gerado
     deactivate B
@@ -1181,7 +1190,7 @@ sequenceDiagram
     activate S
     S->>R: buscarPorCPF(cpf)
     activate R
-    R->>B: SELECT * FROM alunos WHERE cpf=?
+    R->>B: SELECT * FROM aluno WHERE cpf=?
     activate B
     B-->>R: aluno existente
     deactivate B
@@ -1217,7 +1226,7 @@ sequenceDiagram
     Note over S: Processa cada linha da planilha
     S->>R: buscarPorCPF(cpf)
     activate R
-    R->>B: SELECT * FROM alunos WHERE cpf=?
+    R->>B: SELECT * FROM aluno WHERE cpf=?
     activate B
     B-->>R: null - CPF livre
     deactivate B
@@ -1225,7 +1234,7 @@ sequenceDiagram
     deactivate R
     S->>R: inserir(aluno)
     activate R
-    R->>B: INSERT INTO alunos
+    R->>B: INSERT INTO aluno
     activate B
     B-->>R: id gerado
     deactivate B
@@ -1260,21 +1269,14 @@ sequenceDiagram
     activate S
     S->>R: buscarPorCPF(cpf)
     activate R
-    R->>B: SELECT * FROM alunos WHERE cpf=?
+    R->>B: SELECT * FROM aluno WHERE cpf=?
     activate B
     B-->>R: aluno existente
     deactivate B
     R-->>S: CPF ja existe
     deactivate R
     Note over S: Ignora linha e registra conflito (RN06)
-    S->>R: registrarConflito(cpf)
-    activate R
-    R->>B: INSERT INTO conflitos
-    activate B
-    B-->>R: conflito salvo
-    deactivate B
-    R-->>S: ok
-    deactivate R
+    S->>S: adicionarAoRelatorio(cpf)
     S-->>C: importacao parcial + relatorio de conflitos
     deactivate S
     C-->>Coord: HTTP 207 - Multi-Status + relatorio
@@ -1302,7 +1304,7 @@ sequenceDiagram
     Note over S: Aplica restricoes do perfil (RN10)
     S->>R: filtrar(criterios)
     activate R
-    R->>B: SELECT * FROM alunos WHERE status=?
+    R->>B: SELECT * FROM aluno WHERE status=?
     activate B
     B-->>R: lista de alunos
     deactivate B
@@ -1322,7 +1324,7 @@ sequenceDiagram
     activate S
     S->>R: filtrar(criterios)
     activate R
-    R->>B: SELECT * FROM alunos WHERE ...
+    R->>B: SELECT * FROM aluno WHERE ...
     activate B
     B-->>R: resultado vazio
     deactivate B
@@ -1490,7 +1492,6 @@ Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas
   </a>
   </figcaption>
 </figure>
-
 
 **1. Tela: Menu** O Menu foi projetado para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
 
@@ -1667,9 +1668,11 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
 #### Introdução ao Modelo Entidade-Relacionamento (ER)
+
 O Modelo ER é a representação lógica da estrutura do banco de dados. Ele funciona como uma planta arquitetônica que define como as informações serão organizadas, garantindo que o sistema seja eficiente e confiável. Sua importância reside na capacidade de transformar regras de negócio complexas em uma estrutura de dados padronizada, evitando falhas de comunicação entre a equipe de desenvolvimento e a organização.
 
 #### Função do Modelo no Projeto Pulse Mais
+
 No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fonte da Verdade" (SSOT). Sua função principal é eliminar a fragmentação de dados atualmente dispersos em planilhas e mensagens de WhatsApp , permitindo que a instituição tenha uma visão consolidada da jornada do jovem, desde o primeiro contato até a sua inserção no mercado de trabalho.
 
 <div align="center">
@@ -1679,27 +1682,33 @@ No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fon
 </div>
 
 #### Explicação das Entidades
+
 As entidades representam os objetos ou conceitos centrais do sistema:
 
-**Usuário, Aluno, Coordenador e Mentor:** 
+**Usuário, Aluno, Coordenador e Mentor:**
 O modelo utiliza uma estrutura de especialização. Todos partem da entidade "Usuário", mas cada um possui papéis e dados distintos.
 
-**Programa, Evento e Mentoria:** Representam as frentes de atuação da ONG. O "Programa" é a estrutura maior (cursos), enquanto "Eventos" e "Mentorias" são as interações práticas da formação.  
+**Programa, Evento e Mentoria:** Representam as frentes de atuação da ONG. O "Programa" é a estrutura maior (cursos), enquanto "Eventos" e "Mentorias" são as interações práticas da formação.
 
-**Ex-Aluno:** Uma entidade estratégica para o monitoramento de impacto a longo prazo, focada em empregabilidade e retenção no mercado.  
+**Ex-Aluno:** Uma entidade estratégica para o monitoramento de impacto a longo prazo, focada em empregabilidade e retenção no mercado.
+
 #### Significado e Função dos Atributos
-Os atributos são os detalhes que permitem a análise de indicadores de impacto:  Identificação e Acesso: Nome, Email e Senha na entidade Usuário garantem a segurança e personalização do acesso.Perfil Socioeconômico: Atributos como Renda e Status_Emprego no Aluno permitem medir a transformação social gerada pela Pulse Mais.  Histórico Acadêmico e Profissional: No Ex-Aluno, campos como Data_Formatura, Cargo e Empresa são essenciais para gerar os dashboards de empregabilidade desejados pela coordenação.  Dados Qualitativos: O atributo Observacoes_Privadas no Mentor e dados de saúde mental no prontuário permitem um atendimento humanizado e consultivo.  
+
+Os atributos são os detalhes que permitem a análise de indicadores de impacto: Identificação e Acesso: Nome, Email e Senha na entidade Usuário garantem a segurança e personalização do acesso.Perfil Socioeconômico: Atributos como Renda e Status_Emprego no Aluno permitem medir a transformação social gerada pela Pulse Mais. Histórico Acadêmico e Profissional: No Ex-Aluno, campos como Data_Formatura, Cargo e Empresa são essenciais para gerar os dashboards de empregabilidade desejados pela coordenação. Dados Qualitativos: O atributo Observacoes_Privadas no Mentor e dados de saúde mental no prontuário permitem um atendimento humanizado e consultivo.
+
 #### Relacionamentos e Cardinalidades
+
 Os relacionamentos definem como as entidades interagem, e as cardinalidades estabelecem as regras dessas trocas:
 
 **Jornada de Formação (N:N):** Um Aluno pode estar matriculado em vários Programas e participar de diversos Eventos. No diagrama, isso é representado pelo símbolo (0,n), indicando que a participação é flexível e acumulativa ao longo dos anos.
 
 **Ciclo de Vida (1:1):** A relação entre Aluno e Ex-Aluno mostra a evolução do jovem. A cardinalidade indica que um aluno, ao concluir sua trajetória, torna-se um único registro de ex-aluno para fins de histórico.
 
-**Gestão e Mentoria (1:N):** Um Coordenador gerencia múltiplos programas, enquanto um Mentor pode oferecer diversas sessões de mentoria. Isso organiza a hierarquia de responsabilidades dentro da plataforma. 
+**Gestão e Mentoria (1:N):** Um Coordenador gerencia múltiplos programas, enquanto um Mentor pode oferecer diversas sessões de mentoria. Isso organiza a hierarquia de responsabilidades dentro da plataforma.
 
 #### Conclusão
-A modelagem apresentada é o que permite que o sistema deixe de ser apenas um repositório de nomes e se torne uma ferramenta de inteligência. Ao estruturar os dados desta forma, a Pulse Mais ganha agilidade na tomada de decisão e a capacidade de agir preventivamente para evitar a evasão de talentos , garantindo que a tecnologia sirva ao propósito de transformar trajetórias por meio da educação.  
+
+A modelagem apresentada é o que permite que o sistema deixe de ser apenas um repositório de nomes e se torne uma ferramenta de inteligência. Ao estruturar os dados desta forma, a Pulse Mais ganha agilidade na tomada de decisão e a capacidade de agir preventivamente para evitar a evasão de talentos , garantindo que a tecnologia sirva ao propósito de transformar trajetórias por meio da educação.
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
@@ -1771,8 +1780,6 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 - id_mentoria → mentoria(id_mentoria)
 - id_aluno → aluno(id_aluno)
-
-**conflitos** (<u>id_conflito</u>, cpf, tipo_conflito, mensagem, criado_em)
 
 ### Modelo Físico:
 
@@ -1968,19 +1975,6 @@ CREATE TABLE recebe (
 );
 
 
--- BLOCO 6: tabela de suporte operacional (sem FKs)
-
--- Tabela conflitos: conflitos gerados na importacao
-CREATE TABLE conflitos (
-  id_conflito   SERIAL       PRIMARY KEY,
-  cpf           CHAR(11)     NOT NULL,
-  tipo_conflito VARCHAR(50)  NOT NULL DEFAULT 'CPF_DUPLICADO',
-  mensagem      TEXT,
-  criado_em     TIMESTAMP    NOT NULL DEFAULT NOW()
-);
-
-
-
 -- INDICES: aceleram consultas em campos usados nos filtros
 
 
@@ -2000,7 +1994,6 @@ CREATE INDEX idx_participa_id_aluno ON participa (id_aluno);
 CREATE INDEX idx_executa_id_aluno   ON executa (id_aluno);
 CREATE INDEX idx_recebe_id_aluno    ON recebe (id_aluno);
 
-CREATE INDEX idx_conflitos_cpf ON conflitos (cpf);
 ```
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 3)
