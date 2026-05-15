@@ -1669,7 +1669,7 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 #### Introdução ao Modelo Entidade-Relacionamento (ER)
 
-O Modelo ER é a representação lógica da estrutura do banco de dados. Ele funciona como uma planta arquitetônica que define como as informações serão organizadas, garantindo que o sistema seja eficiente e confiável. Sua importância reside na capacidade de transformar regras de negócio complexas em uma estrutura de dados padronizada, evitando falhas de comunicação entre a equipe de desenvolvimento e a organização.
+O Modelo ER é a representação conceitual da estrutura do banco de dados. Ele funciona como uma planta arquitetônica que define como as informações serão organizadas, garantindo que o sistema seja eficiente e confiável. Sua importância reside na capacidade de transformar regras de negócio complexas em uma estrutura de dados padronizada, evitando falhas de comunicação entre a equipe de desenvolvimento e a organização.
 
 #### Função do Modelo no Projeto Pulse Mais
 
@@ -1711,12 +1711,43 @@ Os relacionamentos definem como as entidades interagem, e as cardinalidades esta
 A modelagem apresentada é o que permite que o sistema deixe de ser apenas um repositório de nomes e se torne uma ferramenta de inteligência. Ao estruturar os dados desta forma, a Pulse Mais ganha agilidade na tomada de decisão e a capacidade de agir preventivamente para evitar a evasão de talentos , garantindo que a tecnologia sirva ao propósito de transformar trajetórias por meio da educação.
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
+#### Introdução ao Diagrama Entidade-Relacionamento (DER)
+O Diagrama ER é como a "planta baixa" visual do nosso sistema. Ele mostra, através de tabelas e linhas, como todas as informações serão organizadas e conectadas no banco de dados. Ter esse mapeamento visual garante que o sistema funcione de forma rápida, sem erros e que a equipe de tecnologia saiba exatamente o que precisa ser construído, evitando falhas de comunicação.
+
+#### Para que serve o Diagrama no Projeto Pulse Mais?
+Ele ilustra a criação de um lugar único e confiável para guardar as informações de todo mundo. Em vez de ter dados perdidos em várias planilhas ou conversas de WhatsApp, o diagrama desenha como o sistema conecta a gestão, o ensino e a mentoria. Assim, a ONG consegue visualizar e acompanhar de perto toda a jornada do jovem: desde o dia em que ele se cadastra até o momento em que consegue um emprego.
 
 <div align="center">
   <img src="../documentos/outros/diagramaER.png" alt="Diagrama Entidade-Relacionamento">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
+
+#### As Peças Principais (Entidades)
+As entidades são as "caixinhas" principais desenhadas no diagrama, representando as pessoas e o que elas fazem:
+
+* **Pessoas (Usuário, Aluno, Coordenador e Mentor):** Tudo começa no cadastro de "Usuário" (login e senha). A partir dele, o diagrama ramifica quem é aluno, quem coordena e quem é mentor, dando a cada um os acessos corretos sem repetir informações.
+* **Educação (Programa, Atividade, Evento e Mentoria):** É onde a mágica acontece. O "Programa" é o curso principal. Ele é formado por "Atividades" (tarefas), "Eventos" (aulas ou encontros) e "Mentorias" (apoio direto).
+* **Mercado de Trabalho (Histórico Profissional):** Uma peça fundamental desenhada para acompanhar a carreira do aluno depois que ele se forma. É aqui que medimos se ele realmente conseguiu entrar no mercado.
+* **Controle (Indicador e Avaliação):** Ferramentas usadas pela coordenação para medir a qualidade das aulas e o desempenho dos alunos.
+
+#### Os Detalhes que Importam (Atributos)
+Os atributos são as informações listadas dentro de cada caixinha no diagrama. Eles são essenciais para gerar nossos relatórios de impacto:
+
+* **Acesso e Organização:** Dados simples como *nome*, *email* e *CPF* para login. Para os mentores, listamos a *disponibilidade* de horários para facilitar os agendamentos.
+* **Jornada de Estudos:** Datas de matrícula e entrega de tarefas ajudam a ver se o aluno está participando ativamente ou se corre o risco de abandonar o curso.
+* **Acompanhamento Humano:** Os mentores têm um espaço mapeado para *anotações privadas*. Isso permite registrar, de forma segura, como o aluno está evoluindo técnica e emocionalmente.
+* **Impacto Social Real:** O diagrama prevê guardar informações como *renda*, *cargo* e *empresa* atual do aluno, o que serve para provar, com números, que o projeto está ajudando a aumentar a renda e a empregabilidade dos jovens.
+
+#### Como tudo se conecta (Relacionamentos)
+As linhas que ligam as caixinhas no diagrama mostram como as pessoas e as ações se cruzam no dia a dia:
+
+* **Jornada Flexível:** As conexões mostram que um aluno pode participar de vários cursos, eventos e mentorias diferentes ao longo do tempo. O sistema guarda o histórico de tudo o que ele já fez.
+* **Rede de Apoio:** O desenho liga cada Aluno ao seu Mentor. Isso permite que a coordenação saiba exatamente quem está ajudando quem.
+* **Gestão Geral:** As linhas partindo do Coordenador mostram que ele consegue administrar vários cursos ao mesmo tempo e cruzar as notas e avaliações de todos os alunos facilmente.
+
+#### Conclusão
+Esse diagrama mostra visualmente que o nosso sistema não é apenas um lugar para guardar nomes; ele é o "cérebro" da Pulse Mais. Ao cruzar e desenhar as conexões entre o que o aluno estuda, quem o apoia e para onde ele vai no mercado de trabalho, a ONG ganha um mapa claro para construir uma ferramenta poderosa. Com esse desenho pronto, a equipe de tecnologia consegue criar um sistema perfeito para agir rápido, evitar desistências e provar que o projeto realmente transforma vidas através da educação.
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
