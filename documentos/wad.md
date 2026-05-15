@@ -36,7 +36,7 @@ A Pulse Mais é uma organização sem fins lucrativos de impacto social cuja mis
 
 Apesar do crescimento expressivo, a instituição enfrenta uma problemática crítica em sua gestão interna: os dados dos alunos encontram-se fragmentados em múltiplas planilhas isoladas por projeto e ano, complementadas por registros dispersos em conversas de WhatsApp. Essa dispersão impede a construção de uma visão consolidada da jornada do jovem, gera dependência da memória individual da equipe e compromete a análise precisa de indicadores de impacto social a longo prazo, dificultando, assim, a tomada de decisão estratégica e a identificação precoce de riscos de evasão (TAPI, 2026).
 
-Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicação web centralizada que atuará como a Única Fonte da Verdade (SSOT) da instituição. A plataforma servirá como motor central de dados de alunos e ex-alunos, consolidando desde registros de frequência, mentorias e participação em eventos até indicadores de empregabilidade e renda em dashboards intuitivos. Com isso, espera-se que a equipe passe a atuar de forma mais consultiva, preventiva e baseada em dados históricos acessíveis, otimizando tanto a retenção dos jovens quanto às estratégias de inserção no mercado de trabalho em tecnologia.
+Para a resolução desses desafios, propõe-se o desenvolvimento de uma aplicação web centralizada que atuará como a Única Fonte da Verdade (SSOT) da instituição, consolidando registros de frequência, mentorias, eventos e indicadores de empregabilidade e renda em dashboards intuitivos. Mais do que uma melhoria operacional, a SSOT atua como ativo estratégico para a sustentabilidade do modelo de negócio: ao gerar evidência longitudinal e auditável do impacto social produzido (métrica decisiva na captação de recursos corporativos), a plataforma transforma a Pulse Mais de uma operação dependente da memória individual em uma instituição orientada por dados, capaz de demonstrar retorno social a financiadores, replicar padrões de sucesso entre turmas e escalar impacto sem ampliar custos na mesma proporção.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -78,7 +78,7 @@ A ameaça de produtos substitutos é alta. Bootcamps pagos, cursos online (Cours
   </figcaption>
 </figure>
 
-A Pulse Mais possui como forças um método pedagógico próprio consolidado, rede de mentores executivos e histórico mensurável de impacto. Suas principais fraquezas residem na fragmentação de dados em planilhas e na ausência de visão integrada da jornada do jovem, lacunas que a plataforma web desenvolvida neste projeto resolve diretamente. Como oportunidades, destacam-se o crescimento de iniciativas ESG e a alta empregabilidade no setor tecnológico, que ampliam o alcance institucional. As ameaças incluem o avanço de substitutos gratuitos e a rotatividade de alunos, mitigáveis pelo monitoramento contínuo que a solução proposta viabiliza.
+A combinação das forças da Pulse Mais (método pedagógico próprio, rede de mentores e histórico mensurável de impacto) constitui sua barreira central contra os substitutos gratuitos. Enquanto Coursera e bootcamps oferecem apenas conteúdo, a Pulse Mais entrega acompanhamento longitudinal humanizado, uma vantagem difícil de se replicar. Contudo, a fraqueza da fragmentação de dados compromete a comunicação dessa vantagem aos financiadores corporativos, ameaçando a captação. A plataforma web atua exatamente dentro desse problema ao consolidar a jornada do jovem em dados auditáveis, converter a oportunidade do crescimento ESG em diferenciação mensurável e transformar a fraqueza atual em um ativo estratégico.
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
@@ -89,7 +89,7 @@ Identificou-se que os dados dos alunos e ex-alunos da Pulse Mais encontram-se fr
 Identificaram-se três fontes de dados existentes na instituição (TAPI, 2026): o "Planilhão de Jovens do Framework", planilha principal de gestão dos alunos; relatórios de atividades exportados em formato .csv pela plataforma de gestão de aulas; e o edital do programa principal, contendo critérios de seleção, perfil do público-alvo e estrutura curricular dos cursos oferecidos.
 
 **c- Solução proposta:**
-Propõe-se o desenvolvimento de uma aplicação web centralizada que estabelecerá a Single Source of Truth (SSOT) da instituição. Construída com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados SQLite, a plataforma consolidará perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem.
+Propõe-se o desenvolvimento de uma aplicação web centralizada que estabelecerá a Single Source of Truth (SSOT) da instituição. Construída com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados PostgreSQL, a plataforma consolidará perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem.
 
 **d- Forma de utilização da solução:**
 A plataforma será utilizada por dois perfis de usuários: a equipe interna da Pulse Mais, responsável pelo registro de frequências, mentorias, eventos e anotações qualitativas sobre cada jovem; e os próprios alunos e ex-alunos, que acessarão um portal restrito para visualizar e atualizar seus dados cadastrais e de perfil.
@@ -98,7 +98,7 @@ A plataforma será utilizada por dois perfis de usuários: a equipe interna da P
 Espera-se que a solução proporcione centralização de dados, redução do tempo de busca por informações históricas e capacidade de ação preventiva contra riscos de evasão. Adicionalmente, prevê-se melhoria na estratégia de empregabilidade baseada em dados históricos, aumento do engajamento da rede de talentos e personalização do atendimento ao jovem.
 
 **f- Critério de sucesso e como será avaliado:**
-Considera-se a solução bem-sucedida quando a equipe da Pulse Mais conseguir registrar e consultar a jornada completa de um jovem em uma única interface, eliminando a dependência das planilhas atuais. A avaliação será realizada pelos pontos focais da instituição por meio de reuniões periódicas de acompanhamento e testes funcionais ao final de cada sprint.
+Considera-se a solução bem-sucedida quando: (i) o tempo médio de consulta ao histórico de um jovem cair de horas para menos de 2 minutos; (ii) 100% dos jovens ativos tiverem ficha consolidada na SSOT; e (iii) os dashboards gerarem relatórios de empregabilidade auditáveis sem retrabalho manual. A avaliação ocorrerá em reuniões quinzenais com pontos focais da Pulse Mais e testes funcionais por sprint.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1):
 
@@ -184,47 +184,45 @@ A análise do Canvas da Proposta de valor mostra que cada funcionalidade da plat
 
 A Matriz de Riscos é uma ferramenta que auxilia na identificação, análise e priorização dos principais riscos de um projeto, permitindo uma gestão mais estratégica e preventiva. Ela organiza os riscos com base em critérios como probabilidade de ocorrência e impacto, possibilitando classificá-los e definir planos de resposta adequados. No contexto deste projeto, a matriz de riscos foi utilizada para mapear ameaças relacionadas a aspectos tecnológicos, de experiência do usuário e de contexto operacional, garantindo que a equipe da Pulse Mais pudesse antecipar problemas críticos e tomar decisões mais seguras ao longo do desenvolvimento da aplicação web.
 
-
 <div style="text-align: center;">
   <p><strong>Figura 4: Ameaças – Matriz de Risco</strong></p>
 
   <img src="../documentos/outros/matrizAmeaças.png" alt="Matriz de Ameaças">
 
-  <p>Fonte: Grupo 1, Inteli 2025</p>
+  <p>Fonte: Produção dos autores (2026) </p>
 </div>
 
 **1. Vulnerabilidade de dados sensíveis:**
 
-Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, uma vez que o escopo do projeto exclui explicitamente o desenvolvimento de sistemas de autenticação robustos (sign in/log in). O impacto foi classificado como alto porque a plataforma armazenará prontuários de saúde mental e dados pessoais protegidos pela LGPD, cuja exposição comprometeria a segurança dos jovens e a reputação da ONG. A combinação desses fatores resulta em uma classificação geral alta. O projeto lida com relatos de vulnerabilidade psicossocial que exigem sigilo rigoroso. Como plano de ação, a equipe deve implementar rotas protegidas por permissões acadêmicas, utilizar dados anonimizados em ambiente de teste e rotular a plataforma como ferramenta de aprendizado até que passe por auditoria de segurança.
+Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, uma vez que o escopo do projeto exclui explicitamente o desenvolvimento de sistemas de autenticação robustos (sign in/log in). O impacto foi classificado como alto porque a plataforma armazenará prontuários de saúde mental e dados pessoais protegidos pela LGPD, cuja exposição comprometeria a segurança dos jovens e a reputação da ONG. A combinação desses fatores resulta em uma classificação geral alta. O projeto lida com relatos de vulnerabilidade psicossocial que exigem sigilo rigoroso. Como plano de ação, a equipe implementará rotas protegidas no back-end Node.js com controle de permissões por perfil de usuário, anonimização automática de dados em ambiente de testes e separação entre banco de produção e homologação. Caso seja identificada qualquer tentativa de acesso indevido ou inconsistência de permissão durante os testes, o deploy será interrompido até revisão manual das regras de acesso.
 
 **2. Limitações de escalabilidade e performance do SQLite:**
 
-Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 10%, pois o volume atual de 180 jovens formados é plenamente suportado pela stack definida de Node.js e SQLite para um MVP. O impacto foi classificado como médio porque uma eventual lentidão afetaria a experiência de uso da equipe interna ao consultar dashboards complexos. A classificação final é baixa. O risco reside em um crescimento súbito de acessos simultâneos por alunos e equipe. Como plano de ação, a equipe deve otimizar queries no back-end, monitorar o desempenho durante as sprints e contar com a validação técnica do corpo docente do Inteli.
+Trata-se de um risco de natureza tecnológica. Sua probabilidade de ocorrência foi estimada em 10%, pois o volume atual de 180 jovens formados é plenamente suportado pela stack definida de Node.js e SQLite para um MVP. O impacto foi classificado como médio porque uma eventual lentidão afetaria a experiência de uso da equipe interna ao consultar dashboards complexos. A classificação final é baixa. O risco reside em um crescimento súbito de acessos simultâneos por alunos e equipe. Como plano de ação, a equipe realizará monitoramento do tempo médio de resposta das queries durante as sprints. Caso o tempo de carregamento ultrapasse 3 segundos em consultas críticas, serão aplicadas otimizações de índices SQL e revisão das queries do back-end. A arquitetura também foi planejada para permitir futura migração para bancos relacionais mais robustos, caso o volume de dados aumente significativamente.
 
 **3. Perda de integridade na migração de dados:**
 
-Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 70%, visto que as informações estão severamente fragmentadas em múltiplas planilhas isoladas e o projeto não contempla uma migração automática complexa. O impacto foi classificado como alto pois dados inconsistentes invalidariam a proposta de criar uma "Single Source of Truth" (SSOT). Isso resulta em uma classificação geral alta. A dependência de dados históricos dispersos aumenta a chance de erros no preenchimento do novo banco. Como plano de ação, deve-se realizar o mapeamento e limpeza prévia das planilhas junto à coordenação da Pulse Mais antes de qualquer importação manual.
+Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 70%, visto que as informações estão severamente fragmentadas em múltiplas planilhas isoladas e o projeto não contempla uma migração automática complexa. O impacto foi classificado como alto pois dados inconsistentes invalidariam a proposta de criar uma "Single Source of Truth" (SSOT). Isso resulta em uma classificação geral alta. A dependência de dados históricos dispersos aumenta a chance de erros no preenchimento do novo banco. Como plano de ação, a equipe realizará uma etapa obrigatória de limpeza e padronização das planilhas junto à coordenação da Pulse Mais antes da importação. Caso a taxa de inconsistência ultrapasse 5% durante a validação amostral dos dados migrados, o processo será interrompido para revisão manual das tabelas e correção do script de importação utilizado no back-end.
 
 **4. Falta de autonomia na gestão evolutiva dos dados:**
 
-Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 30%, uma vez que a autonomia para criar novos campos foi listada como um requisito essencial, mas pode ser limitada pela rigidez da arquitetura de software desenvolvida. O impacto foi classificado como médio, pois a incapacidade de adaptar o sistema a novos projetos tornaria a ferramenta obsoleta rapidamente. A classificação final é média. O sistema precisa acompanhar a evolução dos programas da ONG para permanecer útil. Como plano de ação, a equipe deve garantir que a flexibilidade na criação de campos seja testada e validada já na entrega do MVP.
+Trata-se de um risco de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 30%, uma vez que a autonomia para criar novos campos foi listada como um requisito essencial, mas pode ser limitada pela rigidez da arquitetura de software desenvolvida. O impacto foi classificado como médio, pois a incapacidade de adaptar o sistema a novos projetos tornaria a ferramenta obsoleta rapidamente. A classificação final é média. O sistema precisa acompanhar a evolução dos programas da ONG para permanecer útil. Como plano de ação, a equipe desenvolverá módulos administrativos dinâmicos no front-end e back-end para criação de campos personalizados sem necessidade de alteração direta no código-fonte. Caso usuários internos não consigam adicionar novos campos durante os testes de homologação, a funcionalidade será revisada antes da entrega final do MVP.
 
 **5. Inconsistência na geração de indicadores de impacto:**
 
-Trata-se de um risco de natureza pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, pois a precisão dos dashboards depende inteiramente da alimentação manual correta de métricas de empregabilidade e renda. O impacto foi classificado como alto, pois indicadores irreais induziriam os gestores a tomadas de decisão equivocadas sobre o impacto social da ONG. A classificação geral é alta. Dashboards mal estruturados falham em demonstrar o valor real do método de formação próprio da Pulse Mais. Como plano de ação, a equipe deve validar os KPIs com o Diretor Executivo e realizar testes de consistência cruzada entre os dados alimentados e os gráficos gerados.
+Trata-se de um risco de natureza pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, pois a precisão dos dashboards depende inteiramente da alimentação manual correta de métricas de empregabilidade e renda. O impacto foi classificado como alto, pois indicadores irreais induziriam os gestores a tomadas de decisão equivocadas sobre o impacto social da ONG. A classificação geral é alta. Dashboards mal estruturados falham em demonstrar o valor real do método de formação próprio da Pulse Mais. Como plano de ação, os KPIs serão validados diretamente com a diretoria executiva antes da implementação dos dashboards. Além disso, o sistema contará com validações automáticas no back-end para impedir registros incompletos ou incompatíveis. Caso divergências sejam identificadas entre gráficos e dados brutos durante os testes, os indicadores serão recalculados e auditados manualmente.
 
 **6. Abandono do registro manual no Prontuário Digital:**
 
-Trata-se de um risco de natureza institucional. Sua probabilidade de ocorrência foi estimada em 50%, devido à ausência de integração com APIs externas como o WhatsApp, onde a maior parte da comunicação ocorre hoje. O impacto foi classificado como médio, gerando perda de histórico qualitativo e memória institucional sobre o atendimento aos jovens. A classificação é média. A equipe pode preferir a agilidade das mensagens instantâneas em vez de registrar atendimentos na plataforma. Como plano de ação, será necessário oferecer treinamento básico para a equipe operacional e simplificar a interface de registro para reduzir o esforço de input manual.
+Trata-se de um risco de natureza institucional. Sua probabilidade de ocorrência foi estimada em 50%, devido à ausência de integração com APIs externas como o WhatsApp, onde a maior parte da comunicação ocorre hoje. O impacto foi classificado como médio, gerando perda de histórico qualitativo e memória institucional sobre o atendimento aos jovens. A classificação é média. A equipe pode preferir a agilidade das mensagens instantâneas em vez de registrar atendimentos na plataforma. Como plano de ação, será implementada uma interface simplificada de registro com redução do número de campos obrigatórios por atendimento. Caso menos de 70% dos atendimentos sejam registrados durante o período de testes internos, serão realizadas revisões na usabilidade da funcionalidade e treinamento adicional com os usuários da ONG.
 
 **7. Interface pouco intuitiva para a equipe interna:**
 
-Trata-se de um risco de experiência do usuário (UX/UI). Sua probabilidade de ocorrência foi estimada em 50%, pois substituir processos de planilhas consolidadas por um novo software exige uma mudança de hábito significativa. O impacto foi classificado como alto, pois se a ferramenta for complexa, os gestores resistirão à transição tecnológica, mantendo a fragmentação. A classificação geral é alta. A usabilidade é o fator determinante para que o sistema se torne o centro da gestão. Como plano de ação, a equipe deve realizar sessões de feedback constantes com os usuários primários e iterar protótipos de alta fidelidade antes da implementação final.
+Trata-se de um risco de experiência do usuário (UX/UI). Sua probabilidade de ocorrência foi estimada em 50%, pois substituir processos de planilhas consolidadas por um novo software exige uma mudança de hábito significativa. O impacto foi classificado como alto, pois se a ferramenta for complexa, os gestores resistirão à transição tecnológica, mantendo a fragmentação. A classificação geral é alta. A usabilidade é o fator determinante para que o sistema se torne o centro da gestão. Como plano de ação, a equipe realizará testes de usabilidade com usuários reais da Pulse Mais ao final de cada sprint de prototipação. Caso mais de 30% dos usuários apresentem dificuldade para executar tarefas essenciais sem auxílio, os fluxos de navegação serão redesenhados antes da implementação definitiva da interface web da plataforma.
 
 **8. Baixa adesão dos alunos ao portal:**
 
-Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, dependendo do valor percebido pelo jovem ao acessar o sistema para atualizar seu perfil. O impacto foi classificado como médio, pois a falta de atualizações pelos alunos geraria defasagem nos dados de empregabilidade e renda em longo prazo. A classificação final é média. O engajamento é vital para manter o banco de dados dinâmico e útil para o relacionamento institucional. Como plano de ação, deve-se desenvolver uma interface simplificada e realizar testes de usabilidade com a própria rede de talentos da instituição.
-
+Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, dependendo do valor percebido pelo jovem ao acessar o sistema para atualizar seu perfil. O impacto foi classificado como médio, pois a falta de atualizações pelos alunos geraria defasagem nos dados de empregabilidade e renda em longo prazo. A classificação final é média. O engajamento é vital para manter o banco de dados dinâmico e útil para o relacionamento institucional. Como plano de ação, a equipe desenvolverá um portal responsivo e simplificado, priorizando acessibilidade mobile e rapidez no preenchimento das informações. Caso menos de 50% dos alunos convidados atualizem seus dados durante os testes piloto, a interface será reformulada com base nos feedbacks coletados nos testes de usabilidade.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -238,42 +236,43 @@ Trata-se de um risco de engajamento. Sua probabilidade de ocorrência foi estima
 
 **1. Centralização Total da Jornada (SSOT):**
 
-Trata-se de uma oportunidade tecnológica e estratégica. Sua probabilidade de ocorrência foi estimada em 90%, pois este é o núcleo do projeto e o principal entregável acordado para o MVP. O impacto foi classificado como muito alto, pois estabelece uma base de dados unificada que elimina a dependência da memória individual e de planilhas dispersas. A classificação geral é muito alta (Zona Verde). A centralização permite o acompanhamento integral do ciclo de vida do aluno, do ingresso à empregabilidade. Como plano de ação, a equipe deve focar na robustez da arquitetura do banco de dados SQLite e garantir a integração de todos os módulos na interface unificada.
+Trata-se de uma oportunidade tecnológica e estratégica. Sua probabilidade de ocorrência foi estimada em 90%, pois este é o núcleo do projeto e o principal entregável acordado para o MVP. O impacto foi classificado como muito alto, pois estabelece uma base de dados unificada que elimina a dependência da memória individual e de planilhas dispersas. A classificação geral é muito alta (Zona Verde). A centralização permite o acompanhamento integral do ciclo de vida do aluno, do ingresso à empregabilidade. Como plano de ação, a equipe estruturará o banco SQLite com entidades integradas e relacionamentos padronizados, garantindo que todos os módulos consumam a mesma fonte de dados através das APIs desenvolvidas em Node.js.
 
 **2. Criação de base para futuras integrações:**
 
-Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 30%, pois depende de novos ciclos de investimento pós-projeto acadêmico para implementar WebAPIs externas. O impacto foi classificado como moderado, ao garantir que o sistema nasça com uma arquitetura sólida em Node.js preparada para evoluções. A classificação final é moderada (Zona Amarela). Embora fora do escopo atual, a estrutura permite escalabilidade futura para o WhatsApp. Como plano de ação, a equipe deve documentar rigorosamente o back-end para facilitar futuras manutenções e integrações por outros desenvolvedores.
+Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 30%, pois depende de novos ciclos de investimento pós-projeto acadêmico para implementar WebAPIs externas. O impacto foi classificado como moderado, ao garantir que o sistema nasça com uma arquitetura sólida em Node.js preparada para evoluções. A classificação final é moderada (Zona Amarela). Embora fora do escopo atual, a estrutura permite escalabilidade futura para integrações externas. Como plano de ação, a equipe documentará todas as rotas da API e seguirá uma arquitetura modular no back-end, permitindo futuras integrações sem necessidade de reestruturação completa do sistema.
 
 **3. Redução do erro humano via automação de formulários:**
 
-Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, pois a transição de planilhas manuais para um sistema com input estruturado e automação de formulários é um requisito direto. O impacto foi classificado como alto, liberando a equipe de tarefas burocráticas e eliminando falhas de preenchimento que hoje ocorrem em "planilhões" manuais. A classificação é alta (Zona Verde). A automação garante que as respostas dos alunos atualizem a base automaticamente. Como plano de ação, a equipe deve focar no desenvolvimento do módulo de automação de formulários e na migração inicial segura dos dados.
+Trata-se de uma oportunidade tecnológica. Sua probabilidade de ocorrência foi estimada em 90%, pois a transição de planilhas manuais para um sistema com input estruturado e automação de formulários é um requisito direto. O impacto foi classificado como alto, liberando a equipe de tarefas burocráticas e eliminando falhas de preenchimento que hoje ocorrem em "planilhões" manuais. A classificação é alta (Zona Verde). A automação garante que as respostas dos alunos atualizem a base automaticamente. Como plano de ação, o sistema implementará validações automáticas de campos obrigatórios, máscaras de preenchimento e padronização de formulários diretamente no front-end e no back-end para minimizar inconsistências operacionais.
 
 **4. Autonomia da equipe na gestão de dados:**
 
-Trata-se de uma oportunidade operacional. Sua probabilidade de ocorrência foi estimada em 70%, pois a funcionalidade de criação de novos campos é tratada como essencial para a operação. O impacto foi classificado como moderado, gerando flexibilidade para a ONG adaptar a plataforma a novos cursos e eventos sem auxílio técnico externo. A classificação é moderada (Zona Amarela). Essa autonomia reduz o custo de manutenção e aumenta a vida útil do software. Como plano de ação, a interface administrativa deve ser intuitiva o suficiente para que usuários não técnicos gerenciem a estrutura do banco.
+Trata-se de uma oportunidade operacional. Sua probabilidade de ocorrência foi estimada em 70%, pois a funcionalidade de criação de novos campos é tratada como essencial para a operação. O impacto foi classificado como moderado, gerando flexibilidade para a ONG adaptar a plataforma a novos cursos e eventos sem auxílio técnico externo. A classificação é moderada (Zona Amarela). Essa autonomia reduz o custo de manutenção e aumenta a vida útil do software. Como plano de ação, será criado um painel administrativo com permissões específicas para edição de campos dinâmicos, permitindo que usuários não técnicos alterem estruturas de formulários sem modificar diretamente o banco de dados.
 
 **5. Agilidade na tomada de decisão estratégica:**
 
-Trata-se de uma oportunidade de gestão. Sua probabilidade de ocorrência foi estimada em 70%, dado que a substituição de coletas manuais por dashboards automatizados é uma entrega direta do sistema. O impacto foi classificado como alto, permitindo que gestores identifiquem riscos de evasão e ajam preventivamente. A classificação é alta (Zona Verde). A visualização intuitiva de KPIs transforma a gestão da ONG em um processo orientado por dados. Como plano de ação, deve-se priorizar a criação de filtros avançados e visualizações claras nos dashboards de impacto.
+Trata-se de uma oportunidade de gestão. Sua probabilidade de ocorrência foi estimada em 70%, dado que a substituição de coletas manuais por dashboards automatizados é uma entrega direta do sistema. O impacto foi classificado como alto, permitindo que gestores identifiquem riscos de evasão e ajam preventivamente. A classificação é alta (Zona Verde). A visualização intuitiva de KPIs transforma a gestão da ONG em um processo orientado por dados. Como plano de ação, a equipe desenvolverá dashboards interativos com filtros dinâmicos e consultas otimizadas, garantindo atualização rápida dos indicadores e suporte mais eficiente às decisões institucionais.
 
 **6. Personalização do atendimento ao aluno:**
 
-Trata-se de uma oportunidade pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, baseada na facilidade de acesso ao histórico completo de saúde mental e acadêmico em uma única tela. O impacto foi classificado como moderado, resultando em um suporte mais consultivo, preciso e humanizado para cada jovem. A classificação é moderada (Zona Amarela). O prontuário digital centralizado evita que o aluno precise repetir sua história a cada novo atendimento. Como plano de ação, deve-se garantir que a página do aluno exiba de forma organizada tanto os dados quantitativos quanto as anotações qualitativas.
+Trata-se de uma oportunidade pedagógica e institucional. Sua probabilidade de ocorrência foi estimada em 50%, baseada na facilidade de acesso ao histórico completo de saúde mental e acadêmico em uma única tela. O impacto foi classificado como moderado, resultando em um suporte mais consultivo, preciso e humanizado para cada jovem. A classificação é moderada (Zona Amarela). O prontuário digital centralizado evita que o aluno precise repetir sua história a cada novo atendimento. Como plano de ação, a interface do prontuário será organizada por categorias e histórico cronológico, permitindo acesso rápido às informações mais relevantes para o acompanhamento pedagógico e psicossocial.
 
 **7. Melhoria na captação de recursos e transparência:**
 
-Trata-se de uma oportunidade estratégica. Sua probabilidade de ocorrência foi estimada em 50%, dependendo da utilização ativa dos dados pela diretoria executiva frente a parceiros. O impacto foi classificado como alto, pois registros históricos robustos e dashboards de impacto (empregabilidade e renda) aumentam a transparência e credibilidade institucional. A classificação geral é alta (Zona Verde). Dados precisos são fundamentais para prestar contas e atrair novos doadores. Como plano de ação, a equipe deve desenvolver relatórios exportáveis que sintetizem o impacto social gerado pela Pulse Mais.
+Trata-se de uma oportunidade estratégica. Sua probabilidade de ocorrência foi estimada em 50%, dependendo da utilização ativa dos dados pela diretoria executiva frente a parceiros. O impacto foi classificado como alto, pois registros históricos robustos e dashboards de impacto (empregabilidade e renda) aumentam a transparência e credibilidade institucional. A classificação geral é alta (Zona Verde). Dados precisos são fundamentais para prestar contas e atrair novos doadores. Como plano de ação, a equipe desenvolverá relatórios exportáveis em PDF e dashboards compartilháveis, permitindo consolidação rápida de métricas institucionais para parceiros e patrocinadores.
 
 **8. Fortalecimento da rede de ex-alunos e talentos:**
 
-Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, vinculada ao sucesso do Portal do Aluno como canal de atualização cadastral. O impacto foi classificado como alto, facilitando a identificação de "jovens multiplicadores" e a conexão com novas oportunidades de mercado. A classificação geral é alta (Zona Verde). Manter a rede ativa é um dos pilares de prosperidade e redução de desigualdades da Pulse Mais. Como plano de ação, deve-se implementar mecanismos simples de atualização de perfil e visualização de trajetória no portal.
+Trata-se de uma oportunidade de engajamento. Sua probabilidade de ocorrência foi estimada em 30%, vinculada ao sucesso do Portal do Aluno como canal de atualização cadastral. O impacto foi classificado como alto, facilitando a identificação de "jovens multiplicadores" e a conexão com novas oportunidades de mercado. A classificação geral é alta (Zona Verde). Manter a rede ativa é um dos pilares de prosperidade e redução de desigualdades da Pulse Mais. Como plano de ação, o portal contará com funcionalidades simplificadas de atualização de perfil e acompanhamento de trajetória profissional, incentivando a manutenção contínua do vínculo institucional.
 
 ---
 
-Portanto, baseado na matriz de riscos apresentada, é possível concluir que a análise estruturada dos riscos, considerando tanto ameaças quanto oportunidades, permite uma visão mais clara das prioridades do projeto, contribuindo para um desenvolvimento mais consciente, organizado e alinhado aos objetivos do projeto e da parceria com a Pulse Mais.
+Portanto, baseado na matriz de riscos apresentada, é possível concluir que a análise estruturada dos riscos, considerando tanto ameaças quanto oportunidades, permite uma visão mais clara das prioridades do projeto, contribuindo para um desenvolvimento mais consciente, organizado e alinhado aos objetivos da parceria com a Pulse Mais. Além disso, a conexão explícita entre os riscos identificados e as decisões arquiteturais do sistema demonstra uma abordagem mais madura de engenharia de software, em que gestão estratégica e implementação técnica atuam de forma integrada para garantir maior segurança, confiabilidade e sustentabilidade da solução desenvolvida.
 
 ## 2.2. Personas (sprint 1)
-#### Persona 1: 
+
+#### Persona 1:
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -493,6 +492,79 @@ O perfil do usuário apresenta características comportamentais e traços de per
 
 Pedro representa um jovem profissional em ascensão que, mesmo após concluir o programa, busca manter-se conectado à instituição que apoiou seu ingresso no mercado de tecnologia. Seu perfil evidencia a necessidade de soluções móveis, ágeis e centralizadas, que respeitem sua rotina intensa de trabalho e estudos extras e que permitam a continuidade do vínculo com a Pulse. Sua jornada é marcada pela superação e pelo desejo de crescimento contínuo, mas enfrenta desafios práticos como a conciliação entre trabalho, estudos e responsabilidades financeiras em casa, que podem ser amenizados com ferramentas mais conectadas e acessíveis.
 
+#### Persona 4: Fabrício (Mentor)
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 9: Persona 4 - Mentor
+  </figcaption>
+<img src="../documentos/outros/personaMentor.png" alt="Persona Fabrício" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
+
+**Nome:** Fabrício
+**Idade:** 39 anos
+**Localização:** São Paulo – SP
+**Perfil:** Mentor voluntário da Pulse Mais, profissional do setor de tecnologia que acompanha individualmente jovens em projetos práticos do programa
+
+---
+
+### Contexto
+
+Fabrício acompanha individualmente os alunos durante os projetos práticos do programa. Antes de cada sessão, busca informações sobre o jovem em planilhas ou com a coordenação, e frequentemente entra nas reuniões sem contexto suficiente. Suas observações pós-sessão ficam em anotações pessoais e raramente chegam à equipe de forma organizada, gerando perda de continuidade entre as mentorias realizadas.
+
+---
+
+### Dores
+
+As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
+
+- Falta de acesso ao histórico do aluno antes das sessões de mentoria
+- Dependência da coordenação para obter informações básicas sobre os mentorados
+- Dificuldade em identificar quedas de engajamento sem consultar diretamente a equipe Pulse
+- Relatórios de mentoria enviados por canais informais que se perdem no fluxo da equipe
+- Ausência de visão consolidada da evolução dos mentorados ao longo do tempo
+
+---
+
+### Objetivos
+
+Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
+
+- Acessar o perfil completo do aluno antes de cada sessão de mentoria
+- Acompanhar a evolução dos mentorados ao longo do tempo
+- Personalizar o acompanhamento com base em dados atualizados
+- Identificar mentorandos que precisam de atenção prioritária
+- Garantir que sua contribuição como mentor gere valor real para a trajetória do jovem
+
+---
+
+### Necessidades
+
+As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
+
+- Acesso de consulta ao perfil dos alunos vinculados a ele como mentor
+- Visualização do histórico de mentorias e indicadores de engajamento dos mentorados
+- Sinalização visual de alunos com risco de evasão ou baixo engajamento
+- Canal padronizado para entrega de relatórios de mentoria à equipe Pulse
+- Conciliação entre carga de mentorias e registro organizado das informações
+
+---
+
+### Sobre o Usuário
+
+O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
+
+- Empático
+- Orientado a pessoas
+- Colaborativo
+- Proativo
+- Habilidade básica com tecnologia
+
+Fabrício representa um mentor voluntário comprometido com o desenvolvimento dos jovens da Pulse Mais, que enfrenta dificuldades práticas para personalizar seu acompanhamento devido à falta de visibilidade sobre a jornada dos mentorandos. Seu perfil evidencia a necessidade de uma solução que ofereça acesso controlado de leitura ao histórico dos alunos sob sua responsabilidade, sem comprometer a custódia institucional dos dados sensíveis, que permanece com a equipe Pulse Mais. Sua disponibilidade limitada exige interfaces simples e diretas, focadas em consulta rápida antes das sessões, sem a complexidade operacional de registro extensivo de informações, atividade que continua centralizada na equipe interna da organização.
+
 ---
 
 ## 2.3. User Stories (sprints 1 a 5)
@@ -595,6 +667,33 @@ As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério
 | Critério de aceite 4 | CR4: Notificação de novas oportunidades — Dado que uma nova oportunidade compatível foi cadastrada na plataforma, quando o sistema identificar a correspondência com o perfil de Luana, deve enviar uma notificação dentro da plataforma destacando a oportunidade na sua área pessoal.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Critérios INVEST     | A US10 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro, frequência ou registro de progresso, tratando exclusivamente da recomendação personalizada de oportunidades para o aluno; é Negociável porque os critérios de compatibilidade, formatos de filtros, tipos de notificação e elementos visuais da listagem podem ser ajustados conforme decisões de negócio e design sem comprometer o objetivo principal; é Valorosa porque entrega à Luana uma forma direta e organizada de encontrar oportunidades alinhadas ao seu perfil, resolvendo a sua dor de dificuldade em encontrar oportunidades compatíveis e aumentando suas chances de inserção profissional na área de tecnologia; é Estimável porque possui escopo bem definido envolvendo lógica de compatibilidade, listagem personalizada, aplicação de filtros, exibição de detalhes e disparo de notificações, permitindo estimativa clara de esforço de desenvolvimento; é Pequena porque possui foco específico em recomendação e visualização de oportunidades, podendo ser entregue em uma sprint dedicada; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio da exibição correta das oportunidades compatíveis, do funcionamento dos filtros aplicados, da apresentação clara dos próximos passos e do envio adequado das notificações de novas oportunidades. |
 
+| Identificação | US11 |
+| --- | --- |
+| Persona | Fabrício, mentor |
+| User Story | "Como mentor da Pulse Mais, quero consultar o perfil completo e o histórico dos alunos sob minha mentoria antes de cada sessão, para personalizar o acompanhamento com base em dados atualizados sem depender da coordenação." |
+| Critério de aceite 1 | CR1: Acesso restrito aos mentorandos — Dado que Fabrício acessa a plataforma com seu perfil de mentor, quando navega para a área de mentorandos, o sistema deve exibir apenas os alunos vinculados a ele como mentor, ocultando os demais. |
+| Critério de aceite 2 | CR2: Visualização somente leitura — Dado que Fabrício acessa o perfil de um mentorando, quando visualiza dados pessoais, histórico de programas, indicadores e mentorias anteriores, o sistema deve exibir as informações em modo somente leitura, sem permitir edição. |
+| Critério de aceite 3 | CR3: Restrição a dados sensíveis — Dado que existem registros de saúde mental vinculados ao aluno, quando Fabrício acessa o perfil do mentorando, o sistema não deve exibir essas informações, mantendo-as restritas ao perfil Psicólogo. |
+| Critérios INVEST | A US11 é Independente porque pode ser implementada separadamente das demais funcionalidades, tratando apenas da consulta restrita por perfil de mentor; é Negociável porque o conjunto de informações exibidas e a organização visual podem ser ajustados conforme decisões de design e validações com mentores reais; é Valorosa porque entrega ao Fabrício autonomia para preparar suas mentorias sem depender da coordenação, atendendo diretamente à dor da falta de contexto antes das sessões; é Estimável porque possui escopo bem definido envolvendo controle de acesso por vínculo aluno-mentor, exibição em modo leitura e filtragem de dados sensíveis; é Pequena porque se limita à consulta sem contemplar operações de escrita; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo isolamento entre mentorandos de diferentes mentores, pela impossibilidade de edição e pela ocultação efetiva dos registros de saúde mental. |
+
+| Identificação | US12 |
+| --- | --- |
+| Persona | Camila, coordenadora de projetos  |
+| User Story | "Como coordenadora de projetos, quero importar relatórios de mentoria entregues pelos mentores em formato padronizado, para que essas informações fiquem vinculadas ao histórico do aluno sem retrabalho manual de digitação." |
+| Critério de aceite 1 | CR1: Importação vinculada a aluno e mentor — Dado que Camila acessa o módulo de importação de mentorias, quando faz o upload de um relatório no template definido e seleciona o aluno e o mentor correspondentes, o sistema deve registrar a mentoria vinculada ao perfil do aluno e ao mentor responsável. |
+| Critério de aceite 2 | CR2: Validação do template — Dado que Camila tenta importar um relatório fora do template padronizado, quando confirma o envio, o sistema deve rejeitar o arquivo com mensagem descritiva indicando os campos ausentes ou mal formatados. |
+| Critério de aceite 3 | CR3: Vinculação obrigatória a mentor cadastrado e ativo — Dado que Camila tenta vincular um relatório a um mentor não cadastrado ou inativo, quando confirma o envio, o sistema deve impedir a operação e sugerir o cadastro ou reativação do mentor. |
+| Critérios INVEST | A US12 é Independente porque pode ser desenvolvida separadamente das funcionalidades de cadastro de aluno e dashboard, focando apenas na importação estruturada de mentorias; é Negociável porque o formato do template, os campos obrigatórios e as mensagens de erro podem ser ajustados conforme decisões de negócio sem alterar o objetivo principal; é Valorosa porque elimina retrabalho da equipe Pulse e garante que contribuições de mentores externos sejam efetivamente integradas ao histórico do aluno; é Estimável porque possui escopo definido envolvendo upload de arquivo, validação de formato, verificação de mentor ativo e persistência da mentoria; é Pequena porque se limita ao fluxo de importação de mentorias, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela importação bem-sucedida, rejeição de templates inválidos e bloqueio de vinculações a mentores não cadastrados. |
+
+| Identificação | US13 |
+| --- | --- |
+| Persona | Camila, coordenadora de projetos |
+| User Story | "Como coordenadora de projetos, quero cadastrar e gerenciar mentores que atuam na rede Pulse Mais, para que mentorias registradas no sistema possam ser vinculadas a profissionais identificáveis e seu histórico de contribuição seja rastreável institucionalmente." |
+| Critério de aceite 1 | CR1: Cadastro de mentor — Dado que Camila acessa o formulário de cadastro de mentor, quando preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, o sistema deve persistir o mentor no banco e disponibilizá-lo para vinculação em mentorias e atribuição a alunos. |
+| Critério de aceite 2 | CR2: Consulta de histórico por mentor — Dado que existe um mentor cadastrado com mentorias registradas, quando Camila acessar o perfil do mentor, o sistema deve listar todas as mentorias oferecidas com data, tema e aluno atendido. |
+| Critério de aceite 3 | CR3: Inativação preservando histórico — Dado que Camila inativa um mentor que não atua mais na rede, quando a operação for confirmada, o sistema deve marcar o mentor como inativo sem remover suas mentorias registradas, impedindo apenas novas vinculações futuras. |
+| Critérios INVEST | A US13 é Independente porque o cadastro e gerenciamento de mentores constitui módulo próprio, sem depender de outras funcionalidades de aluno ou dashboard; é Negociável porque os campos do cadastro, os critérios de inativação e a forma de exibição do histórico podem ser ajustados conforme decisões institucionais; é Valorosa porque permite à Pulse Mais ter visibilidade sobre sua rede de mentores e rastrear contribuições individuais, fortalecendo a gestão da rede de talentos; é Estimável porque envolve formulário de cadastro, regras de inativação lógica e listagem de mentorias por mentor, com escopo claro; é Pequena porque se limita à entidade Mentor e seu ciclo de vida; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo cadastro persistido, pela listagem correta do histórico e pela preservação de mentorias após inativação. |
+
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
@@ -627,26 +726,35 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos                                                                                                                               | Alta       | Planejado |
 | RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma                                                                                                                         | Alta       | Planejado |
 | RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente | Alta       | Planejado |
-| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Moderada   | Planejado |
-| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Moderada   | Planejado |
-| RF011 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar vinculadas ao aluno, com acesso restrito por perfil                                                                               | Alta       | Planejado |
+| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Alta   | Planejado |
+| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Alta   | Planejado |
+| RF011 | O sistema deve permitir que a equipe Pulse cadastre, edite e inative mentores da rede, registrando nome, e-mail, especialidade, tipo de vínculo e disponibilidade| Alta | Planejado |
+| RF012 | O sistema deve permitir registrar mentorias importadas a partir de relatórios padronizados entregues pelos mentores, vinculando cada registro a um aluno e a um mentor cadastrado e ativo | Alta | Planejado |
+| RF013 | O sistema deve disponibilizar ao mentor uma área de consulta somente leitura com os perfis dos alunos vinculados a ele, exibindo histórico de programas, indicadores e mentorias anteriores, com exclusão de registros de saúde mental | Alta | Planejado |
+| RF014 | O sistema deve permitir que o psicólogo registre e consulte anotações de saúde mental e bem-estar do aluno, com acesso exclusivo a esse perfil | Alta | Planejado |
+ 
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-| ID   | Descrição                                                                                                                                                                                     | RF associado |
-| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                              | RF001        |
-| RN02 | A exclusão de um aluno não deve remover seus dados do banco, o registro deve ser desativado (exclusão lógica), preservando o histórico                                                        | RF001        |
-| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento cadastrado no sistema                                                            | RF002        |
-| RN04 | Uma atividade só pode ser registrada como entregue se houver uma data de entrega igual ou anterior à data atual                                                                               | RF003        |
-| RN05 | A página do aluno deve ser somente leitura para o perfil Coordenador/Professor — edições só são permitidas via formulários específicos de cada módulo                                         | RF004        |
-| RN06 | Durante a importação, se um CPF da planilha já existir no banco, o sistema deve ignorar aquela linha e registrar o conflito em um relatório de importação, sem interromper o processo inteiro | RF006        |
-| RN07 | O upload de planilhas deve ser permitido apenas para usuários com perfil Coordenador, não para professores, psicólogos ou alunos                                                              | RF006        |
-| RN08 | O sistema deve validar o formato da planilha antes de importar, arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva indicando o problema      | RF006        |
-| RN09 | Registros de saúde mental só podem ser criados, visualizados ou editados por usuários com perfil Psicólogo. Nenhum outro perfil deve ter acesso, nem mesmo coordenadores                      | RF011        |
-| RN10 | Os filtros de busca devem operar apenas sobre dados aos quais o perfil do usuário tem acesso, um aluno não pode filtrar dados de outros alunos                                                | RF009        |
-| RN11 | Os indicadores de acompanhamento (participação, liderança e engajamento) devem ser registrados em escala numérica de 1 a 5, valores fora desse intervalo devem ser rejeitados pelo sistema    | RF002        |
-| RN12 | Toda consulta ao banco de dados deve ser filtrada pelo ID da organização/unidade, garantindo que um coordenador de um projeto não veja dados de outro, caso o sistema cresça                  | RF009        |
+| ID   | Descrição                                                                                                                                                                                        | RF associado |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                                 | RF001        |
+| RN02 | A exclusão de um aluno não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico institucional                                   | RF001        |
+| RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento previamente cadastrado                                                              | RF002        |
+| RN04 | Uma atividade só pode ser registrada como entregue se a data informada for igual ou anterior à data atual                                                                                        | RF003        |
+| RN05 | As edições de dados do aluno só podem ocorrer por meio dos formulários específicos de cada módulo, garantindo rastreabilidade do que foi alterado e em qual contexto                             | RF004        |
+| RN06 | Durante a importação, registros com CPF já existente no banco devem ser ignorados, registrados em um relatório de conflitos e a importação dos demais registros deve prosseguir normalmente      | RF006        |
+| RN07 | As rotas administrativas do sistema (cadastro, importação, dashboard) devem ser separadas das rotas do Portal do Aluno por meio de caminhos distintos na aplicação                               | RF006        |
+| RN08 | O sistema deve validar o formato da planilha antes de iniciar a importação — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva                 | RF006        |
+| RN09 | O Portal do Aluno deve expor apenas os dados cadastrais do próprio aluno, não permitindo consultas a dados de outros alunos                                                                      | RF005        |
+| RN10 | Os indicadores de participação, liderança e engajamento devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema                       | RF002        |
+| RN11 | Todas as entidades principais (Aluno, Programa, Evento, Indicador) devem conter um campo `organizacao_id` no banco de dados, permitindo filtragem por unidade institucional em consultas futuras | RF001        |
+| RN12 | Toda mentoria registrada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor cadastrado e ativo na rede | RF012 |
+| RN13 | A inativação de um mentor não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico de mentorias oferecidas | RF011 |
+| RN14 | Observações qualitativas registradas em mentorias são visíveis apenas para os perfis Coordenador, Professor e o Mentor autor do relato. Alunos não acessam essas observações sobre si próprios | RF012 |
+| RN15 | O Mentor só deve visualizar os perfis dos alunos formalmente vinculados a ele como mentorandos. Tentativas de acesso a perfis de outros alunos devem ser bloqueadas pelo back-end, independentemente da interface | RF013 |
+| RN16 | O acesso do Mentor a perfis de alunos é restrito a modo somente leitura. Operações de escrita (criação, edição ou exclusão de registros) são bloqueadas para este perfil | RF013 |
+| RN17 | Registros de saúde mental não devem ser exibidos para o perfil Mentor em nenhuma circunstância, mesmo quando o aluno consultado for um mentorando vinculado | RF013 |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
@@ -658,7 +766,7 @@ _Preencha os 8 eixos. Cada eixo deve ter ao menos um RNF verificável (com métr
 | CONF — Confiabilidade    | O sistema não deve perder dados de alunos em caso de falha durante operações de escrita                                                                                                                       | Zero perda de registros confirmados, operações de cadastro e atualização devem ser atômicas: tudo é salvo ou nada é salvo                                                                                                   | Uso de transações no banco SQLite garantindo que falhas parciais não resultem em dados inconsistentes ou incompletos                                                                                                |
 | DES — Desempenho         | As páginas do aluno e o dashboard de indicadores devem carregar em tempo aceitável para uso cotidiano da equipe interna                                                                                       | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros simultâneos                                                                                                                   | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                                    |
 | SUP — Suportabilidade    | O sistema deve ser acessível em qualquer computador ou dispositivo móvel da equipe Pulse Mais sem instalação de software adicional além do navegador                                                          | Compatível com as duas versões mais recentes dos navegadores Chrome e Firefox em desktop e mobile; interface responsiva que se adapta a telas a partir de 360px de largura, sem perda de funcionalidade                     | Aplicação web acessada exclusivamente via navegador, com layout responsivo implementado em CSS e front-end em HTML, CSS e JavaScript sem dependências de instalação local                                           |
-| SEG — Segurança          | Todas as rotas da aplicação devem verificar o perfil do usuário no back-end antes de processar qualquer requisição, sem depender do front-end para controle de acesso                                         | 100% das rotas protegidas por middleware de perfil no servidor Node.js, nenhuma regra de autorização implementada exclusivamente no lado do cliente                                                                         | Middleware de verificação de perfil aplicado em todas as rotas do Node.js antes do processamento da lógica de negócio                                                                                               |
+| SEG — Segurança | Todas as rotas da aplicação devem verificar o perfil do usuário no back-end antes de processar qualquer requisição, sem depender do front-end para controle de acesso. Mentores devem ter acesso isolado apenas aos perfis dos alunos formalmente vinculados a eles | 100% das rotas protegidas por middleware de perfil no servidor Node.js, nenhuma regra de autorização implementada exclusivamente no lado do cliente. Zero vazamento de dados de alunos entre mentores distintos em testes de penetração funcional | Middleware de verificação de perfil aplicado em todas as rotas do Node.js antes do processamento da lógica de negócio. Consultas de mentor filtram resultados pelo identificador do mentor autenticado, garantindo isolamento mesmo em caso de manipulação de parâmetros |
 | CAP — Capacidade         | O banco de dados deve suportar o volume atual e projetado de alunos e registros da Pulse Mais sem degradação de desempenho perceptível                                                                        | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais                                                                                                          | Estrutura relacional no SQLite com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                                                                  |
 | REST — Restrições Design | A plataforma deve ser construída exclusivamente com HTML, CSS e JavaScript no front-end, Node.js no back-end e SQLite como banco de dados, sem uso de frameworks front-end ou serviços externos pagos         | Ausência de qualquer dependência fora da stack definida, verificável pelo arquivo package.json e pela estrutura de pastas do repositório                                                                                    | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, garantindo que qualquer membro do grupo consiga executar o projeto localmente sem custos adicionais |
 | ORG — Organizacionais    | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                                       |
@@ -690,6 +798,8 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
     Fonte: Produção dos Autores (2026)
   </figcaption>
 </figure>
+
+> **Nota sobre o ator Aluno:** O ator Aluno representa tanto alunos ativos quanto ex-alunos da Pulse Mais. A distinção entre os dois perfis é controlada pelo campo `status` na entidade Aluno e não implica diferença de permissões no sistema, ambos acessam exclusivamente o Portal do Aluno (UC06).
 
 ---
 
@@ -835,9 +945,322 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
+```mermaid
+classDiagram
+    direction TB
+
+    class Usuario {
+        +Integer id
+        +String nome
+        +String email
+        +String senha
+
+    }
+
+    class Coordenador {
+        +String area
+
+    }
+
+    class Aluno {
+        +String cpf
+        +Date data_nascimento
+        +String status_emprego
+        +Boolean ativo
+
+    }
+
+    class ExAluno {
+        +Date data_formatura
+        +String empresa
+        +String cargo
+        +Boolean ensino_superior
+        +String instituicao
+        +Boolean multiplicador
+        +Integer anos_experiencia
+        +Float renda
+        +Boolean disponivel_mentoria
+
+    }
+
+    class Mentor {
+        +String especialidade
+        +String tipo_vinculo
+        +Boolean disponibilidade
+        +String origem
+
+    }
+
+    class Programa {
+        +String titulo
+        +Date inicio
+        +Date fim
+
+    }
+
+    class Matricula {
+        +Date data_matricula
+        +String status
+        +Integer frequencia
+
+    }
+
+    class Atividade {
+        +String titulo
+        +Date prazo_entrega
+        +String status
+        +Float nota
+
+    }
+
+    class Evento {
+        +String nome
+        +Date data
+        +String local
+    }
+
+    class ParticipacaoEvento {
+        +Boolean presenca
+
+    }
+
+    class Mentoria {
+        +Date data
+        +String tema
+        +String formato
+        +String observacoes_privadas
+
+    }
+
+    Usuario <|-- Coordenador
+    Usuario <|-- Aluno
+    Usuario <|-- Mentor
+    Aluno <|-- ExAluno
+
+    ExAluno "1" -- "0..1" Mentor : atua como
+    Coordenador "1" -- "*" Programa : gerencia
+    Programa "1" o-- "*" Matricula
+    Aluno "1" *-- "*" Matricula
+    Aluno "1" -- "*" Atividade : executa
+    Aluno "1" -- "*" ParticipacaoEvento : realiza
+    Evento "1" -- "*" ParticipacaoEvento : contem
+    Mentor "1" -- "*" Mentoria : oferece
+    Aluno "1" -- "*" Mentoria : recebe
+```
+
+### Descrição do diagrama de classes
+
+O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML, com herança, associação, agregação, composição e multiplicidades.
+
+A classe Usuario funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema (id, nome, email, senha) e os métodos básicos de autenticação. A partir dela, herdam três perfis principais: Coordenador, Aluno e Mentor, cada um com seus atributos e comportamentos específicos. O Aluno é classe pai de ExAluno, refletindo a continuidade da jornada do jovem na Pulse Mais, o ex-aluno preserva todo o histórico construído na fase anterior (programas cursados, atividades, eventos), adicionando apenas as informações próprias do pós-formação, como empregabilidade, ensino superior e papel de multiplicador.
+
+O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação direta com a classe Programa. Cada programa possui várias Matrículas (relação de agregação), e cada Aluno se conecta aos programas através dessa mesma classe associativa em uma relação de composição, uma matrícula só faz sentido vinculada a um aluno. A classe Matricula armazena dados específicos da relação aluno-programa, como data, status e frequência.
+
+Durante a jornada, o aluno executa Atividades (com título, prazo de entrega, status e nota) e participa de Eventos organizados pela Pulse Mais. A classe Mentor foi modelada como uma entidade independente, herdando diretamente de Usuario, o que permite ao sistema cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. Além disso, a classe ExAluno mantém uma associação direta com Mentor, refletindo a regra de negócio que estabelece que ex-alunos podem se tornar mentores após cumprir um período mínimo de quatro anos de experiência pós-formação. Essa transição é opcional, já que nem todo ex-aluno necessariamente assume esse papel. Cada Mentoria é oferecida por um Mentor e recebida pelo Aluno, formando o ciclo de aprendizado e engajamento da comunidade.
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
-_Ao menos um fluxo prioritário, mostrando a interação entre as camadas Controller → Service → Repository → Banco. Linhas de vida verticais, ativação correta, mensagens síncronas e assíncronas diferenciadas, retornos tracejados._
+#### Diagrama 1 — Cadastro de Aluno (RF001 + RN01)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as AlunoController
+  participant S as AlunoService
+  participant R as AlunoRepository
+  participant B as Banco SQLite
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Cadastro com sucesso
+    Coord->>C: POST /alunos
+    activate C
+    C->>S: criarAluno(dados)
+    activate S
+    Note over S: Valida CPF e campos obrigatorios
+    S->>R: buscarPorCPF(cpf)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE cpf=?
+    activate B
+    B-->>R: null - CPF livre
+    deactivate B
+    R-->>S: null
+    deactivate R
+    S->>R: inserir(aluno)
+    activate R
+    R->>B: INSERT INTO alunos
+    activate B
+    B-->>R: id gerado
+    deactivate B
+    R-->>S: aluno persistido
+    deactivate R
+    S-->>C: aluno criado
+    deactivate S
+    C-->>Coord: HTTP 201 Created
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - CPF ja cadastrado (RN01)
+    Coord->>C: POST /alunos - CPF duplicado
+    activate C
+    C->>S: criarAluno(dados)
+    activate S
+    S->>R: buscarPorCPF(cpf)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE cpf=?
+    activate B
+    B-->>R: aluno existente
+    deactivate B
+    R-->>S: aluno ja existe
+    deactivate R
+    Note over S: Bloqueio - viola RN01
+    S-->>C: erro: CPF duplicado
+    deactivate S
+    C-->>Coord: HTTP 409 Conflict
+    deactivate C
+  end
+```
+
+#### Diagrama 2 — Importação de Planilha (RF006 + RN06 + RN08)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as ImportacaoController
+  participant S as ImportacaoService
+  participant R as ImportacaoRepository
+  participant B as Banco SQLite
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Importacao com sucesso
+    Coord->>C: POST /importacao (arquivo CSV/Excel)
+    activate C
+    C->>S: importarPlanilha(arquivo)
+    activate S
+    Note over S: Valida formato e colunas obrigatorias (RN08)
+    S->>S: validarFormato(arquivo)
+    Note over S: Processa cada linha da planilha
+    S->>R: buscarPorCPF(cpf)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE cpf=?
+    activate B
+    B-->>R: null - CPF livre
+    deactivate B
+    R-->>S: null
+    deactivate R
+    S->>R: inserir(aluno)
+    activate R
+    R->>B: INSERT INTO alunos
+    activate B
+    B-->>R: id gerado
+    deactivate B
+    R-->>S: aluno persistido
+    deactivate R
+    S-->>C: importacao concluida
+    deactivate S
+    C-->>Coord: HTTP 201 - registros importados
+    deactivate C
+    Note over Coord: mensagem assíncrona — resposta imediata ao coordenador
+    C-)Coord: notificacao: relatorio de importacao disponivel
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO 1 - Formato invalido (RN08)
+    Coord->>C: POST /importacao (arquivo invalido)
+    activate C
+    C->>S: importarPlanilha(arquivo)
+    activate S
+    Note over S: Colunas ausentes ou incompativeis
+    S-->>C: erro: formato invalido
+    deactivate S
+    C-->>Coord: HTTP 400 - Bad Request
+    deactivate C
+  end
+
+  rect rgb(26, 107, 130)
+    Note over C,B: FLUXO ALTERNATIVO 2 - CPF duplicado (RN06)
+    Coord->>C: POST /importacao (arquivo com CPF duplicado)
+    activate C
+    C->>S: importarPlanilha(arquivo)
+    activate S
+    S->>R: buscarPorCPF(cpf)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE cpf=?
+    activate B
+    B-->>R: aluno existente
+    deactivate B
+    R-->>S: CPF ja existe
+    deactivate R
+    Note over S: Ignora linha e registra conflito (RN06)
+    S->>R: registrarConflito(cpf)
+    activate R
+    R->>B: INSERT INTO conflitos
+    activate B
+    B-->>R: conflito salvo
+    deactivate B
+    R-->>S: ok
+    deactivate R
+    S-->>C: importacao parcial + relatorio de conflitos
+    deactivate S
+    C-->>Coord: HTTP 207 - Multi-Status + relatorio
+    deactivate C
+  end
+```
+
+#### Diagrama 3 — Filtragem de Alunos (RF009 + RN10)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as AlunoController
+  participant S as AlunoService
+  participant R as AlunoRepository
+  participant B as Banco SQLite
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Filtro retorna resultados
+    Coord->>C: GET /alunos?status=empregado
+    activate C
+    C->>S: buscarAlunos(filtros, perfil)
+    activate S
+    Note over S: Aplica restricoes do perfil (RN10)
+    S->>R: filtrar(criterios)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE status=?
+    activate B
+    B-->>R: lista de alunos
+    deactivate B
+    R-->>S: alunos
+    deactivate R
+    S-->>C: lista filtrada
+    deactivate S
+    C-->>Coord: HTTP 200 + lista
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Nenhum aluno encontrado
+    Coord->>C: GET /alunos?status=...
+    activate C
+    C->>S: buscarAlunos(filtros, perfil)
+    activate S
+    S->>R: filtrar(criterios)
+    activate R
+    R->>B: SELECT * FROM alunos WHERE ...
+    activate B
+    B-->>R: resultado vazio
+    deactivate B
+    R-->>S: lista vazia
+    deactivate R
+    S-->>C: []
+    deactivate S
+    C-->>Coord: HTTP 200 + lista vazia
+    deactivate C
+  end
+```
 
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
@@ -853,7 +1276,442 @@ _Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc
 
 ## 3.3. Wireframes (sprint 2)
 
-_Posicione aqui as imagens do wireframe construído para sua solução e, opcionalmente, o link para acesso (mantenha o link sempre público para visualização)_
+Com base na seleção das principais User Stories e nos requisitos funcionais definidos para a solução da Pulse Mais, foram desenvolvidos os wireframes da plataforma com o objetivo de representar visualmente a estrutura, os fluxos de navegação e a organização das funcionalidades do sistema. Os wireframes consistem em representações simplificadas das interfaces, utilizadas para validar ideias de design, arquitetura da informação e usabilidade antes da aplicação de elementos visuais de alta fidelidade. Sua construção foi orientada pelos conceitos trabalhados nas aulas de UX Design, priorizando clareza, consistência e uma experiência intuitiva para os diferentes perfis de usuário da plataforma.
+
+O processo de elaboração iniciou-se com protótipos de baixa fidelidade desenvolvidos em papel, permitindo estruturar rapidamente os fluxos principais do sistema e validar a lógica de funcionamento da aplicação. A partir desses esboços, foram produzidas versões digitais organizadas com base em sistemas de grid que garantem alinhamento, padronização visual e melhor distribuição dos elementos em tela. Durante o desenvolvimento, houve atenção especial à hierarquia das informações, aos espaçamentos e à consistência entre as diferentes páginas, assegurando uma navegação fluida entre os módulos da plataforma. Além disso, os fluxos foram estruturados considerando os diferentes níveis de acesso existentes no sistema, separando claramente as jornadas do Coordenador, Aluno e Ex-Aluno.
+
+### 3.3.1. Wireframes de Baixa Fidelidade
+
+Nesta seção, são apresentados os wireframes de baixa fidelidade desenvolvidos para a plataforma desktop, segmentados pelos perfis de Coordenador, Aluno e Ex-aluno. A seguir, detalharemos a função de cada tela, sua utilidade no fluxo da aplicação e a relação direta com as User Stories definidas previamente, garantindo que a solução atenda às necessidades e dores dos usuários mapeados, em especial a centralização dos dados dos alunos, a eliminação da dependência de planilhas isoladas e o acesso autônomo dos jovens à sua própria trajetória.
+
+#### 3.3.1.1 Wireframe de Baixa Fidelidade - Coordenador
+
+A seguir, a apresentação do wireframe desktop de baixa fidelidade, referente ao Coordenador, e, em seguida, apresenta-se a descrição de cada tela.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 10: Wireframe Desktop Baixa Fidelidade (Coordenador)
+  </figcaption>
+  <img src="../documentos/outros/wireframes/wireFrameCoordenador.png" alt="Wireframe Coordenador" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+   <figcaption>
+  <a href="https://www.figma.com/design/VVIoLeZVb6jB3krABCfjhf/Untitled?node-id=0-1&t=eZWQpxvhOP2xK43M-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+</figcaption>
+</figure>
+
+**1. Tela: Menu**
+Tela de entrada da plataforma, onde o coordenador realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionada a todas as User Stories, pois representa o controle de autenticação e perfil de acesso (US01 a US10).
+
+**2. Tela: Boas-Vindas**
+Tela de apresentação exibida logo após o login, com uma saudação personalizada ao coordenador ("Bem-vindo, [nome]") acompanhada de uma breve mensagem explicativa sobre a plataforma e as ações disponíveis para o seu perfil. Relacionada à US06, pois contextualiza o coordenador sobre o sistema e orienta a navegação pelas funcionalidades de gestão de alunos e indicadores.
+
+**3. Tela: Perfil do Coordenador**
+Exibe os dados cadastrais do próprio coordenador (nome, e-mail, telefone), permitindo visualização do perfil institucional. Relacionada à US06, por apoiar a gestão interna dos dados da equipe Pulse Mais.
+
+**4. Tela: Dashboard Geral dos Alunos**
+Painel central de indicadores consolidados, com gráficos de pizza e barras exibindo métricas como alunos ativos, taxa de empregabilidade e concluintes por programa. Relacionada à US04 e US09, pois apoia decisões estratégicas com base em dados reais sem depender de planilhas manuais.
+
+**5. Tela: Perfil dos Alunos**
+Listagem em formato de cards dos alunos cadastrados, permitindo visualização rápida e navegação para perfis individuais. Relacionada à US03 e US06, pois centraliza o acesso aos dados dos alunos de forma organizada e consultável.
+
+**6. Tela: Cadastro de Aluno**
+Formulário de registro de novo aluno, com campos para dados pessoais, acadêmicos e de contato. Relacionada diretamente à US01, atendendo à necessidade de centralizar informações em um único sistema com validações de CPF e campos obrigatórios.
+
+**7. Tela: Perfil do Aluno**
+Página individual do aluno consolidando histórico completo: dados pessoais, participações em programas, eventos, indicadores e observações. Relacionada à US03 e US04, pois elimina a necessidade de buscar informações em planilhas separadas, exibindo tudo em uma única interface.
+
+**8. Tela: Deletar Perfil de Aluno**
+Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com botões de confirmação e cancelamento. Relacionada à RN02, garantindo que o registro não seja apagado fisicamente, mas desativado, preservando o histórico institucional.
+
+#### 3.3.1.2 Wireframe de Baixa Fidelidade - Aluno Ativo
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 11: Wireframe Desktop Baixa Fidelidade (Aluno Ativo)
+  </figcaption>
+  <img src="../documentos/outros/wireframes/wireFrameAluno.png" alt="Wireframe Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+    <a href="https://www.figma.com/design/VVIoLeZVb6jB3krABCfjhf/Untitled?node-id=0-1&t=eZWQpxvhOP2xK43M-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
+
+**1. Tela: Menu**
+Tela de entrada da plataforma, onde o aluno ativo realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionada a todas as User Stories do perfil aluno, pois representa o controle de autenticação e define o nível de acesso disponível (US05 e US10).
+
+**2. Tela: Boas-Vindas**
+Tela de apresentação exibida logo após o login, com uma saudação personalizada ao aluno ("Bem-vindo, [nome]") acompanhada de uma breve mensagem explicativa sobre a plataforma e as ações disponíveis para o seu perfil. Relacionada à US05, pois orienta o jovem sobre como acompanhar sua evolução e navegar pelas funcionalidades do portal.
+
+**3. Tela: Perfil do Aluno**
+Exibe os dados cadastrais do aluno, como nome, e-mail, telefone e informações de contato, permitindo visualização das informações de perfil. Relacionada à US05, pois atende à necessidade do jovem de manter seus dados atualizados e acessíveis em um único lugar.
+
+**4. Tela: Dashboard de Desempenho**
+Painel individual do aluno com gráficos de linha exibindo sua evolução ao longo do programa, incluindo indicadores de frequência, engajamento e progresso nas atividades. Relacionada à US05, pois entrega ao jovem uma visão clara e visual do seu avanço no programa, apoiando sua preparação para o mercado de trabalho.
+
+#### 3.3.1.3 Wireframe de Baixa Fidelidade - Ex Aluno
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 12: Wireframe Desktop Baixa Fidelidade (Ex Aluno)
+  </figcaption>
+  <img src="../documentos/outros/wireframes/wireFrameEx.png" alt="Wireframe Ex Aluno" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+    <figcaption>
+      <a href="https://www.figma.com/design/VVIoLeZVb6jB3krABCfjhf/Untitled?node-id=0-1&t=eZWQpxvhOP2xK43M-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+  </figcaption>
+</figure>
+
+**1. Tela: Menu**
+Tela de entrada da plataforma, onde o ex-aluno realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionada às US07 e US08, pois define o perfil de acesso e direciona o ex-aluno às funcionalidades disponíveis para quem já concluiu o programa.
+
+**2. Tela: Boas-Vindas**
+Tela de apresentação exibida logo após o login, com uma saudação personalizada ao ex-aluno ("Bem-vindo, [nome]") e uma breve mensagem sobre o que ele pode fazer na plataforma, como atualizar seu perfil, registrar conquistas e acessar oportunidades. Relacionada à US07 e US08, pois contextualiza o ex-aluno sobre as funcionalidades disponíveis para manutenção do vínculo com a instituição.
+
+**3. Tela: Perfil Ex-Aluno**
+Exibe os dados cadastrais e a trajetória profissional do ex-aluno, incluindo informações de contato e histórico na Pulse Mais, com possibilidade de atualização. Relacionada à US08, pois permite ao jovem registrar novas conquistas profissionais e manter seu perfil atualizado como parte do seu portfólio.
+
+**4. Tela: Certificados e Conquistas**
+Tela dedicada ao registro e visualização das conquistas profissionais e certificados obtidos pelo ex-aluno após a conclusão do programa, organizados em ordem cronológica. Relacionada à US08, pois atende diretamente à necessidade de manter a trajetória registrada na plataforma e compartilhá-la como portfólio profissional.
+
+**5. Tela: Oportunidades Pulse Mais**
+Exibe uma listagem de vagas, eventos e oportunidades disponibilizadas pela Pulse Mais, com campo de busca para facilitar a navegação. Relacionada à US07 e US10, pois mantém o ex-aluno conectado à rede de oportunidades da instituição e permite encontrar chances compatíveis com seu perfil profissional.
+
+---
+
+### 3.3.2. Wireframes de Média Fidelidade
+
+Com base nos requisitos funcionais definidos para a plataforma Pulse Mais, foram desenvolvidos wireframes de média fidelidade com o objetivo de representar visualmente os fluxos de navegação e as principais funcionalidades disponíveis para o perfil Coordenador. As interfaces foram projetadas considerando critérios de usabilidade, clareza visual e organização das informações, buscando facilitar o acompanhamento da jornada dos alunos e a gestão institucional da organização.
+
+Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas para o perfil Coordenador, responsável pelo gerenciamento de alunos, acompanhamento de indicadores, visualização de dashboards e administração geral da plataforma.
+
+---
+
+#### 3.3.2.1. Tela de Login
+
+A tela de login foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+
+<div align="center">
+
+Figura 13 – Wireframe da Tela de Login
+
+<img src="../documentos/outros/wireframes/login.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.2.3. Perfil da Coordenadora
+
+A tela de perfil da Coordenadora permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
+
+<div align="center">
+
+Figura 14 – Wireframe do Perfil da Coordenadora
+
+<img src="../documentos/outros/wireframes/perfil-coordenadora.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.2.4. Dashboard Institucional
+
+O dashboard institucional foi desenvolvido para consolidar indicadores e métricas relevantes da Pulse Mais em um único ambiente visual. A tela apresenta gráficos, tabelas e indicadores agregados que auxiliam a coordenação no acompanhamento dos programas e do impacto social da instituição.
+
+<div align="center">
+
+Figura 15 – Wireframe do Dashboard Institucional
+
+<img src="../documentos/outros/wireframes/dashboard.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.2.5. Tela de Alunos Pulse Mais
+
+A tela de alunos apresenta uma visualização geral dos estudantes cadastrados na plataforma. O layout foi estruturado para facilitar buscas, consultas e acesso rápido aos perfis individuais dos jovens acompanhados pela organização.
+
+<div align="center">
+
+Figura 16 – Wireframe da Tela de Alunos Pulse Mais
+
+<img src="../documentos/outros/wireframes/alunos.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.2.6. Perfil do Aluno
+
+A página individual do aluno funciona como um prontuário digital, consolidando informações pessoais, histórico institucional, participação em programas e indicadores registrados pela equipe Pulse Mais. A estrutura foi organizada de forma hierárquica, facilitando a leitura e consulta das informações.
+
+<div align="center">
+
+Figura 17 – Wireframe do Perfil do Aluno
+
+<img src="../documentos/outros/wireframes/perfil-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.2.7. Tela de Cadastro de Aluno
+
+A tela de cadastro de aluno foi projetada para permitir o registro de novos estudantes no sistema. A interface contempla campos para informações pessoais, dados de contato e demais registros necessários para a criação do perfil institucional do jovem.
+
+<div align="center">
+
+Figura 18 – Wireframe da Tela de Cadastro de Aluno
+
+<img src="../documentos/outros/wireframes/cadastrar-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.2.8. Tela de Exclusão de Aluno
+
+A tela de exclusão foi desenvolvida para garantir maior segurança durante processos de desativação de registros. Antes da confirmação, o sistema apresenta mensagens de alerta ao usuário, reduzindo riscos de ações acidentais.
+
+<div align="center">
+
+Figura 19 – Wireframe da Tela de Exclusão de Aluno
+
+<img src="../documentos/outros/wireframes/deletar-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.3.1. Tela de Login
+
+Assim como para o perfil de coordenadora, a tela de login dos alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+
+<div align="center">
+
+Figura 20 – Wireframe da Tela de Login do Aluno
+
+<img src="../documentos/outros/wireframes/login.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.3.2. Tela de Boas-vindas
+
+A tela de boas-vindas funciona como ponto inicial de interação do Aluno com a plataforma. Nela, são exibidas mensagens introdutórias e atalhos para funcionalidades importantes, auxiliando o usuário a navegar rapidamente pelos principais módulos do sistema.
+
+<div align="center">
+
+Figura 21 – Wireframe da Tela de Boas-vindas do Aluno
+
+<img src="../documentos/outros/wireframes/boas-vindas-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.3.3. Perfil do Aluno
+
+A tela de perfil dos alunos permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais e demais informações relevantes.
+
+<div align="center">
+
+Figura 22 – Wireframe do Perfil do Aluno
+
+<img src="../documentos/outros/wireframes/meu-perfil-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.3.4. Dashboard de Desempenho
+
+O dashboard do aluno foi desenvolvido para centralizar informações relevantes da trajetória do jovem dentro da Pulse Mais em um único ambiente visual. A tela apresenta dados relacionados à participação em programas, atividades realizadas, indicadores de acompanhamento e histórico institucional, permitindo que o aluno acompanhe sua evolução de forma clara e organizada ao longo da jornada na plataforma.
+
+<div align="center">
+
+Figura 23 – Wireframe do Dashboard de Desempenho
+
+<img src="../documentos/outros/wireframes/dashboard-de-desempenho.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.4.1. Tela de Login
+
+Assim como para os perfis de coordenadora e aluno, a tela de login dos ex-alunos foi projetada para permitir o acesso seguro dos usuários à plataforma. A interface apresenta campos para autenticação utilizando e-mail e senha, além de botões de acesso e recuperação de credenciais. O layout foi desenvolvido de forma minimalista, priorizando clareza e facilidade de utilização.
+
+<div align="center">
+
+Figura 24 – Wireframe da Tela de Login do Ex-Aluno
+
+<img src="../documentos/outros/wireframes/login.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.4.2. Tela de Boas-vindas
+
+A tela de boas-vindas funciona como ponto inicial de interação do Ex-Aluno com a plataforma. Nela, são exibidas mensagens introdutórias e atalhos para funcionalidades importantes, auxiliando o usuário a navegar rapidamente pelos principais módulos do sistema.
+
+<div align="center">
+
+Figura 25 – Wireframe da Tela de Boas-vindas do Ex-Aluno
+
+<img src="../documentos/outros/wireframes/boas-vindas-ex-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.4.3. Perfil do Ex-Aluno
+
+A tela de perfil do Ex-Aluno permite visualizar informações pessoais e institucionais relacionadas ao usuário logado. A interface foi organizada em blocos informativos, facilitando o acesso aos dados cadastrais, histórico de participação em programas e demais informações relevantes.
+
+<div align="center">
+
+Figura 26 – Wireframe do Perfil do Ex-Aluno
+
+<img src="../documentos/outros/wireframes/meu-perfil-aluno.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.4.4. Tela de Certificados e Conquistas
+
+A tela de certificados e conquistas foi desenvolvida para reunir os principais resultados e reconhecimentos obtidos pelo ex-aluno durante sua trajetória na Pulse Mais. A interface permite visualizar certificados, participações em programas e outras conquistas relevantes de maneira organizada e acessível.
+
+<div align="center">
+
+Figura 27 – Wireframe da Tela de Certificados e Conquistas
+
+<img src="../documentos/outros/wireframes/certificados-conquistas.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+---
+
+#### 3.3.4.5. Tela de Oportunidades Pulse Mais
+
+A tela de oportunidades foi projetada para conectar ex-alunos a novas experiências acadêmicas e profissionais. Nela, os usuários podem visualizar oportunidades disponibilizadas pela Pulse Mais, fortalecendo a continuidade da jornada dos jovens após a formação.
+
+<div align="center">
+
+Figura 28 – Wireframe da Tela de Oportunidades Pulse Mais
+
+<img src="../documentos/outros/wireframes/oportunidades-pulsemais.png" width="80%">
+
+Fonte: Autoria própria (2026).
+
+</div>
+
+## 3.3.1 Fluxo de Ação dos Wireframes (sprint 2)
+
+Esta seção apresenta os fluxos de ação dos wireframes de baixa fidelidade desenvolvidos para os três perfis de usuário do sistema Pulse Mais: o Ex-Aluno, o Aluno Ativo e o Usuário Primário (Coordenador). Cada fluxo descreve a navegação entre as telas, e as principais ações executadas por cada perfil.
+
+### Wireframe Ex-Aluno
+
+O perfil de Ex-Aluno representa o jovem que concluiu o programa Pulse Mais e mantém vínculo com a instituição por meio da rede de talentos, conforme descrito pela persona Pedro
+
+**a- Entrada no sistema:**
+O fluxo se inicia na **Tela de Login #1**, onde o Ex-Aluno realiza a autenticação por meio de suas credenciais (e-mail e senha). Após validado o acesso, é direcionado para a **Tela de Boas-vindas #2**, que funciona como o hub central de navegação e apresenta uma saudação personalizada com o nome do ex-aluno, além de um panorama das suas oportunidades, conexões e próximos passos na rede de talentos da Pulse Mais.
+
+**b- Navegação a partir do Hub (Tela de Boas-vindas #2):**
+A partir da Tela de Boas-vindas, o Ex-Aluno tem acesso à área principal do sistema: a tela **Perfil do Ex-Aluno #3**, que centraliza os dados cadastrais e profissionais do jovem, bem como a visualização das oportunidades disponíveis. A tela permite retorno ao hub (#2), garantindo livre navegação entre as áreas disponíveis para esse perfil.
+
+**c- Visualização de oportunidades (Perfil do Ex-Aluno #3):**
+A tela **Perfil do Ex-Aluno #3** concentra a principal funcionalidade voltada a esse perfil, permitindo que o jovem visualize as oportunidades de vagas, eventos e processos seletivos disponibilizadas pela Pulse Mais por meio da rede de talentos. Oferecendo um canal único e centralizado entre o ex-aluno e a instituição.
+
+**d- Atualização do perfil profissional (Perfil do Ex-Aluno #3):**
+Além da visualização de oportunidades, a tela **Perfil do Ex-Aluno #3** permite que o jovem mantenha suas informações profissionais atualizadas de forma autônoma, registrando novas conquistas como mudanças de emprego, promoções, ingresso no ensino superior e demais marcos relevantes da trajetória pós-formação. O acesso é restrito à edição dos próprios dados, sem possibilidade de alteração do histórico registrado pela equipe Pulse Mais durante o período de formação.
+
+**e- Resumo do fluxo:**
+`Tela de Login #1` → `Tela de Boas-vindas #2` → `Perfil do Ex-Aluno #3` → retorno para `Tela de Boas-vindas #2`.
+
+### Wireframe Aluno Ativo
+
+O perfil de Aluno Ativo representa o jovem matriculado e em participação corrente nos programas da Pulse Mais, conforme descrito pela persona Luana
+
+**a- Entrada no sistema:**
+O fluxo se inicia na **Tela de Login #1**, onde o Aluno Ativo realiza a autenticação por meio de suas credenciais (e-mail e senha). Após validado o acesso, é direcionado para a **Tela de Boas-vindas #2**, que funciona como o hub central de navegação do sistema e apresenta uma saudação personalizada com o nome do aluno, além de informações sobre o desempenho geral no programa Pulse Mais.
+
+**b- Navegação a partir do Hub (Tela de Boas-vindas #2):**
+A partir da Tela de Boas-vindas, o Aluno Ativo tem acesso às duas áreas principais do sistema. A tela **Perfil do Aluno #3** apresenta os dados cadastrais do jovem, com a opção de visualização e atualização de informações pessoais como nome, contato e endereço. A tela **Dashboard de Desempenho #4** exibe gráficos e indicadores referentes à evolução do aluno no programa, incluindo métricas de frequência, participação em eventos e progresso nas atividades. Ambas as telas permitem retorno ao hub (#2), garantindo livre navegação entre as áreas disponíveis.
+
+**c- Acompanhamento do desempenho (Dashboard #4):**
+A tela **Dashboard de Desempenho #4** concentra a principal funcionalidade voltada ao Aluno Ativo, permitindo que o jovem visualize sua própria evolução no programa. Por meio de gráficos consolidados, o aluno acompanha indicadores de progresso, frequência e participação, obtendo clareza sobre sua etapa atual na jornada e os próximos passos a serem seguidos. Esta funcionalidade atende diretamente à dor identificada na persona Luana, relacionada à dificuldade em identificar sua etapa atual e o progresso individual.
+
+**d- Atualização cadastral (Perfil do Aluno #3):**
+A tela **Perfil do Aluno #3** permite que o Aluno Ativo mantenha seus dados cadastrais atualizados de forma autônoma, reduzindo a dependência da equipe administrativa para alterações simples de contato. O acesso é restrito à edição dos próprios dados, sem possibilidade de alteração do histórico de jornada, indicadores ou observações registradas pela equipe Pulse Mais, conforme estabelecido pela regra de negócio RN05.
+
+**e- Resumo do fluxo:**
+`Tela de Login #1` → `Tela de Boas-vindas #2` → `Perfil do Aluno #3` / `Dashboard de Desempenho #4` → retorno para `Tela de Boas-vindas #2`.
+
+### Wireframe Usuário Primário (Coordenadora)
+
+O Usuário Primário do sistema é a Coordenadora de Projetos, representada pela persona Camila Rocha, responsável principalmente pela gestão e cadastro dos alunos da Pulse Mais.
+
+**a- Entrada no sistema:**
+O fluxo se inicia na tela **Menu #1**, onde a Coordenadora realiza o login. Após autenticada, é direcionada para a **Tela de Boas Vindas #2**, que funciona como o hub central de navegação do sistema.
+
+**b- Navegação a partir do Hub (Tela de Boas Vindas #2):**
+A partir da Tela de Boas Vindas, a Coordenadora tem acesso a três áreas principais. A tela **Perfil Coordenadora #3** permite visualizar e editar seus próprios dados cadastrais. A tela **Dashboard #4** apresenta métricas, gráficos e indicadores relevantes para o acompanhamento da gestão. A tela **Alunos Pulse Mais #5** corresponde à listagem dos alunos, ponto de partida para as ações de gestão. Todas essas três telas permitem retorno ao hub (#2), garantindo livre navegação entre as áreas do sistema.
+
+**c- Gestão de Alunos (a partir da tela Alunos Pulse Mais #5):**
+A tela **Alunos Pulse Mais #5** concentra as principais funcionalidades atribuídas à Coordenadora. A partir dela, é possível executar três ações: visualizar o **Perfil do Aluno #6**, ao selecionar um aluno na listagem para acessar os detalhes daquele perfil; acessar o formulário **Cadastrar Aluno #7**, para adicionar um novo aluno ao sistema, função primária da Coordenadora; e abrir a **Tela de Deletar Aluno #8**, acessada a partir do Perfil do Aluno #6, que exibe uma confirmação para exclusão do registro.
+
+**d- Retornos e ciclo de gestão:**
+Após a conclusão das ações de cadastrar (#7) ou deletar (#8), o fluxo retorna automaticamente para a tela **Alunos Pulse Mais #5**, mantendo a Coordenadora no contexto de gestão e permitindo a execução de novas ações em sequência.
+
+**e- Resumo do fluxo:**
+`Menu #1` → `Tela de Boas Vindas #2` → `Perfil Coordenadora #3` / `Dashboard #4` / `Alunos Pulse Mais #5` → `Perfil do Aluno #6` → `Cadastrar Aluno #7` / `Tela de Deletar Aluno #8` → retorno para `Alunos Pulse Mais #5`.e
 
 ## 3.4. Guia de estilos (sprint 3)
 
@@ -881,17 +1739,475 @@ _posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelid
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-_Apresente o modelo ER conceitual com entidades, atributos e relacionamentos. Use notação consistente (Chen ou Crow's Foot — não misture)._
+O Modelo Entidade-Relacionamento (ER) conceitual foi elaborado na notação Crow's Foot, representando as entidades principais do domínio, seus atributos e os relacionamentos com cardinalidades explícitas em ambos os lados.
+
+As entidades centrais do modelo são: **usuario** (superentidade de todos os perfis), **coordenador**, **aluno**, **mentor** e **ex_aluno** (subentidades por herança relacional table-per-subtype). As entidades de domínio são: **programa**, **atividade**, **evento** e **mentoria**. Os relacionamentos many-to-many são resolvidos por entidades associativas: **gerencia** (coordenador × programa), **realiza** (aluno × programa, registrando matrícula com data, status e frequência), **executa** (aluno × atividade), **participa** (aluno × evento, com registro de presença) e **recebe** (aluno × mentoria). A tabela **conflitos** registra CPFs duplicados detectados durante importação de planilhas.
+
+Os relacionamentos de herança são 1:0..1 (cada usuário pode ser exatamente um perfil especializado), e todos os relacionamentos de associação possuem cardinalidades indicadas em ambos os lados conforme a notação Crow's Foot. A chave primária de **ex_aluno** é simultaneamente chave estrangeira para **aluno**, implementando herança por subtype table.
+
+<div align="center">
+  <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade Relacionamento">
+
+  <p>Fonte: Produção dos autores (2026) </p>
+</div>
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-_Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada relação e identificação de PK/FK. O DER deve ser coerente com o diagrama de classes (3.2.3)._
+```mermaid
+erDiagram
+
+    %% ── Herança: usuario é a entidade-pai ──────────────────────
+    usuario {
+        int    id_usuario PK
+        string nome
+        string email      UK
+        string senha
+    }
+
+    coordenador {
+        int    id_coordenador PK
+        int    id_usuario     FK
+        string area
+    }
+
+    aluno {
+        int     id_aluno        PK
+        int     id_usuario      FK
+        string  cpf             UK
+        date    data_nascimento
+        boolean status_emprego
+        boolean ativo
+    }
+
+    mentor {
+        int     id_mentor       PK
+        int     id_usuario      FK
+        string  especialidade
+        string  tipo_vinculo
+        boolean disponibilidade
+        string  origem
+    }
+
+    %% ── Entidades de domínio ────────────────────────────────────
+    programa {
+        int    id_programa PK
+        string titulo
+        date   inicio
+        date   fim
+    }
+
+    atividade {
+        int       id_atividade PK
+        string    titulo
+        string    status
+        timestamp data_entrega
+        numeric   nota
+    }
+
+    evento {
+        int       id_evento PK
+        string    nome
+        timestamp data
+        string    local
+    }
+
+    mentoria {
+        int       id_mentoria          PK
+        int       id_mentor            FK
+        string    formato
+        string    tema
+        timestamp data
+        text      observacoes_privadas
+    }
+
+    ex_aluno {
+        int     id_aluno            PK "FK → aluno"
+        int     id_mentor           FK
+        string  empresa
+        date    data_formatura
+        boolean ensino_superior
+        string  cargo
+        boolean multiplicador
+        boolean disponivel_mentoria
+    }
+
+    %% ── Tabelas de associação ───────────────────────────────────
+    gerencia {
+        int id_coordenador PK "FK → coordenador"
+        int id_programa    PK "FK → programa"
+    }
+
+    realiza {
+        int    id_programa    PK "FK → programa"
+        int    id_aluno       PK "FK → aluno"
+        date   data_matricula
+        string status
+        int    frequencia
+    }
+
+    executa {
+        int id_aluno     PK "FK → aluno"
+        int id_atividade PK "FK → atividade"
+    }
+
+    participa {
+        int     id_evento PK "FK → evento"
+        int     id_aluno  PK "FK → aluno"
+        boolean presenca
+    }
+
+    recebe {
+        int id_mentoria PK "FK → mentoria"
+        int id_aluno    PK "FK → aluno"
+    }
+
+    conflitos {
+        int       id_conflito   PK
+        string    cpf
+        string    tipo_conflito
+        text      mensagem
+        timestamp criado_em
+    }
+
+    %% ── Relacionamentos ─────────────────────────────────────────
+
+    %% Herança (table-per-subtype)
+    usuario     ||--o| coordenador : "é"
+    usuario     ||--o| aluno       : "é"
+    usuario     ||--o| mentor      : "é"
+
+    %% coordenador
+    coordenador ||--o{ gerencia  : "gerencia"
+    programa    ||--o{ gerencia  : "gerenciado por"
+
+    %% aluno
+    aluno       }o--o{ realiza   : "realiza"
+    programa    ||--o{ realiza   : "realizado por"
+
+    aluno       }|--o{ executa   : "executa"
+    atividade   ||--o{ executa   : "executada por"
+
+    aluno       }o--o{ participa : "participa"
+    evento      ||--o{ participa : "tem participação"
+
+    aluno       }o--o{ recebe    : "recebe"
+    mentoria    ||--o{ recebe    : "recebida por"
+
+    aluno       ||--o| ex_aluno  : "torna-se"
+
+    %% mentor → mentoria (1:N — FK id_mentor está em mentoria)
+    mentor      ||--o{ mentoria  : "oferece"
+    ex_aluno    }o--o| mentor    : "orientado por"
+```
+
+---
+
+## Legenda das cardinalidades (notação Crow's Foot)
+
+| Símbolo        | Significado    |
+| -------------- | -------------- |
+| `\|\|`         | Exatamente 1   |
+| `}o` ou `o{`   | Zero ou muitos |
+| `}\|` ou `\|{` | Um ou muitos   |
+| `o\|` ou `\|o` | Zero ou um     |
+
+---
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
-_Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário._
+O modelo relacional é a representação lógica das tabelas do banco de dados, mostrando as colunas, chaves primárias, chaves estrangeiras e relacionamentos entre as entidades. Ele é a ponte entre o diagrama entidade-relacionamento (modelo conceitual) e o SQL real (modelo físico), traduzindo as entidades em tabelas e os relacionamentos em chaves estrangeiras e tabelas de junção.
 
-### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
+### Modelo Relacional:
+
+**usuario** (<u>id_usuario</u>, nome, email\*, senha)
+
+- email é UNIQUE
+
+**coordenador** (<u>id_coordenador</u>, id_usuario\*, area)
+
+- id_usuario → usuario(id_usuario), UNIQUE
+
+**aluno** (<u>id_aluno</u>, id_usuario\*, data_nascimento, status_emprego, cpf\*, ativo)
+
+- id_usuario → usuario(id_usuario), UNIQUE
+- cpf é UNIQUE
+
+**mentor** (<u>id_mentor</u>, id_usuario\*, especialidade, tipo_vinculo, disponibilidade, origem)
+
+- id_usuario → usuario(id_usuario), UNIQUE
+
+**ex_aluno** (<u>id_aluno</u>, id_mentor, empresa, data_formatura, ensino_superior, cargo, multiplicador, disponivel_mentoria)
+
+- id_aluno → aluno(id_aluno) [herança relacional — PK e FK simultâneos]
+- id_mentor → mentor(id_mentor)
+
+**mentoria** (<u>id_mentoria</u>, id_mentor\*, formato, tema, data, observacoes_privadas)
+
+- id_mentor → mentor(id_mentor)
+
+**programa** (<u>id_programa</u>, titulo, inicio, fim)
+
+**atividade** (<u>id_atividade</u>, titulo, status, data_entrega, nota)
+
+**evento** (<u>id_evento</u>, nome, data, local)
+
+**gerencia** (<u>id_coordenador</u>, <u>id_programa</u>)
+
+- id_coordenador → coordenador(id_coordenador)
+- id_programa → programa(id_programa)
+
+**realiza** (<u>id_programa</u>, <u>id_aluno</u>, data_matricula, status, frequencia)
+
+- id_programa → programa(id_programa)
+- id_aluno → aluno(id_aluno)
+
+**participa** (<u>id_evento</u>, <u>id_aluno</u>, presenca)
+
+- id_evento → evento(id_evento)
+- id_aluno → aluno(id_aluno)
+
+**executa** (<u>id_aluno</u>, <u>id_atividade</u>)
+
+- id_aluno → aluno(id_aluno)
+- id_atividade → atividade(id_atividade)
+
+**recebe** (<u>id_mentoria</u>, <u>id_aluno</u>)
+
+- id_mentoria → mentoria(id_mentoria)
+- id_aluno → aluno(id_aluno)
+
+**conflitos** (<u>id_conflito</u>, cpf, tipo_conflito, mensagem, criado_em)
+
+### Modelo Físico:
+
+O modelo físico traduz o modelo relacional em DDL (Data Definition Language) PostgreSQL, especificando tipos de dados, restrições de integridade, chaves primárias compostas nas tabelas de junção e índices para as consultas mais frequentes.
+
+```sql
+
+-- BLOCO 1: tabelas base (cadastros principais, sem dependencias)
+
+
+-- Tabela usuario: guarda dados basicos do usuario
+CREATE TABLE usuario (
+  id_usuario  SERIAL        PRIMARY KEY,
+  nome        VARCHAR(100)  NOT NULL,
+  email       VARCHAR(150)  NOT NULL,
+  senha       VARCHAR(255)  NOT NULL,
+  CONSTRAINT uq_usuario_email UNIQUE (email)
+);
+
+-- Tabela programa: programas com datas de inicio e fim
+CREATE TABLE programa (
+  id_programa SERIAL        PRIMARY KEY,
+  titulo      VARCHAR(150)  NOT NULL,
+  inicio      DATE          NOT NULL,
+  fim         DATE          NOT NULL,
+  CONSTRAINT chk_programa_periodo CHECK (fim >= inicio)
+);
+
+-- Tabela atividade: atividades, status e nota
+CREATE TABLE atividade (
+  id_atividade SERIAL          PRIMARY KEY,
+  titulo       VARCHAR(150)    NOT NULL,
+  status       VARCHAR(20)     NOT NULL,
+  data_entrega TIMESTAMP       NOT NULL,
+  nota         NUMERIC(5, 2),
+  CONSTRAINT chk_atividade_status CHECK (
+    status IN ('pendente', 'entregue', 'atrasado')
+  ),
+  CONSTRAINT chk_atividade_nota CHECK (nota IS NULL OR (nota >= 0 AND nota <= 10))
+);
+
+-- Tabela evento: eventos com data e local
+CREATE TABLE evento (
+  id_evento SERIAL        PRIMARY KEY,
+  nome      VARCHAR(150)  NOT NULL,
+  data      TIMESTAMP     NOT NULL,
+  local     VARCHAR(200)  NOT NULL
+);
+
+
+-- BLOCO 2: perfis ligados ao usuario (aluno e coordenador)
+
+
+-- Tabela coordenador: perfil de coordenador ligado ao usuario
+CREATE TABLE coordenador (
+  id_coordenador SERIAL        PRIMARY KEY,
+  id_usuario     INT           NOT NULL,
+  area           VARCHAR(100)  NOT NULL,
+  CONSTRAINT fk_coordenador_usuario FOREIGN KEY (id_usuario)
+    REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
+  CONSTRAINT uq_coordenador_usuario UNIQUE (id_usuario)
+);
+
+-- Tabela aluno: perfil de aluno ligado ao usuario
+CREATE TABLE aluno (
+  id_aluno        SERIAL   PRIMARY KEY,
+  id_usuario      INT      NOT NULL,
+  data_nascimento DATE     NOT NULL,
+  status_emprego  BOOLEAN  NOT NULL DEFAULT FALSE,
+  cpf             CHAR(11) NOT NULL,
+  ativo           BOOLEAN  NOT NULL DEFAULT TRUE,
+  CONSTRAINT fk_aluno_usuario FOREIGN KEY (id_usuario)
+    REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
+  CONSTRAINT uq_aluno_cpf     UNIQUE (cpf),
+  CONSTRAINT uq_aluno_usuario UNIQUE (id_usuario)
+);
+
+
+
+-- BLOCO 3: mentor e mentoria ligados ao usuario
+
+
+-- Tabela mentor: perfil de mentor e origem
+CREATE TABLE mentor (
+  id_mentor       SERIAL        PRIMARY KEY,
+  id_usuario      INT           NOT NULL,
+  especialidade   VARCHAR(100)  NOT NULL,
+  tipo_vinculo    VARCHAR(50)   NOT NULL,
+  disponibilidade BOOLEAN       NOT NULL DEFAULT TRUE,
+  origem          VARCHAR(100),
+  CONSTRAINT fk_mentor_usuario  FOREIGN KEY (id_usuario)
+    REFERENCES usuario (id_usuario)   ON DELETE RESTRICT,
+  CONSTRAINT uq_mentor_usuario  UNIQUE (id_usuario)
+);
+
+-- Tabela mentoria: encontros com mentor, tema e data
+CREATE TABLE mentoria (
+  id_mentoria          SERIAL        PRIMARY KEY,
+  id_mentor            INT           NOT NULL,
+  formato              VARCHAR(50)   NOT NULL,
+  tema                 VARCHAR(100)  NOT NULL,
+  data                 TIMESTAMP     NOT NULL,
+  observacoes_privadas TEXT,
+  CONSTRAINT fk_mentoria_mentor FOREIGN KEY (id_mentor)
+    REFERENCES mentor (id_mentor) ON DELETE RESTRICT
+);
+
+
+
+-- BLOCO 4: ex-aluno estende aluno e conecta mentor (opcional)
+
+
+-- Tabela ex_aluno: dados de ex-aluno e relacao com mentor
+CREATE TABLE ex_aluno (
+  id_aluno            INT     PRIMARY KEY,
+  id_mentor           INT,
+  empresa             VARCHAR(150),
+  data_formatura      DATE    NOT NULL,
+  ensino_superior     BOOLEAN NOT NULL DEFAULT FALSE,
+  cargo               VARCHAR(100),
+  multiplicador       BOOLEAN NOT NULL DEFAULT FALSE,
+  disponivel_mentoria BOOLEAN NOT NULL DEFAULT FALSE,
+  CONSTRAINT fk_ex_aluno_aluno  FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno)   ON DELETE CASCADE,
+  CONSTRAINT fk_ex_aluno_mentor FOREIGN KEY (id_mentor)
+    REFERENCES mentor (id_mentor) ON DELETE SET NULL
+);
+
+
+-- BLOCO 5: tabelas de relacao N:N entre entidades principais
+
+-- Tabela gerencia: ligacao N:N entre coordenador e programa
+CREATE TABLE gerencia (
+  id_coordenador INT NOT NULL,
+  id_programa    INT NOT NULL,
+  PRIMARY KEY (id_coordenador, id_programa),
+  CONSTRAINT fk_gerencia_coordenador FOREIGN KEY (id_coordenador)
+    REFERENCES coordenador (id_coordenador) ON DELETE CASCADE,
+  CONSTRAINT fk_gerencia_programa    FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa)       ON DELETE CASCADE
+);
+
+-- Tabela realiza: ligacao N:N entre programa e aluno
+CREATE TABLE realiza (
+  id_programa    INT         NOT NULL,
+  id_aluno       INT         NOT NULL,
+  data_matricula DATE        NOT NULL DEFAULT CURRENT_DATE,
+  status         VARCHAR(20) NOT NULL DEFAULT 'ativo',
+  frequencia     INT         NOT NULL DEFAULT 0,
+  PRIMARY KEY (id_programa, id_aluno),
+  CONSTRAINT fk_realiza_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE,
+  CONSTRAINT fk_realiza_aluno    FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno)    ON DELETE CASCADE,
+  CONSTRAINT chk_realiza_status CHECK (
+    status IN ('ativo', 'concluido', 'evadido', 'trancado')
+  ),
+  CONSTRAINT chk_realiza_frequencia CHECK (frequencia >= 0)
+);
+
+-- Tabela participa: ligacao N:N entre evento e aluno
+CREATE TABLE participa (
+  id_evento INT     NOT NULL,
+  id_aluno  INT     NOT NULL,
+  presenca  BOOLEAN NOT NULL DEFAULT FALSE,
+  PRIMARY KEY (id_evento, id_aluno),
+  CONSTRAINT fk_participa_evento FOREIGN KEY (id_evento)
+    REFERENCES evento (id_evento) ON DELETE CASCADE,
+  CONSTRAINT fk_participa_aluno  FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno)   ON DELETE CASCADE
+);
+
+-- Tabela executa: ligacao N:N entre aluno e atividade
+CREATE TABLE executa (
+  id_aluno     INT NOT NULL,
+  id_atividade INT NOT NULL,
+  PRIMARY KEY (id_aluno, id_atividade),
+  CONSTRAINT fk_executa_aluno     FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno)         ON DELETE CASCADE,
+  CONSTRAINT fk_executa_atividade FOREIGN KEY (id_atividade)
+    REFERENCES atividade (id_atividade) ON DELETE CASCADE
+);
+
+-- Tabela recebe: ligacao N:N entre mentoria e aluno
+CREATE TABLE recebe (
+  id_mentoria INT NOT NULL,
+  id_aluno    INT NOT NULL,
+  PRIMARY KEY (id_mentoria, id_aluno),
+  CONSTRAINT fk_recebe_mentoria FOREIGN KEY (id_mentoria)
+    REFERENCES mentoria (id_mentoria) ON DELETE CASCADE,
+  CONSTRAINT fk_recebe_aluno    FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_aluno)    ON DELETE CASCADE
+);
+
+
+-- BLOCO 6: tabela de suporte operacional (sem FKs)
+
+-- Tabela conflitos: conflitos gerados na importacao
+CREATE TABLE conflitos (
+  id_conflito   SERIAL       PRIMARY KEY,
+  cpf           CHAR(11)     NOT NULL,
+  tipo_conflito VARCHAR(50)  NOT NULL DEFAULT 'CPF_DUPLICADO',
+  mensagem      TEXT,
+  criado_em     TIMESTAMP    NOT NULL DEFAULT NOW()
+);
+
+
+
+-- INDICES: aceleram consultas em campos usados nos filtros
+
+
+CREATE INDEX idx_aluno_cpf            ON aluno (cpf);
+CREATE INDEX idx_aluno_ativo          ON aluno (ativo);
+CREATE INDEX idx_aluno_status_emprego ON aluno (status_emprego);
+
+CREATE INDEX idx_aluno_id_usuario       ON aluno (id_usuario);
+CREATE INDEX idx_coordenador_id_usuario ON coordenador (id_usuario);
+CREATE INDEX idx_mentor_id_usuario      ON mentor (id_usuario);
+
+CREATE INDEX idx_mentoria_id_mentor  ON mentoria (id_mentor);
+CREATE INDEX idx_mentoria_data       ON mentoria (data);
+
+CREATE INDEX idx_realiza_id_aluno   ON realiza (id_aluno);
+CREATE INDEX idx_participa_id_aluno ON participa (id_aluno);
+CREATE INDEX idx_executa_id_aluno   ON executa (id_aluno);
+CREATE INDEX idx_recebe_id_aluno    ON recebe (id_aluno);
+
+CREATE INDEX idx_conflitos_cpf ON conflitos (cpf);
+```
+
+### 3.6.4. Consultas SQL e lógica proposicional (sprint 3)
 
 _posicione aqui uma lista de consultas SQL compostas, realizadas pelo back-end da aplicação web, com sua respectiva lógica proposicional, descrita conforme template abaixo. Lembre-se de que para usar LaTeX em markdown, basta você colocar as expressões entre $ ou $$_
 
