@@ -1519,7 +1519,7 @@ O Modelo ER é a representação lógica da estrutura do banco de dados. Ele fun
 No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fonte da Verdade" (SSOT). Sua função principal é eliminar a fragmentação de dados atualmente dispersos em planilhas e mensagens de WhatsApp , permitindo que a instituição tenha uma visão consolidada da jornada do jovem, desde o primeiro contato até a sua inserção no mercado de trabalho.
 
 <div align="center">
-  <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade Relacionamento">
+  <img src="../documentos/outros/modeloER.png" alt="Modelo Entidade-Relacionamento">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
@@ -1549,165 +1549,11 @@ A modelagem apresentada é o que permite que o sistema deixe de ser apenas um re
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-```mermaid
-erDiagram
+<div align="center">
+  <img src="../documentos/outros/diagramaER.png" alt="Diagrama Entidade-Relacionamento">
 
-    %% ── Herança: usuario é a entidade-pai ──────────────────────
-    usuario {
-        int    id_usuario PK
-        string nome
-        string email      UK
-        string senha
-    }
-
-    coordenador {
-        int    id_coordenador PK
-        int    id_usuario     FK
-        string area
-    }
-
-    aluno {
-        int     id_aluno        PK
-        int     id_usuario      FK
-        string  cpf             UK
-        date    data_nascimento
-        boolean status_emprego
-        boolean ativo
-    }
-
-    mentor {
-        int     id_mentor       PK
-        int     id_usuario      FK
-        string  especialidade
-        string  tipo_vinculo
-        boolean disponibilidade
-        string  origem
-    }
-
-    %% ── Entidades de domínio ────────────────────────────────────
-    programa {
-        int    id_programa PK
-        string titulo
-        date   inicio
-        date   fim
-    }
-
-    atividade {
-        int       id_atividade PK
-        string    titulo
-        string    status
-        timestamp data_entrega
-        numeric   nota
-    }
-
-    evento {
-        int       id_evento PK
-        string    nome
-        timestamp data
-        string    local
-    }
-
-    mentoria {
-        int       id_mentoria          PK
-        int       id_mentor            FK
-        string    formato
-        string    tema
-        timestamp data
-        text      observacoes_privadas
-    }
-
-    ex_aluno {
-        int     id_aluno            PK "FK → aluno"
-        int     id_mentor           FK
-        string  empresa
-        date    data_formatura
-        boolean ensino_superior
-        string  cargo
-        boolean multiplicador
-        boolean disponivel_mentoria
-    }
-
-    %% ── Tabelas de associação ───────────────────────────────────
-    gerencia {
-        int id_coordenador PK "FK → coordenador"
-        int id_programa    PK "FK → programa"
-    }
-
-    realiza {
-        int    id_programa    PK "FK → programa"
-        int    id_aluno       PK "FK → aluno"
-        date   data_matricula
-        string status
-        int    frequencia
-    }
-
-    executa {
-        int id_aluno     PK "FK → aluno"
-        int id_atividade PK "FK → atividade"
-    }
-
-    participa {
-        int     id_evento PK "FK → evento"
-        int     id_aluno  PK "FK → aluno"
-        boolean presenca
-    }
-
-    recebe {
-        int id_mentoria PK "FK → mentoria"
-        int id_aluno    PK "FK → aluno"
-    }
-
-    conflitos {
-        int       id_conflito   PK
-        string    cpf
-        string    tipo_conflito
-        text      mensagem
-        timestamp criado_em
-    }
-
-    %% ── Relacionamentos ─────────────────────────────────────────
-
-    %% Herança (table-per-subtype)
-    usuario     ||--o| coordenador : "é"
-    usuario     ||--o| aluno       : "é"
-    usuario     ||--o| mentor      : "é"
-
-    %% coordenador
-    coordenador ||--o{ gerencia  : "gerencia"
-    programa    ||--o{ gerencia  : "gerenciado por"
-
-    %% aluno
-    aluno       }o--o{ realiza   : "realiza"
-    programa    ||--o{ realiza   : "realizado por"
-
-    aluno       }|--o{ executa   : "executa"
-    atividade   ||--o{ executa   : "executada por"
-
-    aluno       }o--o{ participa : "participa"
-    evento      ||--o{ participa : "tem participação"
-
-    aluno       }o--o{ recebe    : "recebe"
-    mentoria    ||--o{ recebe    : "recebida por"
-
-    aluno       ||--o| ex_aluno  : "torna-se"
-
-    %% mentor → mentoria (1:N — FK id_mentor está em mentoria)
-    mentor      ||--o{ mentoria  : "oferece"
-    ex_aluno    }o--o| mentor    : "orientado por"
-```
-
----
-
-## Legenda das cardinalidades (notação Crow's Foot)
-
-| Símbolo        | Significado    |
-| -------------- | -------------- |
-| `\|\|`         | Exatamente 1   |
-| `}o` ou `o{`   | Zero ou muitos |
-| `}\|` ou `\|{` | Um ou muitos   |
-| `o\|` ou `\|o` | Zero ou um     |
-
----
+  <p>Fonte: Produção dos autores (2026) </p>
+</div>
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
