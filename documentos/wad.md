@@ -492,6 +492,79 @@ O perfil do usuário apresenta características comportamentais e traços de per
 
 Pedro representa um jovem profissional em ascensão que, mesmo após concluir o programa, busca manter-se conectado à instituição que apoiou seu ingresso no mercado de tecnologia. Seu perfil evidencia a necessidade de soluções móveis, ágeis e centralizadas, que respeitem sua rotina intensa de trabalho e estudos extras e que permitam a continuidade do vínculo com a Pulse. Sua jornada é marcada pela superação e pelo desejo de crescimento contínuo, mas enfrenta desafios práticos como a conciliação entre trabalho, estudos e responsabilidades financeiras em casa, que podem ser amenizados com ferramentas mais conectadas e acessíveis.
 
+#### Persona 4: Fabrício (Mentor)
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 9: Persona 4 - Mentor
+  </figcaption>
+<img src="../documentos/outros/personaMentor.png" alt="Persona Fabrício" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
+
+**Nome:** Fabrício
+**Idade:** 39 anos
+**Localização:** São Paulo – SP
+**Perfil:** Mentor voluntário da Pulse Mais, profissional do setor de tecnologia que acompanha individualmente jovens em projetos práticos do programa
+
+---
+
+### Contexto
+
+Fabrício acompanha individualmente os alunos durante os projetos práticos do programa. Antes de cada sessão, busca informações sobre o jovem em planilhas ou com a coordenação, e frequentemente entra nas reuniões sem contexto suficiente. Suas observações pós-sessão ficam em anotações pessoais e raramente chegam à equipe de forma organizada, gerando perda de continuidade entre as mentorias realizadas.
+
+---
+
+### Dores
+
+As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
+
+- Falta de acesso ao histórico do aluno antes das sessões de mentoria
+- Dependência da coordenação para obter informações básicas sobre os mentorados
+- Dificuldade em identificar quedas de engajamento sem consultar diretamente a equipe Pulse
+- Relatórios de mentoria enviados por canais informais que se perdem no fluxo da equipe
+- Ausência de visão consolidada da evolução dos mentorados ao longo do tempo
+
+---
+
+### Objetivos
+
+Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
+
+- Acessar o perfil completo do aluno antes de cada sessão de mentoria
+- Acompanhar a evolução dos mentorados ao longo do tempo
+- Personalizar o acompanhamento com base em dados atualizados
+- Identificar mentorandos que precisam de atenção prioritária
+- Garantir que sua contribuição como mentor gere valor real para a trajetória do jovem
+
+---
+
+### Necessidades
+
+As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
+
+- Acesso de consulta ao perfil dos alunos vinculados a ele como mentor
+- Visualização do histórico de mentorias e indicadores de engajamento dos mentorados
+- Sinalização visual de alunos com risco de evasão ou baixo engajamento
+- Canal padronizado para entrega de relatórios de mentoria à equipe Pulse
+- Conciliação entre carga de mentorias e registro organizado das informações
+
+---
+
+### Sobre o Usuário
+
+O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
+
+- Empático
+- Orientado a pessoas
+- Colaborativo
+- Proativo
+- Habilidade básica com tecnologia
+
+Fabrício representa um mentor voluntário comprometido com o desenvolvimento dos jovens da Pulse Mais, que enfrenta dificuldades práticas para personalizar seu acompanhamento devido à falta de visibilidade sobre a jornada dos mentorandos. Seu perfil evidencia a necessidade de uma solução que ofereça acesso controlado de leitura ao histórico dos alunos sob sua responsabilidade, sem comprometer a custódia institucional dos dados sensíveis, que permanece com a equipe Pulse Mais. Sua disponibilidade limitada exige interfaces simples e diretas, focadas em consulta rápida antes das sessões, sem a complexidade operacional de registro extensivo de informações, atividade que continua centralizada na equipe interna da organização.
+
 ---
 
 ## 2.3. User Stories (sprints 1 a 5)
@@ -666,7 +739,7 @@ _Preencha os 8 eixos. Cada eixo deve ter ao menos um RNF verificável (com métr
 | CONF — Confiabilidade       | O sistema deve manter a integridade transacional, assegurando que nenhuma alteração parcial permaneça no banco em caso de interrupção abrupta durante operações de escrita                                                                         | 100% de consistência após interrupção simulada de escrita (rollback test). Nenhum registro parcial deve restar no banco após falha forçada                                                                                                                       | Uso de `BEGIN TRANSACTION` e `COMMIT` no SQLite, garantindo rollback automático em caso de falha durante a operação                                                                                        |
 | DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                                                                 | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante os testes funcionais                                                                                             | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                           |
 | SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                                                      | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                                                       | Aplicação web acessada via navegador, layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript sem dependências de instalação local                                                      |
-| SEG — Segurança             |  o sistema não implementará autenticação tradicional: a separação de áreas administrativa e pública será feita por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma             | Rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados sensíveis identificados (saúde mental, e-mails, vulnerabilidades) não devem ser armazenados em produção até auditoria de segurança | Estruturação de rotas separadas no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identificando a plataforma como ambiente de aprendizado                                     |
+| SEG — Segurança             | O sistema não implementará autenticação tradicional: a separação de áreas administrativa e pública será feita por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma                                                    | Rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados sensíveis identificados (saúde mental, e-mails, vulnerabilidades) não devem ser armazenados em produção até auditoria de segurança                          | Estruturação de rotas separadas no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identificando a plataforma como ambiente de aprendizado                                     |
 | CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                                                           | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` na Sprint 4                                                                 | Estrutura relacional no SQLite com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                                                         |
 | REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                                                         | Ausência de qualquer dependência fora da stack definida (HTML, CSS, JavaScript, Node.js, SQLite). Verificável pelo `package.json` e estrutura de pastas do repositório                                                                                          | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, sem dependências externas pagas                                                            |
 | ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint                                       | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal                                       | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                              |
