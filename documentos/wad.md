@@ -1580,66 +1580,106 @@ A tela de certificados e conquistas foi desenvolvida para reunir os principais r
 **5. Tela: Oportunidades Pulse Mais**
 A tela de oportunidades foi projetada para conectar ex-alunos a novas experiências acadêmicas e profissionais. Nela, os usuários podem visualizar oportunidades disponibilizadas pela Pulse Mais, fortalecendo a continuidade da jornada dos jovens após a formação.
 
-## 3.3.1 Fluxo de Ação dos Wireframes (sprint 2)
+### 3.3.3 Fluxo de Ação dos Wireframes
 
-Esta seção apresenta os fluxos de ação dos wireframes de baixa fidelidade desenvolvidos para os três perfis de usuário do sistema Pulse Mais: o Ex-Aluno, o Aluno Ativo e o Usuário Primário (Coordenador). Cada fluxo descreve a navegação entre as telas, e as principais ações executadas por cada perfil.
 
-### Wireframe Ex-Aluno
+Esta seção apresenta os fluxos de ação dos wireframes de baixa fidelidade desenvolvidos para os três perfis de usuário do sistema Pulse Mais: o Ex-Aluno, o Aluno Ativo e o Usuário Primário (Coordenador). Cada fluxo descreve a navegação entre as telas e as principais ações executadas por cada perfil, evidenciando como as User Stories priorizadas são atendidas dentro da plataforma.
 
-O perfil de Ex-Aluno representa o jovem que concluiu o programa Pulse Mais e mantém vínculo com a instituição por meio da rede de talentos, conforme descrito pela persona Pedro
 
-**a- Entrada no sistema:**
-O fluxo se inicia na **Tela de Login #1**, onde o Ex-Aluno realiza a autenticação por meio de suas credenciais (e-mail e senha). Após validado o acesso, é direcionado para a **Tela de Boas-vindas #2**, que funciona como o hub central de navegação e apresenta uma saudação personalizada com o nome do ex-aluno, além de um panorama das suas oportunidades, conexões e próximos passos na rede de talentos da Pulse Mais.
+---
 
-**b- Navegação a partir do Hub (Tela de Boas-vindas #2):**
-A partir da Tela de Boas-vindas, o Ex-Aluno tem acesso à área principal do sistema: a tela **Perfil do Ex-Aluno #3**, que centraliza os dados cadastrais e profissionais do jovem, bem como a visualização das oportunidades disponíveis. A tela permite retorno ao hub (#2), garantindo livre navegação entre as áreas disponíveis para esse perfil.
-
-**c- Visualização de oportunidades (Perfil do Ex-Aluno #3):**
-A tela **Perfil do Ex-Aluno #3** concentra a principal funcionalidade voltada a esse perfil, permitindo que o jovem visualize as oportunidades de vagas, eventos e processos seletivos disponibilizadas pela Pulse Mais por meio da rede de talentos. Oferecendo um canal único e centralizado entre o ex-aluno e a instituição.
-
-**d- Atualização do perfil profissional (Perfil do Ex-Aluno #3):**
-Além da visualização de oportunidades, a tela **Perfil do Ex-Aluno #3** permite que o jovem mantenha suas informações profissionais atualizadas de forma autônoma, registrando novas conquistas como mudanças de emprego, promoções, ingresso no ensino superior e demais marcos relevantes da trajetória pós-formação. O acesso é restrito à edição dos próprios dados, sem possibilidade de alteração do histórico registrado pela equipe Pulse Mais durante o período de formação.
-
-**e- Resumo do fluxo:**
-`Tela de Login #1` → `Tela de Boas-vindas #2` → `Perfil do Ex-Aluno #3` → retorno para `Tela de Boas-vindas #2`.
-
-### Wireframe Aluno Ativo
-
-O perfil de Aluno Ativo representa o jovem matriculado e em participação corrente nos programas da Pulse Mais, conforme descrito pela persona Luana
-
-**a- Entrada no sistema:**
-O fluxo se inicia na **Tela de Login #1**, onde o Aluno Ativo realiza a autenticação por meio de suas credenciais (e-mail e senha). Após validado o acesso, é direcionado para a **Tela de Boas-vindas #2**, que funciona como o hub central de navegação do sistema e apresenta uma saudação personalizada com o nome do aluno, além de informações sobre o desempenho geral no programa Pulse Mais.
-
-**b- Navegação a partir do Hub (Tela de Boas-vindas #2):**
-A partir da Tela de Boas-vindas, o Aluno Ativo tem acesso às duas áreas principais do sistema. A tela **Perfil do Aluno #3** apresenta os dados cadastrais do jovem, com a opção de visualização e atualização de informações pessoais como nome, contato e endereço. A tela **Dashboard de Desempenho #4** exibe gráficos e indicadores referentes à evolução do aluno no programa, incluindo métricas de frequência, participação em eventos e progresso nas atividades. Ambas as telas permitem retorno ao hub (#2), garantindo livre navegação entre as áreas disponíveis.
-
-**c- Acompanhamento do desempenho (Dashboard #4):**
-A tela **Dashboard de Desempenho #4** concentra a principal funcionalidade voltada ao Aluno Ativo, permitindo que o jovem visualize sua própria evolução no programa. Por meio de gráficos consolidados, o aluno acompanha indicadores de progresso, frequência e participação, obtendo clareza sobre sua etapa atual na jornada e os próximos passos a serem seguidos. Esta funcionalidade atende diretamente à dor identificada na persona Luana, relacionada à dificuldade em identificar sua etapa atual e o progresso individual.
-
-**d- Atualização cadastral (Perfil do Aluno #3):**
-A tela **Perfil do Aluno #3** permite que o Aluno Ativo mantenha seus dados cadastrais atualizados de forma autônoma, reduzindo a dependência da equipe administrativa para alterações simples de contato. O acesso é restrito à edição dos próprios dados, sem possibilidade de alteração do histórico de jornada, indicadores ou observações registradas pela equipe Pulse Mais, conforme estabelecido pela regra de negócio RN05.
-
-**e- Resumo do fluxo:**
-`Tela de Login #1` → `Tela de Boas-vindas #2` → `Perfil do Aluno #3` / `Dashboard de Desempenho #4` → retorno para `Tela de Boas-vindas #2`.
 
 ### Wireframe Usuário Primário (Coordenadora)
 
+
 O Usuário Primário do sistema é a Coordenadora de Projetos, representada pela persona Camila Rocha, responsável principalmente pela gestão e cadastro dos alunos da Pulse Mais.
 
+
+As principais User Stories relacionadas a esse fluxo são a US01, US03, US04, US06 e US09.
+
+
 **a- Entrada no sistema:**
-O fluxo se inicia na tela **Menu #1**, onde a Coordenadora realiza o login. Após autenticada, é direcionada para a **Tela de Boas Vindas #2**, que funciona como o hub central de navegação do sistema.
+O fluxo se inicia na tela **Menu**, onde a Coordenadora realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionado às User Stories de autenticação e controle de acesso da plataforma. Após autenticada, é direcionada para a **Tela de Boas Vindas**, que funciona como o hub central de navegação do sistema e apresenta uma saudação personalizada, além de orientar a usuária sobre as funcionalidades disponíveis para o seu perfil.
 
-**b- Navegação a partir do Hub (Tela de Boas Vindas #2):**
-A partir da Tela de Boas Vindas, a Coordenadora tem acesso a três áreas principais. A tela **Perfil Coordenadora #3** permite visualizar e editar seus próprios dados cadastrais. A tela **Dashboard #4** apresenta métricas, gráficos e indicadores relevantes para o acompanhamento da gestão. A tela **Alunos Pulse Mais #5** corresponde à listagem dos alunos, ponto de partida para as ações de gestão. Todas essas três telas permitem retorno ao hub (#2), garantindo livre navegação entre as áreas do sistema.
 
-**c- Gestão de Alunos (a partir da tela Alunos Pulse Mais #5):**
-A tela **Alunos Pulse Mais #5** concentra as principais funcionalidades atribuídas à Coordenadora. A partir dela, é possível executar três ações: visualizar o **Perfil do Aluno #6**, ao selecionar um aluno na listagem para acessar os detalhes daquele perfil; acessar o formulário **Cadastrar Aluno #7**, para adicionar um novo aluno ao sistema, função primária da Coordenadora; e abrir a **Tela de Deletar Aluno #8**, acessada a partir do Perfil do Aluno #6, que exibe uma confirmação para exclusão do registro.
+**b- Navegação a partir do Hub (Tela de Boas Vindas):**
+A partir da Tela de Boas Vindas, a Coordenadora tem acesso a três áreas principais. A tela **Perfil Coordenadora** permite visualizar e editar seus próprios dados cadastrais, apoiando a gestão interna da equipe Pulse Mais. A tela **Dashboard Geral dos Alunos** apresenta métricas, gráficos e indicadores relevantes para o acompanhamento da gestão, como alunos ativos, taxa de empregabilidade e concluintes por programa, atendendo às US04 e US09. A tela **Perfil dos Alunos** corresponde à listagem dos alunos cadastrados, funcionando como ponto de partida para as ações de gestão e centralização das informações dos jovens, conforme previsto nas US03 e US06. Todas essas telas permitem retorno ao hub, garantindo livre navegação entre as áreas do sistema.
+
+
+**c- Gestão de Alunos (a partir da tela Perfil dos Alunos):**
+A tela **Perfil dos Alunos** concentra as principais funcionalidades atribuídas à Coordenadora. A partir dela, é possível executar três ações: visualizar o **Perfil do Aluno**, ao selecionar um aluno na listagem para acessar seus dados completos, histórico e indicadores; acessar o formulário **Cadastro de Aluno**, responsável pelo registro de novos alunos no sistema por meio de campos obrigatórios e validações, atendendo diretamente à US01; e abrir a **Tela de Deletar Perfil de Aluno**, acessada a partir do Perfil do Aluno, que exibe uma confirmação para desativação do registro, preservando o histórico institucional conforme definido pela RN02.
+
 
 **d- Retornos e ciclo de gestão:**
-Após a conclusão das ações de cadastrar (#7) ou deletar (#8), o fluxo retorna automaticamente para a tela **Alunos Pulse Mais #5**, mantendo a Coordenadora no contexto de gestão e permitindo a execução de novas ações em sequência.
+Após a conclusão das ações de cadastrar ou deletar, o fluxo retorna automaticamente para a tela **Perfil dos Alunos**, mantendo a Coordenadora no contexto de gestão e permitindo a execução de novas ações em sequência.
+
 
 **e- Resumo do fluxo:**
-`Menu #1` → `Tela de Boas Vindas #2` → `Perfil Coordenadora #3` / `Dashboard #4` / `Alunos Pulse Mais #5` → `Perfil do Aluno #6` → `Cadastrar Aluno #7` / `Tela de Deletar Aluno #8` → retorno para `Alunos Pulse Mais #5`.e
+`Menu` → `Tela de Boas Vindas` → `Perfil Coordenadora` / `Dashboard Geral dos Alunos` / `Perfil dos Alunos` → `Perfil do Aluno` → `Cadastro de Aluno` / `Tela de Deletar Perfil de Aluno` → retorno para `Perfil dos Alunos`.
+
+
+---
+
+
+### Wireframe Aluno Ativo
+
+
+O perfil de Aluno Ativo representa o jovem matriculado e em participação corrente nos programas da Pulse Mais, conforme descrito pela persona Luana.
+
+
+A principal User Story relacionada a esse fluxo é a US05.
+
+
+**a- Entrada no sistema:**
+O fluxo se inicia na **Tela de Login**, onde o Aluno Ativo realiza a autenticação por meio de suas credenciais (e-mail e senha). É o ponto de entrada do sistema e representa o controle de autenticação e definição do nível de acesso disponível ao perfil do aluno. Após validado o acesso, é direcionado para a **Tela de Boas-vindas**, que funciona como o hub central de navegação do sistema e apresenta uma saudação personalizada com o nome do aluno, além de informações sobre o desempenho geral no programa Pulse Mais.
+
+
+**b- Navegação a partir do Hub (Tela de Boas-vindas):**
+A partir da Tela de Boas-vindas, o Aluno Ativo tem acesso às duas áreas principais do sistema. A tela **Perfil do Aluno** apresenta os dados cadastrais do jovem, como nome, e-mail, telefone e informações de contato, permitindo visualização e atualização dos próprios dados. A tela **Dashboard de Desempenho** exibe gráficos e indicadores referentes à evolução do aluno no programa, incluindo métricas de frequência, participação em eventos e progresso nas atividades. Ambas as telas permitem retorno ao hub, garantindo livre navegação entre as áreas disponíveis.
+
+
+**c- Acompanhamento do desempenho (Dashboard):**
+A tela **Dashboard de Desempenho** concentra a principal funcionalidade voltada ao Aluno Ativo, permitindo que o jovem visualize sua própria evolução no programa. Por meio de gráficos consolidados, o aluno acompanha indicadores de progresso, frequência e participação, obtendo clareza sobre sua etapa atual na jornada e os próximos passos a serem seguidos. Esta funcionalidade atende diretamente à dor identificada na persona Luana, relacionada à dificuldade em identificar sua etapa atual e o progresso individual.
+
+
+**d- Atualização cadastral (Perfil do Aluno):**
+A tela **Perfil do Aluno** permite que o Aluno Ativo mantenha seus dados cadastrais atualizados de forma autônoma, reduzindo a dependência da equipe administrativa para alterações simples de contato. O acesso é restrito à edição dos próprios dados, sem possibilidade de alteração do histórico de jornada, indicadores ou observações registradas pela equipe Pulse Mais, conforme estabelecido pela regra de negócio RN05.
+
+
+**e- Resumo do fluxo:**
+`Tela de Login` → `Tela de Boas-vindas` → `Perfil do Aluno` / `Dashboard de Desempenho` → retorno para `Tela de Boas-vindas`.
+
+
+---
+
+
+### Wireframe Ex-Aluno
+
+
+O perfil de Ex-Aluno representa o jovem que concluiu o programa Pulse Mais e mantém vínculo com a instituição por meio da rede de talentos, conforme descrito pela persona Pedro.
+
+
+As principais User Stories relacionadas a esse fluxo são a US07, US08 e US10.
+
+
+**a- Entrada no sistema:**
+O fluxo se inicia na **Tela de Login**, onde o Ex-Aluno realiza a autenticação por meio de suas credenciais (e-mail e senha). É o ponto de entrada do sistema e define o perfil de acesso disponível ao usuário. Após validado o acesso, é direcionado para a **Tela de Boas-vindas**, que funciona como o hub central de navegação e apresenta uma saudação personalizada com o nome do ex-aluno, além de um panorama das suas oportunidades, conexões e próximos passos na rede de talentos da Pulse Mais.
+
+
+**b- Navegação a partir do Hub (Tela de Boas-vindas):**
+A partir da Tela de Boas-vindas, o Ex-Aluno tem acesso às principais áreas do sistema. A tela **Perfil do Ex-Aluno** centraliza os dados cadastrais e profissionais do jovem, permitindo atualização de informações profissionais e histórico de trajetória. A tela **Certificados e Conquistas** organiza certificados, promoções e marcos profissionais registrados pelo usuário. Já a tela **Oportunidades Pulse Mais** exibe vagas, eventos e oportunidades disponibilizadas pela instituição, permitindo ao jovem manter-se conectado à rede Pulse Mais. Todas as telas permitem retorno ao hub principal, garantindo continuidade na navegação.
+
+
+**c- Visualização de oportunidades (Oportunidades Pulse Mais):**
+A tela **Oportunidades Pulse Mais** concentra uma das principais funcionalidades voltadas a esse perfil, permitindo que o jovem visualize vagas, eventos e processos seletivos disponibilizados pela Pulse Mais, além de utilizar mecanismos de busca para localizar oportunidades compatíveis com seu perfil profissional. Essa funcionalidade atende diretamente às US07 e US10.
+
+
+**d- Atualização do perfil profissional (Perfil do Ex-Aluno e Certificados e Conquistas):**
+Além da visualização de oportunidades, as telas **Perfil do Ex-Aluno** e **Certificados e Conquistas** permitem que o jovem mantenha suas informações profissionais atualizadas de forma autônoma, registrando novas conquistas como mudanças de emprego, promoções, ingresso no ensino superior, certificados e demais marcos relevantes da trajetória pós-formação. O acesso é restrito à edição dos próprios dados, sem possibilidade de alteração do histórico registrado pela equipe Pulse Mais durante o período de formação.
+
+
+**e- Resumo do fluxo:**
+`Tela de Login` → `Tela de Boas-vindas` → `Perfil do Ex-Aluno` / `Certificados e Conquistas` / `Oportunidades Pulse Mais` → retorno para `Tela de Boas-vindas`.
 
 ## 3.4. Guia de estilos (sprint 3)
 
