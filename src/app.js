@@ -1,8 +1,8 @@
-import express from 'express';
-import { alunoRoutes } from './routes/alunoRoutes';
-import { errorHandler } from './middlewares/errorHandler';
+const express = require('express');
+const { alunoRoutes } = require('./routes/alunoRoutes');
+const { errorHandler } = require('./middlewares/errorHandler');
 
-export const app = express();
+const app = express();
 
 app.use(express.json());
 
@@ -16,3 +16,5 @@ app.use('/alunos', alunoRoutes);
 
 // Middleware global de erros (sempre por último)
 app.use(errorHandler);
+
+module.exports = { app };
