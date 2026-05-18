@@ -111,15 +111,21 @@ cp .env.example .env
 copy .env.example .env
 ```
 
-Abra o arquivo `.env` no VSCode e substitua o valor de `DATABASE_URL` pela URL real do Supabase.
+Abra o arquivo `.env` no VSCode e substitua o valor de `SUPABASE_URL` pela URL real do Supabase.
 
-> ⚠️ **Peça a URL completa para o Matteus no grupo do WhatsApp.** Nunca compartilhe a senha pelo GitLab.
+> ⚠️ **Peça a URL completa para o Bernardo ou Matteus no grupo do WhatsApp.** Nunca compartilhe a chave publicável pelo GitLab.
 
 O arquivo `.env` vai ficar assim (com os valores reais preenchidos):
 
 ```
-DATABASE_URL=postgresql://postgres.[PROJECT-ID]:[SENHA]@aws-0-us-east-2.pooler.supabase.com:5432/postgres
+SUPABASE_URL=https://xxxx.supabase.co
+SUPABASE_KEY=sua_publishable_key
+
 PORT=3000
+
+NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sua_publishable_key
+
 ```
 
 **4. Suba o servidor**
