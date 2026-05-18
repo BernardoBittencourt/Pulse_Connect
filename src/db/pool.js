@@ -1,9 +1,9 @@
-import { Pool } from 'pg';
-import dotenv from 'dotenv';
+const { Pool } = require('pg');
+require('dotenv').config();
 
-dotenv.config();
-
-export const pool = new Pool({
+const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false } // necessário para conexão com Supabase
 });
+
+module.exports = { pool };
