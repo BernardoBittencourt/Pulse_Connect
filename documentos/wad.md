@@ -697,23 +697,23 @@ As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério
 | Critério de aceite 3 | CR3: Vinculação obrigatória a mentor cadastrado e ativo — Dado que Camila tenta vincular um relatório a um mentor não cadastrado ou inativo, quando confirma o envio, o sistema deve impedir a operação e sugerir o cadastro ou reativação do mentor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Critérios INVEST     | A US12 é Independente porque pode ser desenvolvida separadamente das funcionalidades de cadastro de aluno e dashboard, focando apenas na importação estruturada de mentorias; é Negociável porque o formato do template, os campos obrigatórios e as mensagens de erro podem ser ajustados conforme decisões de negócio sem alterar o objetivo principal; é Valorosa porque elimina retrabalho da equipe Pulse e garante que contribuições de mentores externos sejam efetivamente integradas ao histórico do aluno; é Estimável porque possui escopo definido envolvendo upload de arquivo, validação de formato, verificação de mentor ativo e persistência da mentoria; é Pequena porque se limita ao fluxo de importação de mentorias, podendo ser entregue em uma sprint; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela importação bem-sucedida, rejeição de templates inválidos e bloqueio de vinculações a mentores não cadastrados. |
 
-| Identificação | US13 |
-| --- | --- |
-| Persona | Camila, coordenadora de projetos |
-| User Story | "Como coordenadora de projetos, quero cadastrar e gerenciar mentores que atuam na rede Pulse Mais, para que mentorias registradas no sistema possam ser vinculadas a profissionais identificáveis e seu histórico de contribuição seja rastreável institucionalmente." |
-| Critério de aceite 1 | CR1: Cadastro de mentor — Dado que Camila acessa o formulário de cadastro de mentor, quando preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, o sistema deve persistir o mentor no banco e disponibilizá-lo para vinculação em mentorias e atribuição a alunos. |
-| Critério de aceite 2 | CR2: Consulta de histórico por mentor — Dado que existe um mentor cadastrado com mentorias registradas, quando Camila acessar o perfil do mentor, o sistema deve listar todas as mentorias oferecidas com data, tema e aluno atendido. |
-| Critério de aceite 3 | CR3: Inativação preservando histórico — Dado que Camila inativa um mentor que não atua mais na rede, quando a operação for confirmada, o sistema deve marcar o mentor como inativo sem remover suas mentorias registradas, impedindo apenas novas vinculações futuras. |
-| Critérios INVEST | A US13 é Independente porque o cadastro e gerenciamento de mentores constitui módulo próprio, sem depender de outras funcionalidades de aluno ou dashboard; é Negociável porque os campos do cadastro, os critérios de inativação e a forma de exibição do histórico podem ser ajustados conforme decisões institucionais; é Valorosa porque permite à Pulse Mais ter visibilidade sobre sua rede de mentores e rastrear contribuições individuais, fortalecendo a gestão da rede de talentos; é Estimável porque envolve formulário de cadastro, regras de inativação lógica e listagem de mentorias por mentor, com escopo claro; é Pequena porque se limita à entidade Mentor e seu ciclo de vida; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo cadastro persistido, pela listagem correta do histórico e pela preservação de mentorias após inativação. |
+| Identificação        | US13                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Camila, coordenadora de projetos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| User Story           | "Como coordenadora de projetos, quero cadastrar e gerenciar mentores que atuam na rede Pulse Mais, para que mentorias registradas no sistema possam ser vinculadas a profissionais identificáveis e seu histórico de contribuição seja rastreável institucionalmente."                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 1 | CR1: Cadastro de mentor — Dado que Camila acessa o formulário de cadastro de mentor, quando preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, o sistema deve persistir o mentor no banco e disponibilizá-lo para vinculação em mentorias e atribuição a alunos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 2 | CR2: Consulta de histórico por mentor — Dado que existe um mentor cadastrado com mentorias registradas, quando Camila acessar o perfil do mentor, o sistema deve listar todas as mentorias oferecidas com data, tema e aluno atendido.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 3 | CR3: Inativação preservando histórico — Dado que Camila inativa um mentor que não atua mais na rede, quando a operação for confirmada, o sistema deve marcar o mentor como inativo sem remover suas mentorias registradas, impedindo apenas novas vinculações futuras.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critérios INVEST     | A US13 é Independente porque o cadastro e gerenciamento de mentores constitui módulo próprio, sem depender de outras funcionalidades de aluno ou dashboard; é Negociável porque os campos do cadastro, os critérios de inativação e a forma de exibição do histórico podem ser ajustados conforme decisões institucionais; é Valorosa porque permite à Pulse Mais ter visibilidade sobre sua rede de mentores e rastrear contribuições individuais, fortalecendo a gestão da rede de talentos; é Estimável porque envolve formulário de cadastro, regras de inativação lógica e listagem de mentorias por mentor, com escopo claro; é Pequena porque se limita à entidade Mentor e seu ciclo de vida; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo cadastro persistido, pela listagem correta do histórico e pela preservação de mentorias após inativação. |
 
-| Identificação | US13 |
-| --- | --- |
-| Persona | Camila, coordenadora de projetos |
-| User Story | "Como coordenadora de projetos, quero cadastrar e gerenciar mentores que atuam na rede Pulse Mais, para que mentorias registradas no sistema possam ser vinculadas a profissionais identificáveis e seu histórico de contribuição seja rastreável institucionalmente." |
-| Critério de aceite 1 | CR1: Cadastro de mentor — Dado que Camila acessa o formulário de cadastro de mentor, quando preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, o sistema deve persistir o mentor no banco e disponibilizá-lo para vinculação em mentorias e atribuição a alunos. |
-| Critério de aceite 2 | CR2: Consulta de histórico por mentor — Dado que existe um mentor cadastrado com mentorias registradas, quando Camila acessar o perfil do mentor, o sistema deve listar todas as mentorias oferecidas com data, tema e aluno atendido. |
-| Critério de aceite 3 | CR3: Inativação preservando histórico — Dado que Camila inativa um mentor que não atua mais na rede, quando a operação for confirmada, o sistema deve marcar o mentor como inativo sem remover suas mentorias registradas, impedindo apenas novas vinculações futuras. |
-| Critérios INVEST | A US13 é Independente porque o cadastro e gerenciamento de mentores constitui módulo próprio, sem depender de outras funcionalidades de aluno ou dashboard; é Negociável porque os campos do cadastro, os critérios de inativação e a forma de exibição do histórico podem ser ajustados conforme decisões institucionais; é Valorosa porque permite à Pulse Mais ter visibilidade sobre sua rede de mentores e rastrear contribuições individuais, fortalecendo a gestão da rede de talentos; é Estimável porque envolve formulário de cadastro, regras de inativação lógica e listagem de mentorias por mentor, com escopo claro; é Pequena porque se limita à entidade Mentor e seu ciclo de vida; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo cadastro persistido, pela listagem correta do histórico e pela preservação de mentorias após inativação. |
+| Identificação        | US13                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Camila, coordenadora de projetos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| User Story           | "Como coordenadora de projetos, quero cadastrar e gerenciar mentores que atuam na rede Pulse Mais, para que mentorias registradas no sistema possam ser vinculadas a profissionais identificáveis e seu histórico de contribuição seja rastreável institucionalmente."                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 1 | CR1: Cadastro de mentor — Dado que Camila acessa o formulário de cadastro de mentor, quando preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, o sistema deve persistir o mentor no banco e disponibilizá-lo para vinculação em mentorias e atribuição a alunos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 2 | CR2: Consulta de histórico por mentor — Dado que existe um mentor cadastrado com mentorias registradas, quando Camila acessar o perfil do mentor, o sistema deve listar todas as mentorias oferecidas com data, tema e aluno atendido.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critério de aceite 3 | CR3: Inativação preservando histórico — Dado que Camila inativa um mentor que não atua mais na rede, quando a operação for confirmada, o sistema deve marcar o mentor como inativo sem remover suas mentorias registradas, impedindo apenas novas vinculações futuras.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Critérios INVEST     | A US13 é Independente porque o cadastro e gerenciamento de mentores constitui módulo próprio, sem depender de outras funcionalidades de aluno ou dashboard; é Negociável porque os campos do cadastro, os critérios de inativação e a forma de exibição do histórico podem ser ajustados conforme decisões institucionais; é Valorosa porque permite à Pulse Mais ter visibilidade sobre sua rede de mentores e rastrear contribuições individuais, fortalecendo a gestão da rede de talentos; é Estimável porque envolve formulário de cadastro, regras de inativação lógica e listagem de mentorias por mentor, com escopo claro; é Pequena porque se limita à entidade Mentor e seu ciclo de vida; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo cadastro persistido, pela listagem correta do histórico e pela preservação de mentorias após inativação. |
 
 # <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
 
@@ -820,11 +820,11 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 </figure>
 
 > **Nota sobre o ator Coordenador/Professor:** Os perfis Coordenador e Professor compartilham a maior parte das permissões e foram agrupados em um único ator no diagrama para fins de simplicidade visual. A distinção entre eles é estritamente operacional: o Coordenador tem acesso adicional ao módulo de importação de planilhas e ao cadastro de mentores, enquanto o Professor não. Essa diferenciação é controlada por permissões específicas no back-end e não por separação de atores no diagrama.
->
 
 > **Nota sobre o ator Aluno:** O ator Aluno representa tanto alunos ativos quanto ex-alunos da Pulse Mais. A distinção entre os dois perfis é controlada pelo campo `status` na entidade Aluno e não implica diferença de permissões no sistema, ambos acessam exclusivamente o Portal do Aluno (UC06).
 
 > **Nota sobre o ator Mentor:** O ator Mentor representa profissionais voluntários da rede Pulse Mais que oferecem mentorias aos alunos. O Mentor possui acesso de consulta somente leitura aos perfis dos alunos formalmente vinculados a ele como mentorandos (UC12), não realizando operações de escrita no sistema. Os relatórios de mentoria são produzidos fora da plataforma em template padronizado e importados ao sistema pela equipe Pulse Mais (UC14), preservando a equipe interna como custodiante única dos dados sensíveis.
+
 ---
 
 ### UC01 — Cadastrar / Editar Aluno (RF001)
@@ -969,37 +969,37 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 #### UC12 — Consultar Perfil de Mentorando (RF013)
 
-| Campo | Descrição |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal | Mentor |
-| Atores secundários | Não se aplica |
-| Pré-condições | O usuário deve estar autenticado com perfil Mentor; o aluno consultado deve estar formalmente vinculado a ele como mentorando |
-| Fluxo principal | O mentor acessa a área de mentorandos e seleciona um aluno vinculado para visualizar seu perfil consolidado, incluindo histórico de programas, indicadores e mentorias anteriores |
-| Restrição | A visualização é estritamente somente leitura (RN16). Registros de saúde mental não são exibidos ao perfil Mentor em nenhuma circunstância (RN17). Mentores não podem consultar perfis de alunos não vinculados a eles (RN15) |
-| Pós-condições | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta |
+| Campo              | Descrição                                                                                                                                                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Mentor                                                                                                                                                                                                                        |
+| Atores secundários | Não se aplica                                                                                                                                                                                                                 |
+| Pré-condições      | O usuário deve estar autenticado com perfil Mentor; o aluno consultado deve estar formalmente vinculado a ele como mentorando                                                                                                 |
+| Fluxo principal    | O mentor acessa a área de mentorandos e seleciona um aluno vinculado para visualizar seu perfil consolidado, incluindo histórico de programas, indicadores e mentorias anteriores                                             |
+| Restrição          | A visualização é estritamente somente leitura (RN16). Registros de saúde mental não são exibidos ao perfil Mentor em nenhuma circunstância (RN17). Mentores não podem consultar perfis de alunos não vinculados a eles (RN15) |
+| Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                                                                                                               |
 
 #### UC13 — Cadastrar / Editar Mentor (RF011)
 
-| Campo | Descrição |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal | Coordenador |
-| Atores secundários | Não se aplica |
-| Pré-condições | O usuário deve estar autenticado com perfil Coordenador |
-| Fluxo principal | O coordenador acessa o formulário de cadastro de mentor, preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, e confirma o registro |
-| Restrição | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN13) |
-| Pós-condições | O mentor é registrado no banco e fica disponível para vinculação em mentorias e atribuição como responsável por mentorandos |
+| Campo              | Descrição                                                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador                                                                                                                                             |
+| Atores secundários | Não se aplica                                                                                                                                           |
+| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador                                                                                                 |
+| Fluxo principal    | O coordenador acessa o formulário de cadastro de mentor, preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, e confirma o registro |
+| Restrição          | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN13)     |
+| Pós-condições      | O mentor é registrado no banco e fica disponível para vinculação em mentorias e atribuição como responsável por mentorandos                             |
 
 #### UC14 — Importar Relatório de Mentoria (RF012)
 
-| Campo | Descrição |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal | Coordenador/Professor |
-| Atores secundários | «sistema» Planilha |
-| Pré-condições | O usuário deve estar autenticado com perfil Coordenador ou Professor; o aluno e o mentor devem estar cadastrados, com o mentor ativo na rede |
-| Fluxo principal | A equipe Pulse realiza o upload do relatório de mentoria em template padronizado, seleciona o aluno e o mentor responsável, e confirma a importação |
-| Include | Validar formato do template: o sistema verifica a estrutura e os campos obrigatórios do relatório antes de importar. Arquivos fora do padrão são rejeitados com mensagem descritiva |
-| Restrição | A mentoria importada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor ativo (RN12). Tentativas de vincular a mentores inativos são bloqueadas |
-| Pós-condições | A mentoria é registrada no histórico do aluno e fica disponível para visualização pelos perfis Coordenador, Professor e pelo Mentor autor do relato (RN14) |
+| Campo              | Descrição                                                                                                                                                                           |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador/Professor                                                                                                                                                               |
+| Atores secundários | «sistema» Planilha                                                                                                                                                                  |
+| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador ou Professor; o aluno e o mentor devem estar cadastrados, com o mentor ativo na rede                                        |
+| Fluxo principal    | A equipe Pulse realiza o upload do relatório de mentoria em template padronizado, seleciona o aluno e o mentor responsável, e confirma a importação                                 |
+| Include            | Validar formato do template: o sistema verifica a estrutura e os campos obrigatórios do relatório antes de importar. Arquivos fora do padrão são rejeitados com mensagem descritiva |
+| Restrição          | A mentoria importada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor ativo (RN12). Tentativas de vincular a mentores inativos são bloqueadas              |
+| Pós-condições      | A mentoria é registrada no histórico do aluno e fica disponível para visualização pelos perfis Coordenador, Professor e pelo Mentor autor do relato (RN14)                          |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
@@ -1582,101 +1582,73 @@ A tela de oportunidades foi projetada para conectar ex-alunos a novas experiênc
 
 ### 3.3.3 Fluxo de Ação dos Wireframes
 
-
 Esta seção apresenta os fluxos de ação dos wireframes de baixa fidelidade desenvolvidos para os três perfis de usuário do sistema Pulse Mais: o Ex-Aluno, o Aluno Ativo e o Usuário Primário (Coordenador). Cada fluxo descreve a navegação entre as telas e as principais ações executadas por cada perfil, evidenciando como as User Stories priorizadas são atendidas dentro da plataforma.
-
 
 ---
 
-
 ### Wireframe Usuário Primário (Coordenadora)
-
 
 O Usuário Primário do sistema é a Coordenadora de Projetos, representada pela persona Camila Rocha, responsável principalmente pela gestão e cadastro dos alunos da Pulse Mais.
 
-
 As principais User Stories relacionadas a esse fluxo são a US01, US03, US04, US06 e US09.
-
 
 **a- Entrada no sistema:**
 O fluxo se inicia na tela **Menu**, onde a Coordenadora realiza o login com suas credenciais de acesso. É o ponto de entrada do sistema e está relacionado às User Stories de autenticação e controle de acesso da plataforma. Após autenticada, é direcionada para a **Tela de Boas Vindas**, que funciona como o hub central de navegação do sistema e apresenta uma saudação personalizada, além de orientar a usuária sobre as funcionalidades disponíveis para o seu perfil.
 
-
 **b- Navegação a partir do Hub (Tela de Boas Vindas):**
 A partir da Tela de Boas Vindas, a Coordenadora tem acesso a três áreas principais. A tela **Perfil Coordenadora** permite visualizar e editar seus próprios dados cadastrais, apoiando a gestão interna da equipe Pulse Mais. A tela **Dashboard Geral dos Alunos** apresenta métricas, gráficos e indicadores relevantes para o acompanhamento da gestão, como alunos ativos, taxa de empregabilidade e concluintes por programa, atendendo às US04 e US09. A tela **Perfil dos Alunos** corresponde à listagem dos alunos cadastrados, funcionando como ponto de partida para as ações de gestão e centralização das informações dos jovens, conforme previsto nas US03 e US06. Todas essas telas permitem retorno ao hub, garantindo livre navegação entre as áreas do sistema.
-
 
 **c- Gestão de Alunos (a partir da tela Perfil dos Alunos):**
 A tela **Perfil dos Alunos** concentra as principais funcionalidades atribuídas à Coordenadora. A partir dela, é possível executar três ações: visualizar o **Perfil do Aluno**, ao selecionar um aluno na listagem para acessar seus dados completos, histórico e indicadores; acessar o formulário **Cadastro de Aluno**, responsável pelo registro de novos alunos no sistema por meio de campos obrigatórios e validações, atendendo diretamente à US01; e abrir a **Tela de Deletar Perfil de Aluno**, acessada a partir do Perfil do Aluno, que exibe uma confirmação para desativação do registro, preservando o histórico institucional conforme definido pela RN02.
 
-
 **d- Retornos e ciclo de gestão:**
 Após a conclusão das ações de cadastrar ou deletar, o fluxo retorna automaticamente para a tela **Perfil dos Alunos**, mantendo a Coordenadora no contexto de gestão e permitindo a execução de novas ações em sequência.
-
 
 **e- Resumo do fluxo:**
 `Menu` → `Tela de Boas Vindas` → `Perfil Coordenadora` / `Dashboard Geral dos Alunos` / `Perfil dos Alunos` → `Perfil do Aluno` → `Cadastro de Aluno` / `Tela de Deletar Perfil de Aluno` → retorno para `Perfil dos Alunos`.
 
-
 ---
-
 
 ### Wireframe Aluno Ativo
 
-
 O perfil de Aluno Ativo representa o jovem matriculado e em participação corrente nos programas da Pulse Mais, conforme descrito pela persona Luana.
 
-
 A principal User Story relacionada a esse fluxo é a US05.
-
 
 **a- Entrada no sistema:**
 O fluxo se inicia na **Tela de Login**, onde o Aluno Ativo realiza a autenticação por meio de suas credenciais (e-mail e senha). É o ponto de entrada do sistema e representa o controle de autenticação e definição do nível de acesso disponível ao perfil do aluno. Após validado o acesso, é direcionado para a **Tela de Boas-vindas**, que funciona como o hub central de navegação do sistema e apresenta uma saudação personalizada com o nome do aluno, além de informações sobre o desempenho geral no programa Pulse Mais.
 
-
 **b- Navegação a partir do Hub (Tela de Boas-vindas):**
 A partir da Tela de Boas-vindas, o Aluno Ativo tem acesso às duas áreas principais do sistema. A tela **Perfil do Aluno** apresenta os dados cadastrais do jovem, como nome, e-mail, telefone e informações de contato, permitindo visualização e atualização dos próprios dados. A tela **Dashboard de Desempenho** exibe gráficos e indicadores referentes à evolução do aluno no programa, incluindo métricas de frequência, participação em eventos e progresso nas atividades. Ambas as telas permitem retorno ao hub, garantindo livre navegação entre as áreas disponíveis.
-
 
 **c- Acompanhamento do desempenho (Dashboard):**
 A tela **Dashboard de Desempenho** concentra a principal funcionalidade voltada ao Aluno Ativo, permitindo que o jovem visualize sua própria evolução no programa. Por meio de gráficos consolidados, o aluno acompanha indicadores de progresso, frequência e participação, obtendo clareza sobre sua etapa atual na jornada e os próximos passos a serem seguidos. Esta funcionalidade atende diretamente à dor identificada na persona Luana, relacionada à dificuldade em identificar sua etapa atual e o progresso individual.
 
-
 **d- Atualização cadastral (Perfil do Aluno):**
 A tela **Perfil do Aluno** permite que o Aluno Ativo mantenha seus dados cadastrais atualizados de forma autônoma, reduzindo a dependência da equipe administrativa para alterações simples de contato. O acesso é restrito à edição dos próprios dados, sem possibilidade de alteração do histórico de jornada, indicadores ou observações registradas pela equipe Pulse Mais, conforme estabelecido pela regra de negócio RN05.
-
 
 **e- Resumo do fluxo:**
 `Tela de Login` → `Tela de Boas-vindas` → `Perfil do Aluno` / `Dashboard de Desempenho` → retorno para `Tela de Boas-vindas`.
 
-
 ---
-
 
 ### Wireframe Ex-Aluno
 
-
 O perfil de Ex-Aluno representa o jovem que concluiu o programa Pulse Mais e mantém vínculo com a instituição por meio da rede de talentos, conforme descrito pela persona Pedro.
 
-
 As principais User Stories relacionadas a esse fluxo são a US07, US08 e US10.
-
 
 **a- Entrada no sistema:**
 O fluxo se inicia na **Tela de Login**, onde o Ex-Aluno realiza a autenticação por meio de suas credenciais (e-mail e senha). É o ponto de entrada do sistema e define o perfil de acesso disponível ao usuário. Após validado o acesso, é direcionado para a **Tela de Boas-vindas**, que funciona como o hub central de navegação e apresenta uma saudação personalizada com o nome do ex-aluno, além de um panorama das suas oportunidades, conexões e próximos passos na rede de talentos da Pulse Mais.
 
-
 **b- Navegação a partir do Hub (Tela de Boas-vindas):**
 A partir da Tela de Boas-vindas, o Ex-Aluno tem acesso às principais áreas do sistema. A tela **Perfil do Ex-Aluno** centraliza os dados cadastrais e profissionais do jovem, permitindo atualização de informações profissionais e histórico de trajetória. A tela **Certificados e Conquistas** organiza certificados, promoções e marcos profissionais registrados pelo usuário. Já a tela **Oportunidades Pulse Mais** exibe vagas, eventos e oportunidades disponibilizadas pela instituição, permitindo ao jovem manter-se conectado à rede Pulse Mais. Todas as telas permitem retorno ao hub principal, garantindo continuidade na navegação.
-
 
 **c- Visualização de oportunidades (Oportunidades Pulse Mais):**
 A tela **Oportunidades Pulse Mais** concentra uma das principais funcionalidades voltadas a esse perfil, permitindo que o jovem visualize vagas, eventos e processos seletivos disponibilizados pela Pulse Mais, além de utilizar mecanismos de busca para localizar oportunidades compatíveis com seu perfil profissional. Essa funcionalidade atende diretamente às US07 e US10.
 
-
 **d- Atualização do perfil profissional (Perfil do Ex-Aluno e Certificados e Conquistas):**
 Além da visualização de oportunidades, as telas **Perfil do Ex-Aluno** e **Certificados e Conquistas** permitem que o jovem mantenha suas informações profissionais atualizadas de forma autônoma, registrando novas conquistas como mudanças de emprego, promoções, ingresso no ensino superior, certificados e demais marcos relevantes da trajetória pós-formação. O acesso é restrito à edição dos próprios dados, sem possibilidade de alteração do histórico registrado pela equipe Pulse Mais durante o período de formação.
-
 
 **e- Resumo do fluxo:**
 `Tela de Login` → `Tela de Boas-vindas` → `Perfil do Ex-Aluno` / `Certificados e Conquistas` / `Oportunidades Pulse Mais` → retorno para `Tela de Boas-vindas`.
@@ -1751,10 +1723,13 @@ Os relacionamentos definem como as entidades interagem, e as cardinalidades esta
 A modelagem apresentada é o que permite que o sistema deixe de ser apenas um repositório de nomes e se torne uma ferramenta de inteligência. Ao estruturar os dados desta forma, a Pulse Mais ganha agilidade na tomada de decisão e a capacidade de agir preventivamente para evitar a evasão de talentos , garantindo que a tecnologia sirva ao propósito de transformar trajetórias por meio da educação.
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
+
 #### Introdução ao Diagrama Entidade-Relacionamento (DER)
+
 O Diagrama ER é como a "planta baixa" visual do nosso sistema. Ele mostra, através de tabelas e linhas, como todas as informações serão organizadas e conectadas no banco de dados. Ter esse mapeamento visual garante que o sistema funcione de forma rápida, sem erros e que a equipe de tecnologia saiba exatamente o que precisa ser construído, evitando falhas de comunicação.
 
 #### Para que serve o Diagrama no Projeto Pulse Mais?
+
 Ele ilustra a criação de um lugar único e confiável para guardar as informações de todo mundo. Em vez de ter dados perdidos em várias planilhas ou conversas de WhatsApp, o diagrama desenha como o sistema conecta a gestão, o ensino e a mentoria. Assim, a ONG consegue visualizar e acompanhar de perto toda a jornada do jovem: desde o dia em que ele se cadastra até o momento em que consegue um emprego.
 
 <div align="center">
@@ -1764,29 +1739,33 @@ Ele ilustra a criação de um lugar único e confiável para guardar as informa�
 </div>
 
 #### As Peças Principais (Entidades)
+
 As entidades são as "caixinhas" principais desenhadas no diagrama, representando as pessoas e o que elas fazem:
 
-* **Pessoas (Usuário, Aluno, Coordenador e Mentor):** Tudo começa no cadastro de "Usuário" (login e senha). A partir dele, o diagrama ramifica quem é aluno, quem coordena e quem é mentor, dando a cada um os acessos corretos sem repetir informações.
-* **Educação (Programa, Atividade, Evento e Mentoria):** É onde a mágica acontece. O "Programa" é o curso principal. Ele é formado por "Atividades" (tarefas), "Eventos" (aulas ou encontros) e "Mentorias" (apoio direto).
-* **Mercado de Trabalho (Histórico Profissional):** Uma peça fundamental desenhada para acompanhar a carreira do aluno depois que ele se forma. É aqui que medimos se ele realmente conseguiu entrar no mercado.
-* **Controle (Indicador e Avaliação):** Ferramentas usadas pela coordenação para medir a qualidade das aulas e o desempenho dos alunos.
+- **Pessoas (Usuário, Aluno, Coordenador e Mentor):** Tudo começa no cadastro de "Usuário" (login e senha). A partir dele, o diagrama ramifica quem é aluno, quem coordena e quem é mentor, dando a cada um os acessos corretos sem repetir informações.
+- **Educação (Programa, Atividade, Evento e Mentoria):** É onde a mágica acontece. O "Programa" é o curso principal. Ele é formado por "Atividades" (tarefas), "Eventos" (aulas ou encontros) e "Mentorias" (apoio direto).
+- **Mercado de Trabalho (Histórico Profissional):** Uma peça fundamental desenhada para acompanhar a carreira do aluno depois que ele se forma. É aqui que medimos se ele realmente conseguiu entrar no mercado.
+- **Controle (Indicador e Avaliação):** Ferramentas usadas pela coordenação para medir a qualidade das aulas e o desempenho dos alunos.
 
 #### Os Detalhes que Importam (Atributos)
+
 Os atributos são as informações listadas dentro de cada caixinha no diagrama. Eles são essenciais para gerar nossos relatórios de impacto:
 
-* **Acesso e Organização:** Dados simples como *nome*, *email* e *CPF* para login. Para os mentores, listamos a *disponibilidade* de horários para facilitar os agendamentos.
-* **Jornada de Estudos:** Datas de matrícula e entrega de tarefas ajudam a ver se o aluno está participando ativamente ou se corre o risco de abandonar o curso.
-* **Acompanhamento Humano:** Os mentores têm um espaço mapeado para *anotações privadas*. Isso permite registrar, de forma segura, como o aluno está evoluindo técnica e emocionalmente.
-* **Impacto Social Real:** O diagrama prevê guardar informações como *renda*, *cargo* e *empresa* atual do aluno, o que serve para provar, com números, que o projeto está ajudando a aumentar a renda e a empregabilidade dos jovens.
+- **Acesso e Organização:** Dados simples como _nome_, _email_ e _CPF_ para login. Para os mentores, listamos a _disponibilidade_ de horários para facilitar os agendamentos.
+- **Jornada de Estudos:** Datas de matrícula e entrega de tarefas ajudam a ver se o aluno está participando ativamente ou se corre o risco de abandonar o curso.
+- **Acompanhamento Humano:** Os mentores têm um espaço mapeado para _anotações privadas_. Isso permite registrar, de forma segura, como o aluno está evoluindo técnica e emocionalmente.
+- **Impacto Social Real:** O diagrama prevê guardar informações como _renda_, _cargo_ e _empresa_ atual do aluno, o que serve para provar, com números, que o projeto está ajudando a aumentar a renda e a empregabilidade dos jovens.
 
 #### Como tudo se conecta (Relacionamentos)
+
 As linhas que ligam as caixinhas no diagrama mostram como as pessoas e as ações se cruzam no dia a dia:
 
-* **Jornada Flexível:** As conexões mostram que um aluno pode participar de vários cursos, eventos e mentorias diferentes ao longo do tempo. O sistema guarda o histórico de tudo o que ele já fez.
-* **Rede de Apoio:** O desenho liga cada Aluno ao seu Mentor. Isso permite que a coordenação saiba exatamente quem está ajudando quem.
-* **Gestão Geral:** As linhas partindo do Coordenador mostram que ele consegue administrar vários cursos ao mesmo tempo e cruzar as notas e avaliações de todos os alunos facilmente.
+- **Jornada Flexível:** As conexões mostram que um aluno pode participar de vários cursos, eventos e mentorias diferentes ao longo do tempo. O sistema guarda o histórico de tudo o que ele já fez.
+- **Rede de Apoio:** O desenho liga cada Aluno ao seu Mentor. Isso permite que a coordenação saiba exatamente quem está ajudando quem.
+- **Gestão Geral:** As linhas partindo do Coordenador mostram que ele consegue administrar vários cursos ao mesmo tempo e cruzar as notas e avaliações de todos os alunos facilmente.
 
 #### Conclusão
+
 Esse diagrama mostra visualmente que o nosso sistema não é apenas um lugar para guardar nomes; ele é o "cérebro" da Pulse Mais. Ao cruzar e desenhar as conexões entre o que o aluno estuda, quem o apoia e para onde ele vai no mercado de trabalho, a ONG ganha um mapa claro para construir uma ferramenta poderosa. Com esse desenho pronto, a equipe de tecnologia consegue criar um sistema perfeito para agir rápido, evitar desistências e provar que o projeto realmente transforma vidas através da educação.
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
@@ -1795,62 +1774,91 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 ### Modelo Relacional:
 
-**usuario** (<u>id_usuario</u>, nome, email\*, senha)
+**usuario** (<u>id_usuario</u>, nome, email\*, senha, cpf\*)
 
 - email é UNIQUE
-
-**coordenador** (<u>id_coordenador</u>, id_usuario\*, area)
-
-- id_usuario → usuario(id_usuario), UNIQUE
-
-**aluno** (<u>id_aluno</u>, id_usuario\*, data_nascimento, status_emprego, cpf\*, ativo)
-
-- id_usuario → usuario(id_usuario), UNIQUE
 - cpf é UNIQUE
 
-**mentor** (<u>id_mentor</u>, id_usuario\*, especialidade, tipo_vinculo, disponibilidade, origem)
+**coordenador** (<u>id_usuario</u>, area)
 
-- id_usuario → usuario(id_usuario), UNIQUE
+- id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 
-**ex_aluno** (<u>id_aluno</u>, id_mentor, empresa, data_formatura, ensino_superior, cargo, multiplicador, disponivel_mentoria)
+**mentor** (<u>id_usuario</u>, tipo_vinculo, disponibilidade, id_coordenador)
 
-- id_aluno → aluno(id_aluno) [herança relacional — PK e FK simultâneos]
-- id_mentor → mentor(id_mentor)
+- id_usuario → usuario(id_usuario) [PK e FK simultaneos]
+- id_coordenador → coordenador(id_usuario)
 
-**mentoria** (<u>id_mentoria</u>, id_mentor\*, formato, tema, data, observacoes_privadas)
+**aluno** (<u>id_usuario</u>, id_mentor, ativo)
 
-- id_mentor → mentor(id_mentor)
+- id_usuario → usuario(id_usuario) [PK e FK simultaneos]
+- id_mentor → mentor(id_usuario)
 
-**programa** (<u>id_programa</u>, titulo, inicio, fim)
+**programa** (<u>id_programa</u>, titulo, inicio, fim, id_indicador, id_atividade)
 
-**atividade** (<u>id_atividade</u>, titulo, status, data_entrega, nota)
+- id_indicador → indicador(id_indicador)
+- id_atividade → atividade(id_atividade)
+
+**indicador** (<u>id_indicador</u>, nome_criterio, id_programa)
+
+- id_programa → programa(id_programa)
+
+**avaliacao** (<u>id_indicador</u>, <u>id_aluno</u>, <u>id_coordenador</u>, escala)
+
+- id_indicador → indicador(id_indicador)
+- id_aluno → aluno(id_usuario)
+- id_coordenador → coordenador(id_usuario)
+
+**atividade** (<u>id_atividade</u>, status, id_programa)
+
+- id_programa → programa(id_programa)
 
 **evento** (<u>id_evento</u>, nome, data, local)
 
+**mentoria** (<u>id_mentoria</u>, formato, tema, duracao, data)
+
+**historico_profissional** (<u>id_historico</u>, id_aluno, data_inicio, data_fim, renda, cargo, empresa)
+
+- id_aluno → aluno(id_usuario)
+
 **gerencia** (<u>id_coordenador</u>, <u>id_programa</u>)
 
-- id_coordenador → coordenador(id_coordenador)
+- id_coordenador → coordenador(id_usuario)
 - id_programa → programa(id_programa)
 
-**realiza** (<u>id_programa</u>, <u>id_aluno</u>, data_matricula, status, frequencia)
+**matricula** (<u>id_programa</u>, <u>id_aluno</u>, status_conclusao, data_ingresso)
 
 - id_programa → programa(id_programa)
-- id_aluno → aluno(id_aluno)
+- id_aluno → aluno(id_usuario)
 
-**participa** (<u>id_evento</u>, <u>id_aluno</u>, presenca)
+**realiza_entrega** (<u>id_atividade</u>, <u>id_aluno</u>, data_entrega)
+
+- id_atividade → atividade(id_atividade)
+- id_aluno → aluno(id_usuario)
+
+**participa_evento** (<u>id_evento</u>, <u>id_aluno</u>, presenca)
 
 - id_evento → evento(id_evento)
-- id_aluno → aluno(id_aluno)
+- id_aluno → aluno(id_usuario)
 
-**executa** (<u>id_aluno</u>, <u>id_atividade</u>)
-
-- id_aluno → aluno(id_aluno)
-- id_atividade → atividade(id_atividade)
-
-**recebe** (<u>id_mentoria</u>, <u>id_aluno</u>)
+**participa_mentoria** (<u>id_mentoria</u>, <u>id_aluno</u>)
 
 - id_mentoria → mentoria(id_mentoria)
-- id_aluno → aluno(id_aluno)
+- id_aluno → aluno(id_usuario)
+
+**acompanha** (<u>id_mentor</u>, <u>id_aluno</u>)
+
+- id_mentor → mentor(id_usuario)
+- id_aluno → aluno(id_usuario)
+
+**realiza** (<u>id_mentor</u>, <u>id_mentoria</u>)
+
+- id_mentor → mentor(id_usuario)
+- id_mentoria → mentoria(id_mentoria)
+
+**anotacao_privada** (<u>id_mentor</u>, <u>id_aluno</u>, <u>data_registro</u>, conteudo_texto)
+
+- id_mentor → mentor(id_usuario)
+- id_aluno → aluno(id_usuario)
 
 ### Modelo Físico:
 
@@ -1863,33 +1871,42 @@ O modelo físico traduz o modelo relacional em DDL (Data Definition Language) Po
 
 -- Tabela usuario: guarda dados basicos do usuario
 CREATE TABLE usuario (
-  id_usuario  SERIAL        PRIMARY KEY,
-  nome        VARCHAR(100)  NOT NULL,
-  email       VARCHAR(150)  NOT NULL,
-  senha       VARCHAR(255)  NOT NULL,
-  CONSTRAINT uq_usuario_email UNIQUE (email)
+  id_usuario SERIAL        PRIMARY KEY,
+  nome       VARCHAR(100)  NOT NULL,
+  email      VARCHAR(150)  NOT NULL,
+  senha      VARCHAR(255)  NOT NULL,
+  cpf        VARCHAR(11)   NOT NULL,
+  CONSTRAINT uq_usuario_email UNIQUE (email),
+  CONSTRAINT uq_usuario_cpf   UNIQUE (cpf)
 );
 
 -- Tabela programa: programas com datas de inicio e fim
 CREATE TABLE programa (
-  id_programa SERIAL        PRIMARY KEY,
-  titulo      VARCHAR(150)  NOT NULL,
-  inicio      DATE          NOT NULL,
-  fim         DATE          NOT NULL,
+  id_programa  SERIAL        PRIMARY KEY,
+  titulo       VARCHAR(150)  NOT NULL,
+  inicio       DATE          NOT NULL,
+  fim          DATE          NOT NULL,
+  id_indicador INT,
+  id_atividade INT,
   CONSTRAINT chk_programa_periodo CHECK (fim >= inicio)
 );
 
--- Tabela atividade: atividades, status e nota
+-- Tabela indicador: criterios vinculados ao programa
+CREATE TABLE indicador (
+  id_indicador  SERIAL        PRIMARY KEY,
+  nome_criterio VARCHAR(100)  NOT NULL,
+  id_programa   INT           NOT NULL,
+  CONSTRAINT fk_indicador_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE
+);
+
+-- Tabela atividade: atividades vinculadas ao programa
 CREATE TABLE atividade (
-  id_atividade SERIAL          PRIMARY KEY,
-  titulo       VARCHAR(150)    NOT NULL,
-  status       VARCHAR(20)     NOT NULL,
-  data_entrega TIMESTAMP       NOT NULL,
-  nota         NUMERIC(5, 2),
-  CONSTRAINT chk_atividade_status CHECK (
-    status IN ('pendente', 'entregue', 'atrasado')
-  ),
-  CONSTRAINT chk_atividade_nota CHECK (nota IS NULL OR (nota >= 0 AND nota <= 10))
+  id_atividade SERIAL      PRIMARY KEY,
+  status       VARCHAR(20) NOT NULL,
+  id_programa  INT         NOT NULL,
+  CONSTRAINT fk_atividade_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE
 );
 
 -- Tabela evento: eventos com data e local
@@ -1900,87 +1917,91 @@ CREATE TABLE evento (
   local     VARCHAR(200)  NOT NULL
 );
 
+-- Tabela mentoria: encontros com formato, tema, duracao e data
+CREATE TABLE mentoria (
+  id_mentoria SERIAL        PRIMARY KEY,
+  formato     VARCHAR(50)   NOT NULL,
+  tema        VARCHAR(100)  NOT NULL,
+  duracao     INT           NOT NULL,
+  data        TIMESTAMP     NOT NULL
+);
 
--- BLOCO 2: perfis ligados ao usuario (aluno e coordenador)
+ALTER TABLE programa
+  ADD CONSTRAINT fk_programa_indicador FOREIGN KEY (id_indicador)
+    REFERENCES indicador (id_indicador) ON DELETE RESTRICT;
+
+ALTER TABLE programa
+  ADD CONSTRAINT fk_programa_atividade FOREIGN KEY (id_atividade)
+    REFERENCES atividade (id_atividade) ON DELETE RESTRICT;
+
+
+-- BLOCO 2: perfis ligados ao usuario
 
 
 -- Tabela coordenador: perfil de coordenador ligado ao usuario
 CREATE TABLE coordenador (
-  id_coordenador SERIAL        PRIMARY KEY,
-  id_usuario     INT           NOT NULL,
-  area           VARCHAR(100)  NOT NULL,
+  id_usuario INT           PRIMARY KEY,
+  area       VARCHAR(100)  NOT NULL,
   CONSTRAINT fk_coordenador_usuario FOREIGN KEY (id_usuario)
+    REFERENCES usuario (id_usuario) ON DELETE RESTRICT
+);
+
+-- Tabela mentor: perfil de mentor vinculado ao coordenador
+CREATE TABLE mentor (
+  id_usuario      INT           PRIMARY KEY,
+  tipo_vinculo    VARCHAR(50)   NOT NULL,
+  disponibilidade VARCHAR(100)  NOT NULL,
+  id_coordenador  INT           NOT NULL,
+  CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
-  CONSTRAINT uq_coordenador_usuario UNIQUE (id_usuario)
+  CONSTRAINT fk_mentor_coordenador FOREIGN KEY (id_coordenador)
+    REFERENCES coordenador (id_usuario) ON DELETE RESTRICT
 );
 
 -- Tabela aluno: perfil de aluno ligado ao usuario
 CREATE TABLE aluno (
-  id_aluno        SERIAL   PRIMARY KEY,
-  id_usuario      INT      NOT NULL,
-  data_nascimento DATE     NOT NULL,
-  status_emprego  BOOLEAN  NOT NULL DEFAULT FALSE,
-  cpf             CHAR(11) NOT NULL,
-  ativo           BOOLEAN  NOT NULL DEFAULT TRUE,
+  id_usuario INT      PRIMARY KEY,
+  id_mentor  INT,
+  ativo      BOOLEAN  NOT NULL DEFAULT TRUE,
   CONSTRAINT fk_aluno_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
-  CONSTRAINT uq_aluno_cpf     UNIQUE (cpf),
-  CONSTRAINT uq_aluno_usuario UNIQUE (id_usuario)
+  CONSTRAINT fk_aluno_mentor FOREIGN KEY (id_mentor)
+    REFERENCES mentor (id_usuario) ON DELETE SET NULL
 );
 
 
+-- BLOCO 3: historico e anotacoes
 
--- BLOCO 3: mentor e mentoria ligados ao usuario
 
-
--- Tabela mentor: perfil de mentor e origem
-CREATE TABLE mentor (
-  id_mentor       SERIAL        PRIMARY KEY,
-  id_usuario      INT           NOT NULL,
-  especialidade   VARCHAR(100)  NOT NULL,
-  tipo_vinculo    VARCHAR(50)   NOT NULL,
-  disponibilidade BOOLEAN       NOT NULL DEFAULT TRUE,
-  origem          VARCHAR(100),
-  CONSTRAINT fk_mentor_usuario  FOREIGN KEY (id_usuario)
-    REFERENCES usuario (id_usuario)   ON DELETE RESTRICT,
-  CONSTRAINT uq_mentor_usuario  UNIQUE (id_usuario)
+-- Tabela historico_profissional: dados de carreira do aluno
+CREATE TABLE historico_profissional (
+  id_historico SERIAL        PRIMARY KEY,
+  id_aluno     INT           NOT NULL,
+  data_inicio  DATE          NOT NULL,
+  data_fim     DATE,
+  renda        NUMERIC(10, 2),
+  cargo        VARCHAR(100),
+  empresa      VARCHAR(150),
+  CONSTRAINT fk_historico_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
 );
 
--- Tabela mentoria: encontros com mentor, tema e data
-CREATE TABLE mentoria (
-  id_mentoria          SERIAL        PRIMARY KEY,
-  id_mentor            INT           NOT NULL,
-  formato              VARCHAR(50)   NOT NULL,
-  tema                 VARCHAR(100)  NOT NULL,
-  data                 TIMESTAMP     NOT NULL,
-  observacoes_privadas TEXT,
-  CONSTRAINT fk_mentoria_mentor FOREIGN KEY (id_mentor)
-    REFERENCES mentor (id_mentor) ON DELETE RESTRICT
-);
-
-
-
--- BLOCO 4: ex-aluno estende aluno e conecta mentor (opcional)
-
-
--- Tabela ex_aluno: dados de ex-aluno e relacao com mentor
-CREATE TABLE ex_aluno (
-  id_aluno            INT     PRIMARY KEY,
-  id_mentor           INT,
-  empresa             VARCHAR(150),
-  data_formatura      DATE    NOT NULL,
-  ensino_superior     BOOLEAN NOT NULL DEFAULT FALSE,
-  cargo               VARCHAR(100),
-  multiplicador       BOOLEAN NOT NULL DEFAULT FALSE,
-  disponivel_mentoria BOOLEAN NOT NULL DEFAULT FALSE,
-  CONSTRAINT fk_ex_aluno_aluno  FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)   ON DELETE CASCADE,
-  CONSTRAINT fk_ex_aluno_mentor FOREIGN KEY (id_mentor)
-    REFERENCES mentor (id_mentor) ON DELETE SET NULL
+-- Tabela anotacao_privada: registros de mentor sobre aluno
+CREATE TABLE anotacao_privada (
+  id_mentor      INT       NOT NULL,
+  id_aluno       INT       NOT NULL,
+  data_registro  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  conteudo_texto TEXT      NOT NULL,
+  PRIMARY KEY (id_mentor, id_aluno, data_registro),
+  CONSTRAINT fk_anotacao_mentor FOREIGN KEY (id_mentor)
+    REFERENCES mentor (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT fk_anotacao_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
 );
 
 
--- BLOCO 5: tabelas de relacao N:N entre entidades principais
+-- BLOCO 4: tabelas de relacao N:N e registros de jornada
+
 
 -- Tabela gerencia: ligacao N:N entre coordenador e programa
 CREATE TABLE gerencia (
@@ -1988,82 +2009,116 @@ CREATE TABLE gerencia (
   id_programa    INT NOT NULL,
   PRIMARY KEY (id_coordenador, id_programa),
   CONSTRAINT fk_gerencia_coordenador FOREIGN KEY (id_coordenador)
-    REFERENCES coordenador (id_coordenador) ON DELETE CASCADE,
-  CONSTRAINT fk_gerencia_programa    FOREIGN KEY (id_programa)
-    REFERENCES programa (id_programa)       ON DELETE CASCADE
+    REFERENCES coordenador (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT fk_gerencia_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE
 );
 
--- Tabela realiza: ligacao N:N entre programa e aluno
-CREATE TABLE realiza (
-  id_programa    INT         NOT NULL,
-  id_aluno       INT         NOT NULL,
-  data_matricula DATE        NOT NULL DEFAULT CURRENT_DATE,
-  status         VARCHAR(20) NOT NULL DEFAULT 'ativo',
-  frequencia     INT         NOT NULL DEFAULT 0,
+-- Tabela matricula: ligacao N:N entre programa e aluno
+CREATE TABLE matricula (
+  id_programa      INT  NOT NULL,
+  id_aluno         INT  NOT NULL,
+  status_conclusao INT  NOT NULL,
+  data_ingresso    DATE NOT NULL,
   PRIMARY KEY (id_programa, id_aluno),
-  CONSTRAINT fk_realiza_programa FOREIGN KEY (id_programa)
+  CONSTRAINT fk_matricula_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE,
-  CONSTRAINT fk_realiza_aluno    FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)    ON DELETE CASCADE,
-  CONSTRAINT chk_realiza_status CHECK (
-    status IN ('ativo', 'concluido', 'evadido', 'trancado')
-  ),
-  CONSTRAINT chk_realiza_frequencia CHECK (frequencia >= 0)
+  CONSTRAINT fk_matricula_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
 );
 
--- Tabela participa: ligacao N:N entre evento e aluno
-CREATE TABLE participa (
+-- Tabela realiza_entrega: entregas de atividades por aluno
+CREATE TABLE realiza_entrega (
+  id_atividade INT  NOT NULL,
+  id_aluno     INT  NOT NULL,
+  data_entrega DATE NOT NULL,
+  PRIMARY KEY (id_atividade, id_aluno),
+  CONSTRAINT fk_realiza_entrega_atividade FOREIGN KEY (id_atividade)
+    REFERENCES atividade (id_atividade) ON DELETE CASCADE,
+  CONSTRAINT fk_realiza_entrega_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+);
+
+-- Tabela participa_evento: presenca em eventos
+CREATE TABLE participa_evento (
   id_evento INT     NOT NULL,
   id_aluno  INT     NOT NULL,
   presenca  BOOLEAN NOT NULL DEFAULT FALSE,
   PRIMARY KEY (id_evento, id_aluno),
   CONSTRAINT fk_participa_evento FOREIGN KEY (id_evento)
     REFERENCES evento (id_evento) ON DELETE CASCADE,
-  CONSTRAINT fk_participa_aluno  FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)   ON DELETE CASCADE
+  CONSTRAINT fk_participa_evento_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
 );
 
--- Tabela executa: ligacao N:N entre aluno e atividade
-CREATE TABLE executa (
-  id_aluno     INT NOT NULL,
-  id_atividade INT NOT NULL,
-  PRIMARY KEY (id_aluno, id_atividade),
-  CONSTRAINT fk_executa_aluno     FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)         ON DELETE CASCADE,
-  CONSTRAINT fk_executa_atividade FOREIGN KEY (id_atividade)
-    REFERENCES atividade (id_atividade) ON DELETE CASCADE
-);
-
--- Tabela recebe: ligacao N:N entre mentoria e aluno
-CREATE TABLE recebe (
+-- Tabela participa_mentoria: presenca em mentorias
+CREATE TABLE participa_mentoria (
   id_mentoria INT NOT NULL,
   id_aluno    INT NOT NULL,
   PRIMARY KEY (id_mentoria, id_aluno),
-  CONSTRAINT fk_recebe_mentoria FOREIGN KEY (id_mentoria)
+  CONSTRAINT fk_participa_mentoria FOREIGN KEY (id_mentoria)
     REFERENCES mentoria (id_mentoria) ON DELETE CASCADE,
-  CONSTRAINT fk_recebe_aluno    FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_aluno)    ON DELETE CASCADE
+  CONSTRAINT fk_participa_mentoria_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+);
+
+-- Tabela acompanha: mentor acompanha aluno
+CREATE TABLE acompanha (
+  id_mentor INT NOT NULL,
+  id_aluno  INT NOT NULL,
+  PRIMARY KEY (id_mentor, id_aluno),
+  CONSTRAINT fk_acompanha_mentor FOREIGN KEY (id_mentor)
+    REFERENCES mentor (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT fk_acompanha_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+);
+
+-- Tabela realiza: mentor realiza mentoria
+CREATE TABLE realiza (
+  id_mentor   INT NOT NULL,
+  id_mentoria INT NOT NULL,
+  PRIMARY KEY (id_mentor, id_mentoria),
+  CONSTRAINT fk_realiza_mentor FOREIGN KEY (id_mentor)
+    REFERENCES mentor (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT fk_realiza_mentoria FOREIGN KEY (id_mentoria)
+    REFERENCES mentoria (id_mentoria) ON DELETE CASCADE
+);
+
+-- Tabela avaliacao: coordenador avalia aluno por indicador
+CREATE TABLE avaliacao (
+  id_indicador   INT NOT NULL,
+  id_aluno       INT NOT NULL,
+  id_coordenador INT NOT NULL,
+  escala         INT NOT NULL,
+  PRIMARY KEY (id_indicador, id_aluno, id_coordenador),
+  CONSTRAINT fk_avaliacao_indicador FOREIGN KEY (id_indicador)
+    REFERENCES indicador (id_indicador) ON DELETE CASCADE,
+  CONSTRAINT fk_avaliacao_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT fk_avaliacao_coordenador FOREIGN KEY (id_coordenador)
+    REFERENCES coordenador (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT chk_avaliacao_escala CHECK (escala BETWEEN 1 AND 5)
 );
 
 
 -- INDICES: aceleram consultas em campos usados nos filtros
 
 
-CREATE INDEX idx_aluno_cpf            ON aluno (cpf);
-CREATE INDEX idx_aluno_ativo          ON aluno (ativo);
-CREATE INDEX idx_aluno_status_emprego ON aluno (status_emprego);
+CREATE INDEX idx_usuario_email ON usuario (email);
+CREATE INDEX idx_usuario_cpf   ON usuario (cpf);
 
-CREATE INDEX idx_aluno_id_usuario       ON aluno (id_usuario);
-CREATE INDEX idx_coordenador_id_usuario ON coordenador (id_usuario);
-CREATE INDEX idx_mentor_id_usuario      ON mentor (id_usuario);
+CREATE INDEX idx_aluno_ativo     ON aluno (ativo);
+CREATE INDEX idx_aluno_id_mentor ON aluno (id_mentor);
 
-CREATE INDEX idx_mentoria_id_mentor  ON mentoria (id_mentor);
-CREATE INDEX idx_mentoria_data       ON mentoria (data);
-
-CREATE INDEX idx_realiza_id_aluno   ON realiza (id_aluno);
-CREATE INDEX idx_participa_id_aluno ON participa (id_aluno);
-CREATE INDEX idx_executa_id_aluno   ON executa (id_aluno);
-CREATE INDEX idx_recebe_id_aluno    ON recebe (id_aluno);
+CREATE INDEX idx_matricula_id_aluno          ON matricula (id_aluno);
+CREATE INDEX idx_participa_evento_id_aluno   ON participa_evento (id_aluno);
+CREATE INDEX idx_participa_mentoria_id_aluno ON participa_mentoria (id_aluno);
+CREATE INDEX idx_realiza_entrega_id_aluno    ON realiza_entrega (id_aluno);
+CREATE INDEX idx_acompanha_id_aluno          ON acompanha (id_aluno);
+CREATE INDEX idx_realiza_id_mentor           ON realiza (id_mentor);
+CREATE INDEX idx_avaliacao_id_aluno          ON avaliacao (id_aluno);
+CREATE INDEX idx_historico_id_aluno          ON historico_profissional (id_aluno);
+CREATE INDEX idx_anotacao_id_aluno           ON anotacao_privada (id_aluno);
 
 ```
 
