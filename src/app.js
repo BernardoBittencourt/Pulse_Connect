@@ -1,6 +1,9 @@
 const express = require('express');
-const { alunoRoutes } = require('./routes/alunoRoutes');
 const { errorHandler } = require('./middlewares/errorHandler');
+
+//Chamar aqui sempre que for conectar uma Route!!
+const { alunoRoutes } = require('./routes/alunoRoutes');
+const { eventoRoutes } = require('./routes/eventoRoutes');
 
 const app = express();
 
@@ -13,6 +16,7 @@ app.get('/health', (_req, res) => {
 
 // Rotas da aplicação
 app.use('/alunos', alunoRoutes);
+app.use('/eventos', eventoRoutes);
 
 // Middleware global de erros (sempre por último)
 app.use(errorHandler);
