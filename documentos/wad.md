@@ -2172,7 +2172,17 @@ _A RTM consolida a rastreabilidade completa do sistema. Um elo quebrado invalida
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
-_Descreva e ilustre aqui o desenvolvimento da primeira versão do sistema web. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
+Durante a sprint 3, iniciou-se o desenvolvimento da primeira versão da aplicação web da Pulse Mais, com foco na definição da estrutura visual da plataforma, organização da navegação e validação da experiência dos usuários. Nesta etapa, o principal avanço está sendo a construção do protótipo de alta fidelidade da aplicação, desenvolvido para representar de forma mais próxima possível o funcionamento final do sistema.
+
+A proposta da aplicação consiste em centralizar as informações dos jovens atendidos pela Pulse Mais em uma única plataforma digital, substituindo o uso fragmentado de planilhas e registros dispersos. A partir disso, o protótipo vem sendo elaborado considerando as necessidades identificadas nas personas e nos desafios operacionais observados durante o levantamento de requisitos.
+
+Até o momento, estão em desenvolvimento as telas iniciais da aplicação, como login, dashboard principal e páginas de consulta de informações dos alunos. Também está sendo estruturado o fluxo de centralização dos dados dos jovens, permitindo consolidar informações que atualmente se encontram distribuídas em múltiplas planilhas e registros descentralizados. Paralelamente, a modelagem do banco de dados continua sendo refinada para representar adequadamente a jornada dos alunos, mentorias, eventos, frequência e indicadores institucionais.
+
+O desenvolvimento do protótipo tem como objetivo validar a arquitetura da informação e a experiência do usuário antes da implementação completa do sistema funcional. Dessa forma, as telas foram projetadas considerando aspectos de usabilidade, clareza visual e organização centralizada dos dados, reduzindo a complexidade operacional atualmente enfrentada pela instituição.
+
+Além do desenvolvimento técnico, a sprint contempla a evolução contínua dos wireframes e protótipos de alta fidelidade, com revisões frequentes voltadas à usabilidade e à adequação da solução aos diferentes perfis de usuários identificados nas personas do projeto, como coordenadores, alunos, ex-alunos e mentores.
+
+Como próximos passos da sprint, prevê-se a continuidade da implementação das interfaces, integração entre as camadas da aplicação, refinamento da experiência do usuário e início dos testes funcionais internos. A proposta é que a aplicação evolua iterativamente, permitindo validações constantes junto à Pulse Mais e garantindo que a plataforma atenda às necessidades de centralização, rastreabilidade e análise de dados institucionais ao longo do projeto.
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
