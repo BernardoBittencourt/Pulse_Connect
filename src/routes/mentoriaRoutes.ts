@@ -1,5 +1,5 @@
-const { Router } = require('express');
-const { listar, buscar, criar, atualizar, deletar } = require('../controllers/mentoriaController');
+import { Router } from 'express';
+import { listar, buscar, criar, atualizar, deletar } from '../controllers/mentoriaController';
 
 const mentoriaRoutes = Router();
 
@@ -9,4 +9,4 @@ mentoriaRoutes.post('/', criar);
 mentoriaRoutes.put('/:id', atualizar);
 mentoriaRoutes.delete('/:id', deletar);
 
-module.exports = { mentoriaRoutes };
+export { mentoriaRoutes };

@@ -1,5 +1,5 @@
-const { Router } = require('express');
-const { listar, buscar, criar, atualizar, deletar } = require('../controllers/alunoController');
+import { Router } from 'express';
+import { listar, buscar, criar, atualizar, deletar } from '../controllers/alunoController';
 
 const alunoRoutes = Router();
 
@@ -9,4 +9,4 @@ alunoRoutes.post('/', criar);
 alunoRoutes.put('/:id', atualizar);
 alunoRoutes.delete('/:id', deletar);
 
-module.exports = { alunoRoutes };
+export { alunoRoutes };

@@ -1,0 +1,29 @@
+import { Request, Response } from 'express';
+import { asyncHandler } from '../helpers/asyncHandler';
+import * as svc from '../services/mentorService';
+
+export const listar = asyncHandler(async (_req: Request, res: Response) => {
+  const mentores = await svc.listarMentores();
+  res.json(mentores);
+});
+
+export const buscar = asyncHandler(async (req: Request, res: Response) => {
+  const mentor = await svc.buscarMentor(Number(req.params.id));
+  res.json(mentor);
+});
+
+export const criar = asyncHandler(async (req: Request, res: Response) => {
+  const mentor = await svc.criarMentor(req.body);
+  res.status(201).json(mentor);
+});
+
+export const atualizar = asyncHandler(async (req: Request, res: Response) => {
+  const mentor = await svc.atualizarMentor(Number(req.params.id), req.body);
+  res.json(mentor);
+});
+
+// DELETE = inativação lógica (RN13)
+export const inativar = asyncHandler(async (req: Request, res: Response) => {
+  await svc.inativarMentor(Number(req.params.id));
+  res.status(204).send();
+});
