@@ -803,7 +803,100 @@ _Matriz de cobertura mostrando quais RN e endpoints implementam cada RF._
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-_Posicione aqui o diagrama de arquitetura da solução, indicando as camadas principais (Controller, Service, Repository, Model) e suas responsabilidades. Atualize sempre que necessário._
+A arquitetura da solução foi definida seguindo o padrão em camadas (*Layered Architecture*), adotando a separação entre as responsabilidades da aplicação em módulos independentes. Essa abordagem foi escolhida para facilitar a manutenção, escalabilidade e organização do código, reduzindo o acoplamento entre componentes e permitindo a evolução do sistema ao longo das sprints.
+
+A aplicação foi estruturada considerando a comunicação entre a interface do usuário e o banco de dados por meio de camadas intermediárias responsáveis pelo processamento das regras de negócio e manipulação dos dados. O fluxo ocorre de forma sequencial: as requisições são iniciadas pelo cliente, processadas pelos controladores, encaminhadas aos serviços responsáveis pelas regras de negócio, acessam a camada de persistência e, por fim, interagem com o banco de dados.
+
+O diagrama de arquitetura está apresentado a seguir:
+
+> *Inserir diagrama de arquitetura*
+
+### Descrição das camadas
+
+#### Controller
+
+A camada **Controller** é responsável por receber as requisições enviadas pela interface da aplicação, interpretar os dados recebidos e direcioná-los para a camada de serviços correspondente. Além disso, realiza validações iniciais dos parâmetros e retorna as respostas adequadas ao cliente.
+
+Entre os controladores previstos para o sistema estão:
+
+- `AlunoController`
+- `IndicadorController`
+- `AtividadeController`
+- `MentorController`
+- `MentoriaController`
+- `DashboardController`
+- `ImportacaoController`
+- `AuthController`
+
+#### Service
+
+A camada **Service** concentra as regras de negócio do sistema, sendo responsável por processar as operações da aplicação antes do acesso ao banco de dados. Nessa camada são implementadas validações e regras definidas nos requisitos funcionais e regras de negócio do projeto.
+
+Algumas responsabilidades incluem:
+
+- Validar unicidade de CPF;
+- Aplicar exclusão lógica de registros;
+- Validar escalas de indicadores (1 a 5);
+- Controlar permissões por perfil de usuário;
+- Validar datas de entrega de atividades;
+- Processar importações de planilhas;
+- Gerar indicadores para dashboards.
+
+Serviços previstos:
+
+- `AlunoService`
+- `IndicadorService`
+- `AtividadeService`
+- `MentoriaService`
+- `MentorService`
+- `DashboardService`
+- `ImportacaoService`
+- `AuthService`
+
+#### Repository
+
+A camada **Repository** atua como intermediária entre a aplicação e o banco de dados, encapsulando consultas e operações de persistência. Sua principal função é centralizar o acesso aos dados, reduzindo o acoplamento entre regras de negócio e comandos SQL.
+
+Repositórios previstos:
+
+- `AlunoRepository`
+- `IndicadorRepository`
+- `AtividadeRepository`
+- `MentorRepository`
+- `MentoriaRepository`
+- `ProgramaRepository`
+- `DashboardRepository`
+
+Suas principais responsabilidades são:
+
+- Realizar operações CRUD;
+- Executar consultas SQL;
+- Aplicar filtros e buscas;
+- Persistir dados no banco.
+
+#### Model
+
+A camada **Model** representa as entidades do domínio da aplicação e a estrutura lógica dos dados manipulados pelo sistema. Os modelos são responsáveis por definir atributos, relacionamentos e restrições das entidades utilizadas na plataforma.
+
+As principais entidades identificadas no sistema são:
+
+- `Usuario`
+- `Aluno`
+- `Programa`
+- `Evento`
+- `Indicador`
+- `Atividade`
+- `Mentor`
+- `Mentoria`
+- `Observacao`
+- `Empregabilidade`
+- `Organizacao`
+
+### Justificativa da arquitetura adotada
+
+A utilização da arquitetura em camadas permite separar responsabilidades específicas dentro do sistema, tornando o desenvolvimento mais organizado e facilitando futuras manutenções e expansões. Além disso, essa estrutura favorece a implementação de boas práticas de desenvolvimento, melhora a legibilidade do código e reduz impactos causados por alterações em componentes específicos da aplicação.
+
+Essa arquitetura também se adequa às necessidades do projeto Pulse Mais, considerando a existência de diferentes perfis de usuários, múltiplos módulos funcionais e o grande volume de dados históricos que serão manipulados pela plataforma.
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
