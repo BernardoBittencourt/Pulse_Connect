@@ -1,5 +1,5 @@
-const { Router } = require('express');
-const { listar, buscar, criar, atualizar, deletar } = require('../controllers/eventoController');
+import { Router } from 'express';
+import { listar, buscar, criar, atualizar, deletar } from '../controllers/eventoController';
 
 const eventoRoutes = Router();
 
@@ -9,4 +9,4 @@ eventoRoutes.post('/', criar);
 eventoRoutes.put('/:id', atualizar);
 eventoRoutes.delete('/:id', deletar);
 
-module.exports = { eventoRoutes };
+export { eventoRoutes };
