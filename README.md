@@ -99,7 +99,7 @@ Aguarde terminar. Vai aparecer algo como `added 123 packages`.
 
 **3. Configure o arquivo .env**
 
-O projeto precisa de um arquivo `.env` com a senha do banco de dados. Esse arquivo **não está no GitLab** por segurança — cada pessoa precisa criar o seu.
+O projeto precisa de um arquivo `.env` com as chaves do Supabase. Esse arquivo **não está no GitLab** por segurança — cada pessoa precisa criar o seu a partir do modelo.
 
 Copie o arquivo de modelo:
 
@@ -111,22 +111,30 @@ cp .env.example .env
 copy .env.example .env
 ```
 
-Abra o arquivo `.env` no VSCode e substitua o valor de `SUPABASE_URL` pela URL real do Supabase.
-
-> ⚠️ **Peça a URL completa para o Bernardo ou Matteus no grupo do WhatsApp.** Nunca compartilhe a chave publicável pelo GitLab.
-
-O arquivo `.env` vai ficar assim (com os valores reais preenchidos):
+Abra o arquivo `.env` recém-criado no VSCode. Ele vai estar assim:
 
 ```
 SUPABASE_URL=https://xxxx.supabase.co
-SUPABASE_KEY=sua_publishable_key
-
+SUPABASE_ANON_KEY=seu_anon_key_aqui
+SUPABASE_SERVICE_ROLE_KEY=seu_service_role_key_aqui
 PORT=3000
-
-NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sua_publishable_key
-
 ```
+
+Agora preencha cada valor:
+
+- **`SUPABASE_URL`** — URL do projeto no Supabase. Exemplo: `https://abcdefgh.supabase.co`
+- **`SUPABASE_ANON_KEY`** — Chave pública do projeto (começa com `eyJ...`)
+- **`SUPABASE_SERVICE_ROLE_KEY`** — Chave secreta do projeto (também começa com `eyJ...`, é mais longa)
+
+> ⚠️ **Peça os três valores para o Bernardo ou Matteus no grupo do WhatsApp.** Nunca suba o arquivo `.env` para o GitLab — ele já está no `.gitignore`.
+
+**Como quem tem acesso ao Supabase encontra as chaves:**
+
+1. Acesse [supabase.com](https://supabase.com) e abra o projeto
+2. No menu lateral esquerdo, clique em **Settings** (ícone de engrenagem)
+3. Clique em **API Keys**
+4. Role a página até a seção **Legacy anon, service_role API keys**
+5. Copie a `SUPABASE_URL`, o `anon` (para `SUPABASE_ANON_KEY`) e o `service_role` (para `SUPABASE_SERVICE_ROLE_KEY`)
 
 **4. Suba o servidor**
 
@@ -169,8 +177,8 @@ Se aparecer qualquer um dos dois, está funcionando! ✅
 **"Cannot find module" ou erro de dependência**  
 → Rode `npm install` novamente.
 
-**Erro de conexão com o banco de dados**  
-→ Verifique se o arquivo `.env` existe e se a `DATABASE_URL` está correta. Peça a URL pro Matteus.
+**Erro de conexão com o banco de dados** (`db: disconnected` no `/health`)  
+→ Verifique se o arquivo `.env` existe na raiz da pasta `g01` e se as três variáveis do Supabase estão preenchidas corretamente (sem espaços nem aspas extras). Peça os valores para o Matteus.
 
 **Porta 3000 já em uso**  
 → Mude o valor de `PORT` no `.env` para `3001` ou outro número.
