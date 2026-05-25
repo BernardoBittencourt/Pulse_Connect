@@ -84,6 +84,8 @@ CREATE TABLE mentor (
   id_usuario      INT           PRIMARY KEY,
   tipo_vinculo    VARCHAR(50)   NOT NULL,
   disponibilidade VARCHAR(100)  NOT NULL,
+  especialidade   TEXT,
+  ativo           BOOLEAN       NOT NULL DEFAULT TRUE,
   id_coordenador  INT           NOT NULL,
   CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
