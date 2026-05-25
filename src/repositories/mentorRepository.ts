@@ -14,6 +14,7 @@ export interface CreateMentorData {
   id_coordenador: number;
 }
 
+// filtra mentores com disponibilidade 'inativo' para expor apenas ativos
 export async function findAll(): Promise<Mentor[]> {
   const { data, error } = await supabase
     .from('mentor')
@@ -24,6 +25,7 @@ export async function findAll(): Promise<Mentor[]> {
   return data ?? [];
 }
 
+// retorna null para mentor inativo; use findByIdIncludeInactive para verificar existência sem esse filtro
 export async function findById(id: number): Promise<Mentor | null> {
   const { data, error } = await supabase
     .from('mentor')
@@ -35,6 +37,7 @@ export async function findById(id: number): Promise<Mentor | null> {
   return data ?? null;
 }
 
+// necessário para inativação: permite localizar o mentor mesmo se já estiver inativo
 export async function findByIdIncludeInactive(id: number): Promise<Mentor | null> {
   const { data, error } = await supabase
     .from('mentor')
@@ -69,7 +72,7 @@ export async function update(
   return result ?? null;
 }
 
-// RN13: inativação lógica — seta disponibilidade para 'inativo'
+// marca disponibilidade como 'inativo' em vez de excluir para preservar histórico de mentorias vinculadas (RN13)
 export async function inactivate(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from('mentor')
