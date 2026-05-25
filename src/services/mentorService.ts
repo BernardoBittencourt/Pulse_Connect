@@ -20,6 +20,7 @@ export async function atualizarMentor(
   id: number,
   data: Parameters<typeof repo.update>[1]
 ) {
+  // verifica existência antes do update para distinguir "não encontrado" de erro de banco
   const mentor = await repo.findById(id);
   if (!mentor) throw new NotFoundError(`Mentor com id ${id} não encontrado`);
   const atualizado = await repo.update(id, data);
@@ -27,7 +28,7 @@ export async function atualizarMentor(
   return atualizado;
 }
 
-// RN13: inativação lógica
+// RN13: inativação lógica — usa findByIdIncludeInactive para localizar mentor mesmo se já inativo
 export async function inativarMentor(id: number) {
   const mentor = await repo.findByIdIncludeInactive(id);
   if (!mentor) throw new NotFoundError(`Mentor com id ${id} não encontrado`);

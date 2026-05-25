@@ -14,22 +14,23 @@ export async function buscarMentoria(id: number) {
   return mentoria;
 }
 
-// RN12: mentoria requer aluno ativo e mentor ativo
+// RN12: mentoria requer mentor ativo e aluno ativo
 export async function criarMentoria(
   data: CreateMentoriaData & { id_mentor: number; id_aluno: number }
 ) {
-  // Valida mentor ativo (findById filtra disponibilidade != 'inativo')
+  // findMentorAtivo retorna null se disponibilidade == 'inativo'
   const mentor = await findMentorAtivo(data.id_mentor);
   if (!mentor) {
     throw new BadRequestError('Mentor inativo ou não encontrado');
   }
 
-  // Valida aluno ativo (findById filtra ativo = true)
+  // findAlunoById retorna null se ativo == false
   const aluno = await findAlunoById(data.id_aluno);
   if (!aluno) {
     throw new NotFoundError('Aluno não encontrado ou inativo');
   }
 
+  // remove campos de relação antes de persistir: tabela mentoria não armazena id_mentor/id_aluno diretamente
   const { id_mentor: _mentor, id_aluno: _aluno, ...mentoriaData } = data;
   return repo.create(mentoriaData);
 }
