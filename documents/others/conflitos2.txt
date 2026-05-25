@@ -1,0 +1,4 @@
+diff --cc documents/wad.md
+index 58a48ba,b0773a8..000000
+--- a/documents/wad.md
+++++ b/documents/wad.md
