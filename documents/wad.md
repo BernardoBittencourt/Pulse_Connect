@@ -803,13 +803,13 @@ _Matriz de cobertura mostrando quais RN e endpoints implementam cada RF._
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-A arquitetura da solução foi definida seguindo o padrão em camadas (*Layered Architecture*), adotando a separação entre as responsabilidades da aplicação em módulos independentes. Essa abordagem foi escolhida para facilitar a manutenção, escalabilidade e organização do código, reduzindo o acoplamento entre componentes e permitindo a evolução do sistema ao longo das sprints.
+A arquitetura da solução foi definida seguindo o padrão em camadas (_Layered Architecture_), adotando a separação entre as responsabilidades da aplicação em módulos independentes. Essa abordagem foi escolhida para facilitar a manutenção, escalabilidade e organização do código, reduzindo o acoplamento entre componentes e permitindo a evolução do sistema ao longo das sprints.
 
 A aplicação foi estruturada considerando a comunicação entre a interface do usuário e o banco de dados por meio de camadas intermediárias responsáveis pelo processamento das regras de negócio e manipulação dos dados. O fluxo ocorre de forma sequencial: as requisições são iniciadas pelo cliente, processadas pelos controladores, encaminhadas aos serviços responsáveis pelas regras de negócio, acessam a camada de persistência e, por fim, interagem com o banco de dados.
 
 O diagrama de arquitetura está apresentado a seguir:
 
-> *Inserir diagrama de arquitetura*
+> _Inserir diagrama de arquitetura_
 
 ### Descrição das camadas
 
@@ -1114,6 +1114,7 @@ classDiagram
         +especialidade : String
         +disponibilidade : String
         +tipo_vinculo : String
+      +ativo : Boolean
     }
 
     class Aluno {
@@ -1753,115 +1754,115 @@ _Descreva aqui orientações gerais para o leitor sobre como utilizar os compone
 ### 3.4.1. Cores
 
 O guia de estilos da plataforma Pulse Mais estabelece as diretrizes visuais que garantem consistência, acessibilidade e coerência em todas as telas da aplicação. Todos os componentes: botões, campos de formulário, cards, tabelas, badges de status e elementos de navegação seguem as definições de cor, tipografia e espaçamento descritas nesta seção. O objetivo é que qualquer membro da equipe consiga criar ou ajustar uma tela nova sem divergir do padrão visual já estabelecido.
- 
+
 A identidade visual foi construída a partir da marca da Pulse Mais, preservando suas cores institucionais como base e expandindo-as com um conjunto de cores funcionais para feedback de interface, estados e semântica de informação.
- 
+
 ---
- 
+
 ## 3.4.1 Cores
- 
+
 A paleta da plataforma é dividida em três grupos: cores primárias (identidade institucional), cores de superfície (estrutura e layout) e cores semânticas (feedback e estados). Nenhuma cor foi escolhida de forma ornamental aleatória — cada uma tem função, aplicação e semântica definidas.
- 
+
 ### Cores Primárias
- 
+
 As cores primárias derivam diretamente da identidade visual da Pulse Mais e estruturam toda a hierarquia cromática da interface.
- 
-| Token | Hex | Aplicação |
-|---|---|---|
-| `color-primary` | `#003870` | Cor institucional principal. Usada em cabeçalhos, títulos de seção, botões primários, sidebar, logotipo e elementos de destaque de alta prioridade. Transmite seriedade, confiança e profissionalismo. |
-| `color-accent` | `#25B057` | Verde institucional da Pulse Mais. Usada em botões de confirmação/sucesso, indicadores de presença, badges de status ativo, barras de progresso, gráficos e chamadas de ação secundárias. Transmite progresso, impacto positivo e crescimento. |
- 
+
+| Token           | Hex       | Aplicação                                                                                                                                                                                                                                      |
+| --------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color-primary` | `#003870` | Cor institucional principal. Usada em cabeçalhos, títulos de seção, botões primários, sidebar, logotipo e elementos de destaque de alta prioridade. Transmite seriedade, confiança e profissionalismo.                                         |
+| `color-accent`  | `#25B057` | Verde institucional da Pulse Mais. Usada em botões de confirmação/sucesso, indicadores de presença, badges de status ativo, barras de progresso, gráficos e chamadas de ação secundárias. Transmite progresso, impacto positivo e crescimento. |
+
 ### Cores de Superfície
- 
+
 Definem o fundo e a estrutura visual das telas, criando as camadas de profundidade da interface.
- 
-| Token | Hex | Aplicação |
-|---|---|---|
-| `color-surface-white` | `#FFFFFF` | Fundo padrão de cards, modais, painéis, campos de formulário e áreas de conteúdo. Cria contraste com os textos. |
-| `color-surface-gray` | `#F5F5F5` | Fundo geral das páginas internas (área de trabalho). Cria separação visual entre o fundo e os cards brancos sobrepostos. |
-| `color-border` | `#DDDDDD` | Bordas de campos de formulário, divisores de seção, separadores entre sidebar e conteúdo, linhas de tabela. |
- 
+
+| Token                 | Hex       | Aplicação                                                                                                                |
+| --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `color-surface-white` | `#FFFFFF` | Fundo padrão de cards, modais, painéis, campos de formulário e áreas de conteúdo. Cria contraste com os textos.          |
+| `color-surface-gray`  | `#F5F5F5` | Fundo geral das páginas internas (área de trabalho). Cria separação visual entre o fundo e os cards brancos sobrepostos. |
+| `color-border`        | `#DDDDDD` | Bordas de campos de formulário, divisores de seção, separadores entre sidebar e conteúdo, linhas de tabela.              |
+
 ### Cores de Texto
- 
-| Token | Hex | Aplicação |
-|---|---|---|
-| `color-text-primary` | `#1E293B` | Texto principal em todo o corpo da aplicação: labels de formulário, conteúdo de cards, linhas de tabela, descrições. Alto contraste para legibilidade. |
-| `color-text-secondary` | `#6B7280` | Texto de suporte: placeholders, legendas, metadados, datas, rótulos secundários. Hierarquia visual de informação. |
- 
+
+| Token                  | Hex       | Aplicação                                                                                                                                              |
+| ---------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `color-text-primary`   | `#1E293B` | Texto principal em todo o corpo da aplicação: labels de formulário, conteúdo de cards, linhas de tabela, descrições. Alto contraste para legibilidade. |
+| `color-text-secondary` | `#6B7280` | Texto de suporte: placeholders, legendas, metadados, datas, rótulos secundários. Hierarquia visual de informação.                                      |
+
 ### Cores Semânticas
- 
+
 Usadas exclusivamente para comunicar estados do sistema, feedback ao usuário e níveis de alerta. Não devem ser reutilizadas para fins decorativos.
- 
-| Token | Hex | Aplicação |
-|---|---|---|
-| `color-danger` | `#DC2626` | Ações destrutivas (botão "Remover", "Excluir"), badges de ausência na frequência, alertas críticos, estado de erro em formulários. Sempre acompanhada de texto explicativo, nunca sozinha. |
-| `color-warning` | `#F59E0B` | Badge de status "Pendente", alertas moderados, indicadores de atenção que não chegam a ser críticos. |
+
+| Token           | Hex       | Aplicação                                                                                                                                                                                  |
+| --------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `color-danger`  | `#DC2626` | Ações destrutivas (botão "Remover", "Excluir"), badges de ausência na frequência, alertas críticos, estado de erro em formulários. Sempre acompanhada de texto explicativo, nunca sozinha. |
+| `color-warning` | `#F59E0B` | Badge de status "Pendente", alertas moderados, indicadores de atenção que não chegam a ser críticos.                                                                                       |
 
 ### Regras de aplicação de cor
- 
+
 - **Sobre fundo `#003870`:** usar texto branco (`#FFFFFF`) para garantir contraste adequado.
 - **Sobre fundo `#25B057`:** usar texto branco (`#FFFFFF`) para garantir legibilidade.
 - **Sobre fundo `#F5F5F5` ou `#FFFFFF`:** usar `#1E293B` para texto principal e `#6B7280` para texto de suporte.
 - As cores semânticas (`#DC2626` e `#F59E0B`) podem ser usadas em versão com 15% de opacidade como fundo de badge, com o texto na cor sólida correspondente, padrão observado nos componentes de frequência e status.
 - Nunca usar `color-danger` como cor decorativa sem intenção de comunicar erro ou perigo.
 
-
-
 ### 3.4.2. Tipografia
 
 A plataforma utiliza exclusivamente a família tipográfica Inter em toda a interface, com `system-ui` e `sans-serif` como fallbacks para garantir renderização em qualquer ambiente.
- 
+
 ```css
-font-family: 'Inter', system-ui, sans-serif;
+font-family: "Inter", system-ui, sans-serif;
 ```
- 
+
 Inter foi escolhida por sua excelente legibilidade em telas de baixa e alta resolução, ampla variedade de pesos disponíveis e presença consolidada em interfaces de produtos digitais. Seu design neutro e geométrico é compatível com a seriedade institucional da Pulse Mais e com a clareza necessária em uma plataforma de gestão de dados.
- 
+
 ### Escala tipográfica
- 
+
 A escala foi definida a partir dos padrões observados nas telas e organiza os textos em seis níveis hierárquicos:
- 
-| Nível | Tamanho | Peso | Cor padrão | Aplicação |
-|---|---|---|---|---|
-| **Display** | 32px | 700 (Bold) | `#003870` | Títulos de tela de entrada (ex: "Bem-vindo de volta" na tela de login). Máxima hierarquia visual. |
-| **H1** | 28px | 700 (Bold) | `#003870` | Saudações personalizadas de homepage (ex: "Olá, Carlos."). Um por tela. |
-| **H2** | 22–24px | 700 (Bold) | `#003870` | Títulos de seção dentro de uma tela (ex: "Perfil do Aluno", "Dashboard"). Orienta a navegação visual. |
-| **H3** | 18–20px | 700 (Bold) | `#003870` | Subtítulos de card, rótulos de categoria, cabeçalhos de grupo (ex: "O que é possível fazer?"). |
-| **Body** | 13–14px | 400–600 | `#1E293B` | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 400 para conteúdo. |
-| **Caption** | 11–12px | 500–600 | `#6B7280` | Metadados, legendas, texto de suporte, badges de status. Nunca abaixo de 11px para manter legibilidade. |
- 
+
+| Nível       | Tamanho | Peso       | Cor padrão | Aplicação                                                                                                                                     |
+| ----------- | ------- | ---------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Display** | 32px    | 700 (Bold) | `#003870`  | Títulos de tela de entrada (ex: "Bem-vindo de volta" na tela de login). Máxima hierarquia visual.                                             |
+| **H1**      | 28px    | 700 (Bold) | `#003870`  | Saudações personalizadas de homepage (ex: "Olá, Carlos."). Um por tela.                                                                       |
+| **H2**      | 22–24px | 700 (Bold) | `#003870`  | Títulos de seção dentro de uma tela (ex: "Perfil do Aluno", "Dashboard"). Orienta a navegação visual.                                         |
+| **H3**      | 18–20px | 700 (Bold) | `#003870`  | Subtítulos de card, rótulos de categoria, cabeçalhos de grupo (ex: "O que é possível fazer?").                                                |
+| **Body**    | 13–14px | 400–600    | `#1E293B`  | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 400 para conteúdo. |
+| **Caption** | 11–12px | 500–600    | `#6B7280`  | Metadados, legendas, texto de suporte, badges de status. Nunca abaixo de 11px para manter legibilidade.                                       |
+
 ### Pesos utilizados
- 
-| Peso | Valor numérico | Uso |
-|---|---|---|
-| ExtraBold | 800 | Exclusivo para o logotipo "P+" da marca. |
-| Bold | 700 | Todos os títulos e cabeçalhos (H1 a H3, Display). |
-| SemiBold | 600 | Labels de formulário, botões, texto de destaque em body, badges. |
-| Medium | 500 | Labels secundários, metadados, texto de suporte de moderada importância. |
- 
+
+| Peso      | Valor numérico | Uso                                                                      |
+| --------- | -------------- | ------------------------------------------------------------------------ |
+| ExtraBold | 800            | Exclusivo para o logotipo "P+" da marca.                                 |
+| Bold      | 700            | Todos os títulos e cabeçalhos (H1 a H3, Display).                        |
+| SemiBold  | 600            | Labels de formulário, botões, texto de destaque em body, badges.         |
+| Medium    | 500            | Labels secundários, metadados, texto de suporte de moderada importância. |
+
 > **Nota:** a plataforma não utiliza peso Regular (400) isolado para conteúdo de alta importância. O mínimo para texto de interface é Medium (500), o que aumenta a legibilidade em telas de menor resolução e em contextos de baixa luminosidade.
- 
+
 ### Aplicações tipográficas por contexto
- 
+
 **Tela de login:**
+
 - Título "Bem-vindo de volta" → 32px / 700 / `#003870`
 - Subtítulo descritivo → 14px / 400 / `#6B7280`
 - Labels de campo → 12px / 500 / `#1E293B`
 - Placeholders → 14px / 400 / `#6B7280`
 - Texto do botão → 14px / 600 / `#FFFFFF`
-**Homepage (área logada):**
+  **Homepage (área logada):**
 - Saudação personalizada → 28px / 700 / `#003870`
 - Título de seção → 20px / 700 / `#003870`
 - Label de card de ação → 16px / 700 / `#003870`
 - Texto descritivo → 13px / 500 / `#6B7280`
-**Telas de gestão (dashboard, lista de alunos, frequência):**
+  **Telas de gestão (dashboard, lista de alunos, frequência):**
 - Título da tela → 22px / 700 / `#003870`
 - Métricas numéricas de destaque → 24px / 700 / `#25B057` ou `#003870`
 - Cabeçalho de coluna de tabela → 12px / 600 / `#6B7280`
 - Conteúdo de célula de tabela → 13–14px / 500 / `#1E293B`
 - Badge de status → 11px / 600 / cor semântica correspondente
+
 ### Hierarquia visual em prática
- 
+
 ```
 32px Bold  → Display (telas de entrada)
 28px Bold  → H1 (saudações)
@@ -1871,7 +1872,7 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 13–14px Medium → Corpo de conteúdo
 11–12px Medium/SemiBold → Legendas e badges
 ```
- 
+
 A progressão de tamanhos cria uma hierarquia visual onde o olho do usuário percorre a tela do maior para o menor, encontrando naturalmente o ponto de entrada certo em cada contexto.
 
 ### 3.4.3. Iconografia e imagens
@@ -1992,7 +1993,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 
-**mentor** (<u>id_usuario</u>, tipo_vinculo, disponibilidade, id_coordenador)
+**mentor** (<u>id_usuario</u>, tipo_vinculo, disponibilidade, especialidade, ativo, id_coordenador)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 - id_coordenador → coordenador(id_usuario)
@@ -2160,6 +2161,8 @@ CREATE TABLE mentor (
   id_usuario      INT           PRIMARY KEY,
   tipo_vinculo    VARCHAR(50)   NOT NULL,
   disponibilidade VARCHAR(100)  NOT NULL,
+  especialidade   TEXT,
+  ativo           BOOLEAN       NOT NULL DEFAULT TRUE,
   id_coordenador  INT           NOT NULL,
   CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
@@ -2349,19 +2352,19 @@ Abaixo seguem três consultas SQL compostas usadas pelo back-end, alinhadas aos 
 | **Expressão lógica proposicional**                        | $A \land (B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | **Tabela Verdade**                                        | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$B \lor C$</th> <th>$A \land (B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 3 — Filtragem / Identificação de alunos em risco                      | — RF009, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                                     | SELECT a.id_aluno, a.cpf, r.status, r.frequencia FROM aluno a JOIN realiza r ON r.id_aluno = a.id_aluno WHERE a.ativo = true AND (r.status <> 'concluido' OR r.frequencia < $1);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **Proposições lógicas**                                               | $A$: Aluno está ativo (a.ativo = true) <br> $B$: Status do programa é concluído (r.status = 'concluido') <br> $C$: Frequência está abaixo do limite (r.frequencia < $1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Expressão lógica proposicional**                                    | $A \land (\lnot B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Tabela Verdade**                                                    | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$\lnot B$</th> <th>$\lnot B \lor C$</th> <th>$A \land (\lnot B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| 3 — Filtragem / Identificação de alunos em risco | — RF009, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expressão SQL**                                | SELECT a.id_aluno, a.cpf, r.status, r.frequencia FROM aluno a JOIN realiza r ON r.id_aluno = a.id_aluno WHERE a.ativo = true AND (r.status <> 'concluido' OR r.frequencia < $1);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Proposições lógicas**                          | $A$: Aluno está ativo (a.ativo = true) <br> $B$: Status do programa é concluído (r.status = 'concluido') <br> $C$: Frequência está abaixo do limite (r.frequencia < $1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Expressão lógica proposicional**               | $A \land (\lnot B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Tabela Verdade**                               | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$\lnot B$</th> <th>$\lnot B \lor C$</th> <th>$A \land (\lnot B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 4 — Registro de Indicadores (validação de vínculo e escala)           | — RF002, RN03, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Expressão SQL**                                                     | SELECT a.id_aluno, p.id_programa FROM aluno a JOIN programa p ON p.id_programa = $2 WHERE a.id_aluno = $1 AND a.ativo = true AND ($3 BETWEEN 1 AND 5);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **Proposições lógicas**                                               | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Programa ou evento informado existe no sistema (p.id_programa = $2) <br> $C$: Valor do indicador está dentro da escala permitida ($3 BETWEEN 1 AND 5)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Expressão lógica proposicional**                                    | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Tabela Verdade**                                                    | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>                                                                                                                                                                                                                                     |
+| 4 — Registro de Indicadores (validação de vínculo e escala) | — RF002, RN03, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expressão SQL**                                           | SELECT a.id_aluno, p.id_programa FROM aluno a JOIN programa p ON p.id_programa = $2 WHERE a.id_aluno = $1 AND a.ativo = true AND ($3 BETWEEN 1 AND 5);                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Proposições lógicas**                                     | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Programa ou evento informado existe no sistema (p.id_programa = $2) <br> $C$: Valor do indicador está dentro da escala permitida ($3 BETWEEN 1 AND 5)                                                                                                                                                                                                                                                                                                                                                   |
+| **Expressão lógica proposicional**                          | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Tabela Verdade**                                          | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 5 — Registro de Entrega de Atividade (validação de cronologia) | — RF003, RN04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
