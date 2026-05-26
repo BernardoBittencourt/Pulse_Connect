@@ -1,11 +1,17 @@
 import * as repo from '../repositories/alunoRepository';
-import { CreateAlunoData } from '../repositories/alunoRepository';
+import { CreateAlunoData, AlunoFiltros } from '../repositories/alunoRepository';
 import { NotFoundError } from '../errors/AppError';
 import { AlunoFiltros } from '../repositories/alunoRepository';
 
-// Service para gerenciar alunos, utilizando as funções do repositório e tratando erros adequadamente
 export async function listarAlunos(filtros: AlunoFiltros = {}) {
-  return repo.findAll(filtros);
+  // Regra de negócio RF009: sem o parâmetro `ativo`, retornar apenas alunos
+  // ativos (default = true). Para ver ex-alunos, o cliente precisa passar
+  // explicitamente ativo=false.
+  const filtrosNormalizados: AlunoFiltros = {
+    ...filtros,
+    ativo: filtros.ativo === undefined ? true : filtros.ativo,
+  };
+  return repo.findAllComUsuario(filtrosNormalizados);
 }
 
 export async function buscarAluno(id: number) {

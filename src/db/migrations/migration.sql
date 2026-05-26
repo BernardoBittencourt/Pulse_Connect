@@ -14,13 +14,14 @@ CREATE TABLE usuario (
 );
 
 -- Tabela programa: programas com datas de inicio e fim
+-- A relacao com indicador e atividade e 1:N e esta representada nas tabelas
+-- filhas (indicador.id_programa e atividade.id_programa). Programa NAO precisa
+-- de FKs de volta para evitar dependencia circular no momento do INSERT.
 CREATE TABLE programa (
   id_programa  SERIAL        PRIMARY KEY,
   titulo       VARCHAR(150)  NOT NULL,
   inicio       DATE          NOT NULL,
   fim          DATE          NOT NULL,
-  id_indicador INT,
-  id_atividade INT,
   CONSTRAINT chk_programa_periodo CHECK (fim >= inicio)
 );
 
@@ -59,15 +60,6 @@ CREATE TABLE mentoria (
   data        TIMESTAMP     NOT NULL
 );
 
-ALTER TABLE programa
-  ADD CONSTRAINT fk_programa_indicador FOREIGN KEY (id_indicador)
-    REFERENCES indicador (id_indicador) ON DELETE RESTRICT;
-
-ALTER TABLE programa
-  ADD CONSTRAINT fk_programa_atividade FOREIGN KEY (id_atividade)
-    REFERENCES atividade (id_atividade) ON DELETE RESTRICT;
-
-
 -- BLOCO 2: perfis ligados ao usuario (aluno e coordenador)
 
 
@@ -84,6 +76,8 @@ CREATE TABLE mentor (
   id_usuario      INT           PRIMARY KEY,
   tipo_vinculo    VARCHAR(50)   NOT NULL,
   disponibilidade VARCHAR(100)  NOT NULL,
+  especialidade   TEXT,
+  ativo           BOOLEAN       NOT NULL DEFAULT TRUE,
   id_coordenador  INT           NOT NULL,
   CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
@@ -200,11 +194,14 @@ CREATE TABLE participa_mentoria (
 CREATE TABLE acompanha (
   id_mentor INT NOT NULL,
   id_aluno  INT NOT NULL,
-  PRIMARY KEY (id_mentor, id_aluno),
+  id_programa INT NOT NULL,
+  PRIMARY KEY (id_mentor, id_aluno, id_programa),
   CONSTRAINT fk_acompanha_mentor FOREIGN KEY (id_mentor)
     REFERENCES mentor (id_usuario) ON DELETE CASCADE,
   CONSTRAINT fk_acompanha_aluno FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT fk_acompanha_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE
 );
 
 -- Tabela realiza: mentor realiza mentoria
@@ -249,6 +246,7 @@ CREATE INDEX idx_participa_evento_id_aluno   ON participa_evento (id_aluno);
 CREATE INDEX idx_participa_mentoria_id_aluno ON participa_mentoria (id_aluno);
 CREATE INDEX idx_realiza_entrega_id_aluno    ON realiza_entrega (id_aluno);
 CREATE INDEX idx_acompanha_id_aluno          ON acompanha (id_aluno);
+CREATE INDEX idx_acompanha_id_programa       ON acompanha (id_programa);
 CREATE INDEX idx_realiza_id_mentor           ON realiza (id_mentor);
 CREATE INDEX idx_avaliacao_id_aluno          ON avaliacao (id_aluno);
 CREATE INDEX idx_historico_id_aluno          ON historico_profissional (id_aluno);

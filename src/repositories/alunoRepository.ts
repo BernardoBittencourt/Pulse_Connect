@@ -12,6 +12,14 @@ export interface CreateAlunoData {
   ativo?: boolean;
 }
 
+export interface AlunoComUsuario extends Aluno {
+  usuario: {
+    nome: string;
+    email: string;
+    cpf: string;
+  };
+}
+
 export interface AlunoFiltros {
   nome?: string;
   cpf?: string;
@@ -48,6 +56,38 @@ export async function findAll(filtros: AlunoFiltros = {}): Promise<Aluno[]> {
   return data ?? [];
 }
 
+export async function findAllComUsuario(
+  filtros: AlunoFiltros = {}
+): Promise<AlunoComUsuario[]> {
+  // !inner = INNER JOIN com usuario; necessário para que filtros em campos de
+  // usuario (nome/cpf/email) eliminem linhas, em vez de virem como null.
+  let query = supabase
+    .from('aluno')
+    .select('*, usuario!inner(nome, email, cpf)')
+    .order('id_usuario');
+
+  // 'ativo' mora na própria tabela aluno: filtro direto.
+  if (filtros.ativo !== undefined) {
+    query = query.eq('ativo', filtros.ativo);
+  }
+
+  // nome / cpf / email moram em usuario: usar notação de relação embebida.
+  // ilike para busca parcial case-insensitive; eq para match exato em cpf.
+  if (filtros.nome) {
+    query = query.ilike('usuario.nome', `%${filtros.nome}%`);
+  }
+  if (filtros.cpf) {
+    query = query.eq('usuario.cpf', filtros.cpf);
+  }
+  if (filtros.email) {
+    query = query.ilike('usuario.email', `%${filtros.email}%`);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return (data ?? []) as unknown as AlunoComUsuario[];
+}
+
 export async function findById(id: number): Promise<Aluno | null> {
   const { data, error } = await supabase
     .from('aluno')
@@ -56,6 +96,15 @@ export async function findById(id: number): Promise<Aluno | null> {
     .single();
   if (error && error.code !== 'PGRST116') throw error;
   return data ?? null;
+}
+
+export async function findByIdComUsuario(id: number): Promise<AlunoComUsuario | null> {
+const {data, error} = await supabase.from('aluno')
+.select('*, usuario(nome, email)')
+.eq('id_usuario', id)
+.single();
+if (error && error.code !== 'PGRST116') throw error;
+return data ?? null;
 }
 
 export async function create(data: CreateAlunoData): Promise<Aluno> {

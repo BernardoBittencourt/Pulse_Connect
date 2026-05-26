@@ -6,12 +6,17 @@ import { AlunoFiltros } from '../repositories/alunoRepository';
 export const listar = asyncHandler(async (req: Request, res: Response) => {
   const { nome, cpf, email, ativo } = req.query;
 
-  const filtros: AlunoFiltros = {
-    nome: nome as string | undefined,
-    cpf: cpf as string | undefined,
-    email: email as string | undefined,
-    ativo: ativo !== undefined ? ativo === 'true' : undefined,
-  };
+  // Query string sempre chega como string (ou undefined). Montamos o objeto
+  // de filtros incluindo apenas o que foi efetivamente passado, para que o
+  // service consiga aplicar o default de `ativo` corretamente.
+  const filtros: AlunoFiltros = {};
+  if (typeof nome === 'string' && nome.length > 0) filtros.nome = nome;
+  if (typeof cpf === 'string' && cpf.length > 0) filtros.cpf = cpf;
+  if (typeof email === 'string' && email.length > 0) filtros.email = email;
+  if (ativo === 'true') filtros.ativo = true;
+  else if (ativo === 'false') filtros.ativo = false;
+  // Qualquer outro valor de `ativo` (inclusive omissão) deixa o campo
+  // indefinido, e o service aplica o default = true.
 
   const alunos = await svc.listarAlunos(filtros);
   res.json(alunos);
