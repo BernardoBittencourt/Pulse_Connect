@@ -1,6 +1,6 @@
 import * as repo from '../repositories/usuarioRepository';
 import { CreateUsuarioData } from '../repositories/usuarioRepository';
-import { NotFoundError, BadRequestError } from '../errors/AppError';
+import { NotFoundError, BadRequestError, ConflictError } from '../errors/AppError';
 
 export async function listarUsuarios() {
   return repo.findAll();
@@ -16,12 +16,12 @@ export async function criarUsuario(data: CreateUsuarioData) {
   // RN01: CPF deve ser único
   const cpfExistente = await repo.findByCpf(data.cpf);
   if (cpfExistente) {
-    throw new BadRequestError('CPF já cadastrado no sistema');
+    throw new ConflictError('CPF já cadastrado no sistema');  // linha 18
   }
   // Email também deve ser único
   const emailExistente = await repo.findByEmail(data.email);
   if (emailExistente) {
-    throw new BadRequestError('E-mail já cadastrado no sistema');
+    throw new ConflictError('E-mail já cadastrado no sistema');  // linha 23
   }
   return repo.create(data);
 }

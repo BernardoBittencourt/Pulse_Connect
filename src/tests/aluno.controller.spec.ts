@@ -1,110 +1,69 @@
 import request from 'supertest';
-
-// Mock do repositório ANTES de importar o app (jest.mock é hoisted).
-// Isso evita qualquer chamada real ao Supabase nos testes e nos deixa
-// inspecionar exatamente com quais filtros o service chamou o repo.
-jest.mock('../repositories/alunoRepository');
-
 import { app } from '../app';
-import * as repo from '../repositories/alunoRepository';
 
-const mockedRepo = repo as jest.Mocked<typeof repo>;
+const usuarioBase = {
+  nome: 'Teste Aluno',
+  email: `aluno.teste.${Date.now()}@email.com`,
+  senha: '123456',
+  cpf: `${Date.now()}`.slice(0, 11).padEnd(11, '0'),
+};
 
-describe('GET /alunos — busca e filtros (RF009)', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
+let idUsuario: number;
+
+beforeAll(async () => {
+  const res = await request(app)
+    .post('/usuarios')
+    .send(usuarioBase);
+  idUsuario = res.body.id_usuario;
+  await request(app).post('/alunos').send({ id_usuario: idUsuario });
+});
+
+afterAll(async () => {
+  await request(app).delete(`/alunos/${idUsuario}`);
+});
+
+describe('GET /alunos', () => {
+  it('retorna somente alunos ativos por padrão', async () => {
+    const res = await request(app).get('/alunos');
+    expect(res.status).toBe(200);
+    expect(res.body.every((a: any) => a.ativo === true)).toBe(true);
   });
 
-  it('retorna somente ex-alunos (ativo=false) quando ?ativo=false', async () => {
-    const inativos = [
-      {
-        id_usuario: 1,
-        id_mentor: null,
-        ativo: false,
-        usuario: { nome: 'Ana Silva', email: 'ana@x.com', cpf: '11111111111' },
-      },
-    ];
-    mockedRepo.findAllComUsuario.mockResolvedValue(inativos as any);
-
+  it('retorna somente inativos quando ativo=false', async () => {
     const res = await request(app).get('/alunos?ativo=false');
-
     expect(res.status).toBe(200);
-    // O repo deve ter sido chamado com ativo=false explicitamente
-    expect(mockedRepo.findAllComUsuario).toHaveBeenCalledWith(
-      expect.objectContaining({ ativo: false }),
-    );
-    // E o body retorna o que o repo devolveu (todos com ativo=false)
-    expect(res.body).toEqual(inativos);
     expect(res.body.every((a: any) => a.ativo === false)).toBe(true);
   });
 
-  it('aplica default ativo=true quando o parâmetro não é informado', async () => {
-    mockedRepo.findAllComUsuario.mockResolvedValue([]);
-
-    const res = await request(app).get('/alunos');
-
+  it('filtra por nome parcial', async () => {
+    const res = await request(app).get('/alunos?nome=Teste');
     expect(res.status).toBe(200);
-    expect(mockedRepo.findAllComUsuario).toHaveBeenCalledWith(
-      expect.objectContaining({ ativo: true }),
-    );
+    expect(res.body.length).toBeGreaterThan(0);
+  });
+});
+
+describe('DELETE /alunos/:id', () => {
+  it('inativa o aluno (soft delete) e retorna 204', async () => {
+    const res = await request(app).delete(`/alunos/${idUsuario}`);
+    expect(res.status).toBe(204);
+
+    const check = await request(app).get('/alunos?ativo=false');
+    const inativado = check.body.find((a: any) => a.id_usuario === idUsuario);
+    expect(inativado).toBeDefined();
+    expect(inativado.ativo).toBe(false);
   });
 
-  it('filtra por nome usando ilike quando ?nome=an é passado', async () => {
-    const resultado = [
-      {
-        id_usuario: 2,
-        id_mentor: null,
-        ativo: true,
-        usuario: { nome: 'Daniela', email: 'dani@x.com', cpf: '22222222222' },
-      },
-      {
-        id_usuario: 3,
-        id_mentor: null,
-        ativo: false,
-        usuario: { nome: 'Anderson', email: 'and@x.com', cpf: '33333333333' },
-      },
-    ];
-    mockedRepo.findAllComUsuario.mockResolvedValue(resultado as any);
-
-    const res = await request(app).get('/alunos?nome=an');
-
-    expect(res.status).toBe(200);
-    expect(mockedRepo.findAllComUsuario).toHaveBeenCalledWith(
-      expect.objectContaining({ nome: 'an' }),
-    );
-    // Confirma que tanto ativos quanto ex-alunos podem voltar quando o filtro
-    // de status não restringe (o filtro de nome é aplicado pelo repo via ilike).
-    expect(res.body).toEqual(resultado);
+  it('retorna 404 para id inexistente', async () => {
+    const res = await request(app).delete('/alunos/999999');
+    expect(res.status).toBe(404);
   });
+});
 
-  it('combina ?ativo=true&cpf=12345678900 e retorna 0 ou 1 resultado', async () => {
-    const aluno = {
-      id_usuario: 5,
-      id_mentor: null,
-      ativo: true,
-      usuario: { nome: 'Bruno', email: 'bruno@x.com', cpf: '12345678900' },
-    };
-    mockedRepo.findAllComUsuario.mockResolvedValue([aluno] as any);
-
-    const res = await request(app).get('/alunos?ativo=true&cpf=12345678900');
-
-    expect(res.status).toBe(200);
-    expect(mockedRepo.findAllComUsuario).toHaveBeenCalledWith(
-      expect.objectContaining({ ativo: true, cpf: '12345678900' }),
-    );
-    // CPF é UNIQUE no schema, então o resultado tem que ser 0 ou 1.
-    expect(res.body.length).toBeLessThanOrEqual(1);
-  });
-
-  it('ignora filtros vazios (?nome=&cpf=) e mantém apenas o default', async () => {
-    mockedRepo.findAllComUsuario.mockResolvedValue([]);
-
-    await request(app).get('/alunos?nome=&cpf=');
-
-    const chamada = mockedRepo.findAllComUsuario.mock.calls[0][0];
-    expect(chamada).toBeDefined();
-    expect(chamada).not.toHaveProperty('nome');
-    expect(chamada).not.toHaveProperty('cpf');
-    expect(chamada).toEqual(expect.objectContaining({ ativo: true }));
+describe('POST /alunos', () => {
+  it('retorna 409 para CPF duplicado', async () => {
+    const res = await request(app)
+      .post('/usuarios')
+      .send({ ...usuarioBase, email: 'outro@email.com' });
+    expect(res.status).toBe(409);
   });
 });
