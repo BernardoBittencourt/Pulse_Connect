@@ -1,9 +1,19 @@
 import { Request, Response } from 'express';
 import { asyncHandler } from '../helpers/asyncHandler';
 import * as svc from '../services/alunoService';
+import { AlunoFiltros } from '../repositories/alunoRepository';
 
-export const listar = asyncHandler(async (_req: Request, res: Response) => {
-  const alunos = await svc.listarAlunos();
+export const listar = asyncHandler(async (req: Request, res: Response) => {
+  const { nome, cpf, email, ativo } = req.query;
+
+  const filtros: AlunoFiltros = {
+    nome: nome as string | undefined,
+    cpf: cpf as string | undefined,
+    email: email as string | undefined,
+    ativo: ativo !== undefined ? ativo === 'true' : undefined,
+  };
+
+  const alunos = await svc.listarAlunos(filtros);
   res.json(alunos);
 });
 

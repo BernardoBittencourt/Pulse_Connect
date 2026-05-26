@@ -1,9 +1,11 @@
 import * as repo from '../repositories/alunoRepository';
 import { CreateAlunoData } from '../repositories/alunoRepository';
 import { NotFoundError } from '../errors/AppError';
+import { AlunoFiltros } from '../repositories/alunoRepository';
 
-export async function listarAlunos() {
-  return repo.findAll();
+// Service para gerenciar alunos, utilizando as funções do repositório e tratando erros adequadamente
+export async function listarAlunos(filtros: AlunoFiltros = {}) {
+  return repo.findAll(filtros);
 }
 
 export async function buscarAluno(id: number) {
@@ -22,7 +24,8 @@ export async function atualizarAluno(id: number, data: Parameters<typeof repo.up
   return aluno;
 }
 
+// função que inativa um aluno e lança NotFoundError se o aluno não existir 
 export async function deletarAluno(id: number) {
-  const removido = await repo.remove(id);
-  if (!removido) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  const inativado = await repo.inactivate(id);
+  if (!inativado) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
 }
