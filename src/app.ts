@@ -1,33 +1,40 @@
-import express from 'express';
-import { errorHandler } from './middlewares/errorHandler';
-import { supabase } from './db/supabaseClient';
-import { usuarioRoutes } from './routes/usuarioRoutes';
-import { alunoRoutes } from './routes/alunoRoutes';
-import { eventoRoutes } from './routes/eventoRoutes';
-import { mentoriaRoutes } from './routes/mentoriaRoutes';
-import { mentorRoutes } from './routes/mentorRoutes';
-import { programaRoutes } from './routes/programaRoutes';
+import express from "express";
+import { errorHandler } from "./middlewares/errorHandler";
+import { supabase } from "./db/supabaseClient";
+import { usuarioRoutes } from "./routes/usuarioRoutes";
+import { alunoRoutes } from "./routes/alunoRoutes";
+import { eventoRoutes } from "./routes/eventoRoutes";
+import { mentoriaRoutes } from "./routes/mentoriaRoutes";
+import { mentorRoutes } from "./routes/mentorRoutes";
+import { programaRoutes } from "./routes/programaRoutes";
+import { acompanhaRoutes } from "./routes/acompanhaRoutes";
 
 const app = express();
 
 app.use(express.json());
 
-app.get('/health', async (_req, res) => {
+app.get("/health", async (_req, res) => {
   try {
-    const { error } = await supabase.from('aluno').select('id_usuario').limit(1);
+    const { error } = await supabase
+      .from("aluno")
+      .select("id_usuario")
+      .limit(1);
     if (error) throw error;
-    res.json({ status: 'ok', db: 'connected', project: 'Pulse Mais G01' });
+    res.json({ status: "ok", db: "connected", project: "Pulse Mais G01" });
   } catch (err) {
-    res.status(503).json({ status: 'error', db: 'disconnected', project: 'Pulse Mais G01' });
+    res
+      .status(503)
+      .json({ status: "error", db: "disconnected", project: "Pulse Mais G01" });
   }
 });
 
-app.use('/usuarios', usuarioRoutes);
-app.use('/alunos', alunoRoutes);
-app.use('/eventos', eventoRoutes);
-app.use('/mentorias', mentoriaRoutes);
-app.use('/mentores', mentorRoutes);
-app.use('/programas', programaRoutes);
+app.use("/usuarios", usuarioRoutes);
+app.use("/alunos", alunoRoutes);
+app.use("/eventos", eventoRoutes);
+app.use("/mentorias", mentoriaRoutes);
+app.use("/mentores", mentorRoutes);
+app.use("/programas", programaRoutes);
+app.use("/acompanha", acompanhaRoutes);
 
 app.use(errorHandler);
 
