@@ -1,7 +1,7 @@
 import * as repo from "../repositories/mentoriaRepository";
 import { CreateMentoriaData } from "../repositories/mentoriaRepository";
 import { NotFoundError, BadRequestError } from "../errors/AppError";
-import { findById as findMentorAtivo } from "../repositories/mentorRepository";
+import { findByIdIncludeInactive as findMentorById } from "../repositories/mentorRepository";
 import { findById as findAlunoById } from "../repositories/alunoRepository";
 
 export async function listarMentorias() {
@@ -19,20 +19,43 @@ export async function buscarMentoria(id: number) {
 export async function criarMentoria(
   data: CreateMentoriaData & { id_mentor: number; id_aluno: number },
 ) {
-  // Valida mentor ativo (findById filtra ativo = true)
-  const mentor = await findMentorAtivo(data.id_mentor);
+  // Valida mentor ativo
+  const mentor = await findMentorById(data.id_mentor);
   if (!mentor) {
-    throw new BadRequestError("Mentor inativo ou não encontrado");
+    throw new NotFoundError(`Mentor com id ${data.id_mentor} não encontrado`);
+  }
+  if (!mentor.ativo) {
+    throw new BadRequestError("Mentor inativo");
   }
 
-  // Valida aluno ativo (findById filtra ativo = true)
+  // Valida aluno ativo
   const aluno = await findAlunoById(data.id_aluno);
   if (!aluno) {
-    throw new NotFoundError("Aluno não encontrado ou inativo");
+    throw new NotFoundError(`Aluno com id ${data.id_aluno} não encontrado`);
+  }
+  if (!aluno.ativo) {
+    throw new BadRequestError("Aluno inativo");
   }
 
-  const { id_mentor: _mentor, id_aluno: _aluno, ...mentoriaData } = data;
-  return repo.create(mentoriaData);
+  const { id_mentor, id_aluno, ...mentoriaData } = data;
+  const mentoria = await repo.create(mentoriaData);
+
+  try {
+    await repo.createRealiza({ id_mentor, id_mentoria: mentoria.id_mentoria });
+    await repo.createParticipaMentoria({
+      id_aluno,
+      id_mentoria: mentoria.id_mentoria,
+    });
+  } catch (err) {
+    try {
+      await repo.remove(mentoria.id_mentoria);
+    } catch {
+      // ignore cleanup errors
+    }
+    throw err;
+  }
+
+  return mentoria;
 }
 
 export async function atualizarMentoria(
