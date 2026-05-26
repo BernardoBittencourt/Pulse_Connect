@@ -7,6 +7,8 @@ import { eventoRoutes } from './routes/eventoRoutes';
 import { mentoriaRoutes } from './routes/mentoriaRoutes';
 import { mentorRoutes } from './routes/mentorRoutes';
 import { programaRoutes } from './routes/programaRoutes';
+import { indicadorRoutes } from './routes/indicadorRoutes';
+import { avaliacaoRoutes } from './routes/avaliacaoRoutes';
 
 const app = express();
 
@@ -28,6 +30,8 @@ app.use('/eventos', eventoRoutes);
 app.use('/mentorias', mentoriaRoutes);
 app.use('/mentores', mentorRoutes);
 app.use('/programas', programaRoutes);
+app.use('/indicadores', indicadorRoutes);
+app.use('/avaliacoes', avaliacaoRoutes);
 
 app.use(errorHandler);
 
