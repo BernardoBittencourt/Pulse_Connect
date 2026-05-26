@@ -782,9 +782,15 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 _Matriz de cobertura mostrando quais RN e endpoints implementam cada RF._
 
-| RF    | RN associadas | Endpoint    | Método |
-| ----- | ------------- | ----------- | ------ |
-| RF001 | RN01, RN02    | `/usuarios` | POST   |
+| RF    | RN associadas    | Endpoint        | Método                          |
+| ----- | ---------------- | --------------- | ------------------------------- |
+| RF001 | RN01             | `/alunos`       | POST                            |
+| RF001 | RN02             | `/alunos/:id`   | DELETE                          |
+| RF002 | RN03, RN10       | `/avaliacoes`   | GET, POST                       |
+| RF003 | RN04             | `/entregas`     | POST                            |
+| RF004 | RN05             | `/alunos/:id`   | GET                             |
+| RF011 | RN12             | `/mentores`     | GET, POST, PUT/:id, DELETE/:id  |
+| RF012 | RN11, RN13       | `/mentorias`    | GET, POST, PUT/:id, DELETE/:id  |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -1051,7 +1057,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Atores secundários | Não se aplica                                                                                                                                           |
 | Pré-condições      | O usuário deve estar autenticado com perfil Coordenador                                                                                                 |
 | Fluxo principal    | O coordenador acessa o formulário de cadastro de mentor, preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, e confirma o registro |
-| Restrição          | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN13)     |
+| Restrição          | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN12)     |
 | Pós-condições      | O mentor é registrado no banco e fica disponível para vinculação em mentorias e atribuição como responsável por mentorandos                             |
 
 #### UC14 — Importar Relatório de Mentoria (RF012)
@@ -1063,7 +1069,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Pré-condições      | O usuário deve estar autenticado com perfil Coordenador; o aluno e o mentor devem estar cadastrados, com o mentor ativo na rede                                                     |
 | Fluxo principal    | A equipe Pulse realiza o upload do relatório de mentoria em template padronizado, seleciona o aluno e o mentor responsável, e confirma a importação                                 |
 | Include            | Validar formato do template: o sistema verifica a estrutura e os campos obrigatórios do relatório antes de importar. Arquivos fora do padrão são rejeitados com mensagem descritiva |
-| Restrição          | A mentoria importada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor ativo (RN12). Tentativas de vincular a mentores inativos são bloqueadas              |
+| Restrição          | A mentoria importada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor ativo (RN11). Tentativas de vincular a mentores inativos são bloqueadas              |
 | Pós-condições      | A mentoria é registrada no histórico do aluno e fica disponível para visualização pelos perfis Coordenador e pelo Mentor autor do relato (RN14)                                     |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
@@ -2510,14 +2516,14 @@ Abaixo seguem três consultas SQL compostas usadas pelo back-end, alinhadas aos 
 | **Expressão lógica proposicional**                                | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                |
 | **Tabela Verdade**                                                | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 13 — Cadastrar / Editar Mentor (detecção de e-mail ou CPF em conflito) | — RF011, RN13                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 13 — Cadastrar / Editar Mentor (detecção de e-mail ou CPF em conflito) | — RF011, RN12                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Expressão SQL**                                                      | SELECT u.id_usuario, u.email, u.cpf FROM usuario u LEFT JOIN mentor m ON m.id_usuario = u.id_usuario WHERE (u.email = $1 OR u.cpf = $2) AND ($3 IS NULL OR u.id_usuario <> $3);                                                                                                                                                                                                                                                                                                    |
 | **Proposições lógicas**                                                | $A$: E-mail informado já está cadastrado no sistema (u.email = $1) <br> $B$: CPF informado já está cadastrado no sistema (u.cpf = $2) <br> $C$: O registro encontrado é diferente do mentor atualmente em edição ($3 IS NULL OR u.id_usuario <> $3)                                                                                                                                                                                                                                 |
 | **Expressão lógica proposicional**                                     | $(A \lor B) \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | **Tabela Verdade**                                                     | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B$</th> <th>$(A \lor B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 14 — Importar Relatório de Mentoria (validação de vínculo e mentor ativo) | — RF012, RN12, RN13                                                                                                                                                                                                                                                                                                                                                                                                |
+| 14 — Importar Relatório de Mentoria (validação de vínculo e mentor ativo) | — RF012, RN11, RN13                                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Expressão SQL**                                                         | SELECT a.id_aluno, m.id_usuario AS id_mentor FROM aluno a JOIN acompanha ac ON ac.id_aluno = a.id_aluno AND ac.id_mentor = $2 JOIN mentor m ON m.id_usuario = ac.id_mentor WHERE a.id_aluno = $1 AND a.ativo = true AND m.ativo = true;                                                                                                                                                                              |
 | **Proposições lógicas**                                                   | $A$: Aluno está cadastrado e ativo no sistema (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Mentor referenciado está ativo na rede (m.ativo = true) <br> $C$: Existe vínculo formal entre o aluno e o mentor (ac.id_mentor = $2)                                                                                                                                                                                   |
@@ -2552,9 +2558,17 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 _A RTM consolida a rastreabilidade completa do sistema. Um elo quebrado invalida toda a cadeia — mantenha-a atualizada a cada sprint. A partir da sprint 3 não deve haver lacunas nos fluxos centrais._
 
-| Persona | RF    | RN   | Endpoint    | Tela     | Teste | Evidência                          |
-| ------- | ----- | ---- | ----------- | -------- | ----- | ---------------------------------- |
-| ...     | RF001 | RN01 | `/usuarios` | Cadastro | CT02  | print, log, relatório de cobertura |
+| Persona                  | RF    | RN         | Endpoint        | Tela                                | Teste | Evidência                                                                    |
+| ------------------------ | ----- | ---------- | --------------- | ----------------------------------- | ----- | ---------------------------------------------------------------------------- |
+| Camila (Coordenadora)    | RF001 | RN01       | `/alunos`       | Cadastro de Aluno                   | CT01  | HTTP 400 ao tentar CPF duplicado; HTTP 201 no cadastro válido                |
+| Camila (Coordenadora)    | RF001 | RN02       | `/alunos/:id`   | Perfil do Aluno                     | CT02  | HTTP 204 no DELETE; registro permanece no banco com `ativo = false`          |
+| Camila (Coordenadora)    | RF002 | RN03       | `/avaliacoes`   | Dashboard Institucional             | CT03  | HTTP 400 ao tentar registrar indicador sem programa ou evento válido; HTTP 201 com vínculo correto |
+| Camila (Coordenadora)    | RF002 | RN10       | `/avaliacoes`   | Dashboard Institucional             | CT04  | HTTP 400 com escala = 0 ou escala = 6; HTTP 201 com escala entre 1 e 5      |
+| Camila (Coordenadora)    | RF003 | RN04       | `/entregas`     | Dashboard Institucional             | CT05  | HTTP 400 com data futura; HTTP 201 com data igual ou anterior à data atual   |
+| Luana (Aluna ativa)      | RF004 | RN05       | `/alunos/:id`   | Perfil do Aluno                     | CT06  | HTTP 200 com dados do aluno; HTTP 404 para ID inexistente                    |
+| Camila (Coordenadora)    | RF011 | RN12       | `/mentores`     | a definir                           | CT07  | HTTP 201 no POST; HTTP 200 no DELETE com inativação lógica no banco          |
+| Camila (Coordenadora)    | RF012 | RN11       | `/mentorias`    | a definir                           | CT08  | HTTP 400 com mentor inativo; HTTP 201 com aluno e mentor ativos              |
+| Camila (Coordenadora)    | RF012 | RN13       | `/mentorias`    | a definir                           | CT09  | GET de anotação privada retorna 403 para perfil Aluno                        |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
