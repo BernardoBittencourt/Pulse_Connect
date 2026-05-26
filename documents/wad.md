@@ -2083,6 +2083,8 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_mentor → mentor(id_usuario)
 - id_aluno → aluno(id_usuario)
 
+> Decisão do grupo: o autor de `anotacao_privada` é o Mentor. O modelo já refletia essa escolha desde o início, portanto nenhuma alteração estrutural foi necessária.
+
 ### Modelo Físico:
 
 O modelo físico traduz o modelo relacional em DDL (Data Definition Language) PostgreSQL, especificando tipos de dados, restrições de integridade, chaves primárias compostas nas tabelas de junção e índices para as consultas mais frequentes.
