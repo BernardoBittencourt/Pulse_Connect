@@ -1073,12 +1073,16 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ```mermaid
 classDiagram
+    %% ============================================
     %% SUPERCLASSE E HERANÇA
+    %% ============================================
     class Usuario {
+        +id_usuario : UUID
         +id_organizacao : UUID
         +nome : String
         +email : String
         +senha : String
+        +cpf : String
     }
 
     class Coordenador {
@@ -1092,7 +1096,6 @@ classDiagram
     }
 
     class Aluno {
-      +cpf : String
         +ativo : Boolean
     }
 
@@ -1100,28 +1103,36 @@ classDiagram
     Usuario <|-- Mentor
     Usuario <|-- Aluno
 
-    %% CLASSES PRINCIPAIS
+    %% ============================================
+    %% CLASSES PRINCIPAIS DO DOMÍNIO
+    %% ============================================
     class Programa {
+        +id_programa : UUID
         +titulo : String
         +inicio : Date
         +fim : Date
     }
 
     class Indicador {
+        +id_indicador : UUID
         +nome_criterio : String
     }
 
     class Atividade {
+        +id_atividade : UUID
+        +titulo : String
         +status : String
     }
 
     class Evento {
+        +id_evento : UUID
         +nome : String
         +data : Date
         +local : String
     }
 
     class Mentoria {
+        +id_mentoria : UUID
         +tema : String
         +formato : String
         +data : Date
@@ -1129,6 +1140,7 @@ classDiagram
     }
 
     class HistoricoProfissional {
+        +id_historico : UUID
         +empresa : String
         +cargo : String
         +renda : Float
@@ -1137,14 +1149,21 @@ classDiagram
     }
 
     class AnotacaoPrivada {
+        +id_anotacao : UUID
         +conteudo_texto : String
         +data_registro : Date
     }
 
-    %% CLASSES ASSOCIATIVAS (As caixas laranjas do seu ER)
+    %% ============================================
+    %% CLASSES ASSOCIATIVAS
+    %% ============================================
     class Matricula {
         +data_ingresso : Date
         +status_conclusao : String
+    }
+
+    class DefinicaoAtividade {
+        +ordem : Int
     }
 
     class RealizaEntrega {
@@ -1155,56 +1174,82 @@ classDiagram
         +presenca : Boolean
     }
 
+    class ParticipacaoMentoria {
+    }
+
     class Avaliacao {
         +escala : Int
         +data_avaliacao : Date
     }
 
-    %% RELACIONAMENTOS PADRÕES
-    Coordenador "1" --> "*" Mentor : cadastra
-    Coordenador "*" -- "*" Programa : gerencia
-    Programa "1" --> "*" Indicador : possui
-    Programa "*" --> "*" Atividade : define
+    %% ============================================
+    %% RELACIONAMENTOS — COORDENADOR
+    %% ============================================
+    Coordenador "1" o-- "0..*" Mentor : cadastra
+    Coordenador "1..*" -- "1..*" Programa : gerencia
+    Coordenador "1" --> "0..*" AnotacaoPrivada : escreve
+    AnotacaoPrivada "0..*" --> "1" Aluno : sobre
 
-    Coordenador "1" --> "*" AnotacaoPrivada : escreve
-    AnotacaoPrivada "*" --> "1" Aluno : sobre
+    %% ============================================
+    %% RELACIONAMENTOS — PROGRAMA
+    %% ============================================
+    Programa "1" *-- "0..*" DefinicaoAtividade
+    DefinicaoAtividade "0..*" -- "1" Atividade
+    Programa "1" --> "1..*" Indicador : possui
 
-    Aluno "1" *-- "*" HistoricoProfissional : possui (Composição)
+    %% ============================================
+    %% RELACIONAMENTOS — MATRÍCULA
+    %% ============================================
+    Aluno "1" -- "0..*" Matricula
+    Matricula "0..*" -- "1" Programa
 
+    %% ============================================
+    %% RELACIONAMENTOS — ALUNO
+    %% ============================================
+    Aluno "1" *-- "0..*" HistoricoProfissional : possui
     Mentor "0..1" -- "0..1" Aluno : foi_aluno
-    Mentor "*" -- "*" Aluno : acompanha
+    Mentor "1..*" -- "0..*" Aluno : acompanha
 
-    Mentor "1" --> "*" Mentoria : realiza
-    Aluno "*" --> "*" Mentoria : participa
+    %% ============================================
+    %% RELACIONAMENTOS — MENTORIA
+    %% ============================================
+    Mentor "1" --> "0..*" Mentoria : realiza
+    Aluno "1" -- "0..*" ParticipacaoMentoria
+    ParticipacaoMentoria "0..*" -- "1" Mentoria
 
-    %% RESOLUÇÃO DOS RELACIONAMENTOS ASSOCIATIVOS N:M
-    Aluno "1" <-- "*" Matricula : tem
-    Programa "1" <-- "*" Matricula : contem
+    %% ============================================
+    %% RELACIONAMENTOS — ENTREGA DE ATIVIDADE
+    %% ============================================
+    Aluno "1" -- "0..*" RealizaEntrega
+    RealizaEntrega "0..*" -- "1" Atividade
 
-    Aluno "1" <-- "*" RealizaEntrega : faz
-    Atividade "1" <-- "*" RealizaEntrega : recebe
+    %% ============================================
+    %% RELACIONAMENTOS — EVENTO
+    %% ============================================
+    Evento "1" o-- "0..*" ParticipacaoEvento
+    ParticipacaoEvento "0..*" -- "1" Aluno
 
-    Aluno "1" <-- "*" ParticipacaoEvento : tem
-    Evento "1" <-- "*" ParticipacaoEvento : registra
-
-    %% TRIANGULAÇÃO DA AVALIAÇÃO
-    Avaliacao "*" --> "1" Aluno : avalia
-    Avaliacao "*" --> "1" Indicador : baseada_em
-    Avaliacao "*" --> "1" Coordenador : aplicada_por
-
+    %% ============================================
+    %% RELACIONAMENTOS — AVALIAÇÃO
+    %% ============================================
+    Avaliacao "0..*" --> "1" Aluno : avalia
+    Avaliacao "0..*" --> "1" Indicador : baseada_em
+    Avaliacao "0..*" --> "1" Coordenador : aplicada_por
 ```
 
 ### Descrição do diagrama de classes
 
-> O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML, com herança, associação, agregação, composição e multiplicidades.
+> O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML e emprega herança, associação simples, agregação, composição, classes associativas e multiplicidades explicitadas nos dois lados de cada conexão.
 >
-> A classe Usuario funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema (id_organizacao, nome, email, senha, cpf). A partir dela, herdam três perfis principais: Coordenador, Aluno e Mentor, cada um com atributos próprios. O conceito de "ex-aluno" é representado de forma não-estrutural: um Aluno torna-se ex-aluno conforme registros vinculados na entidade HistoricoProfissional, que armazena empresa, cargo, renda, data de início e data de fim. Essa modelagem evita duplicação de tabelas e permite que o mesmo Aluno transite entre os estados ativo e ex-aluno sem perda de histórico.
+> A classe Usuario funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema (id_usuario, id_organizacao, nome, email, senha, cpf). A partir dela, herdam três perfis principais — Coordenador, Aluno e Mentor —, cada um com atributos próprios. O conceito de "ex-aluno" é representado de forma não-estrutural: um Aluno torna-se ex-aluno conforme registros vinculados à classe HistoricoProfissional, que armazena empresa, cargo, renda, data de início e data de fim. Esse histórico é modelado como composição (`Aluno *-- HistoricoProfissional`), uma vez que os registros profissionais pertencem ao aluno e perdem sentido sem ele. A modelagem evita duplicação de entidades e permite que o mesmo Aluno transite entre os estados ativo e ex-aluno sem perda de histórico.
 >
-> O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação muitos-para-muitos com a classe Programa por meio da relação `gerencia`. Cada Programa possui várias Matrículas, e cada Aluno se conecta aos programas através da classe associativa Matricula, que armazena data de ingresso e status de conclusão.
+> O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação muitos-para-muitos com a classe Programa por meio da relação `gerencia`. Além disso, o Coordenador agrega Mentores sob sua responsabilidade por meio da relação `cadastra`, modelada como agregação (`Coordenador o-- Mentor`): o Mentor é entidade autônoma, com vida própria, que apenas se vincula operacionalmente a um Coordenador, podendo ser reatribuído sem comprometer sua existência no sistema.
 >
-> Durante a jornada, o aluno executa Atividades por meio da classe associativa RealizaEntrega (com data de entrega) e participa de Eventos por meio da classe associativa ParticipacaoEvento (com presença booleana). A avaliação de indicadores é modelada pela classe Avaliacao, que triangula Aluno, Indicador e Coordenador, registrando escala numérica e data da avaliação.
+> Cada Aluno se conecta aos programas por meio da classe associativa Matricula, que armazena data de ingresso e status de conclusão. A relação entre Programa e Atividade é modelada como composição (`Programa *-- DefinicaoAtividade`), refletindo que a atividade definida dentro de um programa só existe naquele contexto: se o Programa é encerrado ou removido, suas definições de atividade perdem razão de ser. A classe associativa DefinicaoAtividade carrega o atributo `ordem`, permitindo organizar a sequência das atividades dentro do programa.
 >
-> A classe Mentor herda diretamente de Usuario, permitindo cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. A relação `acompanha` entre Mentor e Aluno modela o vínculo de mentoria, e a classe Mentoria registra cada encontro com tema, formato, data e duração. A relação opcional `foi_aluno` entre Mentor e Aluno reflete a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após cumprir um período mínimo de experiência pós-formação.
+> Durante a jornada, o aluno executa Atividades por meio da classe associativa RealizaEntrega (com data de entrega) e participa de Eventos por meio da classe associativa ParticipacaoEvento (com presença booleana). A relação entre Evento e ParticipacaoEvento é modelada como agregação (`Evento o-- ParticipacaoEvento`): o evento existe independentemente das participações registradas, mas as agrega como parte de seu registro institucional. A avaliação de indicadores é modelada pela classe Avaliacao, que triangula Aluno, Indicador e Coordenador, registrando escala numérica e data da avaliação. A relação entre Aluno e Avaliacao é uma composição (`Aluno *-- Avaliacao`), uma vez que a avaliação pertence integralmente ao aluno avaliado e não faz sentido fora desse vínculo.
+>
+> A classe Mentor herda diretamente de Usuario, permitindo cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. A relação `acompanha` entre Mentor e Aluno modela o vínculo formal de mentoria, e a classe Mentoria registra cada encontro com tema, formato, data e duração. A participação do aluno em mentorias é modelada como associação direta (`Aluno -- Mentoria : participa`), sem classe intermediária, já que não há atributos próprios desse vínculo além dos já contidos na própria Mentoria. A relação opcional `foi_aluno` entre Mentor e Aluno reflete a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após cumprir um período mínimo de experiência pós-formação.
 >
 > Para registros qualitativos da coordenação, a classe AnotacaoPrivada armazena observações textuais escritas por Coordenadores sobre Alunos específicos, preservando memória institucional do acompanhamento individual.
 
