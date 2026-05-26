@@ -201,7 +201,7 @@ CREATE TABLE acompanha (
     REFERENCES aluno (id_usuario) ON DELETE CASCADE
 );
 
--- Tabela realiza: mentor realiza mentoria
+-- Tabela realiza 
 CREATE TABLE realiza (
   id_mentor   INT NOT NULL,
   id_mentoria INT NOT NULL,
