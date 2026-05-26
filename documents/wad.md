@@ -1917,7 +1917,7 @@ O Modelo ER é a representação conceitual da estrutura do banco de dados. Ele 
 No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fonte da Verdade" (SSOT). Sua função principal é eliminar a fragmentação de dados atualmente dispersos em planilhas e mensagens de WhatsApp , permitindo que a instituição tenha uma visão consolidada da jornada do jovem, desde o primeiro contato até a sua inserção no mercado de trabalho.
 
 <div align="center">
-  <img src="others/assets/modeloER.png" alt="Modelo Entidade-Relacionamento">
+  <img src="others/assets/modeloER.jpg" alt="Modelo Entidade-Relacionamento">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
