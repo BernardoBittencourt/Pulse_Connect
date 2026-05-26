@@ -2009,22 +2009,19 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 
-**mentor** (<u>id_usuario</u>, tipo_vinculo, disponibilidade, id_coordenador)
+**mentor** (<u>id_usuario</u>, tipo_vinculo, disponibilidade, especialidade, ativo, id_coordenador)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 - id_coordenador → coordenador(id_usuario)
 
-**aluno** (<u>id_usuario</u>, id_mentor, ativo)
+**aluno** (<u>id_usuario</u>, id_mentor, ativo, organizacao_id)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 - id_mentor → mentor(id_usuario)
 
-**programa** (<u>id_programa</u>, titulo, inicio, fim, id_indicador, id_atividade)
+**programa** (<u>id_programa</u>, titulo, inicio, fim, organizacao_id)
 
-- id_indicador → indicador(id_indicador)
-- id_atividade → atividade(id_atividade)
-
-**indicador** (<u>id_indicador</u>, nome_criterio, id_programa)
+**indicador** (<u>id_indicador</u>, nome_criterio, id_programa, organizacao_id)
 
 - id_programa → programa(id_programa)
 
@@ -2038,7 +2035,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 - id_programa → programa(id_programa)
 
-**evento** (<u>id_evento</u>, nome, data, local)
+**evento** (<u>id_evento</u>, nome, data, local, organizacao_id)
 
 **mentoria** (<u>id_mentoria</u>, formato, tema, duracao, data)
 
@@ -2108,20 +2105,20 @@ CREATE TABLE usuario (
 
 -- Tabela programa: programas com datas de inicio e fim
 CREATE TABLE programa (
-  id_programa  SERIAL        PRIMARY KEY,
-  titulo       VARCHAR(150)  NOT NULL,
-  inicio       DATE          NOT NULL,
-  fim          DATE          NOT NULL,
-  id_indicador INT,
-  id_atividade INT,
+  id_programa    SERIAL        PRIMARY KEY,
+  titulo         VARCHAR(150)  NOT NULL,
+  inicio         DATE          NOT NULL,
+  fim            DATE          NOT NULL,
+  organizacao_id INT,
   CONSTRAINT chk_programa_periodo CHECK (fim >= inicio)
 );
 
 -- Tabela indicador: criterios vinculados ao programa
 CREATE TABLE indicador (
-  id_indicador  SERIAL        PRIMARY KEY,
-  nome_criterio VARCHAR(100)  NOT NULL,
-  id_programa   INT           NOT NULL,
+  id_indicador   SERIAL        PRIMARY KEY,
+  nome_criterio  VARCHAR(100)  NOT NULL,
+  id_programa    INT           NOT NULL,
+  organizacao_id INT,
   CONSTRAINT fk_indicador_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE
 );
@@ -2137,10 +2134,11 @@ CREATE TABLE atividade (
 
 -- Tabela evento: eventos com data e local
 CREATE TABLE evento (
-  id_evento SERIAL        PRIMARY KEY,
-  nome      VARCHAR(150)  NOT NULL,
-  data      TIMESTAMP     NOT NULL,
-  local     VARCHAR(200)  NOT NULL
+  id_evento      SERIAL        PRIMARY KEY,
+  nome           VARCHAR(150)  NOT NULL,
+  data           TIMESTAMP     NOT NULL,
+  local          VARCHAR(200)  NOT NULL,
+  organizacao_id INT
 );
 
 -- Tabela mentoria: encontros com formato, tema, duracao e data
@@ -2152,13 +2150,6 @@ CREATE TABLE mentoria (
   data        TIMESTAMP     NOT NULL
 );
 
-ALTER TABLE programa
-  ADD CONSTRAINT fk_programa_indicador FOREIGN KEY (id_indicador)
-    REFERENCES indicador (id_indicador) ON DELETE RESTRICT;
-
-ALTER TABLE programa
-  ADD CONSTRAINT fk_programa_atividade FOREIGN KEY (id_atividade)
-    REFERENCES atividade (id_atividade) ON DELETE RESTRICT;
 
 
 -- BLOCO 2: perfis ligados ao usuario
@@ -2177,6 +2168,8 @@ CREATE TABLE mentor (
   id_usuario      INT           PRIMARY KEY,
   tipo_vinculo    VARCHAR(50)   NOT NULL,
   disponibilidade VARCHAR(100)  NOT NULL,
+  especialidade   VARCHAR(100),
+  ativo           BOOLEAN       NOT NULL DEFAULT TRUE,
   id_coordenador  INT           NOT NULL,
   CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
@@ -2186,9 +2179,10 @@ CREATE TABLE mentor (
 
 -- Tabela aluno: perfil de aluno ligado ao usuario
 CREATE TABLE aluno (
-  id_usuario INT      PRIMARY KEY,
-  id_mentor  INT,
-  ativo      BOOLEAN  NOT NULL DEFAULT TRUE,
+  id_usuario     INT      PRIMARY KEY,
+  id_mentor      INT,
+  ativo          BOOLEAN  NOT NULL DEFAULT TRUE,
+  organizacao_id INT,
   CONSTRAINT fk_aluno_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
   CONSTRAINT fk_aluno_mentor FOREIGN KEY (id_mentor)
