@@ -1942,6 +1942,46 @@ Tela dedicada ao acompanhamento de frequência de um aluno específico, exibindo
 **9. Tela: Modal de Exclusão de Perfil**
 Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com mensagem de alerta e botões de cancelar e deletar. Garante que a ação seja intencional e evita exclusões acidentais de registros.
 
+## 3.5.2 Protótipo de Alta Fidelidade Ex-Aluno
+
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+   Wireframe Desktop Alta Fidelidade (Ex-Aluno)
+ </figcaption>
+ <img src="../documents/others/assets/wireframes/wireframeExAlunoAlta.png" alt="Wireframe Ex-Aluno" width="620">
+ <figcaption>
+   Fonte: Produção dos Autores (2026)
+ </figcaption>
+  <figcaption>
+ <a href="https://www.figma.com/design/goongTbG8aWSrfCfIa2Mbv/Untitled?node-id=0-1&t=fZL0mEnttkl2d05f-1" target="_blank">
+   Link de Acesso ao Wireframe
+ </a>
+</figcaption>
+</figure>
+
+
+**1. Tela: Login**
+Tela de entrada da plataforma, onde o ex-aluno realiza o login com suas credenciais de acesso (e-mail e senha). É o ponto de entrada do sistema e está relacionada a todas as User Stories, pois representa o controle de autenticação e perfil de acesso.
+
+
+**2. Tela: Homepage — Ex-Aluno**
+Tela de boas-vindas exibida logo após o login, com saudação personalizada ao ex-aluno e uma visão geral das suas oportunidades, histórico e conquistas durante a jornada na Pulse Mais. Exibe o status do perfil (Ex-Aluno — Transformado) com data de formação, e apresenta dois atalhos principais: Seja Monitor e Oportunidades. Contextualiza o ex-aluno sobre o que está disponível para seu perfil na plataforma.
+
+
+**3. Tela: Meu Perfil — Ex-Aluno**
+Exibe os dados cadastrais do ex-aluno — nome completo, e-mail, telefone, emprego atual, cargo, data de formatura, disponibilidade para mentoria e área de interesse — com a opção de editar foto e salvar alterações. Permite que o ex-aluno mantenha suas informações atualizadas, especialmente as relacionadas à sua situação profissional atual.
+
+
+**4. Tela: Oportunidades**
+Página que reúne vagas de emprego, novos programas e oportunidades do ecossistema Pulse Mais. Exibe listagem com nome da vaga, empresa, nível, localidade, área e tempo de publicação, com botão para ver detalhes de cada oportunidade. Conta também com campo de busca e filtro. Apoia o ex-aluno na continuidade da sua trajetória profissional após a formação.
+
+
+**5. Tela: Conquistas e Certificados**
+Página que exibe a trajetória completa do ex-aluno na Pulse Mais por meio de uma linha do tempo (Conectado, Capacitado, Transformado, Monitoria) e lista os certificados obtidos em cada etapa, com descrição e botão para baixar o PDF de cada um. Permite que o ex-aluno acesse e compartilhe suas conquistas de forma centralizada.
+
+
+
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
