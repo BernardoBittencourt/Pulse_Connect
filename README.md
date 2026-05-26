@@ -1,4 +1,4 @@
-# Inteli - Instituto de Tecnologia e Liderança 
+# Inteli - Instituto de Tecnologia e Liderança
 
 <p align="center">
 <a href= "https://www.inteli.edu.br/"><img src="/assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
@@ -8,22 +8,27 @@
 
 ## Grupo 01
 
-## :student: Integrantes: 
+## :student: Integrantes:
+
 - <a href="https://www.linkedin.com/">Nome do integrante 1</a>
 - <a href="https://www.linkedin.com/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/">Nome do integrante 3</a> 
-- <a href="https://www.linkedin.com/">Nome do integrante 4</a> 
+- <a href="https://www.linkedin.com/">Nome do integrante 3</a>
+- <a href="https://www.linkedin.com/">Nome do integrante 4</a>
 - <a href="https://www.linkedin.com/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/">Nome do integrante 6</a> 
+- <a href="https://www.linkedin.com/">Nome do integrante 6</a>
 - <a href="https://www.linkedin.com/">Nome do integrante 7</a>
 
 ## :teacher: Professores:
-### Orientador(a) 
+
+### Orientador(a)
+
 - <a href="https://www.linkedin.com/">Nome do professor 1</a>
+
 ### Instrutores
+
 - <a href="https://www.linkedin.com/">Nome do professor 2</a>
-- <a href="https://www.linkedin.com/">Nome do professor 3</a> 
-- <a href="https://www.linkedin.com/">Nome do professor 4</a> 
+- <a href="https://www.linkedin.com/">Nome do professor 3</a>
+- <a href="https://www.linkedin.com/">Nome do professor 4</a>
 - <a href="https://www.linkedin.com/">Nome do professor 5</a>
 - <a href="https://www.linkedin.com/">Nome do professor 6</a>
 
@@ -123,18 +128,20 @@ PORT=3000
 Agora preencha cada valor:
 
 - **`SUPABASE_URL`** — URL do projeto no Supabase. Exemplo: `https://abcdefgh.supabase.co`
-- **`SUPABASE_ANON_KEY`** — Chave pública do projeto (começa com `eyJ...`)
-- **`SUPABASE_SERVICE_ROLE_KEY`** — Chave secreta do projeto (também começa com `eyJ...`, é mais longa)
+- **`SUPABASE_ANON_KEY`** — Chave publica do projeto (anon/publishable)
+- **`SUPABASE_SERVICE_ROLE_KEY`** — Chave secreta do projeto (recomendado para testes com escrita)
 
-> ⚠️ **Peça os três valores para o Bernardo ou Matteus no grupo do WhatsApp.** Nunca suba o arquivo `.env` para o GitLab — ele já está no `.gitignore`.
+> Opcional: voce pode usar `SUPABASE_KEY` no lugar de `SUPABASE_ANON_KEY`.
+
+> ⚠️ **Peca os valores para o Bernardo ou Matteus no grupo do WhatsApp.** Nunca suba o arquivo `.env` para o GitLab — ele já está no `.gitignore`.
 
 **Como quem tem acesso ao Supabase encontra as chaves:**
 
 1. Acesse [supabase.com](https://supabase.com) e abra o projeto
 2. No menu lateral esquerdo, clique em **Settings** (ícone de engrenagem)
 3. Clique em **API Keys**
-4. Role a página até a seção **Legacy anon, service_role API keys**
-5. Copie a `SUPABASE_URL`, o `anon` (para `SUPABASE_ANON_KEY`) e o `service_role` (para `SUPABASE_SERVICE_ROLE_KEY`)
+4. Role a pagina ate a secao **Legacy anon, service_role API keys**
+5. Copie a `SUPABASE_URL`, o `anon`/`publishable` (para `SUPABASE_ANON_KEY`) e o `service_role` (para `SUPABASE_SERVICE_ROLE_KEY`)
 
 **4. Suba o servidor**
 
@@ -162,13 +169,13 @@ Se aparecer qualquer um dos dois, está funcionando! ✅
 
 ### Comandos disponíveis
 
-| Comando | O que faz |
-|---------|-----------|
-| `npm run dev` | Sobe o servidor em modo desenvolvimento (reinicia automaticamente ao salvar) |
-| `npm run build` | Compila o TypeScript para JavaScript |
-| `npm test` | Roda os testes automatizados |
-| `npm run test:watch` | Roda os testes e fica observando mudanças |
-| `npm run test:coverage` | Roda os testes e mostra a cobertura de código |
+| Comando                 | O que faz                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| `npm run dev`           | Sobe o servidor em modo desenvolvimento (reinicia automaticamente ao salvar) |
+| `npm run build`         | Compila o TypeScript para JavaScript                                         |
+| `npm test`              | Roda os testes automatizados                                                 |
+| `npm run test:watch`    | Roda os testes e fica observando mudanças                                    |
+| `npm run test:coverage` | Roda os testes e mostra a cobertura de código                                |
 
 ---
 
@@ -177,8 +184,8 @@ Se aparecer qualquer um dos dois, está funcionando! ✅
 **"Cannot find module" ou erro de dependência**  
 → Rode `npm install` novamente.
 
-**Erro de conexão com o banco de dados** (`db: disconnected` no `/health`)  
-→ Verifique se o arquivo `.env` existe na raiz da pasta `g01` e se as três variáveis do Supabase estão preenchidas corretamente (sem espaços nem aspas extras). Peça os valores para o Matteus.
+**Erro de conexao com o banco de dados** (`db: disconnected` no `/health`)  
+→ Verifique se o arquivo `.env` existe na raiz da pasta `g01` e se `SUPABASE_URL` e `SUPABASE_ANON_KEY` estao preenchidas corretamente (sem espacos nem aspas extras). Se tiver, confira `SUPABASE_SERVICE_ROLE_KEY`.
 
 **Porta 3000 já em uso**  
 → Mude o valor de `PORT` no `.env` para `3001` ou outro número.
@@ -188,10 +195,10 @@ Se aparecer qualquer um dos dois, está funcionando! ✅
 
 ## 🗃 Histórico de lançamentos
 
-* 0.2.0 - XX/XX/2026
-    * Primeira versão funcional do backend (Artefato 8)
-* 0.1.0 - XX/XX/2026
-    * Estrutura inicial do projeto, modelagem do banco de dados e wireframes
+- 0.2.0 - XX/XX/2026
+  - Primeira versão funcional do backend (Artefato 8)
+- 0.1.0 - XX/XX/2026
+  - Estrutura inicial do projeto, modelagem do banco de dados e wireframes
 
 ## 📋 Licença/License
 

@@ -14,13 +14,14 @@ CREATE TABLE usuario (
 );
 
 -- Tabela programa: programas com datas de inicio e fim
+-- A relacao com indicador e atividade e 1:N e esta representada nas tabelas
+-- filhas (indicador.id_programa e atividade.id_programa). Programa NAO precisa
+-- de FKs de volta para evitar dependencia circular no momento do INSERT.
 CREATE TABLE programa (
   id_programa  SERIAL        PRIMARY KEY,
   titulo       VARCHAR(150)  NOT NULL,
   inicio       DATE          NOT NULL,
   fim          DATE          NOT NULL,
-  id_indicador INT,
-  id_atividade INT,
   CONSTRAINT chk_programa_periodo CHECK (fim >= inicio)
 );
 
@@ -58,15 +59,6 @@ CREATE TABLE mentoria (
   duracao     INT           NOT NULL,
   data        TIMESTAMP     NOT NULL
 );
-
-ALTER TABLE programa
-  ADD CONSTRAINT fk_programa_indicador FOREIGN KEY (id_indicador)
-    REFERENCES indicador (id_indicador) ON DELETE RESTRICT;
-
-ALTER TABLE programa
-  ADD CONSTRAINT fk_programa_atividade FOREIGN KEY (id_atividade)
-    REFERENCES atividade (id_atividade) ON DELETE RESTRICT;
-
 
 -- BLOCO 2: perfis ligados ao usuario (aluno e coordenador)
 

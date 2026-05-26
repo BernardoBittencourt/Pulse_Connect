@@ -4,8 +4,15 @@ import { CreateAlunoData } from '../repositories/alunoRepository';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
-export async function listarAlunos() {
-  return repo.findAll();
+export async function listarAlunos(filtros: AlunoFiltros = {}) {
+  // Regra de negócio RF009: sem o parâmetro `ativo`, retornar apenas alunos
+  // ativos (default = true). Para ver ex-alunos, o cliente precisa passar
+  // explicitamente ativo=false.
+  const filtrosNormalizados: AlunoFiltros = {
+    ...filtros,
+    ativo: filtros.ativo === undefined ? true : filtros.ativo,
+  };
+  return repo.findAllComUsuario(filtrosNormalizados);
 }
 
 export async function buscarAluno(id: number) {
