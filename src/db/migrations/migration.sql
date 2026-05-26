@@ -194,11 +194,14 @@ CREATE TABLE participa_mentoria (
 CREATE TABLE acompanha (
   id_mentor INT NOT NULL,
   id_aluno  INT NOT NULL,
-  PRIMARY KEY (id_mentor, id_aluno),
+  id_programa INT NOT NULL,
+  PRIMARY KEY (id_mentor, id_aluno, id_programa),
   CONSTRAINT fk_acompanha_mentor FOREIGN KEY (id_mentor)
     REFERENCES mentor (id_usuario) ON DELETE CASCADE,
   CONSTRAINT fk_acompanha_aluno FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT fk_acompanha_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE
 );
 
 -- Tabela realiza: mentor realiza mentoria
@@ -243,6 +246,7 @@ CREATE INDEX idx_participa_evento_id_aluno   ON participa_evento (id_aluno);
 CREATE INDEX idx_participa_mentoria_id_aluno ON participa_mentoria (id_aluno);
 CREATE INDEX idx_realiza_entrega_id_aluno    ON realiza_entrega (id_aluno);
 CREATE INDEX idx_acompanha_id_aluno          ON acompanha (id_aluno);
+CREATE INDEX idx_acompanha_id_programa       ON acompanha (id_programa);
 CREATE INDEX idx_realiza_id_mentor           ON realiza (id_mentor);
 CREATE INDEX idx_avaliacao_id_aluno          ON avaliacao (id_aluno);
 CREATE INDEX idx_historico_id_aluno          ON historico_profissional (id_aluno);
