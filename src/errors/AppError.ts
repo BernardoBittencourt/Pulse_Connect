@@ -28,7 +28,7 @@ export class UnauthorizedError extends AppError {
 }
 
 export class ConflictError extends AppError {
-  constructor(msg = 'Conflito de dados') {
+  constructor(msg = 'Conflito de recurso') {
     super(msg, 409);
   }
 }

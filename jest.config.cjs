@@ -5,10 +5,7 @@ module.exports = {
   moduleFileExtensions: ['ts', 'js', 'json'],
   transform: {
     '^.+\\.tsx?$': ['ts-jest', {
-      tsconfig: {
-        module: 'commonjs',
-        esModuleInterop: true,
-      },
+      tsconfig: { module: 'commonjs', esModuleInterop: true },
     }],
   },
   moduleNameMapper: {
