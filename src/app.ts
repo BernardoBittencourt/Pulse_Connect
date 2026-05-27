@@ -1,13 +1,15 @@
-import express from "express";
-import { errorHandler } from "./middlewares/errorHandler";
-import { supabase } from "./db/supabaseClient";
-import { usuarioRoutes } from "./routes/usuarioRoutes";
-import { alunoRoutes } from "./routes/alunoRoutes";
-import { eventoRoutes } from "./routes/eventoRoutes";
-import { mentoriaRoutes } from "./routes/mentoriaRoutes";
-import { mentorRoutes } from "./routes/mentorRoutes";
-import { programaRoutes } from "./routes/programaRoutes";
+import express from 'express';
+import { errorHandler } from './middlewares/errorHandler';
+import { supabase } from './db/supabaseClient';
+import { usuarioRoutes } from './routes/usuarioRoutes';
+import { alunoRoutes } from './routes/alunoRoutes';
+import { eventoRoutes } from './routes/eventoRoutes';
+import { mentoriaRoutes } from './routes/mentoriaRoutes';
+import { mentorRoutes } from './routes/mentorRoutes';
+import { programaRoutes } from './routes/programaRoutes';
 import { acompanhaRoutes } from "./routes/acompanhaRoutes";
+import { indicadorRoutes } from './routes/indicadorRoutes';
+import { avaliacaoRoutes } from './routes/avaliacaoRoutes';
 
 const app = express();
 
@@ -28,13 +30,15 @@ app.get("/health", async (_req, res) => {
   }
 });
 
-app.use("/usuarios", usuarioRoutes);
-app.use("/alunos", alunoRoutes);
-app.use("/eventos", eventoRoutes);
-app.use("/mentorias", mentoriaRoutes);
-app.use("/mentores", mentorRoutes);
-app.use("/programas", programaRoutes);
+app.use('/usuarios', usuarioRoutes);
+app.use('/alunos', alunoRoutes);
+app.use('/eventos', eventoRoutes);
+app.use('/mentorias', mentoriaRoutes);
+app.use('/mentores', mentorRoutes);
+app.use('/programas', programaRoutes);
 app.use("/acompanha", acompanhaRoutes);
+app.use('/indicadores', indicadorRoutes);
+app.use('/avaliacoes', avaliacaoRoutes);
 
 app.use(errorHandler);
 
