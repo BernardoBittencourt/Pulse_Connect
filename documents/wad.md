@@ -1987,6 +1987,41 @@ Página que reúne vagas de emprego, novos programas e oportunidades do ecossist
 **5. Tela: Conquistas e Certificados**
 Página que exibe a trajetória completa do ex-aluno na Pulse Mais por meio de uma linha do tempo (Conectado, Capacitado, Transformado, Monitoria) e lista os certificados obtidos em cada etapa, com descrição e botão para baixar o PDF de cada um. Permite que o ex-aluno acesse e compartilhe suas conquistas de forma centralizada.
 
+## 3.5.3 Protótipo de Alta Fidelidade Aluno Ativo
+
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+   Wireframe Desktop Alta Fidelidade (Ex-Aluno)
+ </figcaption>
+ <img src="../documents/others/assets/wireframes/wireframeAlunoAtivoAlta.png" alt="Wireframe Ex-Aluno" width="620">
+ <figcaption>
+   Fonte: Produção dos Autores (2026)
+ </figcaption>
+  <figcaption>
+ <a href="https://www.figma.com/design/goongTbG8aWSrfCfIa2Mbv/Untitled?node-id=0-1&t=fZL0mEnttkl2d05f-1" target="_blank">
+   Link de Acesso ao Wireframe
+ </a>
+</figcaption>
+</figure>
+
+
+
+
+**1. Tela: Login**
+Tela de entrada da plataforma, onde o aluno ativo realiza o login com suas credenciais de acesso (e-mail e senha). É o ponto de entrada do sistema e está relacionada a todas as User Stories, pois representa o controle de autenticação e perfil de acesso.
+
+
+**2. Tela: Homepage — Aluno Ativo**
+Tela de boas-vindas exibida logo após o login, com saudação personalizada ao aluno e uma visão geral do seu desempenho no programa Pulse Mais. Exibe o status do perfil (Conectado — Turma 2026) e apresenta os programas abertos disponíveis em formato de cards, com data, duração e botão para ver detalhes de cada um. Orienta o aluno sobre as atividades disponíveis e seu momento atual na plataforma.
+
+
+**3. Tela: Meu Perfil — Aluno Ativo**
+Exibe os dados cadastrais do aluno — nome completo, e-mail, telefone, endereço, programa atual, data de ingresso, escolaridade e status profissional — com a opção de editar foto e salvar alterações. Permite que o aluno mantenha suas informações pessoais e acadêmicas atualizadas durante sua participação no programa.
+
+
+**4. Tela: Dashboard de Desempenho**
+Painel individual do aluno exibindo seu progresso ao longo da jornada na Pulse Mais. Apresenta barras de evolução para soft skills (Comunicação, Liderança, Trabalho em equipe, Resolução de problemas, Adaptabilidade) e hard skills com gráfico de barras por evento. Exibe também uma tabela de próximas atividades com nome, data, tipo e status de cada uma. Permite que o aluno acompanhe sua evolução de forma visual e se organize para as próximas etapas do programa
 
 
 
