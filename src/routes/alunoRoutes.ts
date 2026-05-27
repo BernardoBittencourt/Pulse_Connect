@@ -12,6 +12,7 @@ const alunoRoutes = Router();
 alunoRoutes.get('/', listar);
 alunoRoutes.get('/:id', buscar);
 alunoRoutes.post('/', criar);
+alunoRoutes.put('/:id/portal', atualizarPortal);
 alunoRoutes.put('/:id', atualizar);
 alunoRoutes.delete('/:id', deletar);
 

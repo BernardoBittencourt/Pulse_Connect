@@ -1,9 +1,25 @@
 import { Request, Response } from 'express';
 import { asyncHandler } from '../helpers/asyncHandler';
+import { BadRequestError } from '../errors/AppError';
 import * as svc from '../services/alunoService';
+import { AlunoFiltros } from '../repositories/alunoRepository';
 
-export const listar = asyncHandler(async (_req: Request, res: Response) => {
-  const alunos = await svc.listarAlunos();
+export const listar = asyncHandler(async (req: Request, res: Response) => {
+  const { nome, cpf, email, ativo } = req.query;
+
+  // Query string sempre chega como string (ou undefined). Montamos o objeto
+  // de filtros incluindo apenas o que foi efetivamente passado, para que o
+  // service consiga aplicar o default de `ativo` corretamente.
+  const filtros: AlunoFiltros = {};
+  if (typeof nome === 'string' && nome.length > 0) filtros.nome = nome;
+  if (typeof cpf === 'string' && cpf.length > 0) filtros.cpf = cpf;
+  if (typeof email === 'string' && email.length > 0) filtros.email = email;
+  if (ativo === 'true') filtros.ativo = true;
+  else if (ativo === 'false') filtros.ativo = false;
+  // Qualquer outro valor de `ativo` (inclusive omissão) deixa o campo
+  // indefinido, e o service aplica o default = true.
+
+  const alunos = await svc.listarAlunos(filtros);
   res.json(alunos);
 });
 
@@ -25,4 +41,17 @@ export const atualizar = asyncHandler(async (req: Request, res: Response) => {
 export const deletar = asyncHandler(async (req: Request, res: Response) => {
   await svc.deletarAluno(Number(req.params.id));
   res.status(204).send();
+});
+
+export const atualizarPortal = asyncHandler(async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (isNaN(id)) throw new BadRequestError('ID inválido');
+
+  // extrai apenas os campos permitidos para evitar sobrescrita de campos não autorizados
+  const { nome, email, senha, cpf } = req.body as svc.UpdatePortalData;
+  const usuario = await svc.atualizarPortalAluno(id, { nome, email, senha, cpf });
+
+  // remove a senha do retorno — campo sensível nunca é exposto na resposta
+  const { senha: _omit, ...dadosPublicos } = usuario;
+  res.json(dadosPublicos);
 });

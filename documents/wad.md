@@ -607,7 +607,7 @@ As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério
 | Persona              | Camila, coordenadora de projetos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | User Story           | “Como coordenadora de projetos, quero visualizar em uma única tela o histórico completo de um aluno, para que eu possa consultá-lo sem precisar buscar informações em planilhas separadas.”                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | Critério de aceite 1 | CR1: Exibição de histórico consolidado — Dado que Camila busca um aluno na plataforma, quando acessa seu perfil, o sistema deve exibir dados pessoais, frequência, eventos participados e anotações em uma única interface organizada.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Critério de aceite 2 | CR2: Controle de acesso a observações qualitativas — Dado que há observações qualitativas de mentoria vinculadas ao aluno, quando o perfil é acessado, o sistema deve exibir essas observações apenas para os perfis Coordenador e o Mentor autor do relato (RN14).                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Critério de aceite 2 | CR2: Controle de acesso a observações qualitativas — Dado que há observações qualitativas de mentoria vinculadas ao aluno, quando o perfil é acessado, o sistema deve exibir essas observações apenas para os perfis Coordenador e o Mentor autor do relato (RN14).                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Critério de aceite 3 | CR3: Tratamento para ausência de dados — Dado que alguma seção do perfil não possua registros, quando Camila acessar o aluno, o sistema deve exibir estado vazio informativo sem comprometer a navegação.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Critérios INVEST     | A US03 é Independente porque trata da consolidação e visualização das informações do aluno, podendo ser implementada como módulo próprio; é Negociável porque os dados exibidos, a organização da interface e filtros podem ser ajustados conforme decisões do projeto; é Valorosa porque reduz o tempo de consulta e melhora a tomada de decisão com visão centralizada do aluno; é Estimável porque possui escopo definido envolvendo exibição de histórico e permissões; é Pequena porque se limita à visualização de dados sem contemplar edição; e é Testável porque seus critérios de aceite podem ser validados objetivamente pela exibição correta dos dados, pelo controle de acesso e pelo tratamento para ausência de registros. |
 
@@ -679,13 +679,13 @@ As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério
 | Critério de aceite 4 | CR4: Notificação de novas oportunidades — Dado que uma nova oportunidade compatível foi cadastrada na plataforma, quando o sistema identificar a correspondência com o perfil de Luana, deve enviar uma notificação dentro da plataforma destacando a oportunidade na sua área pessoal.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Critérios INVEST     | A US10 é Independente porque pode ser implementada separadamente das funcionalidades de cadastro, frequência ou registro de progresso, tratando exclusivamente da recomendação personalizada de oportunidades para o aluno; é Negociável porque os critérios de compatibilidade, formatos de filtros, tipos de notificação e elementos visuais da listagem podem ser ajustados conforme decisões de negócio e design sem comprometer o objetivo principal; é Valorosa porque entrega à Luana uma forma direta e organizada de encontrar oportunidades alinhadas ao seu perfil, resolvendo a sua dor de dificuldade em encontrar oportunidades compatíveis e aumentando suas chances de inserção profissional na área de tecnologia; é Estimável porque possui escopo bem definido envolvendo lógica de compatibilidade, listagem personalizada, aplicação de filtros, exibição de detalhes e disparo de notificações, permitindo estimativa clara de esforço de desenvolvimento; é Pequena porque possui foco específico em recomendação e visualização de oportunidades, podendo ser entregue em uma sprint dedicada; e é Testável porque seus critérios de aceite podem ser validados objetivamente por meio da exibição correta das oportunidades compatíveis, do funcionamento dos filtros aplicados, da apresentação clara dos próximos passos e do envio adequado das notificações de novas oportunidades. |
 
-| Identificação        | US11                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Persona              | Fabrício, mentor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| User Story           | "Como mentor da Pulse Mais, quero consultar o perfil completo e o histórico dos alunos sob minha mentoria antes de cada sessão, para personalizar o acompanhamento com base em dados atualizados sem depender da coordenação."                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Critério de aceite 1 | CR1: Acesso restrito aos mentorandos — Dado que Fabrício acessa a plataforma com seu perfil de mentor, quando navega para a área de mentorandos, o sistema deve exibir apenas os alunos vinculados a ele como mentor, ocultando os demais.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Critério de aceite 2 | CR2: Visualização somente leitura — Dado que Fabrício acessa o perfil de um mentorando, quando visualiza dados pessoais, histórico de programas, indicadores e mentorias anteriores, o sistema deve exibir as informações em modo somente leitura, sem permitir edição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Critério de aceite 3 | CR3: Restrição a observações qualitativas — Dado que existem observações qualitativas de mentoria vinculadas ao aluno, quando Fabrício acessa o perfil do mentorando, o sistema deve exibir apenas as observações das quais ele é o Mentor autor do relato, ocultando as demais (RN14).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Identificação        | US11                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persona              | Fabrício, mentor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| User Story           | "Como mentor da Pulse Mais, quero consultar o perfil completo e o histórico dos alunos sob minha mentoria antes de cada sessão, para personalizar o acompanhamento com base em dados atualizados sem depender da coordenação."                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Critério de aceite 1 | CR1: Acesso restrito aos mentorandos — Dado que Fabrício acessa a plataforma com seu perfil de mentor, quando navega para a área de mentorandos, o sistema deve exibir apenas os alunos vinculados a ele como mentor, ocultando os demais.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Critério de aceite 2 | CR2: Visualização somente leitura — Dado que Fabrício acessa o perfil de um mentorando, quando visualiza dados pessoais, histórico de programas, indicadores e mentorias anteriores, o sistema deve exibir as informações em modo somente leitura, sem permitir edição.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Critério de aceite 3 | CR3: Restrição a observações qualitativas — Dado que existem observações qualitativas de mentoria vinculadas ao aluno, quando Fabrício acessa o perfil do mentorando, o sistema deve exibir apenas as observações das quais ele é o Mentor autor do relato, ocultando as demais (RN14).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Critérios INVEST     | A US11 é Independente porque pode ser implementada separadamente das demais funcionalidades, tratando apenas da consulta restrita por perfil de mentor; é Negociável porque o conjunto de informações exibidas e a organização visual podem ser ajustados conforme decisões de design e validações com mentores reais; é Valorosa porque entrega ao Fabrício autonomia para preparar suas mentorias sem depender da coordenação, atendendo diretamente à dor da falta de contexto antes das sessões; é Estimável porque possui escopo bem definido envolvendo controle de acesso por vínculo aluno-mentor, exibição em modo leitura e restrição de observações qualitativas alheias; é Pequena porque se limita à consulta sem contemplar operações de escrita; e é Testável porque seus critérios de aceite podem ser validados objetivamente pelo isolamento entre mentorandos de diferentes mentores, pela impossibilidade de edição e pela restrição correta das observações qualitativas de outros mentores. |
 
 | Identificação        | US12                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
@@ -728,21 +728,21 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-| ID    | Descrição                                                                                                                                                                                                                              | Prioridade | Status    |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
-| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse Mais)                                                                            | Alta       | Planejado |
-| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, a frequência em aulas e indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento                                       | Alta       | Planejado |
-| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno                                                                                                                                                        | Alta       | Planejado |
-| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores                                                                                                        | Alta       | Planejado |
-| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil                                                                                                                  | Alta       | Planejado |
-| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos                                                                                                                                  | Alta       | Planejado |
-| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma                                                                                                                            | Alta       | Planejado |
-| RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente    | Alta       | Planejado |
-| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                           | Alta       | Planejado |
-| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                                 | Alta       | Planejado |
-| RF011 | O sistema deve permitir que a equipe Pulse cadastre, edite e inative mentores da rede, registrando nome, e-mail, especialidade, tipo de vínculo e disponibilidade                                                                      | Alta       | Planejado |
-| RF012 | O sistema deve permitir registrar mentorias importadas a partir de relatórios padronizados entregues pelos mentores, vinculando cada registro a um aluno e a um mentor cadastrado e ativo                                              | Alta       | Planejado |
-| RF013 | O sistema deve disponibilizar ao mentor uma área de consulta somente leitura com os perfis dos alunos vinculados a ele, exibindo histórico de programas, indicadores e mentorias anteriores| Alta       | Planejado |
+| ID    | Descrição                                                                                                                                                                                                                           | Prioridade | Status    |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
+| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse Mais)                                                                         | Alta       | Planejado |
+| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, a frequência em aulas e indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento                                   | Alta       | Planejado |
+| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno                                                                                                                                                     | Alta       | Planejado |
+| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores                                                                                                     | Alta       | Planejado |
+| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil                                                                                                               | Alta       | Planejado |
+| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos                                                                                                                               | Alta       | Planejado |
+| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma                                                                                                                         | Alta       | Planejado |
+| RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente | Alta       | Planejado |
+| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Alta       | Planejado |
+| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Alta       | Planejado |
+| RF011 | O sistema deve permitir que a equipe Pulse cadastre, edite e inative mentores da rede, registrando nome, e-mail, especialidade, tipo de vínculo e disponibilidade                                                                   | Alta       | Planejado |
+| RF012 | O sistema deve permitir registrar mentorias importadas a partir de relatórios padronizados entregues pelos mentores, vinculando cada registro a um aluno e a um mentor cadastrado e ativo                                           | Alta       | Planejado |
+| RF013 | O sistema deve disponibilizar ao mentor uma área de consulta somente leitura com os perfis dos alunos vinculados a ele, exibindo histórico de programas, indicadores e mentorias anteriores                                         | Alta       | Planejado |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -754,49 +754,55 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | RN04 | Uma atividade só pode ser registrada como entregue se a data informada for igual ou anterior à data atual                                                                                                         | RF003        |
 | RN05 | As edições de dados do aluno só podem ocorrer por meio dos formulários específicos de cada módulo, garantindo rastreabilidade do que foi alterado e em qual contexto                                              | RF004        |
 | RN06 | Durante a importação, registros com CPF já existente no banco devem ser ignorados, registrados em um relatório de conflitos e a importação dos demais registros deve prosseguir normalmente                       | RF006        |
-| RN07 | As rotas administrativas do sistema (cadastro, importação, dashboard) devem ser separadas das rotas do Portal do Aluno por meio de caminhos distintos na aplicação                                                | RF006        |
+| RN07 | As rotas administrativas do sistema (cadastro, importação, dashboard) devem ser separadas das rotas do Portal do Aluno por meio de caminhos distintos na aplicação                                                | RF005        |
 | RN08 | O sistema deve validar o formato da planilha antes de iniciar a importação — arquivos com colunas ausentes ou incompatíveis devem ser rejeitados com mensagem de erro descritiva                                  | RF006        |
 | RN09 | O Portal do Aluno deve expor apenas os dados cadastrais do próprio aluno, não permitindo consultas a dados de outros alunos                                                                                       | RF005        |
 | RN10 | Os indicadores de participação, liderança e engajamento devem ser registrados em escala numérica de 1 a 5 — valores fora desse intervalo devem ser rejeitados pelo sistema                                        | RF002        |
 | RN11 | Toda mentoria registrada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor cadastrado e ativo na rede                                                                                     | RF012        |
 | RN12 | A inativação de um mentor não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico de mentorias oferecidas                                       | RF011        |
-| RN13 | Observações qualitativas registradas em mentorias são visíveis apenas para os perfis Coordenador e o Mentor autor do relato. Alunos não acessam essas observações sobre si próprios                                 | RF012        |
+| RN13 | Observações qualitativas registradas em mentorias são visíveis apenas para os perfis Coordenador e o Mentor autor do relato. Alunos não acessam essas observações sobre si próprios                               | RF012        |
 | RN14 | O Mentor só deve visualizar os perfis dos alunos formalmente vinculados a ele como mentorandos. Tentativas de acesso a perfis de outros alunos devem ser bloqueadas pelo back-end, independentemente da interface | RF013        |
 | RN15 | O acesso do Mentor a perfis de alunos é restrito a modo somente leitura. Operações de escrita (criação, edição ou exclusão de registros) são bloqueadas para este perfil                                          | RF013        |
 | RN16 | Observações qualitativas de mentorias não devem ser exibidas para o perfil Aluno em nenhuma circunstância, mesmo quando o aluno consultado for o próprio                                                          | RF013        |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-| Eixo                        | Requisito                                                                                                                                                                                                     | Métrica / Critério                                                                                                                                                                                                                      | Como atendido                                                                                                                                                          |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| USAB — Usabilidade          | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio                                                       | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal. Verificável por inspeção de navegação na Sprint 3                    | Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação                                  |
-| CONF — Confiabilidade       | O sistema deve manter a integridade transacional, assegurando que nenhuma alteração parcial permaneça no banco em caso de interrupção abrupta durante operações de escrita                                    | 100% de consistência após interrupção simulada de escrita (rollback test). Nenhum registro parcial deve restar no banco após falha forçada                                                                                              | Uso de `BEGIN TRANSACTION` e `COMMIT` no PostgreSQL, garantindo rollback automático em caso de falha durante a operação                                                |
-| DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                            | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante os testes funcionais                                                                    | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                       |
-| SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                 | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                              | Aplicação web acessada via navegador, layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript sem dependências de instalação local                  |
+| Eixo                        | Requisito                                                                                                                                                                                                     | Métrica / Critério                                                                                                                                                                                                                             | Como atendido                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| USAB — Usabilidade          | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio                                                       | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal. Verificável por inspeção de navegação na Sprint 3                           | Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação                                  |
+| CONF — Confiabilidade       | O sistema deve manter a integridade transacional, assegurando que nenhuma alteração parcial permaneça no banco em caso de interrupção abrupta durante operações de escrita                                    | 100% de consistência após interrupção simulada de escrita (rollback test). Nenhum registro parcial deve restar no banco após falha forçada                                                                                                     | Uso de `BEGIN TRANSACTION` e `COMMIT` no PostgreSQL, garantindo rollback automático em caso de falha durante a operação                                                |
+| DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                            | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante os testes funcionais                                                                           | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                       |
+| SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                 | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                                     | Aplicação web acessada via navegador, layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript sem dependências de instalação local                  |
 | SEG — Segurança             | O sistema não implementará autenticação tradicional: a separação de áreas administrativa e pública será feita por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma               | Rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados pessoais identificados (e-mails, CPFs, vulnerabilidades socioeconômicas) não devem ser armazenados em produção até auditoria de segurança | Estruturação de rotas separadas no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identificando a plataforma como ambiente de aprendizado |
-| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                      | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` na Sprint 4                                       | Estrutura relacional no PostgreSQL com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                 |
-| REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                    | Ausência de qualquer dependência fora da stack definida (HTML, CSS, JavaScript, Node.js, PostgreSQL). Verificável pelo `package.json` e estrutura de pastas do repositório                                                              | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, sem dependências externas pagas                        |
-| ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal             | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                          |
+| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                      | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` na Sprint 4                                              | Estrutura relacional no PostgreSQL com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                 |
+| REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                    | Ausência de qualquer dependência fora da stack definida (HTML, CSS, JavaScript, Node.js, PostgreSQL). Verificável pelo `package.json` e estrutura de pastas do repositório                                                                     | Arquitetura de três camadas (cliente, servidor, banco) implementada integralmente com as tecnologias restritas, sem dependências externas pagas                        |
+| ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal                    | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                          |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
 _Matriz de cobertura mostrando quais RN e endpoints implementam cada RF._
 
-| RF    | RN associadas | Endpoint    | Método |
-| ----- | ------------- | ----------- | ------ |
-| RF001 | RN01, RN02    | `/usuarios` | POST   |
+| RF    | RN associadas | Endpoint      | Método                         |
+| ----- | ------------- | ------------- | ------------------------------ |
+| RF001 | RN01          | `/alunos`     | POST                           |
+| RF001 | RN02          | `/alunos/:id` | DELETE                         |
+| RF002 | RN03, RN10    | `/avaliacoes` | GET, POST                      |
+| RF003 | RN04          | `/entregas`   | POST                           |
+| RF004 | RN05          | `/alunos/:id` | GET                            |
+| RF011 | RN12          | `/mentores`   | GET, POST, PUT/:id, DELETE/:id |
+| RF012 | RN11, RN13    | `/mentorias`  | GET, POST, PUT/:id, DELETE/:id |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-A arquitetura da solução foi definida seguindo o padrão em camadas (*Layered Architecture*), adotando a separação entre as responsabilidades da aplicação em módulos independentes. Essa abordagem foi escolhida para facilitar a manutenção, escalabilidade e organização do código, reduzindo o acoplamento entre componentes e permitindo a evolução do sistema ao longo das sprints.
+A arquitetura da solução foi definida seguindo o padrão em camadas (_Layered Architecture_), adotando a separação entre as responsabilidades da aplicação em módulos independentes. Essa abordagem foi escolhida para facilitar a manutenção, escalabilidade e organização do código, reduzindo o acoplamento entre componentes e permitindo a evolução do sistema ao longo das sprints.
 
 A aplicação foi estruturada considerando a comunicação entre a interface do usuário e o banco de dados por meio de camadas intermediárias responsáveis pelo processamento das regras de negócio e manipulação dos dados. O fluxo ocorre de forma sequencial: as requisições são iniciadas pelo cliente, processadas pelos controladores, encaminhadas aos serviços responsáveis pelas regras de negócio, acessam a camada de persistência e, por fim, interagem com o banco de dados.
 
 O diagrama de arquitetura está apresentado a seguir:
 
-> *Inserir diagrama de arquitetura*
+> _Inserir diagrama de arquitetura_
 
 ### Descrição das camadas
 
@@ -893,7 +899,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
  <figcaption>
     Figura 10: Diagrama de Casos de Uso
   </figcaption>
-<img src="others/assets/diagramaDeCasos.png" alt="Diagrama de Casos de Uso" width="620">
+<img src="others/assets/diagramaCasosUso.png" alt="Diagrama de Casos de Uso" width="620">
   <figcaption>
     Fonte: Produção dos Autores (2026)
   </figcaption>
@@ -909,9 +915,9 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 | Campo              | Descrição                                                                                                             |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Coordenador                                                                                                 |
+| Ator principal     | Coordenador                                                                                                           |
 | Atores secundários | Não se aplica                                                                                                         |
-| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador                                                     |
+| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador                                                               |
 | Fluxo principal    | O coordenador acessa o formulário de cadastro, preenche os dados pessoais e acadêmicos do aluno e confirma o registro |
 | Include            | Validar CPF único: o sistema verifica se o CPF informado já existe no banco antes de concluir o cadastro (RN01)       |
 | Restrição          | A exclusão de um aluno não remove seus dados do banco. O registro é desativado, preservando o histórico (RN02)        |
@@ -923,11 +929,11 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 | Campo              | Descrição                                                                                                                                                           |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Coordenador                                                                                                                                               |
+| Ator principal     | Coordenador                                                                                                                                                         |
 | Atores secundários | Não se aplica                                                                                                                                                       |
 | Pré-condições      | O aluno deve estar cadastrado no sistema; o programa ou evento ao qual o registro será vinculado deve existir no sistema (RN03)                                     |
-| Fluxo principal    | O coordenador seleciona o aluno, escolhe o programa ou evento e registra os indicadores de participação, liderança e engajamento em escala numérica de 1 a 5 (RN11) |
-| Restrição          | Valores fora do intervalo de 1 a 5 devem ser rejeitados pelo sistema (RN11)                                                                                         |
+| Fluxo principal    | O coordenador seleciona o aluno, escolhe o programa ou evento e registra os indicadores de participação, liderança e engajamento em escala numérica de 1 a 5 (RN10) |
+| Restrição          | Valores fora do intervalo de 1 a 5 devem ser rejeitados pelo sistema (RN10)                                                                                         |
 | Pós-condições      | Os indicadores ficam vinculados ao aluno e ao programa, disponíveis para agregação no dashboard (RF008)                                                             |
 
 ---
@@ -936,7 +942,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 | Campo              | Descrição                                                                                                 |
 | ------------------ | --------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Coordenador                                                                                     |
+| Ator principal     | Coordenador                                                                                               |
 | Atores secundários | Não se aplica                                                                                             |
 | Pré-condições      | O aluno deve estar cadastrado; a data de entrega informada deve ser igual ou anterior à data atual (RN04) |
 | Fluxo principal    | O coordenador seleciona o aluno e a atividade correspondente, registra a entrega e a avaliação associada  |
@@ -948,11 +954,11 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 | Campo              | Descrição                                                                                                                                    |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Coordenador                                                                                                                        |
+| Ator principal     | Coordenador                                                                                                                                  |
 | Atores secundários | Não se aplica                                                                                                                                |
 | Pré-condições      | O aluno deve estar cadastrado no sistema                                                                                                     |
 | Fluxo principal    | O coordenador busca o aluno e acessa sua página individual, que exibe histórico consolidado de programas, eventos, indicadores e observações |
-| Restrição          | A página é somente leitura para o perfil Coordenador. Edições só ocorrem via formulários específicos de cada módulo (RN05)         |
+| Restrição          | A página é somente leitura para o perfil Coordenador. Edições só ocorrem via formulários específicos de cada módulo (RN05)                   |
 | Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                              |
 
 ---
@@ -961,7 +967,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 | Campo              | Descrição                                                                                                                                                                         |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Coordenador                                                                                                                                                             |
+| Ator principal     | Coordenador                                                                                                                                                                       |
 | Atores secundários | Não se aplica                                                                                                                                                                     |
 | Pré-condições      | Deve haver ao menos um aluno cadastrado com registros de jornada no sistema                                                                                                       |
 | Fluxo principal    | O coordenador acessa o dashboard e visualiza indicadores de impacto agregados como total de jovens empregados, concluintes por programa e taxa de retenção no período selecionado |
@@ -972,14 +978,14 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ### UC06 — Acessar Portal do Aluno (RF005)
 
-| Campo              | Descrição                                                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ator principal     | Aluno                                                                                                                                            |
-| Atores secundários | Não se aplica                                                                                                                                    |
-| Pré-condições      | O aluno deve estar cadastrado no sistema                                                                                                         |
-| Fluxo principal    | O aluno acessa o portal, visualiza seus dados cadastrais e atualiza informações de contato, endereço ou nome                                     |
+| Campo              | Descrição                                                                                                                              |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Aluno                                                                                                                                  |
+| Atores secundários | Não se aplica                                                                                                                          |
+| Pré-condições      | O aluno deve estar cadastrado no sistema                                                                                               |
+| Fluxo principal    | O aluno acessa o portal, visualiza seus dados cadastrais e atualiza informações de contato, endereço ou nome                           |
 | Restrição          | O perfil Coordenador não acessa esse portal. O histórico de jornada, indicadores e observações são somente leitura para o perfil Aluno |
-| Pós-condições      | Os dados cadastrais atualizados são persistidos no banco                                                                                         |
+| Pós-condições      | Os dados cadastrais atualizados são persistidos no banco                                                                               |
 
 ---
 
@@ -987,7 +993,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 | Campo              | Descrição                                                                                                                              |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Coordenador                                                                                                                  |
+| Ator principal     | Coordenador                                                                                                                            |
 | Atores secundários | Não se aplica                                                                                                                          |
 | Pré-condições      | O aluno deve estar cadastrado no sistema                                                                                               |
 | Fluxo principal    | O coordenador seleciona o aluno e registra os dados de empregabilidade: conquista de emprego, cargo, renda e acesso ao ensino superior |
@@ -999,11 +1005,11 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 | Campo              | Descrição                                                                                                                                      |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Coordenador                                                                                                                          |
+| Ator principal     | Coordenador                                                                                                                                    |
 | Atores secundários | Não se aplica                                                                                                                                  |
 | Pré-condições      | Deve haver ao menos um aluno cadastrado no sistema                                                                                             |
 | Fluxo principal    | O coordenador aplica filtros por programa, status de empregabilidade, período ou indicadores de risco e visualiza a lista de alunos resultante |
-| Restrição          | Os filtros operam apenas sobre dados aos quais o perfil do usuário tem acesso. Um aluno não pode filtrar dados de outros alunos (RN10)         |
+| Restrição          | Os filtros operam apenas sobre dados aos quais o perfil do usuário tem acesso. Um aluno não pode filtrar dados de outros alunos (RN09)         |
 | Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                                |
 
 ---
@@ -1026,7 +1032,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 | Campo              | Descrição                                                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Coordenador                                                                                                  |
+| Ator principal     | Coordenador                                                                                                            |
 | Atores secundários | Não se aplica                                                                                                          |
 | Pré-condições      | Deve haver ao menos um aluno cadastrado com e-mail válido no sistema                                                   |
 | Fluxo principal    | O coordenador seleciona os destinatários, redige a mensagem ou convite e realiza o disparo diretamente pela plataforma |
@@ -1034,14 +1040,14 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 #### UC12 — Consultar Perfil de Mentorando (RF013)
 
-| Campo              | Descrição                                                                                                                                                                                                                     |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Mentor                                                                                                                                                                                                                        |
-| Atores secundários | Não se aplica                                                                                                                                                                                                                 |
-| Pré-condições      | O usuário deve estar autenticado com perfil Mentor; o aluno consultado deve estar formalmente vinculado a ele como mentorando                                                                                                 |
-| Fluxo principal    | O mentor acessa a área de mentorandos e seleciona um aluno vinculado para visualizar seu perfil consolidado, incluindo histórico de programas, indicadores e mentorias anteriores                                             |
-| Restrição          | A visualização é estritamente somente leitura (RN16). Observações qualitativas de outros mentores não são exibidas ao perfil Mentor (RN17). Mentores não podem consultar perfis de alunos não vinculados a eles (RN15)        |
-| Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                                                                                                               |
+| Campo              | Descrição                                                                                                                                                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Mentor                                                                                                                                                                                                                 |
+| Atores secundários | Não se aplica                                                                                                                                                                                                          |
+| Pré-condições      | O usuário deve estar autenticado com perfil Mentor; o aluno consultado deve estar formalmente vinculado a ele como mentorando                                                                                          |
+| Fluxo principal    | O mentor acessa a área de mentorandos e seleciona um aluno vinculado para visualizar seu perfil consolidado, incluindo histórico de programas, indicadores e mentorias anteriores                                      |
+| Restrição          | A visualização é estritamente somente leitura (RN16). Observações qualitativas de outros mentores não são exibidas ao perfil Mentor (RN14). Mentores não podem consultar perfis de alunos não vinculados a eles (RN15) |
+| Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                                                                                                        |
 
 #### UC13 — Cadastrar / Editar Mentor (RF011)
 
@@ -1051,19 +1057,19 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Atores secundários | Não se aplica                                                                                                                                           |
 | Pré-condições      | O usuário deve estar autenticado com perfil Coordenador                                                                                                 |
 | Fluxo principal    | O coordenador acessa o formulário de cadastro de mentor, preenche nome, e-mail, especialidade, tipo de vínculo e disponibilidade, e confirma o registro |
-| Restrição          | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN13)     |
+| Restrição          | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN12)     |
 | Pós-condições      | O mentor é registrado no banco e fica disponível para vinculação em mentorias e atribuição como responsável por mentorandos                             |
 
 #### UC14 — Importar Relatório de Mentoria (RF012)
 
 | Campo              | Descrição                                                                                                                                                                           |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ator principal     | Coordenador                                                                                                                                                               |
+| Ator principal     | Coordenador                                                                                                                                                                         |
 | Atores secundários | «sistema» Planilha                                                                                                                                                                  |
 | Pré-condições      | O usuário deve estar autenticado com perfil Coordenador; o aluno e o mentor devem estar cadastrados, com o mentor ativo na rede                                                     |
 | Fluxo principal    | A equipe Pulse realiza o upload do relatório de mentoria em template padronizado, seleciona o aluno e o mentor responsável, e confirma a importação                                 |
 | Include            | Validar formato do template: o sistema verifica a estrutura e os campos obrigatórios do relatório antes de importar. Arquivos fora do padrão são rejeitados com mensagem descritiva |
-| Restrição          | A mentoria importada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor ativo (RN12). Tentativas de vincular a mentores inativos são bloqueadas              |
+| Restrição          | A mentoria importada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor ativo (RN11). Tentativas de vincular a mentores inativos são bloqueadas              |
 | Pós-condições      | A mentoria é registrada no histórico do aluno e fica disponível para visualização pelos perfis Coordenador e pelo Mentor autor do relato (RN14)                                     |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
@@ -1090,6 +1096,7 @@ classDiagram
         +especialidade : String
         +disponibilidade : String
         +tipo_vinculo : String
+      +ativo : Boolean
     }
 
     class Aluno {
@@ -1457,7 +1464,132 @@ _Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comun
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
-_Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto._
+### Repository Pattern
+
+#### Descrição
+
+O Repository Pattern é utilizado para separar a lógica de acesso aos dados das regras de negócio da aplicação. Esse padrão cria uma camada responsável exclusivamente pela comunicação com o banco de dados.
+
+#### Onde foi aplicado no projeto
+
+No projeto, esse padrão foi aplicado na pasta `repositories`, composta por arquivos responsáveis pelas operações de persistência de cada entidade do sistema.
+
+Exemplo:
+
+- `alunoRepository.ts`
+- `eventoRepository.ts`
+- `mentoriaRepository.ts`
+- `mentorRepository.ts`
+- `programaRepository.ts`
+- `usuarioRepository.ts`
+
+No arquivo `alunoRepository.ts`, funções como `findAll`, `findById`, `create`, `update` e `remove` realizam operações diretamente no banco de dados utilizando o Supabase.
+
+#### Justificativa
+
+A adoção desse padrão foi necessária para evitar que Controllers e Services realizassem acesso direto ao banco de dados. Dessa forma, houve redução do acoplamento entre as camadas da aplicação, além de maior organização, reutilização de código e facilidade de manutenção.
+
+---
+
+### Service Layer Pattern
+
+#### Descrição
+
+O Service Layer Pattern é utilizado para centralizar as regras de negócio da aplicação em uma camada intermediária entre Controllers e Repositories.
+
+#### Onde foi aplicado no projeto
+
+Esse padrão foi implementado na pasta `services`, responsável pelo processamento das regras de negócio.
+
+Exemplo:
+
+- `alunoService.ts`
+- `eventoService.ts`
+- `mentoriaService.ts`
+- `mentorService.ts`
+- `programaService.ts`
+- `usuarioService.ts`
+
+No arquivo `alunoService.ts`, funções como `buscarAluno`, `criarAluno` e `deletarAluno` realizam validações e intermediam a comunicação com o repositório.
+
+#### Justificativa
+
+A utilização da camada de serviços permitiu separar as regras de negócio do tratamento das requisições HTTP e do acesso aos dados. Isso tornou o sistema mais modular, organizado e reutilizável, além de facilitar futuras manutenções e testes.
+
+---
+
+### asyncHandler (Higher-Order Function / Factory Pattern)
+
+#### Descrição
+
+O `asyncHandler` é utilizado para encapsular funções assíncronas dos Controllers e centralizar o tratamento de erros da aplicação.
+
+#### Onde foi aplicado no projeto
+
+Esse padrão foi aplicado nos Controllers da aplicação.
+
+Exemplo no `alunoController.ts`:
+
+```typescript
+export const listar = asyncHandler(async (_req: Request, res: Response) => {
+  const alunos = await svc.listarAlunos();
+  res.json(alunos);
+});
+```
+
+O `asyncHandler` recebe uma função assíncrona como parâmetro e retorna uma nova função já preparada para tratamento automático de exceções.
+
+#### Justificativa
+
+A adoção desse padrão evitou repetição de blocos `try/catch` em todos os Controllers da aplicação. Com isso, o código ficou mais limpo, padronizado e de mais fácil manutenção.
+
+---
+
+### Tratamento Centralizado de Erros (AppError)
+
+#### Descrição
+
+Foi utilizada uma estrutura de erros personalizados para padronizar o tratamento de exceções da aplicação.
+
+#### Onde foi aplicado no projeto
+
+No arquivo `alunoService.ts`, o sistema utiliza a classe `NotFoundError`, derivada de `AppError`, para lançar exceções quando um aluno não é encontrado.
+
+Exemplo:
+
+```typescript
+if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+```
+
+#### Justificativa
+
+Esse padrão foi adotado para centralizar o tratamento de erros da API, tornando as mensagens mais padronizadas e facilitando manutenção e depuração do sistema.
+
+---
+
+### Princípios SOLID Aplicados
+
+#### Single Responsibility Principle (SRP)
+
+O princípio da Responsabilidade Única estabelece que cada módulo deve possuir apenas uma responsabilidade dentro do sistema.
+
+#### Aplicação no projeto
+
+Esse princípio pode ser observado na divisão da arquitetura em camadas:
+
+- `Controllers` → responsáveis pelas requisições e respostas HTTP;
+- `Services` → responsáveis pelas regras de negócio;
+- `Repositories` → responsáveis pelo acesso ao banco de dados.
+
+Por exemplo:
+
+- o `alunoController.ts` apenas recebe requisições e retorna respostas;
+- o `alunoService.ts` processa regras de negócio e validações;
+- o `alunoRepository.ts` executa operações no banco utilizando o Supabase.
+
+#### Benefícios
+
+A aplicação do SRP reduziu o acoplamento entre as camadas e tornou o sistema mais organizado, reutilizável e de fácil manutenção.
 
 ## 3.3. Wireframes (sprint 2)
 
@@ -1770,115 +1902,115 @@ _Descreva aqui orientações gerais para o leitor sobre como utilizar os compone
 ### 3.4.1. Cores
 
 O guia de estilos da plataforma Pulse Mais estabelece as diretrizes visuais que garantem consistência, acessibilidade e coerência em todas as telas da aplicação. Todos os componentes: botões, campos de formulário, cards, tabelas, badges de status e elementos de navegação seguem as definições de cor, tipografia e espaçamento descritas nesta seção. O objetivo é que qualquer membro da equipe consiga criar ou ajustar uma tela nova sem divergir do padrão visual já estabelecido.
- 
+
 A identidade visual foi construída a partir da marca da Pulse Mais, preservando suas cores institucionais como base e expandindo-as com um conjunto de cores funcionais para feedback de interface, estados e semântica de informação.
- 
+
 ---
- 
+
 ## 3.4.1 Cores
- 
+
 A paleta da plataforma é dividida em três grupos: cores primárias (identidade institucional), cores de superfície (estrutura e layout) e cores semânticas (feedback e estados). Nenhuma cor foi escolhida de forma ornamental aleatória — cada uma tem função, aplicação e semântica definidas.
- 
+
 ### Cores Primárias
- 
+
 As cores primárias derivam diretamente da identidade visual da Pulse Mais e estruturam toda a hierarquia cromática da interface.
- 
-| Token | Hex | Aplicação |
-|---|---|---|
-| `color-primary` | `#003870` | Cor institucional principal. Usada em cabeçalhos, títulos de seção, botões primários, sidebar, logotipo e elementos de destaque de alta prioridade. Transmite seriedade, confiança e profissionalismo. |
-| `color-accent` | `#25B057` | Verde institucional da Pulse Mais. Usada em botões de confirmação/sucesso, indicadores de presença, badges de status ativo, barras de progresso, gráficos e chamadas de ação secundárias. Transmite progresso, impacto positivo e crescimento. |
- 
+
+| Token           | Hex       | Aplicação                                                                                                                                                                                                                                      |
+| --------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color-primary` | `#003870` | Cor institucional principal. Usada em cabeçalhos, títulos de seção, botões primários, sidebar, logotipo e elementos de destaque de alta prioridade. Transmite seriedade, confiança e profissionalismo.                                         |
+| `color-accent`  | `#25B057` | Verde institucional da Pulse Mais. Usada em botões de confirmação/sucesso, indicadores de presença, badges de status ativo, barras de progresso, gráficos e chamadas de ação secundárias. Transmite progresso, impacto positivo e crescimento. |
+
 ### Cores de Superfície
- 
+
 Definem o fundo e a estrutura visual das telas, criando as camadas de profundidade da interface.
- 
-| Token | Hex | Aplicação |
-|---|---|---|
-| `color-surface-white` | `#FFFFFF` | Fundo padrão de cards, modais, painéis, campos de formulário e áreas de conteúdo. Cria contraste com os textos. |
-| `color-surface-gray` | `#F5F5F5` | Fundo geral das páginas internas (área de trabalho). Cria separação visual entre o fundo e os cards brancos sobrepostos. |
-| `color-border` | `#DDDDDD` | Bordas de campos de formulário, divisores de seção, separadores entre sidebar e conteúdo, linhas de tabela. |
- 
+
+| Token                 | Hex       | Aplicação                                                                                                                |
+| --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `color-surface-white` | `#FFFFFF` | Fundo padrão de cards, modais, painéis, campos de formulário e áreas de conteúdo. Cria contraste com os textos.          |
+| `color-surface-gray`  | `#F5F5F5` | Fundo geral das páginas internas (área de trabalho). Cria separação visual entre o fundo e os cards brancos sobrepostos. |
+| `color-border`        | `#DDDDDD` | Bordas de campos de formulário, divisores de seção, separadores entre sidebar e conteúdo, linhas de tabela.              |
+
 ### Cores de Texto
- 
-| Token | Hex | Aplicação |
-|---|---|---|
-| `color-text-primary` | `#1E293B` | Texto principal em todo o corpo da aplicação: labels de formulário, conteúdo de cards, linhas de tabela, descrições. Alto contraste para legibilidade. |
-| `color-text-secondary` | `#6B7280` | Texto de suporte: placeholders, legendas, metadados, datas, rótulos secundários. Hierarquia visual de informação. |
- 
+
+| Token                  | Hex       | Aplicação                                                                                                                                              |
+| ---------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `color-text-primary`   | `#1E293B` | Texto principal em todo o corpo da aplicação: labels de formulário, conteúdo de cards, linhas de tabela, descrições. Alto contraste para legibilidade. |
+| `color-text-secondary` | `#6B7280` | Texto de suporte: placeholders, legendas, metadados, datas, rótulos secundários. Hierarquia visual de informação.                                      |
+
 ### Cores Semânticas
- 
+
 Usadas exclusivamente para comunicar estados do sistema, feedback ao usuário e níveis de alerta. Não devem ser reutilizadas para fins decorativos.
- 
-| Token | Hex | Aplicação |
-|---|---|---|
-| `color-danger` | `#DC2626` | Ações destrutivas (botão "Remover", "Excluir"), badges de ausência na frequência, alertas críticos, estado de erro em formulários. Sempre acompanhada de texto explicativo, nunca sozinha. |
-| `color-warning` | `#F59E0B` | Badge de status "Pendente", alertas moderados, indicadores de atenção que não chegam a ser críticos. |
+
+| Token           | Hex       | Aplicação                                                                                                                                                                                  |
+| --------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `color-danger`  | `#DC2626` | Ações destrutivas (botão "Remover", "Excluir"), badges de ausência na frequência, alertas críticos, estado de erro em formulários. Sempre acompanhada de texto explicativo, nunca sozinha. |
+| `color-warning` | `#F59E0B` | Badge de status "Pendente", alertas moderados, indicadores de atenção que não chegam a ser críticos.                                                                                       |
 
 ### Regras de aplicação de cor
- 
+
 - **Sobre fundo `#003870`:** usar texto branco (`#FFFFFF`) para garantir contraste adequado.
 - **Sobre fundo `#25B057`:** usar texto branco (`#FFFFFF`) para garantir legibilidade.
 - **Sobre fundo `#F5F5F5` ou `#FFFFFF`:** usar `#1E293B` para texto principal e `#6B7280` para texto de suporte.
 - As cores semânticas (`#DC2626` e `#F59E0B`) podem ser usadas em versão com 15% de opacidade como fundo de badge, com o texto na cor sólida correspondente, padrão observado nos componentes de frequência e status.
 - Nunca usar `color-danger` como cor decorativa sem intenção de comunicar erro ou perigo.
 
-
-
 ### 3.4.2. Tipografia
 
 A plataforma utiliza exclusivamente a família tipográfica Inter em toda a interface, com `system-ui` e `sans-serif` como fallbacks para garantir renderização em qualquer ambiente.
- 
+
 ```css
-font-family: 'Inter', system-ui, sans-serif;
+font-family: "Inter", system-ui, sans-serif;
 ```
- 
+
 Inter foi escolhida por sua excelente legibilidade em telas de baixa e alta resolução, ampla variedade de pesos disponíveis e presença consolidada em interfaces de produtos digitais. Seu design neutro e geométrico é compatível com a seriedade institucional da Pulse Mais e com a clareza necessária em uma plataforma de gestão de dados.
- 
+
 ### Escala tipográfica
- 
+
 A escala foi definida a partir dos padrões observados nas telas e organiza os textos em seis níveis hierárquicos:
- 
-| Nível | Tamanho | Peso | Cor padrão | Aplicação |
-|---|---|---|---|---|
-| **Display** | 32px | 700 (Bold) | `#003870` | Títulos de tela de entrada (ex: "Bem-vindo de volta" na tela de login). Máxima hierarquia visual. |
-| **H1** | 28px | 700 (Bold) | `#003870` | Saudações personalizadas de homepage (ex: "Olá, Carlos."). Um por tela. |
-| **H2** | 22–24px | 700 (Bold) | `#003870` | Títulos de seção dentro de uma tela (ex: "Perfil do Aluno", "Dashboard"). Orienta a navegação visual. |
-| **H3** | 18–20px | 700 (Bold) | `#003870` | Subtítulos de card, rótulos de categoria, cabeçalhos de grupo (ex: "O que é possível fazer?"). |
-| **Body** | 13–14px | 400–600 | `#1E293B` | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 400 para conteúdo. |
-| **Caption** | 11–12px | 500–600 | `#6B7280` | Metadados, legendas, texto de suporte, badges de status. Nunca abaixo de 11px para manter legibilidade. |
- 
+
+| Nível       | Tamanho | Peso       | Cor padrão | Aplicação                                                                                                                                     |
+| ----------- | ------- | ---------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Display** | 32px    | 700 (Bold) | `#003870`  | Títulos de tela de entrada (ex: "Bem-vindo de volta" na tela de login). Máxima hierarquia visual.                                             |
+| **H1**      | 28px    | 700 (Bold) | `#003870`  | Saudações personalizadas de homepage (ex: "Olá, Carlos."). Um por tela.                                                                       |
+| **H2**      | 22–24px | 700 (Bold) | `#003870`  | Títulos de seção dentro de uma tela (ex: "Perfil do Aluno", "Dashboard"). Orienta a navegação visual.                                         |
+| **H3**      | 18–20px | 700 (Bold) | `#003870`  | Subtítulos de card, rótulos de categoria, cabeçalhos de grupo (ex: "O que é possível fazer?").                                                |
+| **Body**    | 13–14px | 400–600    | `#1E293B`  | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 400 para conteúdo. |
+| **Caption** | 11–12px | 500–600    | `#6B7280`  | Metadados, legendas, texto de suporte, badges de status. Nunca abaixo de 11px para manter legibilidade.                                       |
+
 ### Pesos utilizados
- 
-| Peso | Valor numérico | Uso |
-|---|---|---|
-| ExtraBold | 800 | Exclusivo para o logotipo "P+" da marca. |
-| Bold | 700 | Todos os títulos e cabeçalhos (H1 a H3, Display). |
-| SemiBold | 600 | Labels de formulário, botões, texto de destaque em body, badges. |
-| Medium | 500 | Labels secundários, metadados, texto de suporte de moderada importância. |
- 
+
+| Peso      | Valor numérico | Uso                                                                      |
+| --------- | -------------- | ------------------------------------------------------------------------ |
+| ExtraBold | 800            | Exclusivo para o logotipo "P+" da marca.                                 |
+| Bold      | 700            | Todos os títulos e cabeçalhos (H1 a H3, Display).                        |
+| SemiBold  | 600            | Labels de formulário, botões, texto de destaque em body, badges.         |
+| Medium    | 500            | Labels secundários, metadados, texto de suporte de moderada importância. |
+
 > **Nota:** a plataforma não utiliza peso Regular (400) isolado para conteúdo de alta importância. O mínimo para texto de interface é Medium (500), o que aumenta a legibilidade em telas de menor resolução e em contextos de baixa luminosidade.
- 
+
 ### Aplicações tipográficas por contexto
- 
+
 **Tela de login:**
+
 - Título "Bem-vindo de volta" → 32px / 700 / `#003870`
 - Subtítulo descritivo → 14px / 400 / `#6B7280`
 - Labels de campo → 12px / 500 / `#1E293B`
 - Placeholders → 14px / 400 / `#6B7280`
 - Texto do botão → 14px / 600 / `#FFFFFF`
-**Homepage (área logada):**
+  **Homepage (área logada):**
 - Saudação personalizada → 28px / 700 / `#003870`
 - Título de seção → 20px / 700 / `#003870`
 - Label de card de ação → 16px / 700 / `#003870`
 - Texto descritivo → 13px / 500 / `#6B7280`
-**Telas de gestão (dashboard, lista de alunos, frequência):**
+  **Telas de gestão (dashboard, lista de alunos, frequência):**
 - Título da tela → 22px / 700 / `#003870`
 - Métricas numéricas de destaque → 24px / 700 / `#25B057` ou `#003870`
 - Cabeçalho de coluna de tabela → 12px / 600 / `#6B7280`
 - Conteúdo de célula de tabela → 13–14px / 500 / `#1E293B`
 - Badge de status → 11px / 600 / cor semântica correspondente
+
 ### Hierarquia visual em prática
- 
+
 ```
 32px Bold  → Display (telas de entrada)
 28px Bold  → H1 (saudações)
@@ -1888,7 +2020,7 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 13–14px Medium → Corpo de conteúdo
 11–12px Medium/SemiBold → Legendas e badges
 ```
- 
+
 A progressão de tamanhos cria uma hierarquia visual onde o olho do usuário percorre a tela do maior para o menor, encontrando naturalmente o ponto de entrada certo em cada contexto.
 
 ### 3.4.3. Iconografia e imagens
@@ -1899,7 +2031,110 @@ _posicione aqui imagens e textos contendo exemplos padronizados de ícones e ima
 
 ## 3.5. Protótipo de alta fidelidade (sprint 3)
 
-_posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)_
+## 3.5.1 Protótipo de Alta Fidelidade Coordenador
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Wireframe Desktop Alta Fidelidade (Coordenador)
+  </figcaption>
+  <img src="../documents/others/assets/wireframes/wireframeCoordenadorAlta.png" alt="Wireframe Coordenador" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+   <figcaption>
+  <a href="https://www.figma.com/design/goongTbG8aWSrfCfIa2Mbv/Untitled?node-id=0-1&t=fZL0mEnttkl2d05f-1" target="_blank">
+    Link de Acesso ao Wireframe
+  </a>
+</figcaption>
+</figure>
+
+**1. Tela: Login**
+Tela de entrada da plataforma, onde o coordenador realiza o login com suas credenciais de acesso (e-mail e senha). É o ponto de entrada do sistema e está relacionada a todas as User Stories, pois representa o controle de autenticação e perfil de acesso.
+
+**2. Tela: Homepage — Coordenador**
+Tela de boas-vindas exibida logo após o login, com saudação personalizada ao coordenador e uma explicação sobre o que é possível ver e fazer na plataforma. Apresenta três atalhos principais: Gerenciar Alunos, Ver Dashboard e Registrar Frequência. Contextualiza o coordenador sobre as funcionalidades disponíveis para seu perfil e orienta a navegação pelo sistema.
+
+**3. Tela: Perfil do Coordenador**
+Exibe os dados cadastrais do próprio coordenador — nome completo, e-mail, telefone, cargo, área de atuação, data de admissão, cidade e estado — com a opção de editar foto e salvar alterações. Apoia a gestão interna dos dados da equipe responsável pela plataforma.
+
+**4. Tela: Dashboard Geral dos Alunos**
+Painel central de indicadores consolidados com métricas de impacto (alunos conectados, capacitados, transformados e monitores), gráfico de distribuição por programa e evolução por trimestre. Exibe também uma tabela com alunos em destaque, mostrando programa, frequência e status. Apoia decisões estratégicas com base em dados reais, sem depender de planilhas manuais.
+
+**5. Tela: Lista de Alunos — PulseConnect**
+Listagem em formato de cards dos alunos cadastrados na plataforma, com nome, foto e programa de cada um. Conta com campo de busca e botão para adicionar novo aluno. Centraliza o acesso aos dados dos alunos de forma visual e consultável, facilitando a navegação para perfis individuais.
+
+**6. Tela: Cadastro de Novo Aluno**
+Formulário de registro de novo aluno, dividido em dados pessoais (nome, CPF, data de nascimento, e-mail, telefone, cidade, estado) e dados acadêmicos (programa, data de ingresso, escolaridade, status profissional e observações). Atende à necessidade de centralizar informações em um único sistema com campos obrigatórios e validações.
+
+**7. Tela: Perfil do Aluno**
+Página individual do aluno consolidando histórico completo: dados pessoais, indicadores (frequência, programas, eventos e mentoria) e histórico de programas com status de cada participação. Elimina a necessidade de buscar informações em fontes separadas, reunindo tudo em uma única interface.
+
+**8. Tela: Registro de Frequência**
+Tela dedicada ao acompanhamento de frequência de um aluno específico, exibindo a listagem de aulas com data e status de presença ou ausência em cada uma, além da frequência média. Permite monitorar o engajamento individual e identificar precocemente alunos com risco de evasão.
+
+**9. Tela: Modal de Exclusão de Perfil**
+Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com mensagem de alerta e botões de cancelar e deletar. Garante que a ação seja intencional e evita exclusões acidentais de registros.
+
+## 3.5.2 Protótipo de Alta Fidelidade Ex-Aluno
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+   Wireframe Desktop Alta Fidelidade (Ex-Aluno)
+ </figcaption>
+ <img src="../documents/others/assets/wireframes/wireframeExAlunoAlta.png" alt="Wireframe Ex-Aluno" width="620">
+ <figcaption>
+   Fonte: Produção dos Autores (2026)
+ </figcaption>
+  <figcaption>
+ <a href="https://www.figma.com/design/goongTbG8aWSrfCfIa2Mbv/Untitled?node-id=0-1&t=fZL0mEnttkl2d05f-1" target="_blank">
+   Link de Acesso ao Wireframe
+ </a>
+</figcaption>
+</figure>
+
+**1. Tela: Login**
+Tela de entrada da plataforma, onde o ex-aluno realiza o login com suas credenciais de acesso (e-mail e senha). É o ponto de entrada do sistema e está relacionada a todas as User Stories, pois representa o controle de autenticação e perfil de acesso.
+
+**2. Tela: Homepage — Ex-Aluno**
+Tela de boas-vindas exibida logo após o login, com saudação personalizada ao ex-aluno e uma visão geral das suas oportunidades, histórico e conquistas durante a jornada na Pulse Mais. Exibe o status do perfil (Ex-Aluno — Transformado) com data de formação, e apresenta dois atalhos principais: Seja Monitor e Oportunidades. Contextualiza o ex-aluno sobre o que está disponível para seu perfil na plataforma.
+
+**3. Tela: Meu Perfil — Ex-Aluno**
+Exibe os dados cadastrais do ex-aluno — nome completo, e-mail, telefone, emprego atual, cargo, data de formatura, disponibilidade para mentoria e área de interesse — com a opção de editar foto e salvar alterações. Permite que o ex-aluno mantenha suas informações atualizadas, especialmente as relacionadas à sua situação profissional atual.
+
+**4. Tela: Oportunidades**
+Página que reúne vagas de emprego, novos programas e oportunidades do ecossistema Pulse Mais. Exibe listagem com nome da vaga, empresa, nível, localidade, área e tempo de publicação, com botão para ver detalhes de cada oportunidade. Conta também com campo de busca e filtro. Apoia o ex-aluno na continuidade da sua trajetória profissional após a formação.
+
+**5. Tela: Conquistas e Certificados**
+Página que exibe a trajetória completa do ex-aluno na Pulse Mais por meio de uma linha do tempo (Conectado, Capacitado, Transformado, Monitoria) e lista os certificados obtidos em cada etapa, com descrição e botão para baixar o PDF de cada um. Permite que o ex-aluno acesse e compartilhe suas conquistas de forma centralizada.
+
+## 3.5.3 Protótipo de Alta Fidelidade Aluno Ativo
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+   Wireframe Desktop Alta Fidelidade (Ex-Aluno)
+ </figcaption>
+ <img src="../documents/others/assets/wireframes/wireframeAlunoAtivoAlta.png" alt="Wireframe Ex-Aluno" width="620">
+ <figcaption>
+   Fonte: Produção dos Autores (2026)
+ </figcaption>
+  <figcaption>
+ <a href="https://www.figma.com/design/goongTbG8aWSrfCfIa2Mbv/Untitled?node-id=0-1&t=fZL0mEnttkl2d05f-1" target="_blank">
+   Link de Acesso ao Wireframe
+ </a>
+</figcaption>
+</figure>
+
+**1. Tela: Login**
+Tela de entrada da plataforma, onde o aluno ativo realiza o login com suas credenciais de acesso (e-mail e senha). É o ponto de entrada do sistema e está relacionada a todas as User Stories, pois representa o controle de autenticação e perfil de acesso.
+
+**2. Tela: Homepage — Aluno Ativo**
+Tela de boas-vindas exibida logo após o login, com saudação personalizada ao aluno e uma visão geral do seu desempenho no programa Pulse Mais. Exibe o status do perfil (Conectado — Turma 2026) e apresenta os programas abertos disponíveis em formato de cards, com data, duração e botão para ver detalhes de cada um. Orienta o aluno sobre as atividades disponíveis e seu momento atual na plataforma.
+
+**3. Tela: Meu Perfil — Aluno Ativo**
+Exibe os dados cadastrais do aluno — nome completo, e-mail, telefone, endereço, programa atual, data de ingresso, escolaridade e status profissional — com a opção de editar foto e salvar alterações. Permite que o aluno mantenha suas informações pessoais e acadêmicas atualizadas durante sua participação no programa.
+
+**4. Tela: Dashboard de Desempenho**
+Painel individual do aluno exibindo seu progresso ao longo da jornada na Pulse Mais. Apresenta barras de evolução para soft skills (Comunicação, Liderança, Trabalho em equipe, Resolução de problemas, Adaptabilidade) e hard skills com gráfico de barras por evento. Exibe também uma tabela de próximas atividades com nome, data, tipo e status de cada uma. Permite que o aluno acompanhe sua evolução de forma visual e se organize para as próximas etapas do programa
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
@@ -2009,22 +2244,19 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 
-**mentor** (<u>id_usuario</u>, tipo_vinculo, disponibilidade, id_coordenador)
+**mentor** (<u>id_usuario</u>, tipo_vinculo, disponibilidade, especialidade, ativo, id_coordenador)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 - id_coordenador → coordenador(id_usuario)
 
-**aluno** (<u>id_usuario</u>, id_mentor, ativo)
+**aluno** (<u>id_usuario</u>, id_mentor, ativo, organizacao_id)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 - id_mentor → mentor(id_usuario)
 
-**programa** (<u>id_programa</u>, titulo, inicio, fim, id_indicador, id_atividade)
+**programa** (<u>id_programa</u>, titulo, inicio, fim, organizacao_id)
 
-- id_indicador → indicador(id_indicador)
-- id_atividade → atividade(id_atividade)
-
-**indicador** (<u>id_indicador</u>, nome_criterio, id_programa)
+**indicador** (<u>id_indicador</u>, nome_criterio, id_programa, organizacao_id)
 
 - id_programa → programa(id_programa)
 
@@ -2038,7 +2270,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 - id_programa → programa(id_programa)
 
-**evento** (<u>id_evento</u>, nome, data, local)
+**evento** (<u>id_evento</u>, nome, data, local, organizacao_id)
 
 **mentoria** (<u>id_mentoria</u>, formato, tema, duracao, data)
 
@@ -2086,6 +2318,8 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_mentor → mentor(id_usuario)
 - id_aluno → aluno(id_usuario)
 
+> Decisão do grupo: o autor de `anotacao_privada` é o Mentor. O modelo já refletia essa escolha desde o início. Nenhuma alteração estrutural foi necessária.
+
 ### Modelo Físico:
 
 O modelo físico traduz o modelo relacional em DDL (Data Definition Language) PostgreSQL, especificando tipos de dados, restrições de integridade, chaves primárias compostas nas tabelas de junção e índices para as consultas mais frequentes.
@@ -2107,21 +2341,24 @@ CREATE TABLE usuario (
 );
 
 -- Tabela programa: programas com datas de inicio e fim
+-- A relacao com indicador e atividade e 1:N e esta representada nas tabelas
+-- filhas (indicador.id_programa e atividade.id_programa). Programa NAO precisa
+-- de FKs de volta para evitar dependencia circular no momento do INSERT.
 CREATE TABLE programa (
-  id_programa  SERIAL        PRIMARY KEY,
-  titulo       VARCHAR(150)  NOT NULL,
-  inicio       DATE          NOT NULL,
-  fim          DATE          NOT NULL,
-  id_indicador INT,
-  id_atividade INT,
+  id_programa    SERIAL        PRIMARY KEY,
+  titulo         VARCHAR(150)  NOT NULL,
+  inicio         DATE          NOT NULL,
+  fim            DATE          NOT NULL,
+  organizacao_id INT,
   CONSTRAINT chk_programa_periodo CHECK (fim >= inicio)
 );
 
 -- Tabela indicador: criterios vinculados ao programa
 CREATE TABLE indicador (
-  id_indicador  SERIAL        PRIMARY KEY,
-  nome_criterio VARCHAR(100)  NOT NULL,
-  id_programa   INT           NOT NULL,
+  id_indicador   SERIAL        PRIMARY KEY,
+  nome_criterio  VARCHAR(100)  NOT NULL,
+  id_programa    INT           NOT NULL,
+  organizacao_id INT,
   CONSTRAINT fk_indicador_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE
 );
@@ -2137,10 +2374,11 @@ CREATE TABLE atividade (
 
 -- Tabela evento: eventos com data e local
 CREATE TABLE evento (
-  id_evento SERIAL        PRIMARY KEY,
-  nome      VARCHAR(150)  NOT NULL,
-  data      TIMESTAMP     NOT NULL,
-  local     VARCHAR(200)  NOT NULL
+  id_evento      SERIAL        PRIMARY KEY,
+  nome           VARCHAR(150)  NOT NULL,
+  data           TIMESTAMP     NOT NULL,
+  local          VARCHAR(200)  NOT NULL,
+  organizacao_id INT
 );
 
 -- Tabela mentoria: encontros com formato, tema, duracao e data
@@ -2152,13 +2390,6 @@ CREATE TABLE mentoria (
   data        TIMESTAMP     NOT NULL
 );
 
-ALTER TABLE programa
-  ADD CONSTRAINT fk_programa_indicador FOREIGN KEY (id_indicador)
-    REFERENCES indicador (id_indicador) ON DELETE RESTRICT;
-
-ALTER TABLE programa
-  ADD CONSTRAINT fk_programa_atividade FOREIGN KEY (id_atividade)
-    REFERENCES atividade (id_atividade) ON DELETE RESTRICT;
 
 
 -- BLOCO 2: perfis ligados ao usuario
@@ -2177,6 +2408,8 @@ CREATE TABLE mentor (
   id_usuario      INT           PRIMARY KEY,
   tipo_vinculo    VARCHAR(50)   NOT NULL,
   disponibilidade VARCHAR(100)  NOT NULL,
+  especialidade   VARCHAR(100),
+  ativo           BOOLEAN       NOT NULL DEFAULT TRUE,
   id_coordenador  INT           NOT NULL,
   CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
@@ -2186,9 +2419,10 @@ CREATE TABLE mentor (
 
 -- Tabela aluno: perfil de aluno ligado ao usuario
 CREATE TABLE aluno (
-  id_usuario INT      PRIMARY KEY,
-  id_mentor  INT,
-  ativo      BOOLEAN  NOT NULL DEFAULT TRUE,
+  id_usuario     INT      PRIMARY KEY,
+  id_mentor      INT,
+  ativo          BOOLEAN  NOT NULL DEFAULT TRUE,
+  organizacao_id INT,
   CONSTRAINT fk_aluno_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
   CONSTRAINT fk_aluno_mentor FOREIGN KEY (id_mentor)
@@ -2350,7 +2584,7 @@ CREATE INDEX idx_anotacao_id_aluno           ON anotacao_privada (id_aluno);
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 3)
 
-Abaixo seguem três consultas SQL compostas usadas pelo back-end, alinhadas aos fluxos de cadastro, importação e filtragem de alunos.
+Esta subseção reúne as 14 consultas SQL compostas que sustentam o back-end, garantindo integridade dos fluxos de cadastro, importação, validações, filtros e permissões. Ela serve para demonstrar como as regras de negócio são implementadas no banco, conectando RF/RN às operações SQL. Cada item traz a expressão SQL, as proposições lógicas e a tabela verdade correspondente.
 
 | 1 — Cadastro de Aluno (verificação de CPF) | — RF001, RN01                                                                                                                                                                                                                                                                                |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2366,19 +2600,19 @@ Abaixo seguem três consultas SQL compostas usadas pelo back-end, alinhadas aos 
 | **Expressão lógica proposicional**                        | $A \land (B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | **Tabela Verdade**                                        | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$B \lor C$</th> <th>$A \land (B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 3 — Filtragem / Identificação de alunos em risco                      | — RF009, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                                     | SELECT a.id_aluno, a.cpf, r.status, r.frequencia FROM aluno a JOIN realiza r ON r.id_aluno = a.id_aluno WHERE a.ativo = true AND (r.status <> 'concluido' OR r.frequencia < $1);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **Proposições lógicas**                                               | $A$: Aluno está ativo (a.ativo = true) <br> $B$: Status do programa é concluído (r.status = 'concluido') <br> $C$: Frequência está abaixo do limite (r.frequencia < $1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Expressão lógica proposicional**                                    | $A \land (\lnot B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Tabela Verdade**                                                    | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$\lnot B$</th> <th>$\lnot B \lor C$</th> <th>$A \land (\lnot B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| 3 — Filtragem / Identificação de alunos em risco | — RF009, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expressão SQL**                                | SELECT a.id_aluno, a.cpf, r.status, r.frequencia FROM aluno a JOIN realiza r ON r.id_aluno = a.id_aluno WHERE a.ativo = true AND (r.status <> 'concluido' OR r.frequencia < $1);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Proposições lógicas**                          | $A$: Aluno está ativo (a.ativo = true) <br> $B$: Status do programa é concluído (r.status = 'concluido') <br> $C$: Frequência está abaixo do limite (r.frequencia < $1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Expressão lógica proposicional**               | $A \land (\lnot B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Tabela Verdade**                               | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$\lnot B$</th> <th>$\lnot B \lor C$</th> <th>$A \land (\lnot B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 4 — Registro de Indicadores (validação de vínculo e escala)           | — RF002, RN03, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Expressão SQL**                                                     | SELECT a.id_aluno, p.id_programa FROM aluno a JOIN programa p ON p.id_programa = $2 WHERE a.id_aluno = $1 AND a.ativo = true AND ($3 BETWEEN 1 AND 5);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **Proposições lógicas**                                               | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Programa ou evento informado existe no sistema (p.id_programa = $2) <br> $C$: Valor do indicador está dentro da escala permitida ($3 BETWEEN 1 AND 5)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Expressão lógica proposicional**                                    | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Tabela Verdade**                                                    | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>                                                                                                                                                                                                                                     |
+| 4 — Registro de Indicadores (validação de vínculo e escala) | — RF002, RN03, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expressão SQL**                                           | SELECT a.id_aluno, p.id_programa FROM aluno a JOIN programa p ON p.id_programa = $2 WHERE a.id_aluno = $1 AND a.ativo = true AND ($3 BETWEEN 1 AND 5);                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Proposições lógicas**                                     | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Programa ou evento informado existe no sistema (p.id_programa = $2) <br> $C$: Valor do indicador está dentro da escala permitida ($3 BETWEEN 1 AND 5)                                                                                                                                                                                                                                                                                                                                                   |
+| **Expressão lógica proposicional**                          | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Tabela Verdade**                                          | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 5 — Registro de Entrega de Atividade (validação de cronologia) | — RF003, RN04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2387,10 +2621,10 @@ Abaixo seguem três consultas SQL compostas usadas pelo back-end, alinhadas aos 
 | **Expressão lógica proposicional**                             | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                             | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 6 — Consulta de Perfil pelo Mentor (controle de vínculo e restrição de acesso) | — RF013, RN15, RN16, RN17                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 6 — Consulta de Perfil pelo Mentor (controle de vínculo e restrição de acesso) | — RF013, RN14, RN15, RN16                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                                              | SELECT a.id_aluno, a.nome, a.email, a.ativo FROM aluno a JOIN mentor_aluno ma ON ma.id_aluno = a.id_aluno WHERE ma.id_mentor = $1 AND a.id_aluno = $2 AND a.ativo = true;                                                                                                                                                                                                                                                                                                                                                                                                                |
-| **Proposições lógicas**                                                        | $A$: Mentor está formalmente vinculado ao aluno consultado (ma.id_mentor = $1 AND ma.id_aluno = $2) <br> $B$: Aluno está ativo no sistema (a.ativo = true) <br> $C$: A consulta retorna apenas dados do perfil do aluno, excluindo observações qualitativas de outros mentores (filtradas na camada de aplicação por RN14 e RN17)                                                                                                                                                                                                                                                         |
+| **Expressão SQL**                                                              | SELECT a.id_aluno, a.nome, a.email, a.ativo FROM aluno a JOIN mentor_aluno ma ON ma.id_aluno = a.id_aluno WHERE ma.id_mentor = $1 AND a.id_aluno = $2 AND a.ativo = true;                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Proposições lógicas**                                                        | $A$: Mentor está formalmente vinculado ao aluno consultado (ma.id_mentor = $1 AND ma.id_aluno = $2) <br> $B$: Aluno está ativo no sistema (a.ativo = true) <br> $C$: A consulta retorna apenas dados do perfil do aluno, excluindo observações qualitativas de outros mentores (filtradas na camada de aplicação por RN14)                                                                                                                                                                                                                                                                |
 | **Expressão lógica proposicional**                                             | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                                             | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
@@ -2401,54 +2635,56 @@ Abaixo seguem três consultas SQL compostas usadas pelo back-end, alinhadas aos 
 | **Expressão lógica proposicional**                                   | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                                   | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 8 — Visualizar Página do Aluno (histórico consolidado) | — RF004, RN05                                                                                                                                                                                                                                                                                    |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Expressão SQL**                                      | SELECT a.id_aluno, a.nome, a.cpf, m.id_programa, m.status_conclusao, m.data_ingresso FROM aluno a LEFT JOIN matricula m ON m.id_aluno = a.id_aluno WHERE a.id_aluno = $1 AND (a.ativo = true OR m.status_conclusao IS NOT NULL);                                                                  |
-| **Proposições lógicas**                                | $A$: Aluno existe no sistema (a.id_aluno = $1) <br> $B$: Aluno está ativo (a.ativo = true) <br> $C$: Aluno possui histórico de programa registrado (m.status_conclusao IS NOT NULL)                                                                                                               |
-| **Expressão lógica proposicional**                     | $A \land (B \lor C)$                                                                                                                                                                                                                                                                             |
+| 8 — Visualizar Página do Aluno (histórico consolidado) | — RF004, RN05                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Expressão SQL**                                      | SELECT a.id_aluno, a.nome, a.cpf, m.id_programa, m.status_conclusao, m.data_ingresso FROM aluno a LEFT JOIN matricula m ON m.id_aluno = a.id_aluno WHERE a.id_aluno = $1 AND (a.ativo = true OR m.status_conclusao IS NOT NULL);                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Proposições lógicas**                                | $A$: Aluno existe no sistema (a.id_aluno = $1) <br> $B$: Aluno está ativo (a.ativo = true) <br> $C$: Aluno possui histórico de programa registrado (m.status_conclusao IS NOT NULL)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Expressão lógica proposicional**                     | $A \land (B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | **Tabela Verdade**                                     | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$B \lor C$</th> <th>$A \land (B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 9 — Visualizar Dashboard (métricas de impacto por período)        | — RF008, RN10                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                                 | SELECT a.id_aluno, a.status_emprego, m.id_programa, m.status_conclusao FROM aluno a JOIN matricula m ON m.id_aluno = a.id_aluno JOIN programa p ON p.id_programa = m.id_programa WHERE (a.ativo = true OR m.status_conclusao = 1) AND p.inicio >= $1 AND p.fim <= $2;                                                                                                                                               |
-| **Proposições lógicas**                                           | $A$: Aluno está ativo ou concluiu o programa (a.ativo = true OR m.status_conclusao = 1) <br> $B$: Programa se iniciou dentro do período de análise (p.inicio >= $1) <br> $C$: Programa se encerrou dentro do período de análise (p.fim <= $2)                                                                                                                                                                      |
-| **Expressão lógica proposicional**                                | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                               |
-| **Tabela Verdade**                                                | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| 9 — Visualizar Dashboard (métricas de impacto por período) | — RF008, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expressão SQL**                                          | SELECT a.id_aluno, a.status_emprego, m.id_programa, m.status_conclusao FROM aluno a JOIN matricula m ON m.id_aluno = a.id_aluno JOIN programa p ON p.id_programa = m.id_programa WHERE (a.ativo = true OR m.status_conclusao = 1) AND p.inicio >= $1 AND p.fim <= $2;                                                                                                                                                                                                                                                                                                                     |
+| **Proposições lógicas**                                    | $A$: Aluno está ativo ou concluiu o programa (a.ativo = true OR m.status_conclusao = 1) <br> $B$: Programa se iniciou dentro do período de análise (p.inicio >= $1) <br> $C$: Programa se encerrou dentro do período de análise (p.fim <= $2)                                                                                                                                                                                                                                                                                                                                             |
+| **Expressão lógica proposicional**                         | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Tabela Verdade**                                         | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 10 — Registrar Empregabilidade (validação de vínculo e cronologia) | — RF010, RN03                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Expressão SQL**                                                  | SELECT a.id_aluno FROM aluno a WHERE a.id_aluno = $1 AND a.ativo = true AND NOT EXISTS (SELECT 1 FROM historico_profissional hp WHERE hp.id_aluno = $1 AND hp.data_fim IS NULL) AND $2 <= CURRENT_DATE;                                                                                                                                                                                                             |
-| **Proposições lógicas**                                            | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Aluno não possui registro de emprego vigente em aberto (NOT EXISTS sobre historico_profissional) <br> $C$: Data de início do emprego é igual ou anterior à data atual ($2 <= CURRENT_DATE)                                                                                                                                        |
-| **Expressão lógica proposicional**                                 | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                |
+| 10 — Registrar Empregabilidade (validação de vínculo e cronologia) | — RF010, RN03                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expressão SQL**                                                  | SELECT a.id_aluno FROM aluno a WHERE a.id_aluno = $1 AND a.ativo = true AND NOT EXISTS (SELECT 1 FROM historico_profissional hp WHERE hp.id_aluno = $1 AND hp.data_fim IS NULL) AND $2 <= CURRENT_DATE;                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Proposições lógicas**                                            | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Aluno não possui registro de emprego vigente em aberto (NOT EXISTS sobre historico_profissional) <br> $C$: Data de início do emprego é igual ou anterior à data atual ($2 <= CURRENT_DATE)                                                                                                                                                                                                                                                                                                              |
+| **Expressão lógica proposicional**                                 | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                                 | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 11 — Registrar / Consultar Prontuário (restrição de perfil)       | — RF014, RN14                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Expressão SQL**                                                 | SELECT sm.id_saude_mental, sm.conteudo, sm.data_registro FROM saude_mental sm JOIN aluno a ON a.id_aluno = sm.id_aluno WHERE sm.id_aluno = $1 AND sm.id_psicologo = $2 AND a.ativo = true;                                                                                                                                                                                                                          |
-| **Proposições lógicas**                                           | $A$: Registros de prontuário pertencem ao aluno consultado (sm.id_aluno = $1) <br> $B$: O psicólogo autenticado é o responsável pelo registro (sm.id_psicologo = $2) <br> $C$: Aluno está ativo no sistema (a.ativo = true)                                                                                                                                                                                         |
-| **Expressão lógica proposicional**                                | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                |
-| **Tabela Verdade**                                                | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| 11 — Registrar / Consultar Prontuário (restrição de perfil) | — RF014, RN14                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expressão SQL**                                           | SELECT sm.id_saude_mental, sm.conteudo, sm.data_registro FROM saude_mental sm JOIN aluno a ON a.id_aluno = sm.id_aluno WHERE sm.id_aluno = $1 AND sm.id_psicologo = $2 AND a.ativo = true;                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Proposições lógicas**                                     | $A$: Registros de prontuário pertencem ao aluno consultado (sm.id_aluno = $1) <br> $B$: O psicólogo autenticado é o responsável pelo registro (sm.id_psicologo = $2) <br> $C$: Aluno está ativo no sistema (a.ativo = true)                                                                                                                                                                                                                                                                                                                                                               |
+| **Expressão lógica proposicional**                          | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Tabela Verdade**                                          | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 12 — Enviar E-mails / Convites (validação de destinatários)       | — RF007                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Expressão SQL**                                                 | SELECT a.id_aluno, a.nome, a.email FROM aluno a WHERE a.id_aluno = ANY($1) AND a.ativo = true AND a.email IS NOT NULL;                                                                                                                                                                                                                                                                                              |
-| **Proposições lógicas**                                           | $A$: Aluno está na lista de destinatários selecionados (a.id_aluno = ANY($1)) <br> $B$: Aluno está ativo no sistema (a.ativo = true) <br> $C$: Aluno possui e-mail cadastrado (a.email IS NOT NULL)                                                                                                                                                                                                                 |
-| **Expressão lógica proposicional**                                | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                |
-| **Tabela Verdade**                                                | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| 12 — Enviar E-mails / Convites (validação de destinatários) | — RF007                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expressão SQL**                                           | SELECT a.id_aluno, a.nome, a.email FROM aluno a WHERE a.id_aluno = ANY($1) AND a.ativo = true AND a.email IS NOT NULL;                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Proposições lógicas**                                     | $A$: Aluno está na lista de destinatários selecionados (a.id_aluno = ANY($1)) <br> $B$: Aluno está ativo no sistema (a.ativo = true) <br> $C$: Aluno possui e-mail cadastrado (a.email IS NOT NULL)                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Expressão lógica proposicional**                          | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Tabela Verdade**                                          | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 13 — Cadastrar / Editar Mentor (detecção de e-mail ou CPF em conflito) | — RF011, RN13                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                                      | SELECT u.id_usuario, u.email, u.cpf FROM usuario u LEFT JOIN mentor m ON m.id_usuario = u.id_usuario WHERE (u.email = $1 OR u.cpf = $2) AND ($3 IS NULL OR u.id_usuario <> $3);                                                                                                                                                                                                                                                                                                    |
-| **Proposições lógicas**                                                | $A$: E-mail informado já está cadastrado no sistema (u.email = $1) <br> $B$: CPF informado já está cadastrado no sistema (u.cpf = $2) <br> $C$: O registro encontrado é diferente do mentor atualmente em edição ($3 IS NULL OR u.id_usuario <> $3)                                                                                                                                                                                                                                 |
-| **Expressão lógica proposicional**                                     | $(A \lor B) \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 13 — Cadastrar / Editar Mentor (detecção de e-mail ou CPF em conflito) | — RF011, RN12                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Expressão SQL**                                                      | SELECT u.id_usuario, u.email, u.cpf FROM usuario u LEFT JOIN mentor m ON m.id_usuario = u.id_usuario WHERE (u.email = $1 OR u.cpf = $2) AND ($3 IS NULL OR u.id_usuario <> $3);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Proposições lógicas**                                                | $A$: E-mail informado já está cadastrado no sistema (u.email = $1) <br> $B$: CPF informado já está cadastrado no sistema (u.cpf = $2) <br> $C$: O registro encontrado é diferente do mentor atualmente em edição ($3 IS NULL OR u.id_usuario <> $3)                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Expressão lógica proposicional**                                     | $(A \lor B) \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | **Tabela Verdade**                                                     | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B$</th> <th>$(A \lor B) \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 14 — Importar Relatório de Mentoria (validação de vínculo e mentor ativo) | — RF012, RN12, RN13                                                                                                                                                                                                                                                                                                                                                                                                |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Expressão SQL**                                                         | SELECT a.id_aluno, m.id_usuario AS id_mentor FROM aluno a JOIN acompanha ac ON ac.id_aluno = a.id_aluno AND ac.id_mentor = $2 JOIN mentor m ON m.id_usuario = ac.id_mentor WHERE a.id_aluno = $1 AND a.ativo = true AND m.ativo = true;                                                                                                                                                                              |
-| **Proposições lógicas**                                                   | $A$: Aluno está cadastrado e ativo no sistema (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Mentor referenciado está ativo na rede (m.ativo = true) <br> $C$: Existe vínculo formal entre o aluno e o mentor (ac.id_mentor = $2)                                                                                                                                                                                   |
-| **Expressão lógica proposicional**                                        | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                |
+| 14 — Importar Relatório de Mentoria (validação de vínculo e mentor ativo) | — RF012, RN11, RN13                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expressão SQL**                                                         | SELECT a.id_aluno, m.id_usuario AS id_mentor FROM aluno a JOIN acompanha ac ON ac.id_aluno = a.id_aluno AND ac.id_mentor = $2 JOIN mentor m ON m.id_usuario = ac.id_mentor WHERE a.id_aluno = $1 AND a.ativo = true AND m.ativo = true;                                                                                                                                                                                                                                                                                                                                                   |
+| **Proposições lógicas**                                                   | $A$: Aluno está cadastrado e ativo no sistema (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Mentor referenciado está ativo na rede (m.ativo = true) <br> $C$: Existe vínculo formal entre o aluno e o mentor (ac.id_mentor = $2)                                                                                                                                                                                                                                                                                                                                                         |
+| **Expressão lógica proposicional**                                        | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                                        | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+
+Em síntese, as consultas 1 a 14 cobrem: prevenção de duplicidades em cadastro/importação, validações de vínculo, escala e cronologia, filtros de risco e métricas de impacto, além de controles de acesso por perfil (mentor e aluno). Os dados retornados incluem identificadores e atributos-chave (ids, CPF, nome, e-mail), estados de negócio (ativo, status de conclusão/emprego, frequência) e vínculos entre aluno, mentor e programa, usados para habilitar operações, compor telas e alimentar indicadores.
 
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
@@ -2478,9 +2714,17 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 _A RTM consolida a rastreabilidade completa do sistema. Um elo quebrado invalida toda a cadeia — mantenha-a atualizada a cada sprint. A partir da sprint 3 não deve haver lacunas nos fluxos centrais._
 
-| Persona | RF    | RN   | Endpoint    | Tela     | Teste | Evidência                          |
-| ------- | ----- | ---- | ----------- | -------- | ----- | ---------------------------------- |
-| ...     | RF001 | RN01 | `/usuarios` | Cadastro | CT02  | print, log, relatório de cobertura |
+| Persona               | RF    | RN   | Endpoint      | Tela                    | Teste | Evidência                                                                                          |
+| --------------------- | ----- | ---- | ------------- | ----------------------- | ----- | -------------------------------------------------------------------------------------------------- |
+| Camila (Coordenadora) | RF001 | RN01 | `/alunos`     | Cadastro de Aluno       | CT01  | HTTP 400 ao tentar CPF duplicado; HTTP 201 no cadastro válido                                      |
+| Camila (Coordenadora) | RF001 | RN02 | `/alunos/:id` | Perfil do Aluno         | CT02  | HTTP 204 no DELETE; registro permanece no banco com `ativo = false`                                |
+| Camila (Coordenadora) | RF002 | RN03 | `/avaliacoes` | Dashboard Institucional | CT03  | HTTP 400 ao tentar registrar indicador sem programa ou evento válido; HTTP 201 com vínculo correto |
+| Camila (Coordenadora) | RF002 | RN10 | `/avaliacoes` | Dashboard Institucional | CT04  | HTTP 400 com escala = 0 ou escala = 6; HTTP 201 com escala entre 1 e 5                             |
+| Camila (Coordenadora) | RF003 | RN04 | `/entregas`   | Dashboard Institucional | CT05  | HTTP 400 com data futura; HTTP 201 com data igual ou anterior à data atual                         |
+| Luana (Aluna ativa)   | RF004 | RN05 | `/alunos/:id` | Perfil do Aluno         | CT06  | HTTP 200 com dados do aluno; HTTP 404 para ID inexistente                                          |
+| Camila (Coordenadora) | RF011 | RN12 | `/mentores`   | a definir               | CT07  | HTTP 201 no POST; HTTP 200 no DELETE com inativação lógica no banco                                |
+| Camila (Coordenadora) | RF012 | RN11 | `/mentorias`  | a definir               | CT08  | HTTP 400 com mentor inativo; HTTP 201 com aluno e mentor ativos                                    |
+| Camila (Coordenadora) | RF012 | RN13 | `/mentorias`  | a definir               | CT09  | GET de anotação privada retorna 403 para perfil Aluno                                              |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
