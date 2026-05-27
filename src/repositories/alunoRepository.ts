@@ -43,11 +43,9 @@ export async function findAll(filtros: AlunoFiltros = {}): Promise<Aluno[]> {
   if (filtros.nome) {
     query = query.ilike('usuario.nome', `%${filtros.nome}%`);
   }
-
   if (filtros.cpf) {
     query = query.eq('usuario.cpf', filtros.cpf);
   }
-
   if (filtros.email) {
     query = query.ilike('usuario.email', `%${filtros.email}%`);
   }
@@ -112,12 +110,13 @@ export async function findByCpf(cpf: string): Promise<Aluno | null> {
 }
 
 export async function findByIdComUsuario(id: number): Promise<AlunoComUsuario | null> {
-const {data, error} = await supabase.from('aluno')
-.select('*, usuario(nome, email)')
-.eq('id_usuario', id)
-.single();
-if (error && error.code !== 'PGRST116') throw error;
-return data ?? null;
+  const { data, error } = await supabase
+    .from('aluno')
+    .select('*, usuario(nome, email, cpf)')
+    .eq('id_usuario', id)
+    .single();
+  if (error && error.code !== 'PGRST116') throw error;
+  return data ?? null;
 }
 
 export async function create(data: CreateAlunoData): Promise<Aluno> {
@@ -157,4 +156,105 @@ export async function inactivate(id: number): Promise<boolean> {
     .single();
   if (error && error.code !== 'PGRST116') throw error;
   return data !== null;
+}
+
+// ── Perfil Consolidado (RF004) ──────────────────────────────────────────────
+
+export interface PerfilAluno {
+  usuario: { nome: string; email: string; cpf: string };
+  programas: { nome: string }[];
+  eventos: { nome: string; data: string }[];
+  avaliacoes: { nota: number; indicador: string }[];
+  mentorias: { id_mentoria: number; nome_mentor: string }[];
+  historico_profissional: {
+    cargo: string | null;
+    empresa: string | null;
+    data_inicio: string;
+    data_fim: string | null;
+  }[];
+}
+
+export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
+  const [
+    alunoRes,
+    programasRes,
+    eventosRes,
+    avaliacoesRes,
+    mentoriasRes,
+    historicoRes,
+  ] = await Promise.all([
+    supabase
+      .from('aluno')
+      .select('ativo, usuario(nome, email, cpf)')
+      .eq('id_usuario', id)
+      .single(),
+    supabase
+      .from('matricula')
+      .select('programa(titulo)')
+      .eq('id_aluno', id),
+    supabase
+      .from('participa_evento')
+      .select('evento(nome, data)')
+      .eq('id_aluno', id),
+    supabase
+      .from('avaliacao')
+      .select('escala, indicador(nome_criterio)')
+      .eq('id_aluno', id),
+    supabase
+      .from('participa_mentoria')
+      .select('mentoria(id_mentoria, realiza(mentor(usuario(nome))))')
+      .eq('id_aluno', id),
+    supabase
+      .from('historico_profissional')
+      .select('cargo, empresa, data_inicio, data_fim')
+      .eq('id_aluno', id),
+  ]);
+
+  if (alunoRes.error && alunoRes.error.code !== 'PGRST116') throw alunoRes.error;
+  if (programasRes.error) throw programasRes.error;
+  if (eventosRes.error) throw eventosRes.error;
+  if (avaliacoesRes.error) throw avaliacoesRes.error;
+  if (mentoriasRes.error) throw mentoriasRes.error;
+  if (historicoRes.error) throw historicoRes.error;
+
+  if (!alunoRes.data) return null;
+  const aluno = alunoRes.data as any;
+  if (!aluno.ativo) return null;
+
+  const programas = (programasRes.data ?? []).map((r: any) => ({
+    nome: r.programa?.titulo ?? '',
+  }));
+
+  const eventos = (eventosRes.data ?? []).map((r: any) => ({
+    nome: r.evento?.nome ?? '',
+    data: r.evento?.data ?? '',
+  }));
+
+  const avaliacoes = (avaliacoesRes.data ?? []).map((r: any) => ({
+    nota: r.escala,
+    indicador: r.indicador?.nome_criterio ?? '',
+  }));
+
+  const mentorias = (mentoriasRes.data ?? []).map((r: any) => {
+    const mentoria = r.mentoria ?? {};
+    const realizaList: any[] = mentoria.realiza ?? [];
+    const nomeMentor = realizaList[0]?.mentor?.usuario?.nome ?? '';
+    return { id_mentoria: mentoria.id_mentoria, nome_mentor: nomeMentor };
+  });
+
+  const historico_profissional = (historicoRes.data ?? []).map((r: any) => ({
+    cargo: r.cargo,
+    empresa: r.empresa,
+    data_inicio: r.data_inicio,
+    data_fim: r.data_fim,
+  }));
+
+  return {
+    usuario: aluno.usuario,
+    programas,
+    eventos,
+    avaliacoes,
+    mentorias,
+    historico_profissional,
+  };
 }

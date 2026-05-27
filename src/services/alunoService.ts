@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import * as repo from '../repositories/alunoRepository';
-import { CreateAlunoData, AlunoFiltros } from '../repositories/alunoRepository';
+import { CreateAlunoData, AlunoFiltros, PerfilAluno } from '../repositories/alunoRepository';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
@@ -93,4 +93,11 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   if (senha !== undefined) payload.senha = await bcrypt.hash(senha, 10);
 
   return usuarioSvc.atualizarDadosPessoais(id, payload);
+}
+
+// RF004 — Perfil Consolidado (somente-leitura — RN05)
+export async function buscarPerfilAluno(id: number): Promise<PerfilAluno> {
+  const perfil = await repo.findPerfilById(id);
+  if (!perfil) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  return perfil;
 }
