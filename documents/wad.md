@@ -1464,7 +1464,132 @@ _Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comun
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
-_Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto._
+### Repository Pattern
+
+#### Descrição
+
+O Repository Pattern é utilizado para separar a lógica de acesso aos dados das regras de negócio da aplicação. Esse padrão cria uma camada responsável exclusivamente pela comunicação com o banco de dados.
+
+#### Onde foi aplicado no projeto
+
+No projeto, esse padrão foi aplicado na pasta `repositories`, composta por arquivos responsáveis pelas operações de persistência de cada entidade do sistema.
+
+Exemplo:
+
+* `alunoRepository.ts`
+* `eventoRepository.ts`
+* `mentoriaRepository.ts`
+* `mentorRepository.ts`
+* `programaRepository.ts`
+* `usuarioRepository.ts`
+
+No arquivo `alunoRepository.ts`, funções como `findAll`, `findById`, `create`, `update` e `remove` realizam operações diretamente no banco de dados utilizando o Supabase.
+
+#### Justificativa
+
+A adoção desse padrão foi necessária para evitar que Controllers e Services realizassem acesso direto ao banco de dados. Dessa forma, houve redução do acoplamento entre as camadas da aplicação, além de maior organização, reutilização de código e facilidade de manutenção.
+
+---
+
+### Service Layer Pattern
+
+#### Descrição
+
+O Service Layer Pattern é utilizado para centralizar as regras de negócio da aplicação em uma camada intermediária entre Controllers e Repositories.
+
+#### Onde foi aplicado no projeto
+
+Esse padrão foi implementado na pasta `services`, responsável pelo processamento das regras de negócio.
+
+Exemplo:
+
+* `alunoService.ts`
+* `eventoService.ts`
+* `mentoriaService.ts`
+* `mentorService.ts`
+* `programaService.ts`
+* `usuarioService.ts`
+
+No arquivo `alunoService.ts`, funções como `buscarAluno`, `criarAluno` e `deletarAluno` realizam validações e intermediam a comunicação com o repositório.
+
+#### Justificativa
+
+A utilização da camada de serviços permitiu separar as regras de negócio do tratamento das requisições HTTP e do acesso aos dados. Isso tornou o sistema mais modular, organizado e reutilizável, além de facilitar futuras manutenções e testes.
+
+---
+
+### asyncHandler (Higher-Order Function / Factory Pattern)
+
+#### Descrição
+
+O `asyncHandler` é utilizado para encapsular funções assíncronas dos Controllers e centralizar o tratamento de erros da aplicação.
+
+#### Onde foi aplicado no projeto
+
+Esse padrão foi aplicado nos Controllers da aplicação.
+
+Exemplo no `alunoController.ts`:
+
+```typescript
+export const listar = asyncHandler(async (_req: Request, res: Response) => {
+  const alunos = await svc.listarAlunos();
+  res.json(alunos);
+});
+```
+
+O `asyncHandler` recebe uma função assíncrona como parâmetro e retorna uma nova função já preparada para tratamento automático de exceções.
+
+#### Justificativa
+
+A adoção desse padrão evitou repetição de blocos `try/catch` em todos os Controllers da aplicação. Com isso, o código ficou mais limpo, padronizado e de mais fácil manutenção.
+
+---
+
+### Tratamento Centralizado de Erros (AppError)
+
+#### Descrição
+
+Foi utilizada uma estrutura de erros personalizados para padronizar o tratamento de exceções da aplicação.
+
+#### Onde foi aplicado no projeto
+
+No arquivo `alunoService.ts`, o sistema utiliza a classe `NotFoundError`, derivada de `AppError`, para lançar exceções quando um aluno não é encontrado.
+
+Exemplo:
+
+```typescript
+if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+```
+
+#### Justificativa
+
+Esse padrão foi adotado para centralizar o tratamento de erros da API, tornando as mensagens mais padronizadas e facilitando manutenção e depuração do sistema.
+
+---
+
+### Princípios SOLID Aplicados
+
+#### Single Responsibility Principle (SRP)
+
+O princípio da Responsabilidade Única estabelece que cada módulo deve possuir apenas uma responsabilidade dentro do sistema.
+
+#### Aplicação no projeto
+
+Esse princípio pode ser observado na divisão da arquitetura em camadas:
+
+* `Controllers` → responsáveis pelas requisições e respostas HTTP;
+* `Services` → responsáveis pelas regras de negócio;
+* `Repositories` → responsáveis pelo acesso ao banco de dados.
+
+Por exemplo:
+
+* o `alunoController.ts` apenas recebe requisições e retorna respostas;
+* o `alunoService.ts` processa regras de negócio e validações;
+* o `alunoRepository.ts` executa operações no banco utilizando o Supabase.
+
+#### Benefícios
+
+A aplicação do SRP reduziu o acoplamento entre as camadas e tornou o sistema mais organizado, reutilizável e de fácil manutenção.
 
 ## 3.3. Wireframes (sprint 2)
 
