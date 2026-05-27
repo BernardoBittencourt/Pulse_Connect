@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import * as repo from '../repositories/alunoRepository';
-import { CreateAlunoData } from '../repositories/alunoRepository';
+import { CreateAlunoData, AlunoFiltros } from '../repositories/alunoRepository';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
