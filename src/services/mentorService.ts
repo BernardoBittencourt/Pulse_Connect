@@ -1,6 +1,7 @@
-import * as repo from '../repositories/mentorRepository';
-import { CreateMentorData } from '../repositories/mentorRepository';
-import { NotFoundError } from '../errors/AppError';
+import * as repo from "../repositories/mentorRepository";
+import { CreateMentorData } from "../repositories/mentorRepository";
+import { NotFoundError } from "../errors/AppError";
+import * as acompanhaRepo from "../repositories/acompanhaRepository";
 
 export async function listarMentores() {
   return repo.findAll();
@@ -18,12 +19,13 @@ export async function criarMentor(data: CreateMentorData) {
 
 export async function atualizarMentor(
   id: number,
-  data: Parameters<typeof repo.update>[1]
+  data: Parameters<typeof repo.update>[1],
 ) {
   const mentor = await repo.findById(id);
   if (!mentor) throw new NotFoundError(`Mentor com id ${id} não encontrado`);
   const atualizado = await repo.update(id, data);
-  if (!atualizado) throw new NotFoundError(`Mentor com id ${id} não encontrado`);
+  if (!atualizado)
+    throw new NotFoundError(`Mentor com id ${id} não encontrado`);
   return atualizado;
 }
 
@@ -33,4 +35,10 @@ export async function inativarMentor(id: number) {
   if (!mentor) throw new NotFoundError(`Mentor com id ${id} não encontrado`);
   const inativado = await repo.inactivate(id);
   if (!inativado) throw new NotFoundError(`Mentor com id ${id} não encontrado`);
+}
+
+export async function listarMentorandos(id: number) {
+  const mentor = await repo.findById(id);
+  if (!mentor) throw new NotFoundError(`Mentor com id ${id} não encontrado`);
+  return acompanhaRepo.findMentorandosByMentorId(id);
 }

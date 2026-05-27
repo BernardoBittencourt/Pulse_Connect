@@ -25,15 +25,19 @@ export async function criarAluno(data: CreateAlunoData) {
   return repo.create(data);
 }
 
-export async function atualizarAluno(id: number, data: Parameters<typeof repo.update>[1]) {
+export async function atualizarAluno(
+  id: number,
+  data: Parameters<typeof repo.update>[1],
+) {
   const aluno = await repo.update(id, data);
   if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return aluno;
 }
 
+// função que inativa um aluno e lança NotFoundError se o aluno não existir
 export async function deletarAluno(id: number) {
-  const removido = await repo.remove(id);
-  if (!removido) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  const inativado = await repo.inactivate(id);
+  if (!inativado) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
 }
 
 // WAD menciona atualização de "endereço e contato", mas a tabela 'usuario' não possui
