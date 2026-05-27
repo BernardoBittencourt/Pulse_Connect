@@ -3,13 +3,14 @@ import { supabase } from '../db/supabaseClient';
 export interface Aluno {
   id_usuario: number;
   id_mentor: number | null;
+  cpf: string;
   ativo: boolean;
 }
 
 export interface CreateAlunoData {
   id_usuario: number;
   id_mentor?: number | null;
-  ativo?: boolean;
+  cpf: string;
 }
 
 export interface AlunoComUsuario extends Aluno {
@@ -93,6 +94,18 @@ export async function findById(id: number): Promise<Aluno | null> {
     .from('aluno')
     .select('*')
     .eq('id_usuario', id)
+    .eq('ativo', true)
+    .single();
+  if (error && error.code !== 'PGRST116') throw error;
+  return data ?? null;
+}
+
+// usada pelo service para checar CPF duplicado (RN01)
+export async function findByCpf(cpf: string): Promise<Aluno | null> {
+  const { data, error } = await supabase
+    .from('aluno')
+    .select('*')
+    .eq('cpf', cpf)
     .single();
   if (error && error.code !== 'PGRST116') throw error;
   return data ?? null;
@@ -110,7 +123,7 @@ return data ?? null;
 export async function create(data: CreateAlunoData): Promise<Aluno> {
   const { data: result, error } = await supabase
     .from('aluno')
-    .insert({ ...data, ativo: data.ativo ?? true })
+    .insert(data)
     .select()
     .single();
   if (error) throw error;
@@ -125,18 +138,21 @@ export async function update(
     .from('aluno')
     .update(data)
     .eq('id_usuario', id)
+    .eq('ativo', true)
     .select()
     .single();
   if (error && error.code !== 'PGRST116') throw error;
   return result ?? null;
 }
 
-// função que inativa um aluno e retorna true se a operação foi bem-sucedida, ou false se o aluno não existia
+// função que inativa um aluno e retorna true se a operação foi bem-sucedida,
+// ou false se o aluno não existia (ou já estava inativo).
 export async function inactivate(id: number): Promise<boolean> {
   const { data, error } = await supabase
     .from('aluno')
     .update({ ativo: false })
     .eq('id_usuario', id)
+    .eq('ativo', true)
     .select()
     .single();
   if (error && error.code !== 'PGRST116') throw error;
