@@ -5,16 +5,12 @@ export interface Programa {
   titulo: string;
   inicio: string;
   fim: string;
-  id_indicador: number | null;
-  id_atividade: number | null;
 }
 
 export interface CreateProgramaData {
   titulo: string;
   inicio: string;
   fim: string;
-  id_indicador?: number | null;
-  id_atividade?: number | null;
 }
 
 export async function findAll(): Promise<Programa[]> {

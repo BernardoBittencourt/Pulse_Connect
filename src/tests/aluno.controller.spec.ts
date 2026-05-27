@@ -1,5 +1,69 @@
-describe('AlunoController', () => {
-  it('placeholder — adicione testes reais aqui', () => {
-    expect(true).toBe(true);
+import request from 'supertest';
+import { app } from '../app';
+
+const usuarioBase = {
+  nome: 'Teste Aluno',
+  email: `aluno.teste.${Date.now()}@email.com`,
+  senha: '123456',
+  cpf: `${Date.now()}`.slice(0, 11).padEnd(11, '0'),
+};
+
+let idUsuario: number;
+
+beforeAll(async () => {
+  const res = await request(app)
+    .post('/usuarios')
+    .send(usuarioBase);
+  idUsuario = res.body.id_usuario;
+  await request(app).post('/alunos').send({ id_usuario: idUsuario });
+});
+
+afterAll(async () => {
+  await request(app).delete(`/alunos/${idUsuario}`);
+});
+
+describe('GET /alunos', () => {
+  it('retorna somente alunos ativos por padrão', async () => {
+    const res = await request(app).get('/alunos');
+    expect(res.status).toBe(200);
+    expect(res.body.every((a: any) => a.ativo === true)).toBe(true);
+  });
+
+  it('retorna somente inativos quando ativo=false', async () => {
+    const res = await request(app).get('/alunos?ativo=false');
+    expect(res.status).toBe(200);
+    expect(res.body.every((a: any) => a.ativo === false)).toBe(true);
+  });
+
+  it('filtra por nome parcial', async () => {
+    const res = await request(app).get('/alunos?nome=Teste');
+    expect(res.status).toBe(200);
+    expect(res.body.length).toBeGreaterThan(0);
+  });
+});
+
+describe('DELETE /alunos/:id', () => {
+  it('inativa o aluno (soft delete) e retorna 204', async () => {
+    const res = await request(app).delete(`/alunos/${idUsuario}`);
+    expect(res.status).toBe(204);
+
+    const check = await request(app).get('/alunos?ativo=false');
+    const inativado = check.body.find((a: any) => a.id_usuario === idUsuario);
+    expect(inativado).toBeDefined();
+    expect(inativado.ativo).toBe(false);
+  });
+
+  it('retorna 404 para id inexistente', async () => {
+    const res = await request(app).delete('/alunos/999999');
+    expect(res.status).toBe(404);
+  });
+});
+
+describe('POST /alunos', () => {
+  it('retorna 409 para CPF duplicado', async () => {
+    const res = await request(app)
+      .post('/usuarios')
+      .send({ ...usuarioBase, email: 'outro@email.com' });
+    expect(res.status).toBe(409);
   });
 });
