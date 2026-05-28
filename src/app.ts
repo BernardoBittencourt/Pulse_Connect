@@ -12,6 +12,7 @@ import { indicadorRoutes } from './routes/indicadorRoutes';
 import { avaliacaoRoutes } from './routes/avaliacaoRoutes';
 import { dashboardRoutes } from './routes/dashboardRoutes';
 import { atividadeRoutes } from './routes/atividadeRoutes';
+import { importacaoRoutes } from './routes/importacaoRoutes'; 
 
 const app = express();
 
@@ -43,6 +44,7 @@ app.use('/indicadores', indicadorRoutes);
 app.use('/avaliacoes', avaliacaoRoutes);
 app.use('/dashboard', dashboardRoutes);
 app.use('/atividades', atividadeRoutes);
+app.use('/importacao', importacaoRoutes);
 
 app.use(errorHandler);
 

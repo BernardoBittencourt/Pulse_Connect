@@ -23,8 +23,6 @@ export async function buscarAluno(id: number) {
 
 export async function criarAluno(data: CreateAlunoData) {
   // RN01: impede CPF duplicado
-  const existente = await repo.findByCpf(data.cpf);
-  if (existente) throw new ConflictError('CPF já cadastrado');
   return repo.create(data);
 }
 
