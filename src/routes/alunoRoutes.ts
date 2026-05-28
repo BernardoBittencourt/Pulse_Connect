@@ -6,6 +6,10 @@ import {
   atualizar as atualizarHistorico,
   deletar as deletarHistorico,
 } from '../controllers/historicoProfissionalController';
+import {
+  listar as listarEntregas,
+  registrar,
+} from '../controllers/entregaController';
 
 const alunoRoutes = Router();
 
@@ -20,10 +24,8 @@ alunoRoutes.delete('/:id', deletar);
 
 
 // RF003 — sub-recurso entregas
-//alunoRoutes.get('/:id/entregas', listarEntregas);
-//alunoRoutes.post('/:id/entregas', registrar);
-//alunoRoutes.put('/:id/entregas/:id_atividade', atualizarEntrega);
-//alunoRoutes.delete('/:id/entregas/:id_atividade', remover);
+alunoRoutes.get('/:id/entregas', listarEntregas);
+alunoRoutes.post('/:id/entregas', registrar);
 
 // historico profissional
 alunoRoutes.get('/:id/historico', listarHistorico);

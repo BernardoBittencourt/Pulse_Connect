@@ -4,12 +4,13 @@
 // Para rodar localmente: configure o .env e execute `npm test`.
 import request from 'supertest';
 import { app } from '../app';
+import { supabase } from '../db/supabaseClient';
 
 const usuarioBase = {
   nome: 'Teste Aluno',
   email: `aluno.teste.${Date.now()}@email.com`,
   senha: '123456',
-  cpf: `${Date.now()}`.slice(0, 11).padEnd(11, '0'),
+  cpf: String(Math.floor(10000000000 + Math.random() * 89999999999)),
 };
 
 let idUsuario: number;
@@ -23,7 +24,10 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await request(app).delete(`/alunos/${idUsuario}`);
+  if (idUsuario) {
+    await supabase.from('aluno').delete().eq('id_usuario', idUsuario);
+    await supabase.from('usuario').delete().eq('id_usuario', idUsuario);
+  }
 });
 
 describe('GET /alunos', () => {

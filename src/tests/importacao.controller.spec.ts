@@ -3,11 +3,14 @@ import { app } from '../app';
 import path from 'path';
 import fs from 'fs';
 
+const randomCpf = String(Math.floor(10000000000 + Math.random() * 89999999999));
 const csvValido = `nome,email,senha,cpf
-Importado Teste,importado.${Date.now()}@email.com,123456,${Date.now().toString().slice(0, 11).padEnd(11, '1')}`;
+Importado Teste,importado.${Date.now()}@email.com,123456,${randomCpf}`;
 
+const dupTs = Date.now();
 const csvDuplicado = `nome,email,senha,cpf
-Pedro Duplicado,pedro.dup.${Date.now()}@email.com,123456,11122233344`;
+Pedro A,pedro.a.${dupTs}@email.com,123456,11122233344
+Pedro B,pedro.b.${dupTs}@email.com,123456,11122233344`;
 
 const csvPath = path.join(__dirname, 'temp_valido.csv');
 const csvDupPath = path.join(__dirname, 'temp_dup.csv');

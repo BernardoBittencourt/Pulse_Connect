@@ -6,7 +6,6 @@ export interface ConcluintePorPrograma {
   total_concluintes: number;
 }
 
-// Total de alunos com ativo = true — COUNT via Supabase (head: true evita trazer linhas)
 export async function countAlunosAtivos(): Promise<number> {
   const { count, error } = await supabase
     .from('aluno')
@@ -16,8 +15,6 @@ export async function countAlunosAtivos(): Promise<number> {
   return count ?? 0;
 }
 
-// Alunos ativos que possuem ao menos 1 registro em historico_profissional
-// Busca os ids distintos com histórico e conta via COUNT quantos são ativos
 export async function countAlunosComHistorico(): Promise<number> {
   const { data, error: histError } = await supabase
     .from('historico_profissional')
@@ -36,8 +33,6 @@ export async function countAlunosComHistorico(): Promise<number> {
   return count ?? 0;
 }
 
-// Concluintes agrupados por programa
-// status_conclusao = 1 representa "concluído" (convenção adotada pela equipe)
 export async function concluintesPorPrograma(): Promise<ConcluintePorPrograma[]> {
   const { data, error } = await supabase
     .from('matricula')
@@ -45,10 +40,9 @@ export async function concluintesPorPrograma(): Promise<ConcluintePorPrograma[]>
     .eq('status_conclusao', 1);
   if (error) throw error;
 
-  // Agrupa em memória por programa
   const mapa = new Map<number, ConcluintePorPrograma>();
   for (const row of data ?? []) {
-    const prog = row.programa as { id_programa: number; titulo: string } | null;
+    const prog = (row.programa as unknown) as { id_programa: number; titulo: string } | null;
     if (!prog) continue;
     if (mapa.has(prog.id_programa)) {
       mapa.get(prog.id_programa)!.total_concluintes++;

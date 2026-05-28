@@ -3,14 +3,12 @@ import { supabase } from '../db/supabaseClient';
 export interface Aluno {
   id_usuario: number;
   id_mentor: number | null;
-  cpf: string;
   ativo: boolean;
 }
 
 export interface CreateAlunoData {
   id_usuario: number;
   id_mentor?: number | null;
-  cpf: string;
 }
 
 export interface AlunoComUsuario extends Aluno {
@@ -98,16 +96,16 @@ export async function findById(id: number): Promise<Aluno | null> {
   return data ?? null;
 }
 
-// usada pelo service para checar CPF duplicado (RN01)
-export async function findByCpf(cpf: string): Promise<Aluno | null> {
+export async function findByIdIncludeInactive(id: number): Promise<Aluno | null> {
   const { data, error } = await supabase
     .from('aluno')
     .select('*')
-    .eq('cpf', cpf)
+    .eq('id_usuario', id)
     .single();
   if (error && error.code !== 'PGRST116') throw error;
   return data ?? null;
 }
+
 
 export async function findByIdComUsuario(id: number): Promise<AlunoComUsuario | null> {
   const { data, error } = await supabase

@@ -746,6 +746,7 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
+
 | ID   | Descrição                                                                                                                                                                                                         | RF associado |
 | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                                                  | RF001        |
@@ -1025,7 +1026,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Atores secundários | Não se aplica                                                                                                                                  |
 | Pré-condições      | Deve haver ao menos um aluno cadastrado no sistema                                                                                             |
 | Fluxo principal    | O coordenador aplica filtros por programa, status de empregabilidade, período ou indicadores de risco e visualiza a lista de alunos resultante |
-| Restrição          | Os filtros operam apenas sobre dados aos quais o perfil do usuário tem acesso. Um aluno não pode filtrar dados de outros alunos (RN09)         |
+| Restrição          | Os filtros operam apenas sobre dados aos  quais o perfil do usuário tem acesso. Um aluno não pode filtrar dados de outros alunos (RN09)         |
 | Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                                |
 
 ---
