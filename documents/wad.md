@@ -796,100 +796,116 @@ _Matriz de cobertura mostrando quais RN e endpoints implementam cada RF._
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-A arquitetura da solução foi definida seguindo o padrão em camadas (_Layered Architecture_), adotando a separação entre as responsabilidades da aplicação em módulos independentes. Essa abordagem foi escolhida para facilitar a manutenção, escalabilidade e organização do código, reduzindo o acoplamento entre componentes e permitindo a evolução do sistema ao longo das sprints.
+A arquitetura da solução foi definida seguindo o padrão em camadas (*Layered Architecture*), adotando a separação entre responsabilidades específicas da aplicação em módulos independentes. Essa abordagem foi escolhida para facilitar a manutenção, escalabilidade e organização do código, reduzindo o acoplamento entre componentes e permitindo a evolução do sistema durante as sprints.
 
-A aplicação foi estruturada considerando a comunicação entre a interface do usuário e o banco de dados por meio de camadas intermediárias responsáveis pelo processamento das regras de negócio e manipulação dos dados. O fluxo ocorre de forma sequencial: as requisições são iniciadas pelo cliente, processadas pelos controladores, encaminhadas aos serviços responsáveis pelas regras de negócio, acessam a camada de persistência e, por fim, interagem com o banco de dados.
+A aplicação foi estruturada considerando o fluxo entre cliente, regras de negócio e persistência de dados. As requisições são iniciadas pela interface da aplicação, recebidas pelos controladores, processadas pelos serviços responsáveis pelas regras de negócio e posteriormente encaminhadas aos repositórios responsáveis pela comunicação com o banco de dados.
+
+O fluxo geral ocorre da seguinte forma:
+
+Cliente → Controller → Service → Repository → Banco de Dados
 
 O diagrama de arquitetura está apresentado a seguir:
 
-> _Inserir diagrama de arquitetura_
+<figure style="text-align: center; margin: 1.5rem auto;">
+ <figcaption>
+    Figura 10: Diagrama de arquitetura em camadas
+  </figcaption>
+<img src="../documents/others/assets/diagramaArquitetura.jpg" alt="Figura 10 – Diagrama de arquitetura em camadas" height="390" width="950">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+</figure>
 
 ### Descrição das camadas
 
 #### Controller
 
-A camada **Controller** é responsável por receber as requisições enviadas pela interface da aplicação, interpretar os dados recebidos e direcioná-los para a camada de serviços correspondente. Além disso, realiza validações iniciais dos parâmetros e retorna as respostas adequadas ao cliente.
+A camada **Controller** é responsável por receber as requisições enviadas pelo cliente, interpretar os parâmetros recebidos e encaminhar as solicitações para os serviços adequados. Além disso, atua no tratamento das respostas e retorno dos dados para a aplicação.
 
-Entre os controladores previstos para o sistema estão:
+Os controladores implementados atualmente no projeto são:
 
 - `AlunoController`
-- `IndicadorController`
-- `AtividadeController`
+- `EventoController`
 - `MentorController`
 - `MentoriaController`
-- `DashboardController`
-- `ImportacaoController`
-- `AuthController`
+- `ProgramaController`
+- `UsuarioController`
+
+Suas principais responsabilidades incluem:
+
+- Receber requisições HTTP;
+- Encaminhar operações para a camada de serviços;
+- Validar parâmetros básicos;
+- Retornar respostas apropriadas ao cliente.
+
+---
 
 #### Service
 
-A camada **Service** concentra as regras de negócio do sistema, sendo responsável por processar as operações da aplicação antes do acesso ao banco de dados. Nessa camada são implementadas validações e regras definidas nos requisitos funcionais e regras de negócio do projeto.
+A camada **Service** concentra as regras de negócio da aplicação, realizando o processamento das operações antes do acesso aos dados. Nessa camada são implementadas validações, regras específicas do domínio e processamento das funcionalidades do sistema.
 
-Algumas responsabilidades incluem:
-
-- Validar unicidade de CPF;
-- Aplicar exclusão lógica de registros;
-- Validar escalas de indicadores (1 a 5);
-- Controlar permissões por perfil de usuário;
-- Validar datas de entrega de atividades;
-- Processar importações de planilhas;
-- Gerar indicadores para dashboards.
-
-Serviços previstos:
+Os serviços implementados atualmente são:
 
 - `AlunoService`
-- `IndicadorService`
-- `AtividadeService`
-- `MentoriaService`
+- `EventoService`
 - `MentorService`
-- `DashboardService`
-- `ImportacaoService`
-- `AuthService`
+- `MentoriaService`
+- `ProgramaService`
+- `UsuarioService`
+
+Suas responsabilidades incluem:
+
+- Aplicar regras de negócio;
+- Validar informações recebidas;
+- Processar dados antes da persistência;
+- Orquestrar a comunicação entre controladores e repositórios.
+
+---
 
 #### Repository
 
-A camada **Repository** atua como intermediária entre a aplicação e o banco de dados, encapsulando consultas e operações de persistência. Sua principal função é centralizar o acesso aos dados, reduzindo o acoplamento entre regras de negócio e comandos SQL.
+A camada **Repository** atua como intermediária entre a aplicação e o banco de dados, encapsulando operações de acesso e manipulação dos dados.
 
-Repositórios previstos:
+Os repositórios implementados atualmente são:
 
 - `AlunoRepository`
-- `IndicadorRepository`
-- `AtividadeRepository`
+- `EventoRepository`
 - `MentorRepository`
 - `MentoriaRepository`
 - `ProgramaRepository`
-- `DashboardRepository`
+- `UsuarioRepository`
 
-Suas principais responsabilidades são:
+Suas principais responsabilidades incluem:
 
 - Realizar operações CRUD;
-- Executar consultas SQL;
-- Aplicar filtros e buscas;
-- Persistir dados no banco.
+- Executar consultas ao banco de dados;
+- Persistir e recuperar registros;
+- Centralizar o acesso aos dados.
+
+---
 
 #### Model
 
-A camada **Model** representa as entidades do domínio da aplicação e a estrutura lógica dos dados manipulados pelo sistema. Os modelos são responsáveis por definir atributos, relacionamentos e restrições das entidades utilizadas na plataforma.
+A camada **Model** representa as entidades do domínio da aplicação, definindo a estrutura lógica dos dados utilizados pelo sistema.
 
-As principais entidades identificadas no sistema são:
+As entidades identificadas no projeto incluem:
 
 - `Usuario`
 - `Aluno`
-- `Programa`
 - `Evento`
-- `Indicador`
-- `Atividade`
 - `Mentor`
 - `Mentoria`
-- `Observacao`
-- `Empregabilidade`
-- `Organizacao`
+- `Programa`
+
+Essas entidades são responsáveis por representar os objetos de negócio e seus relacionamentos dentro da aplicação.
+
+---
 
 ### Justificativa da arquitetura adotada
 
-A utilização da arquitetura em camadas permite separar responsabilidades específicas dentro do sistema, tornando o desenvolvimento mais organizado e facilitando futuras manutenções e expansões. Além disso, essa estrutura favorece a implementação de boas práticas de desenvolvimento, melhora a legibilidade do código e reduz impactos causados por alterações em componentes específicos da aplicação.
+A utilização da arquitetura em camadas permite separar responsabilidades específicas dentro do sistema, tornando o desenvolvimento mais organizado e reduzindo o acoplamento entre componentes. Essa organização facilita a manutenção do código, a implementação de novas funcionalidades e futuras expansões da aplicação.
 
-Essa arquitetura também se adequa às necessidades do projeto Pulse Mais, considerando a existência de diferentes perfis de usuários, múltiplos módulos funcionais e o grande volume de dados históricos que serão manipulados pela plataforma.
+Além disso, a estrutura adotada favorece a reutilização de componentes e a aplicação de boas práticas de desenvolvimento, permitindo que alterações em uma camada causem menor impacto nas demais partes do sistema.
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
@@ -897,7 +913,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 10: Diagrama de Casos de Uso
+    Figura 11: Diagrama de Casos de Uso
   </figcaption>
 <img src="others/assets/diagramaCasosUso.png" alt="Diagrama de Casos de Uso" width="620">
   <figcaption>
@@ -1607,7 +1623,7 @@ A seguir, a apresentação do wireframe desktop de baixa fidelidade, referente a
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 11: Wireframe Desktop Baixa Fidelidade (Coordenador)
+    Figura 12: Wireframe Desktop Baixa Fidelidade (Coordenador)
   </figcaption>
   <img src="others/assets/wireframes/wireFrameCoordenador.png" alt="Wireframe Coordenador" width="620">
   <figcaption>
@@ -1651,7 +1667,7 @@ Modal de confirmação exibido quando o coordenador aciona a exclusão de um alu
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 12: Wireframe Desktop Baixa Fidelidade (Aluno Ativo)
+    Figura 13: Wireframe Desktop Baixa Fidelidade (Aluno Ativo)
   </figcaption>
   <img src="others/assets/wireframes/wireFrameAluno.png" alt="Wireframe Aluno" width="620">
   <figcaption>
@@ -1680,7 +1696,7 @@ Painel individual do aluno com gráficos de linha exibindo sua evolução ao lon
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 13: Wireframe Desktop Baixa Fidelidade (Ex Aluno)
+    Figura 14: Wireframe Desktop Baixa Fidelidade (Ex Aluno)
   </figcaption>
   <img src="others/assets/wireframes/wireFrameEx.png" alt="Wireframe Ex Aluno" width="620">
   <figcaption>
@@ -1722,7 +1738,7 @@ Os wireframes apresentados a seguir demonstram as principais telas desenvolvidas
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 14: Wireframe Desktop Média Fidelidade (Coordenador)
+    Figura 15: Wireframe Desktop Média Fidelidade (Coordenador)
   </figcaption>
   <img src="others/assets/wireframes/wireFrameCoordenadorMed.png" alt="Wireframe Coordenador" width="620">
   <figcaption>
@@ -1763,7 +1779,7 @@ A tela de exclusão foi desenvolvida para garantir maior segurança durante proc
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 15: Wireframe Desktop Média Fidelidade (Aluno Ativo)
+    Figura 16: Wireframe Desktop Média Fidelidade (Aluno Ativo)
   </figcaption>
   <img src="others/assets/wireframes/wireFrameAlunoMed.png" alt="Wireframe Coordenador" width="620">
   <figcaption>
@@ -1794,7 +1810,7 @@ O dashboard do aluno foi desenvolvido para centralizar informações relevantes 
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Figura 16: Wireframe Desktop Média Fidelidade (Ex Aluno)
+    Figura 17: Wireframe Desktop Média Fidelidade (Ex Aluno)
   </figcaption>
   <img src="others/assets/wireframes/wireFrameExMed.png" alt="Wireframe Ex Aluno" width="620">
   <figcaption>
