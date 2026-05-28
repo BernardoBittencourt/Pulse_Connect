@@ -1,6 +1,8 @@
 import * as repo from '../repositories/eventoRepository';
 import { CreateEventoData } from '../repositories/eventoRepository';
 import { NotFoundError } from '../errors/AppError';
+import * as emailSvc from './emailService';
+import { findAllComUsuario } from '../repositories/alunoRepository';
 
 export async function listarEventos() {
   return repo.findAll();
@@ -8,21 +10,43 @@ export async function listarEventos() {
 
 export async function buscarEvento(id: number) {
   const evento = await repo.findById(id);
-  if (!evento) throw new NotFoundError(`Evento com id ${id} não encontrado`);
+  if (!evento) throw new NotFoundError(`Evento com id ${id} nao encontrado`);
   return evento;
 }
 
 export async function criarEvento(data: CreateEventoData) {
-  return repo.create(data);
+  const evento = await repo.create(data);
+
+  // RF007: notificar todos os alunos ativos sobre o novo evento
+  try {
+    const alunos = await findAllComUsuario({ ativo: true });
+    const emails = alunos
+      .filter(a => a.usuario?.email)
+      .map(a => a.usuario.email);
+
+    if (emails.length > 0) {
+      const dataStr = new Date(evento.data).toLocaleString('pt-BR');
+      const assunto = 'Novo evento: ' + evento.nome;
+      const corpo = 'Ola!\n\nNovo evento na Pulse Mais:\n\n'
+        + 'Nome: ' + evento.nome + '\n'
+        + 'Local: ' + evento.local + '\n'
+        + 'Data: ' + dataStr + '\n\nAte la!';
+      await emailSvc.enviarEmail(emails, assunto, corpo);
+    }
+  } catch (emailErr) {
+    console.warn('[eventoService] Falha ao enviar notificacao:', emailErr);
+  }
+
+  return evento;
 }
 
 export async function atualizarEvento(id: number, data: Parameters<typeof repo.update>[1]) {
   const evento = await repo.update(id, data);
-  if (!evento) throw new NotFoundError(`Evento com id ${id} não encontrado`);
+  if (!evento) throw new NotFoundError(`Evento com id ${id} nao encontrado`);
   return evento;
 }
 
 export async function deletarEvento(id: number) {
   const removido = await repo.remove(id);
-  if (!removido) throw new NotFoundError(`Evento com id ${id} não encontrado`);
+  if (!removido) throw new NotFoundError(`Evento com id ${id} nao encontrado`);
 }

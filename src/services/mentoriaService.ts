@@ -2,7 +2,7 @@ import * as repo from "../repositories/mentoriaRepository";
 import { CreateMentoriaData } from "../repositories/mentoriaRepository";
 import { NotFoundError, BadRequestError } from "../errors/AppError";
 import { findByIdIncludeInactive as findMentorById } from "../repositories/mentorRepository";
-import { findById as findAlunoById } from "../repositories/alunoRepository";
+import { findByIdIncludeInactive as findAlunoById } from "../repositories/alunoRepository";
 
 export async function listarMentorias() {
   return repo.findAll();
