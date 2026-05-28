@@ -43,6 +43,12 @@ export const deletar = asyncHandler(async (req: Request, res: Response) => {
   res.status(204).send();
 });
 
+// RF004 — Perfil Consolidado (somente-leitura — RN05)
+export const buscarPerfil = asyncHandler(async (req: Request, res: Response) => {
+  const perfil = await svc.buscarPerfilAluno(Number(req.params.id));
+  res.json(perfil);
+});
+
 export const atualizarPortal = asyncHandler(async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   if (isNaN(id)) throw new BadRequestError('ID inválido');

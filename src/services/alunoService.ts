@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import * as repo from '../repositories/alunoRepository';
-import { CreateAlunoData, AlunoFiltros } from '../repositories/alunoRepository';
+import { CreateAlunoData, AlunoFiltros, PerfilAluno } from '../repositories/alunoRepository';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
@@ -22,6 +22,9 @@ export async function buscarAluno(id: number) {
 }
 
 export async function criarAluno(data: CreateAlunoData) {
+  // RN01: impede CPF duplicado
+  const existente = await repo.findByCpf(data.cpf);
+  if (existente) throw new ConflictError('CPF já cadastrado');
   return repo.create(data);
 }
 
@@ -90,4 +93,11 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   if (senha !== undefined) payload.senha = await bcrypt.hash(senha, 10);
 
   return usuarioSvc.atualizarDadosPessoais(id, payload);
+}
+
+// RF004 — Perfil Consolidado (somente-leitura — RN05)
+export async function buscarPerfilAluno(id: number): Promise<PerfilAluno> {
+  const perfil = await repo.findPerfilById(id);
+  if (!perfil) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  return perfil;
 }
