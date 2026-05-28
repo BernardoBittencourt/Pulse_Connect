@@ -1,6 +1,11 @@
 import { Router } from 'express';
-import { listar, buscar, buscarPerfil, criar, atualizar, deletar, atualizarPortal } from '../controllers/alunoController';
-import { listar as listarEntregas, registrar, atualizar as atualizarEntrega, remover } from '../controllers/entregaController';
+import { listar, buscar, criar, atualizar, deletar } from '../controllers/alunoController';
+import {
+  listar as listarHistorico,
+  criar as criarHistorico,
+  atualizar as atualizarHistorico,
+  deletar as deletarHistorico,
+} from '../controllers/historicoProfissionalController';
 
 const alunoRoutes = Router();
 

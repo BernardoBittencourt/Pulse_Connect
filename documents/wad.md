@@ -1197,9 +1197,9 @@ classDiagram
     %% ============================================
     %% RELACIONAMENTOS — PROGRAMA
     %% ============================================
-    Programa "1" *-- "0..*" DefinicaoAtividade
-    DefinicaoAtividade "0..*" -- "1" Atividade
-    Programa "1" --> "1..*" Indicador : possui
+    DefinicaoAtividade "0..*" --> "1" Programa : vincula
+    DefinicaoAtividade "0..*" --> "1" Atividade : define
+    Indicador "0..*" --> "1" Programa : pertence
 
     %% ============================================
     %% RELACIONAMENTOS — MATRÍCULA
@@ -1249,7 +1249,7 @@ classDiagram
 >
 > O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação muitos-para-muitos com a classe Programa por meio da relação `gerencia`. Além disso, o Coordenador agrega Mentores sob sua responsabilidade por meio da relação `cadastra`, modelada como agregação (`Coordenador o-- Mentor`): o Mentor é entidade autônoma, com vida própria, que apenas se vincula operacionalmente a um Coordenador, podendo ser reatribuído sem comprometer sua existência no sistema.
 >
-> Cada Aluno se conecta aos programas por meio da classe associativa Matricula, que armazena data de ingresso e status de conclusão. A relação entre Programa e Atividade é modelada como composição (`Programa *-- DefinicaoAtividade`), refletindo que a atividade definida dentro de um programa só existe naquele contexto: se o Programa é encerrado ou removido, suas definições de atividade perdem razão de ser. A classe associativa DefinicaoAtividade carrega o atributo `ordem`, permitindo organizar a sequência das atividades dentro do programa.
+> Cada Aluno se conecta aos programas por meio da classe associativa Matricula, que armazena data de ingresso e status de conclusão. As atividades são vinculadas ao programa pela classe associativa DefinicaoAtividade (com atributo `ordem`), e os indicadores pertencem a um programa por meio do relacionamento 1:N, refletindo as FKs `id_programa` nas tabelas filhas. Dessa forma, o programa não guarda referências diretas a indicadores ou atividades, evitando dependência circular.
 >
 > Durante a jornada, o aluno executa Atividades por meio da classe associativa RealizaEntrega (com data de entrega) e participa de Eventos por meio da classe associativa ParticipacaoEvento (com presença booleana). A relação entre Evento e ParticipacaoEvento é modelada como agregação (`Evento o-- ParticipacaoEvento`): o evento existe independentemente das participações registradas, mas as agrega como parte de seu registro institucional. A avaliação de indicadores é modelada pela classe Avaliacao, que triangula Aluno, Indicador e Coordenador, registrando escala numérica e data da avaliação. A relação entre Aluno e Avaliacao é uma composição (`Aluno *-- Avaliacao`), uma vez que a avaliação pertence integralmente ao aluno avaliado e não faz sentido fora desse vínculo.
 >
