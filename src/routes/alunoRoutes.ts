@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { listar, buscar, buscarPerfil, criar, atualizar, deletar, atualizarPortal } from '../controllers/alunoController';
+import { listar as listarEntregas, registrar, atualizar as atualizarEntrega, remover } from '../controllers/entregaController';
 
 const alunoRoutes = Router();
 
@@ -11,5 +12,11 @@ alunoRoutes.post('/', criar);
 alunoRoutes.put('/:id/portal', atualizarPortal);
 alunoRoutes.put('/:id', atualizar);
 alunoRoutes.delete('/:id', deletar);
+
+// RF003 — sub-recurso entregas
+alunoRoutes.get('/:id/entregas', listarEntregas);
+alunoRoutes.post('/:id/entregas', registrar);
+alunoRoutes.put('/:id/entregas/:id_atividade', atualizarEntrega);
+alunoRoutes.delete('/:id/entregas/:id_atividade', remover);
 
 export { alunoRoutes };

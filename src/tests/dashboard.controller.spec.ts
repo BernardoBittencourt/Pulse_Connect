@@ -1,3 +1,8 @@
+// TESTE UNITÁRIO com mock de dashboardService — mas não mocka supabaseClient.
+// Ao importar `app`, o módulo supabaseClient é carregado e lança erro se
+// SUPABASE_URL / SUPABASE_KEY não estiverem no .env.
+// Correção: adicionar `jest.mock('../db/supabaseClient', () => ({ supabase: {} }))`
+// como primeira linha (antes de qualquer import), igual ao padrão de aluno.portal.spec.ts.
 import request from 'supertest';
 import { app } from '../app';
 import * as dashboardService from '../services/dashboardService';
