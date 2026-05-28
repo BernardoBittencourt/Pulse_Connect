@@ -18,10 +18,10 @@ alunoRoutes.put('/:id/portal', atualizarPortal);
 alunoRoutes.put('/:id', atualizar);
 alunoRoutes.delete('/:id', deletar);
 
-// historico profissional
-alunoRoutes.get('/:id/historico', listarHistorico);
-alunoRoutes.post('/:id/historico', criarHistorico);
-alunoRoutes.put('/:id/historico/:id_hist', atualizarHistorico);
-alunoRoutes.delete('/:id/historico/:id_hist', deletarHistorico);
+// RF003 — sub-recurso entregas
+alunoRoutes.get('/:id/entregas', listarEntregas);
+alunoRoutes.post('/:id/entregas', registrar);
+alunoRoutes.put('/:id/entregas/:id_atividade', atualizarEntrega);
+alunoRoutes.delete('/:id/entregas/:id_atividade', remover);
 
 export { alunoRoutes };

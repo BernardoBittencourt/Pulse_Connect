@@ -1,3 +1,7 @@
+// TESTE DE INTEGRAÇÃO — requer conexão real com o Supabase.
+// Cria e destrói registros reais nas tabelas usuario, coordenador e mentor.
+// Falha quando SUPABASE_URL / SUPABASE_KEY não estão no .env.
+// Para rodar localmente: configure o .env e execute `npm test`.
 import request from "supertest";
 import { app } from "../app";
 import { supabase } from "../db/supabaseClient";

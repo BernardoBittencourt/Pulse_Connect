@@ -1,3 +1,7 @@
+// TESTE DE INTEGRAÇÃO — requer conexão real com o Supabase.
+// Falha em CI/ambientes sem .env porque supabaseClient lança erro ao iniciar
+// quando SUPABASE_URL / SUPABASE_KEY não estão definidos.
+// Para rodar localmente: configure o .env e execute `npm test`.
 import request from 'supertest';
 import { app } from '../app';
 
