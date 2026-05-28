@@ -1897,7 +1897,17 @@ Além da visualização de oportunidades, as telas **Perfil do Ex-Aluno** e **Ce
 
 ## 3.4. Guia de estilos (sprint 3)
 
-_Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução_
+Este guia de estilos reúne as decisões visuais da plataforma Pulse Mais em um único documento de referência. Ele deve ser consultado sempre que um novo componente, tela ou fluxo for criado ou revisado, garantindo que qualquer membro da equipe, de design ou desenvolvimento, possa contribuir sem quebrar a consistência da interface.
+
+O guia está organizado em três eixos principais: **cores**, **tipografia** e **iconografia**. Para cada eixo, são fornecidos os tokens de design, os valores exatos em hexadecimal, as regras de aplicação e os contextos onde cada estilo deve e não deve ser usado.
+
+Algumas orientações gerais antes de usar o guia:
+
+- **Sempre prefira o token ao valor hexadecimal direto.** Referenciar `color-accent` em vez de `#25B057` garante que eventuais ajustes na paleta se propaguem automaticamente para toda a interface.
+- **Respeite a hierarquia tipográfica.** Cada nível da escala (Display, H1, H2, H3, Body, Caption) tem uma função específica. Não use um nível maior apenas para dar destaque visual, use negrito ou cor.
+- **Cores semânticas têm intenção.** `color-danger` (`#DC2626`) comunica perigo ou ação destrutiva; `color-warning` (`#F59E0B`) comunica atenção moderada. Usá-las fora desses contextos cria ruído na leitura do sistema pelo usuário.
+- **Contraste é obrigatório.** Sobre fundos escuros (`#003870`, `#25B057`) use sempre texto branco. Sobre fundos claros (`#F5F5F5`, `#FFFFFF`) use `#1E293B` para texto principal e `#6B7280` para texto de suporte. Nunca inverta essa regra.
+- **Componentes novos devem derivar dos existentes.** Antes de criar um novo estilo, verifique se uma combinação dos tokens já definidos resolve o problema. Proliferação de variantes não documentadas é a principal causa de inconsistência visual ao longo do projeto.
 
 ### 3.4.1. Cores
 
@@ -1905,11 +1915,7 @@ O guia de estilos da plataforma Pulse Mais estabelece as diretrizes visuais que 
 
 A identidade visual foi construída a partir da marca da Pulse Mais, preservando suas cores institucionais como base e expandindo-as com um conjunto de cores funcionais para feedback de interface, estados e semântica de informação.
 
----
-
-## 3.4.1 Cores
-
-A paleta da plataforma é dividida em três grupos: cores primárias (identidade institucional), cores de superfície (estrutura e layout) e cores semânticas (feedback e estados). Nenhuma cor foi escolhida de forma ornamental aleatória — cada uma tem função, aplicação e semântica definidas.
+A paleta da plataforma é dividida em três grupos: cores primárias (identidade institucional), cores de superfície (estrutura e layout) e cores semânticas (feedback e estados). Nenhuma cor foi escolhida de forma ornamental aleatória, cada uma tem função, aplicação e semântica definidas.
 
 ### Cores Primárias
 
@@ -1974,7 +1980,7 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 | **H1**      | 28px    | 700 (Bold) | `#003870`  | Saudações personalizadas de homepage (ex: "Olá, Carlos."). Um por tela.                                                                       |
 | **H2**      | 22–24px | 700 (Bold) | `#003870`  | Títulos de seção dentro de uma tela (ex: "Perfil do Aluno", "Dashboard"). Orienta a navegação visual.                                         |
 | **H3**      | 18–20px | 700 (Bold) | `#003870`  | Subtítulos de card, rótulos de categoria, cabeçalhos de grupo (ex: "O que é possível fazer?").                                                |
-| **Body**    | 13–14px | 400–600    | `#1E293B`  | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 400 para conteúdo. |
+| **Body**    | 13–14px | 400–600    | `#1E293B`  | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 500 para conteúdo. |
 | **Caption** | 11–12px | 500–600    | `#6B7280`  | Metadados, legendas, texto de suporte, badges de status. Nunca abaixo de 11px para manter legibilidade.                                       |
 
 ### Pesos utilizados
@@ -1993,9 +1999,9 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 **Tela de login:**
 
 - Título "Bem-vindo de volta" → 32px / 700 / `#003870`
-- Subtítulo descritivo → 14px / 400 / `#6B7280`
+- Subtítulo descritivo → 14px / 500 / `#6B7280`
 - Labels de campo → 12px / 500 / `#1E293B`
-- Placeholders → 14px / 400 / `#6B7280`
+- Placeholders → 14px / 500 / `#6B7280`
 - Texto do botão → 14px / 600 / `#FFFFFF`
   **Homepage (área logada):**
 - Saudação personalizada → 28px / 700 / `#003870`
