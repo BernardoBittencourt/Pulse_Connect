@@ -2794,7 +2794,7 @@ Esta subseção reúne as 14 consultas SQL compostas que sustentam o back-end, g
 
 | 3 — Filtragem / Identificação de alunos em risco | — RF009, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                | SELECT a.id_aluno, a.cpf, r.status, r.frequencia FROM aluno a JOIN realiza r ON r.id_aluno = a.id_aluno WHERE a.ativo = true AND (r.status <> 'concluido' OR r.frequencia < $1);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Expressão SQL**                                | SELECT a.id_aluno, a.cpf, r.status, r.frequencia FROM aluno a JOIN realiza r ON r.id_aluno = a.id_aluno WHERE a.ativo = true AND (r.status <> 'concluido' OR r.frequencia < $1);                                               f                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | **Proposições lógicas**                          | $A$: Aluno está ativo (a.ativo = true) <br> $B$: Status do programa é concluído (r.status = 'concluido') <br> $C$: Frequência está abaixo do limite (r.frequencia < $1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Expressão lógica proposicional**               | $A \land (\lnot B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | **Tabela Verdade**                               | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$\lnot B$</th> <th>$\lnot B \lor C$</th> <th>$A \land (\lnot B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
@@ -2880,9 +2880,72 @@ Em síntese, as consultas 1 a 14 cobrem: prevenção de duplicidades em cadastro
 
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
-_Utilize um link para outra página de documentação contendo a descrição completa de cada endpoint. Ou descreva aqui cada endpoint criado para seu sistema._
+A documentação completa e navegável de todos os endpoints da API está disponível em runtime na rota **`GET /docs`** da própria aplicação. A página é renderizada a partir do arquivo [`src/docs/apiDocs.ts`](../src/docs/apiDocs.ts) e exibe, para cada endpoint: método HTTP, endereço, headers relevantes, parâmetros (path/query), formato do body de request, formato do body de resposta, todos os status codes possíveis e os RF/RN vinculados.
 
-_Cada endpoint deve conter endereço, método (GET, POST, PUT, PATCH, DELETE), header, body, formatos de response e os status codes possíveis (200, 201, 204, 400, 401, 403, 404, 409, 422, 500)._
+A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os detalhes de cada um (headers, body, exemplos de resposta, status codes) estão na rota `/docs`.
+
+| Endereço                                  | Método | Descrição                                                            | RF / RN              |
+| ----------------------------------------- | ------ | -------------------------------------------------------------------- | -------------------- |
+| `/health`                                 | GET    | Health check do servidor e do banco                                  | —                    |
+| `/usuarios`                               | GET    | Lista todos os usuários                                              | RF001                |
+| `/usuarios/:id`                           | GET    | Busca usuário por ID                                                 | RF001                |
+| `/usuarios`                               | POST   | Cria novo usuário                                                    | RF001, RN01          |
+| `/usuarios/:id`                           | PUT    | Atualiza dados do usuário                                            | RF001                |
+| `/usuarios/:id`                           | DELETE | Remove usuário fisicamente                                           | —                    |
+| `/alunos`                                 | GET    | Lista alunos com filtros (nome, cpf, email, ativo)                   | RF001, RF009, RN02   |
+| `/alunos/:id`                             | GET    | Busca aluno por ID                                                   | RF001                |
+| `/alunos/:id/perfil`                      | GET    | Perfil consolidado do aluno (somente-leitura)                        | RF004, RN05          |
+| `/alunos`                                 | POST   | Cria vínculo de aluno                                                | RF001                |
+| `/alunos/:id`                             | PUT    | Atualiza dados do aluno                                              | RF001                |
+| `/alunos/:id/portal`                      | PUT    | Atualiza dados via Portal do Aluno                                   | RF005, RN09          |
+| `/alunos/:id`                             | DELETE | Inativa o aluno (exclusão lógica)                                    | RF001, RN02          |
+| `/alunos/:id/entregas`                    | GET    | Lista entregas de atividades do aluno                                | RF003                |
+| `/alunos/:id/entregas`                    | POST   | Registra entrega de atividade                                        | RF003, RN04          |
+| `/alunos/:id/historico`                   | GET    | Lista histórico profissional                                         | RF010                |
+| `/alunos/:id/historico`                   | POST   | Cria registro de histórico profissional                              | RF010                |
+| `/alunos/:id/historico/:id_hist`          | PUT    | Atualiza registro do histórico                                       | RF010                |
+| `/alunos/:id/historico/:id_hist`          | DELETE | Remove registro do histórico                                         | RF010                |
+| `/mentores`                               | GET    | Lista todos os mentores                                              | RF011                |
+| `/mentores/:id`                           | GET    | Busca mentor por ID                                                  | RF011                |
+| `/mentores/:id/mentorandos`               | GET    | Lista alunos vinculados ao mentor                                    | RF013                |
+| `/mentores`                               | POST   | Cria novo mentor                                                     | RF011                |
+| `/mentores/:id`                           | PUT    | Atualiza mentor                                                      | RF011                |
+| `/mentores/:id`                           | DELETE | Inativa o mentor (exclusão lógica)                                   | RF011, RN13          |
+| `/mentorias`                              | GET    | Lista todas as mentorias                                             | RF012                |
+| `/mentorias/:id`                          | GET    | Busca mentoria por ID                                                | RF012                |
+| `/mentorias`                              | POST   | Cria nova mentoria vinculando mentor e aluno                         | RF012, RN12          |
+| `/mentorias/:id`                          | PUT    | Atualiza mentoria                                                    | RF012                |
+| `/mentorias/:id`                          | DELETE | Remove a mentoria                                                    | RF012                |
+| `/programas`                              | GET    | Lista todos os programas                                             | —                    |
+| `/programas/:id`                          | GET    | Busca programa por ID                                                | —                    |
+| `/programas`                              | POST   | Cria novo programa                                                   | —                    |
+| `/programas/:id`                          | PUT    | Atualiza programa                                                    | —                    |
+| `/programas/:id`                          | DELETE | Remove programa                                                      | —                    |
+| `/eventos`                                | GET    | Lista todos os eventos                                               | RF007                |
+| `/eventos/:id`                            | GET    | Busca evento por ID                                                  | RF007                |
+| `/eventos`                                | POST   | Cria evento (notifica alunos ativos por e-mail)                      | RF007                |
+| `/eventos/:id`                            | PUT    | Atualiza evento                                                      | RF007                |
+| `/eventos/:id`                            | DELETE | Remove evento                                                        | RF007                |
+| `/indicadores`                            | GET    | Lista indicadores de avaliação                                       | RF002                |
+| `/indicadores/:id`                        | GET    | Busca indicador por ID                                               | RF002                |
+| `/indicadores`                            | POST   | Cria indicador vinculado a programa                                  | RF002, RN03          |
+| `/indicadores/:id`                        | PUT    | Atualiza indicador                                                   | RF002                |
+| `/indicadores/:id`                        | DELETE | Remove indicador                                                     | RF002                |
+| `/avaliacoes`                             | GET    | Lista todas as avaliações                                            | RF002                |
+| `/avaliacoes/:id`                         | GET    | Busca avaliação por ID                                               | RF002                |
+| `/avaliacoes`                             | POST   | Registra avaliação de indicador para um aluno                        | RF002, RN03, RN10    |
+| `/avaliacoes/:id`                         | PUT    | Atualiza avaliação                                                   | RF002                |
+| `/avaliacoes/:id`                         | DELETE | Remove avaliação                                                     | RF002                |
+| `/atividades`                             | GET    | Lista atividades                                                     | RF003                |
+| `/atividades/:id`                         | GET    | Busca atividade por ID                                               | RF003                |
+| `/atividades`                             | POST   | Cria atividade                                                       | RF003                |
+| `/atividades/:id`                         | PUT    | Atualiza atividade                                                   | RF003                |
+| `/atividades/:id`                         | DELETE | Remove atividade                                                     | RF003                |
+| `/importacao/alunos`                      | POST   | Importa alunos a partir de CSV/XLSX (multipart)                      | RF006, RN06, RN08    |
+| `/dashboard`                              | GET    | Indicadores agregados de impacto institucional                       | RF008                |
+| `/acompanha`                              | POST   | Cria vínculo de acompanhamento mentor↔aluno↔programa                 | RF013                |
+
+Todos os erros seguem o formato padrão `{ "error": "mensagem descritiva" }`. Os status codes utilizados pelo sistema são: **200** (sucesso em GET/PUT), **201** (criação), **204** (deleção/inativação sem corpo), **207** (importação parcial), **400** (dados inválidos — `BadRequestError`), **404** (recurso não encontrado — `NotFoundError`), **409** (conflito — `ConflictError`) e **500** (erro interno).
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
