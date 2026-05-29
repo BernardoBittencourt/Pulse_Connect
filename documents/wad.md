@@ -2958,7 +2958,7 @@ Antes do desenvolvimento das telas, foi definido o Guia de Estilos da aplicaçã
 <figcaption>
 Figura 18: Guia de Estilos — Paleta de Cores e Tipografia
 </figcaption>
-<img src="others/assets/primeira-versao/guia-estilos.png" alt="Guia de Estilos da aplicação" width="620">
+<img src="../documents/others/assets/primeira-versao/guia-estilos.png" alt="Guia de Estilos da aplicação" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3016,7 +3016,7 @@ A tela de entrada da plataforma apresenta o formulário de autenticação com ca
 <figcaption>
 Figura 19: Tela de Login
 </figcaption>
-<img src="others/assets/primeira-versao/tela-login.png" alt="Tela de Login do PulseConnect" width="620">
+<img src="../documents/others/assets/primeira-versao/tela-login.png" alt="Tela de Login do PulseConnect" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3034,7 +3034,7 @@ A homepage do aluno apresenta uma saudação personalizada, um banner do program
 <figcaption>
 Figura 20: Homepage — Aluno Ativo
 </figcaption>
-<img src="others/assets/primeira-versao/home-aluno.png" alt="Homepage do aluno ativo" width="620">
+<img src="../documents/others/assets/primeira-versao/home-aluno.png" alt="Homepage do aluno ativo" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3051,7 +3051,7 @@ O dashboard de desempenho permite ao aluno acompanhar sua evolução ao longo do
 <figcaption>
 Figura 21: Dashboard de Desempenho — Aluno Ativo
 </figcaption>
-<img src="others/assets/primeira-versao/dashboard-aluno.png" alt="Dashboard do aluno ativo" width="620">
+<img src="../documents/others/assets/primeira-versao/dashboard-aluno.png" alt="Dashboard do aluno ativo" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3065,7 +3065,7 @@ Tela de edição do perfil do aluno com campos para nome, e-mail, telefone, ende
 <figcaption>
 Figura 22: Meu Perfil — Aluno Ativo
 </figcaption>
-<img src="others/assets/primeira-versao/perfil-aluno.png" alt="Tela de perfil do aluno ativo" width="620">
+<img src="../documents/others/assets/primeira-versao/perfil-aluno.png" alt="Tela de perfil do aluno ativo" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3083,7 +3083,7 @@ A homepage do coordenador apresenta um panorama geral do desempenho e engajament
 <figcaption>
 Figura 23: Homepage — Coordenador
 </figcaption>
-<img src="others/assets/primeira-versao/home-coordenador.png" alt="Homepage do coordenador" width="620">
+<img src="../documents/others/assets/primeira-versao/home-coordenador.png" alt="Homepage do coordenador" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3097,7 +3097,7 @@ Tela de edição do perfil do coordenador com campos para nome completo, e-mail,
 <figcaption>
 Figura 24: Meu Perfil — Coordenador
 </figcaption>
-<img src="others/assets/primeira-versao/perfil-coordenador.png" alt="Tela de perfil do coordenador" width="620">
+<img src="../documents/others/assets/primeira-versao/perfil-coordenador.png" alt="Tela de perfil do coordenador" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3111,7 +3111,7 @@ O dashboard do coordenador exibe indicadores de impacto consolidados da platafor
 <figcaption>
 Figura 25: Dashboard Geral dos Alunos — Coordenador
 </figcaption>
-<img src="others/assets/primeira-versao/dashboard-coordenador.png" alt="Dashboard geral dos alunos" width="620">
+<img src="../documents/others/assets/primeira-versao/dashboard-coordenador.png" alt="Dashboard geral dos alunos" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3125,7 +3125,7 @@ Tela de gestão dos alunos com visualização em cards, filtros de busca e botã
 <figcaption>
 Figura 26: Listagem de Alunos — Coordenador
 </figcaption>
-<img src="others/assets/primeira-versao/listagem-alunos.png" alt="Listagem de alunos" width="620">
+<img src="../documents/others/assets/primeira-versao/listagem-alunos.png" alt="Listagem de alunos" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3139,7 +3139,7 @@ Formulário de cadastro de novo aluno dividido entre dados pessoais e dados acad
 <figcaption>
 Figura 27: Cadastro de Novo Aluno
 </figcaption>
-<img src="others/assets/primeira-versao/cadastro-aluno.png" alt="Tela de cadastro de novo aluno" width="620">
+<img src="../documents/others/assets/primeira-versao/cadastro-aluno.png" alt="Tela de cadastro de novo aluno" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3153,7 +3153,7 @@ Tela de acompanhamento de presença por turma, exibindo frequência média e sta
 <figcaption>
 Figura 28: Registro de Frequência
 </figcaption>
-<img src="others/assets/primeira-versao/frequencia.png" alt="Tela de registro de frequência" width="620">
+<img src="../documents/others/assets/primeira-versao/frequencia.png" alt="Tela de registro de frequência" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3167,7 +3167,7 @@ Modal de confirmação para exclusão irreversível do perfil de um aluno.
 <figcaption>
 Figura 29: Modal de Exclusão de Perfil
 </figcaption>
-<img src="others/assets/primeira-versao/exclusao-aluno.png" alt="Modal de exclusão de perfil de aluno" width="620">
+<img src="../documents/others/assets/primeira-versao/exclusao-aluno.png" alt="Modal de exclusão de perfil de aluno" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3185,7 +3185,7 @@ A homepage do ex-aluno apresenta um panorama de suas oportunidades, histórico e
 <figcaption>
 Figura 30: Homepage — Ex-Aluno
 </figcaption>
-<img src="others/assets/primeira-versao/home-ex-aluno.png" alt="Homepage do ex-aluno" width="620">
+<img src="../documents/others/assets/primeira-versao/home-ex-aluno.png" alt="Homepage do ex-aluno" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3199,7 +3199,7 @@ Tela de edição do perfil do ex-aluno com campos equivalentes ao perfil de alun
 <figcaption>
 Figura 31: Meu Perfil — Ex-Aluno
 </figcaption>
-<img src="others/assets/primeira-versao/perfil-ex-aluno.png" alt="Tela de perfil do ex-aluno" width="620">
+<img src="../documents/others/assets/primeira-versao/perfil-ex-aluno.png" alt="Tela de perfil do ex-aluno" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3213,7 +3213,7 @@ Tela de listagem de oportunidades no ecossistema Pulse Mais.
 <figcaption>
 Figura 32: Oportunidades — Ex-Aluno
 </figcaption>
-<img src="others/assets/primeira-versao/oportunidades.png" alt="Tela de oportunidades do ex-aluno" width="620">
+<img src="../documents/others/assets/primeira-versao/oportunidades.png" alt="Tela de oportunidades do ex-aluno" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -3227,7 +3227,7 @@ Tela que exibe o histórico completo do ex-aluno e a listagem dos certificados o
 <figcaption>
 Figura 33: Conquistas e Certificados
 </figcaption>
-<img src="others/assets/primeira-versao/certificados.png" alt="Tela de conquistas e certificados" width="620">
+<img src="../documents/others/assets/primeira-versao/certificados.png" alt="Tela de conquistas e certificados" width="620">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
