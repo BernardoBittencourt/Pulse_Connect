@@ -1471,6 +1471,175 @@ sequenceDiagram
   end
 ```
 
+#### Diagrama 4 — Cadastro de Mentor (RF011 + RN12)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as MentorController
+  participant S as MentorService
+  participant R as MentorRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Cadastro de mentor com sucesso
+    Coord->>C: POST /mentores
+    activate C
+    C->>S: criarMentor(dados)
+    activate S
+    S->>R: create(data)
+    activate R
+    R->>B: INSERT INTO mentor (ativo: true)
+    activate B
+    B-->>R: mentor persistido
+    deactivate B
+    R-->>S: mentor criado
+    deactivate R
+    S-->>C: mentor
+    deactivate S
+    C-->>Coord: HTTP 201 Created
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Mentor nao encontrado para inativacao (RN12)
+    Coord->>C: DELETE /mentores/:id
+    activate C
+    C->>S: inativarMentor(id)
+    activate S
+    S->>R: findByIdIncludeInactive(id)
+    activate R
+    R->>B: SELECT * FROM mentor WHERE id_usuario=?
+    activate B
+    B-->>R: null - mentor nao existe
+    deactivate B
+    R-->>S: null
+    deactivate R
+    Note over S: Mentor inexistente - lanca NotFoundError (RN12)
+    S-->>C: erro: Mentor nao encontrado
+    deactivate S
+    C-->>Coord: HTTP 404 Not Found
+    deactivate C
+  end
+```
+
+#### Diagrama 5 — Registro de Mentoria (RF012 + RN11)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as MentoriaController
+  participant S as MentoriaService
+  participant RM as MentorRepository
+  participant RA as AlunoRepository
+  participant R as MentoriaRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Registro de mentoria com sucesso (RN11)
+    Coord->>C: POST /mentorias
+    activate C
+    C->>S: criarMentoria(dados)
+    activate S
+    S->>RM: findByIdIncludeInactive(id_mentor)
+    activate RM
+    RM->>B: SELECT * FROM mentor WHERE id_usuario=?
+    activate B
+    B-->>RM: mentor (ativo: true)
+    deactivate B
+    RM-->>S: mentor ativo
+    deactivate RM
+    S->>RA: findByIdIncludeInactive(id_aluno)
+    activate RA
+    RA->>B: SELECT * FROM aluno WHERE id_usuario=?
+    activate B
+    B-->>RA: aluno (ativo: true)
+    deactivate B
+    RA-->>S: aluno ativo
+    deactivate RA
+    S->>R: create(mentoriaData)
+    activate R
+    R->>B: INSERT INTO mentoria
+    activate B
+    B-->>R: id_mentoria gerado
+    deactivate B
+    R-->>S: mentoria persistida
+    deactivate R
+    S->>R: createRealiza(id_mentor, id_mentoria)
+    activate R
+    R->>B: INSERT INTO realiza
+    activate B
+    B-->>R: ok
+    deactivate B
+    R-->>S: ok
+    deactivate R
+    S->>R: createParticipaMentoria(id_aluno, id_mentoria)
+    activate R
+    R->>B: INSERT INTO participa_mentoria
+    activate B
+    B-->>R: ok
+    deactivate B
+    R-->>S: ok
+    deactivate R
+    S-->>C: mentoria criada
+    deactivate S
+    C-->>Coord: HTTP 201 Created
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO 1 - Mentor inativo (RN11)
+    Coord->>C: POST /mentorias - mentor inativo
+    activate C
+    C->>S: criarMentoria(dados)
+    activate S
+    S->>RM: findByIdIncludeInactive(id_mentor)
+    activate RM
+    RM->>B: SELECT * FROM mentor WHERE id_usuario=?
+    activate B
+    B-->>RM: mentor (ativo: false)
+    deactivate B
+    RM-->>S: mentor inativo
+    deactivate RM
+    Note over S: Bloqueio - viola RN11 - lanca BadRequestError
+    S-->>C: erro: Mentor inativo
+    deactivate S
+    C-->>Coord: HTTP 400 Bad Request
+    deactivate C
+  end
+
+  rect rgb(26, 107, 130)
+    Note over C,B: FLUXO ALTERNATIVO 2 - Aluno nao encontrado (RN11)
+    Coord->>C: POST /mentorias - aluno inexistente
+    activate C
+    C->>S: criarMentoria(dados)
+    activate S
+    S->>RM: findByIdIncludeInactive(id_mentor)
+    activate RM
+    RM->>B: SELECT * FROM mentor WHERE id_usuario=?
+    activate B
+    B-->>RM: mentor (ativo: true)
+    deactivate B
+    RM-->>S: mentor ativo
+    deactivate RM
+    S->>RA: findByIdIncludeInactive(id_aluno)
+    activate RA
+    RA->>B: SELECT * FROM aluno WHERE id_usuario=?
+    activate B
+    B-->>RA: null - aluno nao existe
+    deactivate B
+    RA-->>S: null
+    deactivate RA
+    Note over S: Aluno inexistente - lanca NotFoundError (RN11)
+    S-->>C: erro: Aluno nao encontrado
+    deactivate S
+    C-->>Coord: HTTP 404 Not Found
+    deactivate C
+  end
+```
+
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
 _Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções)._
