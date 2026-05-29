@@ -2880,9 +2880,18 @@ Em síntese, as consultas 1 a 14 cobrem: prevenção de duplicidades em cadastro
 
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
-A documentação completa e navegável de todos os endpoints da API está disponível em runtime na rota **`GET /docs`** da própria aplicação. A página é renderizada a partir do arquivo [`src/docs/apiDocs.ts`](../src/docs/apiDocs.ts) e exibe, para cada endpoint: método HTTP, endereço, headers relevantes, parâmetros (path/query), formato do body de request, formato do body de resposta, todos os status codes possíveis e os RF/RN vinculados.
+A documentação completa e navegável de todos os endpoints da API está disponível de duas formas:
 
-A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os detalhes de cada um (headers, body, exemplos de resposta, status codes) estão na rota `/docs`.
+- **Versão estática (para leitura rápida):** [`api-docs.html`](api-docs.html) — cópia HTML pronta para ser baixada ou aberta direto no navegador, sem precisar rodar o servidor. Após o clone do repositório, basta abrir o arquivo localmente (`open documents/api-docs.html` no macOS ou duplo-clique no Finder/Explorer).
+- **Versão dinâmica (servida pelo Express):** rota **`GET /docs`** da própria aplicação. Para acessar, rode `npm run dev` e abra `http://localhost:3000/docs` no navegador.
+
+Ambas as versões são renderizadas a partir do arquivo [`src/docs/apiDocs.ts`](../src/docs/apiDocs.ts) e exibem, para cada endpoint: método HTTP, endereço, headers relevantes, parâmetros (path/query), formato do body de request, formato do body de resposta, todos os status codes possíveis e os RF/RN vinculados. A versão estática deve ser regenerada manualmente após mudanças no `apiDocs.ts` rodando o comando:
+
+```bash
+npx tsx -e "import { apiDocsHtml } from './src/docs/apiDocs'; process.stdout.write(apiDocsHtml);" > documents/api-docs.html
+```
+
+A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os detalhes de cada um (headers, body, exemplos de resposta, status codes) estão na documentação HTML.
 
 | Endereço                                  | Método | Descrição                                                            | RF / RN              |
 | ----------------------------------------- | ------ | -------------------------------------------------------------------- | -------------------- |
