@@ -811,7 +811,7 @@ O diagrama de arquitetura está apresentado a seguir:
  <figcaption>
     Figura 10: Diagrama de arquitetura em camadas
   </figcaption>
-<img src="../documents/others/assets/diagramaArquitetura.jpg" alt="Figura 10 – Diagrama de arquitetura em camadas" height="390" width="950">
+<img src="../documents/others/assets/diagramaArquitetura.png" alt="Figura 10 – Diagrama de arquitetura em camadas" height="490" width="1200">
   <figcaption>
     Fonte: Produção dos Autores (2026)
   </figcaption>
@@ -825,19 +825,27 @@ A camada **Controller** é responsável por receber as requisições enviadas pe
 
 Os controladores implementados atualmente no projeto são:
 
-- `AlunoController`
-- `EventoController`
-- `MentorController`
-- `MentoriaController`
-- `ProgramaController`
-- `UsuarioController`
+* `AcompanhaController`
+* `AlunoController`
+* `AtividadeController`
+* `AvaliacaoController`
+* `DashboardController`
+* `EntregaController`
+* `EventoController`
+* `HistoricoProfissionalController`
+* `ImportacaoController`
+* `IndicadorController`
+* `MentorController`
+* `MentoriaController`
+* `ProgramaController`
+* `UsuarioController`
 
 Suas principais responsabilidades incluem:
 
-- Receber requisições HTTP;
-- Encaminhar operações para a camada de serviços;
-- Validar parâmetros básicos;
-- Retornar respostas apropriadas ao cliente.
+* Receber requisições HTTP;
+* Encaminhar operações para a camada de serviços;
+* Validar parâmetros básicos;
+* Retornar respostas apropriadas ao cliente.
 
 ---
 
@@ -847,19 +855,27 @@ A camada **Service** concentra as regras de negócio da aplicação, realizando 
 
 Os serviços implementados atualmente são:
 
-- `AlunoService`
-- `EventoService`
-- `MentorService`
-- `MentoriaService`
-- `ProgramaService`
-- `UsuarioService`
+* `AcompanhaService`
+* `AlunoService`
+* `AtividadeService`
+* `AvaliacaoService`
+* `DashboardService`
+* `EmailService`
+* `EntregaService`
+* `EventoService`
+* `ImportacaoService`
+* `IndicadorService`
+* `MentorService`
+* `MentoriaService`
+* `ProgramaService`
+* `UsuarioService`
 
 Suas responsabilidades incluem:
 
-- Aplicar regras de negócio;
-- Validar informações recebidas;
-- Processar dados antes da persistência;
-- Orquestrar a comunicação entre controladores e repositórios.
+* Aplicar regras de negócio;
+* Validar informações recebidas;
+* Processar dados antes da persistência;
+* Orquestrar a comunicação entre controladores e repositórios.
 
 ---
 
@@ -869,19 +885,26 @@ A camada **Repository** atua como intermediária entre a aplicação e o banco d
 
 Os repositórios implementados atualmente são:
 
-- `AlunoRepository`
-- `EventoRepository`
-- `MentorRepository`
-- `MentoriaRepository`
-- `ProgramaRepository`
-- `UsuarioRepository`
+* `AcompanhaRepository`
+* `AlunoRepository`
+* `AtividadeRepository`
+* `AvaliacaoRepository`
+* `DashboardRepository`
+* `EntregaRepository`
+* `EventoRepository`
+* `HistoricoProfissionalRepository`
+* `IndicadorRepository`
+* `MentorRepository`
+* `MentoriaRepository`
+* `ProgramaRepository`
+* `UsuarioRepository`
 
 Suas principais responsabilidades incluem:
 
-- Realizar operações CRUD;
-- Executar consultas ao banco de dados;
-- Persistir e recuperar registros;
-- Centralizar o acesso aos dados.
+* Realizar operações CRUD;
+* Executar consultas ao banco de dados;
+* Persistir e recuperar registros;
+* Centralizar o acesso aos dados.
 
 ---
 
@@ -891,12 +914,18 @@ A camada **Model** representa as entidades do domínio da aplicação, definindo
 
 As entidades identificadas no projeto incluem:
 
-- `Usuario`
-- `Aluno`
-- `Evento`
-- `Mentor`
-- `Mentoria`
-- `Programa`
+* `Acompanha`
+* `Aluno`
+* `Atividade`
+* `Avaliacao`
+* `Entrega`
+* `Evento`
+* `HistoricoProfissional`
+* `Indicador`
+* `Mentor`
+* `Mentoria`
+* `Programa`
+* `Usuario`
 
 Essas entidades são responsáveis por representar os objetos de negócio e seus relacionamentos dentro da aplicação.
 
