@@ -158,12 +158,20 @@ Se tudo estiver certo, você vai ver no terminal:
 
 **5. Verifique se está funcionando**
 
-Abra o navegador e acesse:
+Com o `npm run dev` rodando (passo 4), abra o navegador e acesse:
 
 - `http://localhost:3000/health` → deve mostrar `{"status":"ok","project":"Pulse Mais G01"}`
 - `http://localhost:3000/alunos` → deve mostrar `[]` ou uma lista de alunos
+- `http://localhost:3000/docs` → documentação navegável de todos os endpoints da API (mesma página descrita na seção 3.7 do WAD)
 
-Se aparecer qualquer um dos dois, está funcionando! ✅
+Se aparecer qualquer um dos três, está funcionando! ✅
+
+> ⚠️ **Os dois comandos são obrigatórios para visualizar qualquer coisa em `localhost:3000`:**
+>
+> 1. **`npm install`** (passo 2) — instala todas as dependências do projeto na pasta `node_modules`. Sem isso, o servidor nem sobe (`Cannot find module ...`). Só precisa rodar uma vez após clonar o repositório, ou de novo quando alguém adicionar uma nova dependência.
+> 2. **`npm run dev`** (passo 4) — sobe o servidor Express. Precisa ficar rodando em um terminal aberto enquanto você usa as URLs do `localhost:3000`. Se fechar o terminal ou apertar `Ctrl+C`, o servidor para e as URLs ficam inacessíveis — basta rodar `npm run dev` de novo para subir.
+>
+> Se você baixou o repositório agora ou trocou de branch e algo deu errado ao subir o servidor, rode `npm install` antes de tentar de novo.
 
 ---
 
