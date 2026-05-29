@@ -3733,17 +3733,353 @@ A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausê
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
-Durante a sprint 3, iniciou-se o desenvolvimento da primeira versão da aplicação web da Pulse Mais, com foco na definição da estrutura visual da plataforma, organização da navegação e validação da experiência dos usuários. Nesta etapa, o principal avanço está sendo a construção do protótipo de alta fidelidade da aplicação, desenvolvido para representar de forma mais próxima possível o funcionamento final do sistema.
+Durante a Sprint 3 (Semanas 5 e 6), iniciou-se o desenvolvimento da primeira versão da aplicação web da **Pulse Mais**, com foco na definição da estrutura visual da plataforma, organização da navegação e validação da experiência dos usuários. O principal avanço desta etapa foi a construção do protótipo de alta fidelidade da aplicação, desenvolvido para representar de forma mais próxima possível o funcionamento final do sistema — o **PulseConnect**.
 
-A proposta da aplicação consiste em centralizar as informações dos jovens atendidos pela Pulse Mais em uma única plataforma digital, substituindo o uso fragmentado de planilhas e registros dispersos. A partir disso, o protótipo vem sendo elaborado considerando as necessidades identificadas nas personas e nos desafios operacionais observados durante o levantamento de requisitos.
+A proposta da aplicação consiste em centralizar as informações dos jovens atendidos pela Pulse Mais em uma única plataforma digital (SSOT — *Single Source of Truth*), substituindo o uso fragmentado de planilhas e registros dispersos. O protótipo foi elaborado considerando as necessidades identificadas nas personas e nos desafios operacionais observados durante o levantamento de requisitos nas sprints anteriores.
 
-Até o momento, estão em desenvolvimento as telas iniciais da aplicação, como login, dashboard principal e páginas de consulta de informações dos alunos. Também está sendo estruturado o fluxo de centralização dos dados dos jovens, permitindo consolidar informações que atualmente se encontram distribuídas em múltiplas planilhas e registros descentralizados. Paralelamente, a modelagem do banco de dados continua sendo refinada para representar adequadamente a jornada dos alunos, mentorias, eventos, frequência e indicadores institucionais.
+---
 
-O desenvolvimento do protótipo tem como objetivo validar a arquitetura da informação e a experiência do usuário antes da implementação completa do sistema funcional. Dessa forma, as telas foram projetadas considerando aspectos de usabilidade, clareza visual e organização centralizada dos dados, reduzindo a complexidade operacional atualmente enfrentada pela instituição.
+### (a) O que foi implementado
 
-Além do desenvolvimento técnico, a sprint contempla a evolução contínua dos wireframes e protótipos de alta fidelidade, com revisões frequentes voltadas à usabilidade e à adequação da solução aos diferentes perfis de usuários identificados nas personas do projeto, como coordenadores, alunos, ex-alunos e mentores.
+#### 4.1.1. Guia de Estilos
 
-Como próximos passos da sprint, prevê-se a continuidade da implementação das interfaces, integração entre as camadas da aplicação, refinamento da experiência do usuário e início dos testes funcionais internos. A proposta é que a aplicação evolua iterativamente, permitindo validações constantes junto à Pulse Mais e garantindo que a plataforma atenda às necessidades de centralização, rastreabilidade e análise de dados institucionais ao longo do projeto.
+Antes do desenvolvimento das telas, foi definido o Guia de Estilos da aplicação, que estabelece os padrões visuais a serem seguidos em todo o sistema. Os principais elementos definidos foram:
+
+#### Paleta de Cores
+- `#003870` — Cor primária (azul escuro)
+- `#25B057` — Cor de destaque (verde)
+- `#FFFFFF` — Superfície branca
+- `#F5F5F5` — Superfície cinza
+- `#DDDDDD` — Borda
+- `#1E293B` — Texto primário
+- `#6B7280` — Texto secundário
+- `#DC2626` — Cor de danger (vermelho)
+- `#F59E0B` — Cor de warning (amarelo)
+
+#### Tipografia
+- Família: Inter · system-ui · sans-serif — 6 níveis hierárquicos
+- Display: 32px · Bold 700
+- H1: 28px · Bold 700
+- H2: 22–24px · Bold 700
+- H3: 18–20px · Bold 700
+- Body: 13–14px · 400–600
+- Caption: 11–12px · 500–600
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 18: Guia de Estilos — Paleta de Cores e Tipografia
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/guia-estilos.png" alt="Guia de Estilos da aplicação" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+---
+
+#### 4.1.2. Arquitetura da Solução
+
+A arquitetura do sistema foi definida utilizando Node.js + TypeScript, seguindo um modelo em camadas com os seguintes componentes:
+
+1. **Usuários** (Equipe, Aluno, Mentor) — Acessam o sistema de acordo com seu perfil e permissões.
+2. **UI / Views (EJS)** — Exibe as páginas e coleta dados do usuário.
+3. **API (Node/TypeScript)** — Recebe requisições, processa e orquestra as camadas.
+4. **Camadas da API** — Organizam as regras de negócio e o acesso aos dados:
+   - Routes → Controllers → Services → Repositories
+5. **Banco de Dados (PostgreSQL/Supabase)** — Armazena os dados da aplicação com segurança e eficiência.
+6. **Migrações e SQL** — Atualizam a estrutura do banco de dados de forma controlada.
+7. **Middlewares / Errors + Tests / Docs** — Validam requisições, tratam erros e garantem qualidade com testes e documentação.
+
+---
+
+#### 4.1.3. Lógica Proposicional e Banco de Dados
+
+Para garantir a integridade dos dados e a rastreabilidade das regras de negócio, foram mapeadas 14 consultas SQL ligadas aos principais fluxos do sistema. Cada consulta foi traduzida em proposições lógicas acompanhadas de sua respectiva tabela verdade.
+
+#### Exemplo — Consulta 1: Cadastro de Aluno (verificação de CPF) — RF001, RN01
+
+| Campo | Descrição |
+|---|---|
+| Expressão SQL | `SELECT id_aluno, cpf, ativo FROM aluno WHERE cpf = $1 AND ativo = true;` |
+| Proposição A | CPF informado existe (cpf = $1) |
+| Proposição B | Aluno está ativo (ativo = true) |
+| Expressão lógica | A ∧ B |
+
+#### Tabela Verdade
+
+| A | B | A ∧ B |
+|---|---|---|
+| F | F | F |
+| F | V | F |
+| V | F | F |
+| V | V | V |
+---
+
+#### 4.1.4. Protótipo de Alta Fidelidade
+
+O protótipo foi desenvolvido para três perfis principais de usuário: **Aluno Ativo**, **Coordenador** e **Ex-Aluno**.
+
+#### Tela de Login
+
+A tela de entrada da plataforma apresenta o formulário de autenticação com campos de e-mail/usuário e senha, além das opções de "Lembrar minha senha", "Cadastre-se" e "Esqueceu a senha?". O layout divide a tela em duas seções: à esquerda, a identidade visual do PulseConnect com o slogan *"Conectando talentos, construindo futuros"*; à direita, o formulário de acesso.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 19: Tela de Login
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/tela-login.png" alt="Tela de Login do PulseConnect" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+---
+
+#### Perfil: Aluno Ativo
+
+#### Homepage do Aluno
+
+A homepage do aluno apresenta uma saudação personalizada, um banner do programa em que está matriculado (ex.: *Capacitados — Turma 2026.1*) e os próximos programas abertos, como aulas, workshops e mentorias com suas respectivas datas.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 20: Homepage — Aluno Ativo
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/home-aluno.png" alt="Homepage do aluno ativo" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Dashboard de Desempenho
+
+O dashboard de desempenho permite ao aluno acompanhar sua evolução ao longo dos programas da Pulse Mais, exibindo:
+- **Soft Skills** com indicadores de progresso;
+- **Hard Skills** em formato de gráfico de barras;
+- **Próximas atividades** com nome, data, tipo e status.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 21: Dashboard de Desempenho — Aluno Ativo
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/dashboard-aluno.png" alt="Dashboard do aluno ativo" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Meu Perfil — Aluno
+
+Tela de edição do perfil do aluno com campos para nome, e-mail, telefone, endereço, programa atual, data de ingresso, escolaridade e status profissional.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 22: Meu Perfil — Aluno Ativo
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/perfil-aluno.png" alt="Tela de perfil do aluno ativo" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+---
+
+#### Perfil: Coordenador
+
+#### Homepage do Coordenador
+
+A homepage do coordenador apresenta um panorama geral do desempenho e engajamento dos alunos, com acesso rápido às funcionalidades de gestão.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 23: Homepage — Coordenador
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/home-coordenador.png" alt="Homepage do coordenador" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Meu Perfil — Coordenador
+
+Tela de edição do perfil do coordenador com campos para nome completo, e-mail, telefone, cargo, área de atuação, data de admissão, cidade e estado.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 24: Meu Perfil — Coordenador
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/perfil-coordenador.png" alt="Tela de perfil do coordenador" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Dashboard Geral dos Alunos
+
+O dashboard do coordenador exibe indicadores de impacto consolidados da plataforma, gráficos e tabela com alunos em destaque.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 25: Dashboard Geral dos Alunos — Coordenador
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/dashboard-coordenador.png" alt="Dashboard geral dos alunos" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Listagem de Alunos PulseConnect
+
+Tela de gestão dos alunos com visualização em cards, filtros de busca e botão para adicionar novo aluno.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 26: Listagem de Alunos — Coordenador
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/listagem-alunos.png" alt="Listagem de alunos" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Cadastrar Novo Aluno
+
+Formulário de cadastro de novo aluno dividido entre dados pessoais e dados acadêmicos.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 27: Cadastro de Novo Aluno
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/cadastro-aluno.png" alt="Tela de cadastro de novo aluno" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Registro de Frequência
+
+Tela de acompanhamento de presença por turma, exibindo frequência média e status de presença ou ausência em cada aula.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 28: Registro de Frequência
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/frequencia.png" alt="Tela de registro de frequência" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Exclusão de Perfil de Aluno
+
+Modal de confirmação para exclusão irreversível do perfil de um aluno.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 29: Modal de Exclusão de Perfil
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/exclusao-aluno.png" alt="Modal de exclusão de perfil de aluno" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+---
+
+#### Perfil: Ex-Aluno
+
+#### Homepage do Ex-Aluno
+
+A homepage do ex-aluno apresenta um panorama de suas oportunidades, histórico e conquistas durante a jornada na Pulse Mais.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 30: Homepage — Ex-Aluno
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/home-ex-aluno.png" alt="Homepage do ex-aluno" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Meu Perfil — Ex-Aluno
+
+Tela de edição do perfil do ex-aluno com campos equivalentes ao perfil de aluno ativo.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 31: Meu Perfil — Ex-Aluno
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/perfil-ex-aluno.png" alt="Tela de perfil do ex-aluno" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Oportunidades
+
+Tela de listagem de oportunidades no ecossistema Pulse Mais.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 32: Oportunidades — Ex-Aluno
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/oportunidades.png" alt="Tela de oportunidades do ex-aluno" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Conquistas e Certificados
+
+Tela que exibe o histórico completo do ex-aluno e a listagem dos certificados obtidos.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 33: Conquistas e Certificados
+</figcaption>
+<img src="../documents/others/assets/primeira-versao/certificados.png" alt="Tela de conquistas e certificados" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+---
+
+### (b) O que não foi concluído
+
+Apesar do avanço no desenvolvimento da primeira versão da aplicação web, algumas funcionalidades ainda não foram concluídas nesta sprint. Entre os itens pendentes estão:
+- Implementação completa da WebAPI;
+- Atualizações complementares da arquitetura;
+- Integração completa entre frontend, backend e banco de dados.
+
+Esses itens serão evoluídos nas próximas sprints do projeto.
+
+---
+
+### (c) Dificuldades técnicas enfrentadas
+
+Durante o desenvolvimento da Sprint 3, algumas dificuldades técnicas foram identificadas:
+- Estruturação da arquitetura em camadas e organização das responsabilidades entre rotas, controllers, services e repositories;
+- Definição de uma estrutura de banco de dados capaz de centralizar informações antes distribuídas em diferentes planilhas;
+- Mapeamento das regras de negócio para proposições lógicas e consultas SQL;
+- Organização da navegação e adaptação das interfaces para diferentes perfis de usuário;
+- Garantia de consistência visual entre todas as telas desenvolvidas no protótipo.
+
+Apesar desses desafios, foi possível avançar na consolidação da estrutura inicial da plataforma.
+
+---
+
+### (d) Próximos passos
+
+Com a conclusão da Sprint 3, os próximos desenvolvimentos previstos para a Sprint 4 (Semanas 7 e 8) são:
+- Segunda versão do sistema web;
+- Relatório de Testes Automatizados;
+- Estudo de Mercado;
+- Atualizações da Arquitetura;
+- Atualizações da WebAPI.
+
+O desenvolvimento continuará de forma iterativa, com validações constantes junto à Pulse Mais, garantindo que a plataforma evolua de acordo com as necessidades reais de centralização, rastreabilidade e análise de dados institucionais.
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
