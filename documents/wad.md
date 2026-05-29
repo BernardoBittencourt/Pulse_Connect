@@ -781,7 +781,9 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-_Matriz de cobertura mostrando quais RN e endpoints implementam cada RF. Cada RF com múltiplos endpoints recebe múltiplas linhas. RFs não implementados marcados como "Planejado". Todos os endpoints foram validados contra `src/routes/` e `src/app.ts`._
+A matriz a seguir relaciona cada Requisito Funcional (RF) às Regras de Negócio (RN) que o regem e aos endpoints de backend responsáveis por sua implementação. Como um mesmo RF pode ser realizado por múltiplos endpoints — cada um impondo restrições distintas —, cada combinação RF + RN + Endpoint ocupa uma linha própria, tornando explícito quais rotas cobrem cada requisito e quais regras de negócio incidem sobre cada operação.
+
+A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo endpoint da linha; traço (—) indica que a operação não aciona nenhuma regra de negócio específica além do comportamento CRUD padrão. A coluna "Status" reflete o estado atual de cada linha no código: "Implementado" significa que o endpoint existe em `src/routes/` e enforça todas as RNs listadas; "Implementado (parcial)" indica que o endpoint está funcional, mas ao menos uma RN associada depende de autenticação ainda não implementada; "Planejado" sinaliza funcionalidade especificada sem rota exposta no código atual. Ao final da matriz há ainda uma nota sobre recursos de suporte — entidades CRUD de `/programas`, `/eventos` e `/usuarios` — que não possuem RF próprio, mas são pré-requisito técnico de RFs centrais, em especial da RN03.
 
 | RF    | Descrição RF                                                                             | RN Associadas | Endpoint                              | Método HTTP | Status                   |
 | ----- | ---------------------------------------------------------------------------------------- | ------------- | ------------------------------------- | ----------- | ------------------------ |
@@ -821,11 +823,13 @@ _Matriz de cobertura mostrando quais RN e endpoints implementam cada RF. Cada RF
 | RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14, RN15, RN16 | `/mentores/:id/mentorandos`        | GET         | Implementado (parcial)   |
 | RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14          | `/acompanha`                          | POST        | Implementado             |
 
-_**Recursos de suporte (sem RF próprio)** — endpoints necessários para o funcionamento de RFs centrais, mas sem requisito funcional dedicado. Validados em `src/routes/` e cobertos por testes de integração próprios._
+**Recursos de suporte (sem RF próprio):** endpoints implementados em `src/routes/` e cobertos por testes de integração, mas sem requisito funcional dedicado na seção 3.1.1. São pré-requisitos técnicos de RFs centrais.
 
-| —     | Gerenciar programas (pré-requisito de RN03: indicadores devem estar vinculados a programa ou evento) | — | `/programas`        | GET, POST, PUT/:id, DELETE/:id | Implementado |
-| —     | Gerenciar eventos (pré-requisito de RN03: indicadores devem estar vinculados a programa ou evento)   | — | `/eventos`          | GET, POST, PUT/:id, DELETE/:id | Implementado |
-| —     | Gerenciar usuários (base para alunos e mentores — entidade pai na hierarquia de identidade)          | — | `/usuarios`         | GET, POST, PUT/:id, DELETE/:id | Implementado |
+| Endpoint      | Operações disponíveis          | Função no sistema                                                         |
+| ------------- | ------------------------------ | ------------------------------------------------------------------------- |
+| `/programas`  | GET, POST, PUT/:id, DELETE/:id | Gerenciar programas — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento) |
+| `/eventos`    | GET, POST, PUT/:id, DELETE/:id | Gerenciar eventos — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento)   |
+| `/usuarios`   | GET, POST, PUT/:id, DELETE/:id | Gerenciar usuários — entidade-base de identidade para alunos e mentores   |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -2763,7 +2767,9 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-_A RTM consolida a rastreabilidade completa do sistema. Um elo quebrado invalida toda a cadeia — mantenha-a atualizada a cada sprint. A partir da sprint 3 não deve haver lacunas nos fluxos centrais. Todos os endpoints foram validados contra `src/routes/` e `src/app.ts`. Telas marcadas como "(a definir)" indicam ausência de protótipo documentado na seção 3.3._
+A Matriz de Rastreabilidade (RTM) consolida, em uma única tabela, a cadeia completa entre personas, requisitos e implementação. Para cada fluxo do sistema, a matriz registra qual persona o aciona, qual RF e RN o fundamentam, qual endpoint e método HTTP o realizam, em qual tela ele se manifesta, qual caso de teste (CT) o valida e qual evidência HTTP é esperada. Com isso, é possível verificar de forma objetiva se cada requisito está implementado, se há cobertura de testes e se a rastreabilidade entre especificação e código está íntegra.
+
+A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausência de cobertura de testes para aquele comportamento; uma linha com status "Planejado" indica que o requisito ainda não foi desenvolvido; e uma linha com "Implementado (sem auth)" sinaliza que o endpoint existe e funciona, mas as regras de controle de acesso por perfil dependem de autenticação ainda não implementada. Telas marcadas como "(a definir)" indicam ausência de protótipo documentado na seção 3.3, e não comprometem a validade do rastreamento de backend.
 
 | Persona               | RF    | RN           | Endpoint                           | Método | Tela                                                        | Teste       | Evidência                                                                                                                 | Status                   |
 | --------------------- | ----- | ------------ | ---------------------------------- | ------ | ----------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
