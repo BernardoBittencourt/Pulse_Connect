@@ -1282,59 +1282,80 @@ classDiagram
 sequenceDiagram
   autonumber
   actor Coord as Coordenador
-  participant C as AlunoController
-  participant S as AlunoService
-  participant R as AlunoRepository
+  participant CU as UsuarioController
+  participant SU as UsuarioService
+  participant RU as UsuarioRepository
+  participant CA as AlunoController
+  participant SA as AlunoService
+  participant RA as AlunoRepository
   participant B as Banco PostgreSQL
 
   rect rgb(74, 144, 110)
-    Note over C,B: FLUXO PRINCIPAL - Cadastro com sucesso
-    Coord->>C: POST /alunos
-    activate C
-    C->>S: criarAluno(dados)
-    activate S
-    Note over S: Valida CPF e campos obrigatorios
-    S->>R: buscarPorCPF(cpf)
-    activate R
-    R->>B: SELECT * FROM aluno WHERE cpf=?
+    Note over CU,B: FLUXO PRINCIPAL - Cadastro com sucesso
+    Note over CU,B: (1) Cria o usuario com CPF/email
+    Coord->>CU: POST /usuarios
+    activate CU
+    CU->>SU: criarUsuario(dados)
+    activate SU
+    Note over SU: Verifica unicidade de CPF (RN01) e email
+    SU->>RU: findByCpf(cpf)
+    activate RU
+    RU->>B: SELECT * FROM usuario WHERE cpf=?
     activate B
-    B-->>R: null - CPF livre
+    B-->>RU: null - CPF livre
     deactivate B
-    R-->>S: null
-    deactivate R
-    S->>R: inserir(aluno)
-    activate R
-    R->>B: INSERT INTO aluno
+    RU-->>SU: null
+    deactivate RU
+    SU->>RU: create(dados)
+    activate RU
+    RU->>B: INSERT INTO usuario
     activate B
-    B-->>R: id gerado
+    B-->>RU: id_usuario gerado
     deactivate B
-    R-->>S: aluno persistido
-    deactivate R
-    S-->>C: aluno criado
-    deactivate S
-    C-->>Coord: HTTP 201 Created
-    deactivate C
+    RU-->>SU: usuario persistido
+    deactivate RU
+    SU-->>CU: usuario criado
+    deactivate SU
+    CU-->>Coord: HTTP 201 Created + id_usuario
+    deactivate CU
+    Note over CU,B: (2) Vincula o usuario como aluno
+    Coord->>CA: POST /alunos
+    activate CA
+    CA->>SA: criarAluno(id_usuario)
+    activate SA
+    SA->>RA: create(id_usuario)
+    activate RA
+    RA->>B: INSERT INTO aluno
+    activate B
+    B-->>RA: aluno persistido
+    deactivate B
+    RA-->>SA: aluno criado
+    deactivate RA
+    SA-->>CA: aluno
+    deactivate SA
+    CA-->>Coord: HTTP 201 Created
+    deactivate CA
   end
 
   rect rgb(6, 108, 108)
-    Note over C,B: FLUXO ALTERNATIVO - CPF ja cadastrado (RN01)
-    Coord->>C: POST /alunos - CPF duplicado
-    activate C
-    C->>S: criarAluno(dados)
-    activate S
-    S->>R: buscarPorCPF(cpf)
-    activate R
-    R->>B: SELECT * FROM aluno WHERE cpf=?
+    Note over CU,B: FLUXO ALTERNATIVO - CPF ja cadastrado (RN01)
+    Coord->>CU: POST /usuarios - CPF duplicado
+    activate CU
+    CU->>SU: criarUsuario(dados)
+    activate SU
+    SU->>RU: findByCpf(cpf)
+    activate RU
+    RU->>B: SELECT * FROM usuario WHERE cpf=?
     activate B
-    B-->>R: aluno existente
+    B-->>RU: usuario existente
     deactivate B
-    R-->>S: aluno ja existe
-    deactivate R
-    Note over S: Bloqueio - viola RN01
-    S-->>C: erro: CPF duplicado
-    deactivate S
-    C-->>Coord: HTTP 409 Conflict
-    deactivate C
+    RU-->>SU: CPF ja existe
+    deactivate RU
+    Note over SU: Bloqueio - viola RN01 - lanca ConflictError
+    SU-->>CU: erro: CPF ja cadastrado
+    deactivate SU
+    CU-->>Coord: HTTP 409 Conflict
+    deactivate CU
   end
 ```
 
@@ -1346,79 +1367,79 @@ sequenceDiagram
   actor Coord as Coordenador
   participant C as ImportacaoController
   participant S as ImportacaoService
-  participant R as ImportacaoRepository
+  participant SU as UsuarioService
+  participant SA as AlunoService
   participant B as Banco PostgreSQL
 
   rect rgb(74, 144, 110)
-    Note over C,B: FLUXO PRINCIPAL - Importacao com sucesso
+    Note over C,B: FLUXO PRINCIPAL - Importacao com sucesso (sem conflitos)
     Coord->>C: POST /importacao (arquivo CSV/Excel)
     activate C
-    C->>S: importarPlanilha(arquivo)
+    C->>S: importarAlunos(buffer, mimetype, originalname)
     activate S
-    Note over S: Valida formato e colunas obrigatorias (RN08)
-    S->>S: validarFormato(arquivo)
+    Note over S: Valida extensao do arquivo (RN08)
+    S->>S: validarExtensao(mimetype, originalname)
     Note over S: Processa cada linha da planilha
-    S->>R: buscarPorCPF(cpf)
-    activate R
-    R->>B: SELECT * FROM aluno WHERE cpf=?
+    S->>SU: criarUsuario(nome, email, senha, cpf)
+    activate SU
+    SU->>B: SELECT * FROM usuario WHERE cpf=? + INSERT INTO usuario
     activate B
-    B-->>R: null - CPF livre
+    B-->>SU: usuario criado
     deactivate B
-    R-->>S: null
-    deactivate R
-    S->>R: inserir(aluno)
-    activate R
-    R->>B: INSERT INTO aluno
+    SU-->>S: usuario persistido
+    deactivate SU
+    S->>SA: criarAluno(id_usuario)
+    activate SA
+    SA->>B: INSERT INTO aluno
     activate B
-    B-->>R: id gerado
+    B-->>SA: aluno criado
     deactivate B
-    R-->>S: aluno persistido
-    deactivate R
-    S-->>C: importacao concluida
+    SA-->>S: aluno persistido
+    deactivate SA
+    S-->>C: ImportacaoResultado (importados: N, conflitos: [])
     deactivate S
-    C-->>Coord: HTTP 201 - registros importados
+    C-->>Coord: HTTP 200 - registros importados
     deactivate C
-    Note over Coord: mensagem assíncrona — resposta imediata ao coordenador
-    C-)Coord: notificacao: relatorio de importacao disponivel
   end
 
   rect rgb(6, 108, 108)
     Note over C,B: FLUXO ALTERNATIVO 1 - Formato invalido (RN08)
     Coord->>C: POST /importacao (arquivo invalido)
     activate C
-    C->>S: importarPlanilha(arquivo)
+    C->>S: importarAlunos(buffer, mimetype, originalname)
     activate S
-    Note over S: Colunas ausentes ou incompativeis
-    S-->>C: erro: formato invalido
+    Note over S: Extensao invalida (.pdf, .txt etc) - lanca BadRequestError (RN08)
+    S-->>C: erro: Formato invalido
     deactivate S
-    C-->>Coord: HTTP 400 - Bad Request
+    C-->>Coord: HTTP 400 Bad Request
     deactivate C
   end
 
   rect rgb(26, 107, 130)
-    Note over C,B: FLUXO ALTERNATIVO 2 - CPF duplicado (RN06)
+    Note over C,B: FLUXO ALTERNATIVO 2 - CPF duplicado em alguma linha (RN06)
     Coord->>C: POST /importacao (arquivo com CPF duplicado)
     activate C
-    C->>S: importarPlanilha(arquivo)
+    C->>S: importarAlunos(buffer, mimetype, originalname)
     activate S
-    S->>R: buscarPorCPF(cpf)
-    activate R
-    R->>B: SELECT * FROM aluno WHERE cpf=?
+    S->>SU: criarUsuario(nome, email, senha, cpf)
+    activate SU
+    SU->>B: SELECT * FROM usuario WHERE cpf=?
     activate B
-    B-->>R: aluno existente
+    B-->>SU: CPF ja existe - lanca ConflictError
     deactivate B
-    R-->>S: CPF ja existe
-    deactivate R
-    Note over S: Ignora linha e registra conflito (RN06)
-    S->>S: adicionarAoRelatorio(cpf)
-    S-->>C: importacao parcial + relatorio de conflitos
+    SU-->>S: ConflictError - CPF ja cadastrado
+    deactivate SU
+    Note over S: try/catch captura o erro e registra conflito (RN06)
+    S->>S: conflitos.push(linha, cpf, motivo)
+    Note over S: Importacao continua para as demais linhas
+    S-->>C: ImportacaoResultado (importados: N, conflitos: [...])
     deactivate S
-    C-->>Coord: HTTP 207 - Multi-Status + relatorio
+    C-->>Coord: HTTP 207 Multi-Status + relatorio de conflitos
     deactivate C
   end
 ```
 
-#### Diagrama 3 — Filtragem de Alunos (RF009 + RN10)
+#### Diagrama 3 — Filtragem de Alunos (RF009)
 
 ```mermaid
 sequenceDiagram
@@ -1431,14 +1452,14 @@ sequenceDiagram
 
   rect rgb(74, 144, 110)
     Note over C,B: FLUXO PRINCIPAL - Filtro retorna resultados
-    Coord->>C: GET /alunos?status=empregado
+    Coord->>C: GET /alunos?nome=João&ativo=true
     activate C
-    C->>S: buscarAlunos(filtros, perfil)
+    C->>S: listarAlunos(filtros)
     activate S
-    Note over S: Aplica restricoes do perfil (RN10)
-    S->>R: filtrar(criterios)
+    Note over S: Normaliza filtros - ativo=true por padrao quando omitido
+    S->>R: findAllComUsuario(filtros)
     activate R
-    R->>B: SELECT * FROM aluno WHERE status=?
+    R->>B: SELECT aluno.*, usuario.* WHERE ativo=true AND nome ILIKE ?
     activate B
     B-->>R: lista de alunos
     deactivate B
@@ -1452,17 +1473,17 @@ sequenceDiagram
 
   rect rgb(6, 108, 108)
     Note over C,B: FLUXO ALTERNATIVO - Nenhum aluno encontrado
-    Coord->>C: GET /alunos?status=...
+    Coord->>C: GET /alunos?nome=Inexistente
     activate C
-    C->>S: buscarAlunos(filtros, perfil)
+    C->>S: listarAlunos(filtros)
     activate S
-    S->>R: filtrar(criterios)
+    S->>R: findAllComUsuario(filtros)
     activate R
-    R->>B: SELECT * FROM aluno WHERE ...
+    R->>B: SELECT aluno.*, usuario.* WHERE ativo=true AND nome ILIKE ?
     activate B
     B-->>R: resultado vazio
     deactivate B
-    R-->>S: lista vazia
+    R-->>S: []
     deactivate R
     S-->>C: []
     deactivate S
@@ -1503,8 +1524,8 @@ sequenceDiagram
   end
 
   rect rgb(6, 108, 108)
-    Note over C,B: FLUXO ALTERNATIVO - Mentor nao encontrado para inativacao (RN12)
-    Coord->>C: DELETE /mentores/:id
+    Note over C,B: FLUXO ALTERNATIVO - Inativacao de mentor nao encontrado (RN12)
+    Coord->>C: DELETE /mentores/:id - mentor inexistente
     activate C
     C->>S: inativarMentor(id)
     activate S
@@ -1522,6 +1543,7 @@ sequenceDiagram
     C-->>Coord: HTTP 404 Not Found
     deactivate C
   end
+
 ```
 
 #### Diagrama 5 — Registro de Mentoria (RF012 + RN11)
@@ -1633,6 +1655,632 @@ sequenceDiagram
     RA-->>S: null
     deactivate RA
     Note over S: Aluno inexistente - lanca NotFoundError (RN11)
+    S-->>C: erro: Aluno nao encontrado
+    deactivate S
+    C-->>Coord: HTTP 404 Not Found
+    deactivate C
+  end
+```
+
+#### Diagrama 6 — Registro de Indicador de Acompanhamento (RF002 + RN03)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as IndicadorController
+  participant S as IndicadorService
+  participant RP as ProgramaRepository
+  participant R as IndicadorRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Registro de indicador com sucesso
+    Coord->>C: POST /indicadores
+    activate C
+    C->>S: criarIndicador(dados)
+    activate S
+    S->>RP: findById(id_programa)
+    activate RP
+    RP->>B: SELECT * FROM programa WHERE id=?
+    activate B
+    B-->>RP: programa encontrado
+    deactivate B
+    RP-->>S: programa existente
+    deactivate RP
+    S->>R: create(dados)
+    activate R
+    R->>B: INSERT INTO indicador
+    activate B
+    B-->>R: indicador persistido
+    deactivate B
+    R-->>S: indicador criado
+    deactivate R
+    S-->>C: indicador
+    deactivate S
+    C-->>Coord: HTTP 201 Created
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Programa nao existe (RN03)
+    Coord->>C: POST /indicadores - id_programa invalido
+    activate C
+    C->>S: criarIndicador(dados)
+    activate S
+    S->>RP: findById(id_programa)
+    activate RP
+    RP->>B: SELECT * FROM programa WHERE id=?
+    activate B
+    B-->>RP: null
+    deactivate B
+    RP-->>S: null
+    deactivate RP
+    Note over S: Programa inexistente - viola RN03 - lanca BadRequestError
+    S-->>C: erro: Programa nao encontrado
+    deactivate S
+    C-->>Coord: HTTP 400 Bad Request
+    deactivate C
+  end
+```
+
+#### Diagrama 7 — Registro de Entrega de Atividade (RF003 + RN04)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as EntregaController
+  participant S as EntregaService
+  participant RA as AlunoRepository
+  participant R as EntregaRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Entrega registrada com sucesso
+    Coord->>C: POST /alunos/:id/entregas
+    activate C
+    C->>S: registrarEntrega(dados)
+    activate S
+    S->>RA: findById(id_aluno)
+    activate RA
+    RA->>B: SELECT * FROM aluno WHERE id=?
+    activate B
+    B-->>RA: aluno ativo
+    deactivate B
+    RA-->>S: aluno encontrado
+    deactivate RA
+    Note over S: Valida data_realizacao <= hoje (RN04)
+    S->>S: validarDataRealizacao(data)
+    S->>R: create(dados)
+    activate R
+    R->>B: INSERT INTO entrega
+    activate B
+    B-->>R: entrega persistida
+    deactivate B
+    R-->>S: entrega criada
+    deactivate R
+    S-->>C: entrega
+    deactivate S
+    C-->>Coord: HTTP 201 Created
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO 1 - Aluno nao encontrado
+    Coord->>C: POST /alunos/:id/entregas - aluno inexistente
+    activate C
+    C->>S: registrarEntrega(dados)
+    activate S
+    S->>RA: findById(id_aluno)
+    activate RA
+    RA->>B: SELECT * FROM aluno WHERE id=?
+    activate B
+    B-->>RA: null
+    deactivate B
+    RA-->>S: null
+    deactivate RA
+    Note over S: Aluno inexistente - lanca NotFoundError
+    S-->>C: erro: Aluno nao encontrado
+    deactivate S
+    C-->>Coord: HTTP 404 Not Found
+    deactivate C
+  end
+
+  rect rgb(26, 107, 130)
+    Note over C,B: FLUXO ALTERNATIVO 2 - Data de realizacao futura (RN04)
+    Coord->>C: POST /alunos/:id/entregas - data futura
+    activate C
+    C->>S: registrarEntrega(dados)
+    activate S
+    S->>RA: findById(id_aluno)
+    activate RA
+    RA->>B: SELECT * FROM aluno WHERE id=?
+    activate B
+    B-->>RA: aluno ativo
+    deactivate B
+    RA-->>S: aluno encontrado
+    deactivate RA
+    Note over S: data_realizacao > hoje - viola RN04 - lanca BadRequestError
+    S-->>C: erro: Data de realizacao nao pode ser futura
+    deactivate S
+    C-->>Coord: HTTP 400 Bad Request
+    deactivate C
+  end
+```
+
+#### Diagrama 8 — Perfil Consolidado do Aluno (RF004)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as AlunoController
+  participant S as AlunoService
+  participant R as AlunoRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Perfil retornado com sucesso (RF004)
+    Coord->>C: GET /alunos/:id/perfil
+    activate C
+    C->>S: buscarPerfilAluno(id)
+    activate S
+    S->>R: findPerfilById(id)
+    activate R
+    R->>B: SELECT aluno + programas + eventos + indicadores + mentorias
+    activate B
+    B-->>R: perfil consolidado
+    deactivate B
+    R-->>S: perfil completo
+    deactivate R
+    S-->>C: perfil
+    deactivate S
+    C-->>Coord: HTTP 200 + perfil consolidado
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Aluno nao encontrado
+    Coord->>C: GET /alunos/:id/perfil - id invalido
+    activate C
+    C->>S: buscarPerfilAluno(id)
+    activate S
+    S->>R: findPerfilById(id)
+    activate R
+    R->>B: SELECT ... WHERE id=?
+    activate B
+    B-->>R: null
+    deactivate B
+    R-->>S: null
+    deactivate R
+    Note over S: Aluno inexistente - lanca NotFoundError
+    S-->>C: erro: Aluno nao encontrado
+    deactivate S
+    C-->>Coord: HTTP 404 Not Found
+    deactivate C
+  end
+```
+
+#### Diagrama 9 — Portal do Aluno: Atualização de Perfil (RF005 + RN09)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Aluno as Aluno
+  participant C as AlunoController
+  participant S as AlunoService
+  participant R as AlunoRepository
+  participant SU as UsuarioService
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Perfil atualizado com sucesso
+    Aluno->>C: PUT /alunos/:id/portal
+    activate C
+    C->>S: atualizarPortalAluno(id, dados)
+    activate S
+    S->>R: findById(id)
+    activate R
+    R->>B: SELECT * FROM aluno WHERE id=?
+    activate B
+    B-->>R: aluno ativo
+    deactivate B
+    R-->>S: aluno encontrado
+    deactivate R
+    Note over S: Verifica unicidade de CPF/email antes de atualizar
+    S->>SU: buscarPorEmail(email)
+    activate SU
+    SU->>B: SELECT * FROM usuario WHERE email=?
+    activate B
+    B-->>SU: null - email livre
+    deactivate B
+    SU-->>S: null
+    deactivate SU
+    S->>SU: atualizarDadosPessoais(id, payload)
+    activate SU
+    SU->>B: UPDATE usuario SET ...
+    activate B
+    B-->>SU: usuario atualizado
+    deactivate B
+    SU-->>S: dados atualizados
+    deactivate SU
+    S-->>C: aluno atualizado
+    deactivate S
+    C-->>Aluno: HTTP 200 OK
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - E-mail ja cadastrado (RN09)
+    Aluno->>C: PUT /alunos/:id/portal - email duplicado
+    activate C
+    C->>S: atualizarPortalAluno(id, dados)
+    activate S
+    S->>R: findById(id)
+    activate R
+    R->>B: SELECT * FROM aluno WHERE id=?
+    activate B
+    B-->>R: aluno ativo
+    deactivate B
+    R-->>S: aluno encontrado
+    deactivate R
+    S->>SU: buscarPorEmail(email)
+    activate SU
+    SU->>B: SELECT * FROM usuario WHERE email=?
+    activate B
+    B-->>SU: outro usuario com mesmo email
+    deactivate B
+    SU-->>S: conflito detectado
+    deactivate SU
+    Note over S: E-mail ja em uso por outro usuario - lanca ConflictError
+    S-->>C: erro: E-mail ja cadastrado
+    deactivate S
+    C-->>Aluno: HTTP 409 Conflict
+    deactivate C
+  end
+```
+
+#### Diagrama 10 — Dashboard de Impacto (RF008)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as DashboardController
+  participant S as DashboardService
+  participant R as DashboardRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Dashboard calculado com sucesso (RF008)
+    Coord->>C: GET /dashboard
+    activate C
+    C->>S: getDashboard()
+    activate S
+    Note over S: Executa 3 consultas em paralelo (Promise.all)
+    par
+      S->>R: countAlunosAtivos()
+      activate R
+      R->>B: SELECT COUNT(*) FROM aluno WHERE ativo=true
+      activate B
+      B-->>R: total_ativos
+      deactivate B
+      R-->>S: total_ativos
+      deactivate R
+    and
+      S->>R: countAlunosComHistorico()
+      activate R
+      R->>B: SELECT COUNT(DISTINCT id_usuario) FROM historico_profissional
+      activate B
+      B-->>R: com_historico
+      deactivate B
+      R-->>S: com_historico
+      deactivate R
+    and
+      S->>R: concluintesPorPrograma()
+      activate R
+      R->>B: SELECT programa, COUNT(*) FROM ... GROUP BY programa
+      activate B
+      B-->>R: lista_concluintes
+      deactivate B
+      R-->>S: lista_concluintes
+      deactivate R
+    end
+    Note over S: taxa = (com_historico / total_ativos) * 100
+    S-->>C: DashboardData
+    deactivate S
+    C-->>Coord: HTTP 200 + indicadores agregados
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Nenhum aluno ativo cadastrado
+    Coord->>C: GET /dashboard
+    activate C
+    C->>S: getDashboard()
+    activate S
+    S->>R: countAlunosAtivos()
+    activate R
+    R->>B: SELECT COUNT(*) FROM aluno WHERE ativo=true
+    activate B
+    B-->>R: 0
+    deactivate B
+    R-->>S: 0
+    deactivate R
+    Note over S: total_ativos = 0 - taxa_empregabilidade retorna 0 (evita divisao por zero)
+    S-->>C: DashboardData (taxa_empregabilidade: 0)
+    deactivate S
+    C-->>Coord: HTTP 200 + indicadores zerados
+    deactivate C
+  end
+```
+
+#### Diagrama 11 — Registro de Histórico Profissional (RF010)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as HistoricoController
+  participant RA as AlunoRepository
+  participant R as HistoricoRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Historico registrado com sucesso
+    Coord->>C: POST /alunos/:id/historico
+    activate C
+    Note over C: resolveAlunoAtivo(id)
+    C->>RA: findById(id)
+    activate RA
+    RA->>B: SELECT * FROM aluno WHERE id=?
+    activate B
+    B-->>RA: aluno ativo
+    deactivate B
+    RA-->>C: aluno encontrado
+    deactivate RA
+    C->>R: create(cargo, empresa, data_inicio, id_usuario)
+    activate R
+    R->>B: INSERT INTO historico_profissional
+    activate B
+    B-->>R: registro persistido
+    deactivate B
+    R-->>C: historico criado
+    deactivate R
+    C-->>Coord: HTTP 201 Created
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Aluno nao encontrado ou inativo
+    Coord->>C: POST /alunos/:id/historico - id invalido
+    activate C
+    C->>RA: findById(id)
+    activate RA
+    RA->>B: SELECT * FROM aluno WHERE id=?
+    activate B
+    B-->>RA: null - findById filtra ativo=true
+    deactivate B
+    RA-->>C: null - aluno inexistente ou inativo
+    deactivate RA
+    Note over C: Aluno nao encontrado (inexistente ou inativo) - lanca NotFoundError
+    C-->>Coord: HTTP 404 Not Found
+    deactivate C
+  end
+```
+
+#### Diagrama 12 — Área do Mentor: Listagem de Mentorandos (RF013 + RN14)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Mentor as Mentor
+  participant C as MentorController
+  participant S as MentorService
+  participant RM as MentorRepository
+  participant RA as AcompanhaRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Mentorandos listados com sucesso (RN14)
+    Mentor->>C: GET /mentores/:id/mentorandos
+    activate C
+    C->>S: listarMentorandos(id)
+    activate S
+    S->>RM: findById(id)
+    activate RM
+    RM->>B: SELECT * FROM mentor WHERE id_usuario=?
+    activate B
+    B-->>RM: mentor encontrado
+    deactivate B
+    RM-->>S: mentor existente
+    deactivate RM
+    S->>RA: findMentorandosByMentorId(id)
+    activate RA
+    RA->>B: SELECT aluno.* FROM aluno JOIN acompanha WHERE id_mentor=?
+    activate B
+    B-->>RA: lista de mentorandos vinculados
+    deactivate B
+    RA-->>S: mentorandos
+    deactivate RA
+    S-->>C: lista de mentorandos
+    deactivate S
+    C-->>Mentor: HTTP 200 + mentorandos
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Mentor nao encontrado ou inativo (RN14)
+    Mentor->>C: GET /mentores/:id/mentorandos - mentor inexistente ou inativo
+    activate C
+    C->>S: listarMentorandos(id)
+    activate S
+    S->>RM: findById(id)
+    activate RM
+    RM->>B: SELECT * FROM mentor WHERE id_usuario=?
+    activate B
+    B-->>RM: null
+    deactivate B
+    RM-->>S: null
+    deactivate RM
+    Note over S: findById filtra ativo=true - retorna null se inexistente ou inativo (RN14)
+    S-->>C: erro: Mentor nao encontrado
+    deactivate S
+    C-->>Mentor: HTTP 404 Not Found
+    deactivate C
+  end
+```
+
+#### Diagrama 13 — Registro de Avaliação de Indicador (RF002 + RN10)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as AvaliacaoController
+  participant S as AvaliacaoService
+  participant R as AvaliacaoRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Avaliacao registrada com sucesso
+    Coord->>C: POST /avaliacoes
+    activate C
+    C->>S: criarAvaliacao(dados)
+    activate S
+    Note over S: Valida nota no intervalo 1 a 5 (RN10)
+    S->>S: validarNota(nota)
+    S->>R: create(dados)
+    activate R
+    R->>B: INSERT INTO avaliacao
+    activate B
+    B-->>R: avaliacao persistida
+    deactivate B
+    R-->>S: avaliacao criada
+    deactivate R
+    S-->>C: avaliacao
+    deactivate S
+    C-->>Coord: HTTP 201 Created
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO - Nota fora do intervalo valido (RN10)
+    Coord->>C: POST /avaliacoes - nota invalida
+    activate C
+    C->>S: criarAvaliacao(dados)
+    activate S
+    Note over S: nota < 1 ou nota > 5 - viola RN10 - lanca BadRequestError
+    S-->>C: erro: A nota deve estar entre 1 e 5
+    deactivate S
+    C-->>Coord: HTTP 400 Bad Request
+    deactivate C
+  end
+```
+
+#### Diagrama 14 — Vínculo Mentor-Aluno-Programa (RF002)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Coord as Coordenador
+  participant C as AcompanhaController
+  participant S as AcompanhaService
+  participant RM as MentorRepository
+  participant RA as AlunoRepository
+  participant RP as ProgramaRepository
+  participant R as AcompanhaRepository
+  participant B as Banco PostgreSQL
+
+  rect rgb(74, 144, 110)
+    Note over C,B: FLUXO PRINCIPAL - Vinculo criado com sucesso
+    Coord->>C: POST /acompanha
+    activate C
+    C->>S: criarAcompanha(dados)
+    activate S
+    S->>RM: findByIdIncludeInactive(id_mentor)
+    activate RM
+    RM->>B: SELECT * FROM mentor WHERE id_usuario=?
+    activate B
+    B-->>RM: mentor (ativo: true)
+    deactivate B
+    RM-->>S: mentor ativo
+    deactivate RM
+    S->>RA: findById(id_aluno)
+    activate RA
+    RA->>B: SELECT * FROM aluno WHERE id_usuario=? AND ativo=true
+    activate B
+    B-->>RA: aluno ativo
+    deactivate B
+    RA-->>S: aluno encontrado
+    deactivate RA
+    S->>RP: findById(id_programa)
+    activate RP
+    RP->>B: SELECT * FROM programa WHERE id=?
+    activate B
+    B-->>RP: programa encontrado
+    deactivate B
+    RP-->>S: programa existente
+    deactivate RP
+    S->>R: create(dados)
+    activate R
+    R->>B: INSERT INTO acompanha
+    activate B
+    B-->>R: vinculo persistido
+    deactivate B
+    R-->>S: vinculo criado
+    deactivate R
+    S-->>C: vinculo
+    deactivate S
+    C-->>Coord: HTTP 201 Created
+    deactivate C
+  end
+
+  rect rgb(6, 108, 108)
+    Note over C,B: FLUXO ALTERNATIVO 1 - Mentor inativo
+    Coord->>C: POST /acompanha - mentor inativo
+    activate C
+    C->>S: criarAcompanha(dados)
+    activate S
+    S->>RM: findByIdIncludeInactive(id_mentor)
+    activate RM
+    RM->>B: SELECT * FROM mentor WHERE id_usuario=?
+    activate B
+    B-->>RM: mentor (ativo: false)
+    deactivate B
+    RM-->>S: mentor inativo
+    deactivate RM
+    Note over S: Mentor inativo - lanca BadRequestError
+    S-->>C: erro: Mentor inativo
+    deactivate S
+    C-->>Coord: HTTP 400 Bad Request
+    deactivate C
+  end
+
+  rect rgb(26, 107, 130)
+    Note over C,B: FLUXO ALTERNATIVO 2 - Aluno nao encontrado ou inativo
+    Coord->>C: POST /acompanha - aluno invalido
+    activate C
+    C->>S: criarAcompanha(dados)
+    activate S
+    S->>RM: findByIdIncludeInactive(id_mentor)
+    activate RM
+    RM->>B: SELECT * FROM mentor WHERE id_usuario=?
+    activate B
+    B-->>RM: mentor ativo
+    deactivate B
+    RM-->>S: mentor ativo
+    deactivate RM
+    S->>RA: findById(id_aluno)
+    activate RA
+    RA->>B: SELECT * FROM aluno WHERE id_usuario=? AND ativo=true
+    activate B
+    B-->>RA: null - aluno inexistente ou inativo
+    deactivate B
+    RA-->>S: null
+    deactivate RA
+    Note over S: findById filtra ativo=true - lanca NotFoundError
     S-->>C: erro: Aluno nao encontrado
     deactivate S
     C-->>Coord: HTTP 404 Not Found
