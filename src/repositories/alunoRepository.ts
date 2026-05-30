@@ -9,19 +9,94 @@ export interface Aluno {
 export interface CreateAlunoData {
   id_usuario: number;
   id_mentor?: number | null;
+}
+
+export interface AlunoComUsuario extends Aluno {
+  usuario: {
+    nome: string;
+    email: string;
+    cpf: string;
+  };
+}
+
+export interface AlunoFiltros {
+  nome?: string;
+  cpf?: string;
+  email?: string;
   ativo?: boolean;
 }
 
-export async function findAll(): Promise<Aluno[]> {
-  const { data, error } = await supabase
+export async function findAll(filtros: AlunoFiltros = {}): Promise<Aluno[]> {
+  let query = supabase
     .from('aluno')
-    .select('*')
+    .select('*, usuario(nome, email, cpf)')
     .order('id_usuario');
+
+  if (filtros.ativo !== undefined) {
+    query = query.eq('ativo', filtros.ativo);
+  } else {
+    query = query.eq('ativo', true);
+  }
+
+  if (filtros.nome) {
+    query = query.ilike('usuario.nome', `%${filtros.nome}%`);
+  }
+  if (filtros.cpf) {
+    query = query.eq('usuario.cpf', filtros.cpf);
+  }
+  if (filtros.email) {
+    query = query.ilike('usuario.email', `%${filtros.email}%`);
+  }
+
+  const { data, error } = await query;
   if (error) throw error;
   return data ?? [];
 }
 
+export async function findAllComUsuario(
+  filtros: AlunoFiltros = {}
+): Promise<AlunoComUsuario[]> {
+  // !inner = INNER JOIN com usuario; necessário para que filtros em campos de
+  // usuario (nome/cpf/email) eliminem linhas, em vez de virem como null.
+  let query = supabase
+    .from('aluno')
+    .select('*, usuario!inner(nome, email, cpf)')
+    .order('id_usuario');
+
+  // 'ativo' mora na própria tabela aluno: filtro direto.
+  if (filtros.ativo !== undefined) {
+    query = query.eq('ativo', filtros.ativo);
+  }
+
+  // nome / cpf / email moram em usuario: usar notação de relação embebida.
+  // ilike para busca parcial case-insensitive; eq para match exato em cpf.
+  if (filtros.nome) {
+    query = query.ilike('usuario.nome', `%${filtros.nome}%`);
+  }
+  if (filtros.cpf) {
+    query = query.eq('usuario.cpf', filtros.cpf);
+  }
+  if (filtros.email) {
+    query = query.ilike('usuario.email', `%${filtros.email}%`);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return (data ?? []) as unknown as AlunoComUsuario[];
+}
+
 export async function findById(id: number): Promise<Aluno | null> {
+  const { data, error } = await supabase
+    .from('aluno')
+    .select('*')
+    .eq('id_usuario', id)
+    .eq('ativo', true)
+    .single();
+  if (error && error.code !== 'PGRST116') throw error;
+  return data ?? null;
+}
+
+export async function findByIdIncludeInactive(id: number): Promise<Aluno | null> {
   const { data, error } = await supabase
     .from('aluno')
     .select('*')
@@ -31,10 +106,21 @@ export async function findById(id: number): Promise<Aluno | null> {
   return data ?? null;
 }
 
+
+export async function findByIdComUsuario(id: number): Promise<AlunoComUsuario | null> {
+  const { data, error } = await supabase
+    .from('aluno')
+    .select('*, usuario(nome, email, cpf)')
+    .eq('id_usuario', id)
+    .single();
+  if (error && error.code !== 'PGRST116') throw error;
+  return data ?? null;
+}
+
 export async function create(data: CreateAlunoData): Promise<Aluno> {
   const { data: result, error } = await supabase
     .from('aluno')
-    .insert({ ...data, ativo: data.ativo ?? true })
+    .insert(data)
     .select()
     .single();
   if (error) throw error;
@@ -49,17 +135,124 @@ export async function update(
     .from('aluno')
     .update(data)
     .eq('id_usuario', id)
+    .eq('ativo', true)
     .select()
     .single();
   if (error && error.code !== 'PGRST116') throw error;
   return result ?? null;
 }
 
-export async function remove(id: number): Promise<boolean> {
-  const { error, count } = await supabase
+// função que inativa um aluno e retorna true se a operação foi bem-sucedida,
+// ou false se o aluno não existia (ou já estava inativo).
+export async function inactivate(id: number): Promise<boolean> {
+  const { data, error } = await supabase
     .from('aluno')
-    .delete({ count: 'exact' })
-    .eq('id_usuario', id);
-  if (error) throw error;
-  return (count ?? 0) > 0;
+    .update({ ativo: false })
+    .eq('id_usuario', id)
+    .eq('ativo', true)
+    .select()
+    .single();
+  if (error && error.code !== 'PGRST116') throw error;
+  return data !== null;
+}
+
+// ── Perfil Consolidado (RF004) ──────────────────────────────────────────────
+
+export interface PerfilAluno {
+  usuario: { nome: string; email: string; cpf: string };
+  programas: { nome: string }[];
+  eventos: { nome: string; data: string }[];
+  avaliacoes: { nota: number; indicador: string }[];
+  mentorias: { id_mentoria: number; nome_mentor: string }[];
+  historico_profissional: {
+    cargo: string | null;
+    empresa: string | null;
+    data_inicio: string;
+    data_fim: string | null;
+  }[];
+}
+
+export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
+  const [
+    alunoRes,
+    programasRes,
+    eventosRes,
+    avaliacoesRes,
+    mentoriasRes,
+    historicoRes,
+  ] = await Promise.all([
+    supabase
+      .from('aluno')
+      .select('ativo, usuario(nome, email, cpf)')
+      .eq('id_usuario', id)
+      .single(),
+    supabase
+      .from('matricula')
+      .select('programa(titulo)')
+      .eq('id_aluno', id),
+    supabase
+      .from('participa_evento')
+      .select('evento(nome, data)')
+      .eq('id_aluno', id),
+    supabase
+      .from('avaliacao')
+      .select('escala, indicador(nome_criterio)')
+      .eq('id_aluno', id),
+    supabase
+      .from('participa_mentoria')
+      .select('mentoria(id_mentoria, realiza(mentor(usuario(nome))))')
+      .eq('id_aluno', id),
+    supabase
+      .from('historico_profissional')
+      .select('cargo, empresa, data_inicio, data_fim')
+      .eq('id_aluno', id),
+  ]);
+
+  if (alunoRes.error && alunoRes.error.code !== 'PGRST116') throw alunoRes.error;
+  if (programasRes.error) throw programasRes.error;
+  if (eventosRes.error) throw eventosRes.error;
+  if (avaliacoesRes.error) throw avaliacoesRes.error;
+  if (mentoriasRes.error) throw mentoriasRes.error;
+  if (historicoRes.error) throw historicoRes.error;
+
+  if (!alunoRes.data) return null;
+  const aluno = alunoRes.data as any;
+  if (!aluno.ativo) return null;
+
+  const programas = (programasRes.data ?? []).map((r: any) => ({
+    nome: r.programa?.titulo ?? '',
+  }));
+
+  const eventos = (eventosRes.data ?? []).map((r: any) => ({
+    nome: r.evento?.nome ?? '',
+    data: r.evento?.data ?? '',
+  }));
+
+  const avaliacoes = (avaliacoesRes.data ?? []).map((r: any) => ({
+    nota: r.escala,
+    indicador: r.indicador?.nome_criterio ?? '',
+  }));
+
+  const mentorias = (mentoriasRes.data ?? []).map((r: any) => {
+    const mentoria = r.mentoria ?? {};
+    const realizaList: any[] = mentoria.realiza ?? [];
+    const nomeMentor = realizaList[0]?.mentor?.usuario?.nome ?? '';
+    return { id_mentoria: mentoria.id_mentoria, nome_mentor: nomeMentor };
+  });
+
+  const historico_profissional = (historicoRes.data ?? []).map((r: any) => ({
+    cargo: r.cargo,
+    empresa: r.empresa,
+    data_inicio: r.data_inicio,
+    data_fim: r.data_fim,
+  }));
+
+  return {
+    usuario: aluno.usuario,
+    programas,
+    eventos,
+    avaliacoes,
+    mentorias,
+    historico_profissional,
+  };
 }

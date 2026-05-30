@@ -26,3 +26,9 @@ export class UnauthorizedError extends AppError {
     super(msg, 401);
   }
 }
+
+export class ConflictError extends AppError {
+  constructor(msg = 'Conflito de recurso') {
+    super(msg, 409);
+  }
+}

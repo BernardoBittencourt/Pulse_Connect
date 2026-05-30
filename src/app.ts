@@ -7,18 +7,30 @@ import { eventoRoutes } from './routes/eventoRoutes';
 import { mentoriaRoutes } from './routes/mentoriaRoutes';
 import { mentorRoutes } from './routes/mentorRoutes';
 import { programaRoutes } from './routes/programaRoutes';
+import { acompanhaRoutes } from "./routes/acompanhaRoutes";
+import { indicadorRoutes } from './routes/indicadorRoutes';
+import { avaliacaoRoutes } from './routes/avaliacaoRoutes';
+import { dashboardRoutes } from './routes/dashboardRoutes';
+import { atividadeRoutes } from './routes/atividadeRoutes';
+import { importacaoRoutes } from './routes/importacaoRoutes';
+import { apiDocsHtml } from './docs/apiDocs';
 
 const app = express();
 
 app.use(express.json());
 
-app.get('/health', async (_req, res) => {
+app.get("/health", async (_req, res) => {
   try {
-    const { error } = await supabase.from('aluno').select('id_usuario').limit(1);
+    const { error } = await supabase
+      .from("aluno")
+      .select("id_usuario")
+      .limit(1);
     if (error) throw error;
-    res.json({ status: 'ok', db: 'connected', project: 'Pulse Mais G01' });
+    res.json({ status: "ok", db: "connected", project: "Pulse Mais G01" });
   } catch (err) {
-    res.status(503).json({ status: 'error', db: 'disconnected', project: 'Pulse Mais G01' });
+    res
+      .status(503)
+      .json({ status: "error", db: "disconnected", project: "Pulse Mais G01" });
   }
 });
 
@@ -28,6 +40,17 @@ app.use('/eventos', eventoRoutes);
 app.use('/mentorias', mentoriaRoutes);
 app.use('/mentores', mentorRoutes);
 app.use('/programas', programaRoutes);
+app.use("/acompanha", acompanhaRoutes);
+app.use('/indicadores', indicadorRoutes);
+app.use('/avaliacoes', avaliacaoRoutes);
+app.use('/dashboard', dashboardRoutes);
+app.use('/atividades', atividadeRoutes);
+app.use('/importacao', importacaoRoutes);
+
+app.get('/docs', (_req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(apiDocsHtml);
+});
 
 app.use(errorHandler);
 
