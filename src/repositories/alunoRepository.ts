@@ -196,7 +196,7 @@ export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
       .eq('id_aluno', id),
     supabase
       .from('avaliacao')
-      .select('escala, indicador(nome_criterio)')
+      .select('nota, indicador(nome)')
       .eq('id_aluno', id),
     supabase
       .from('participa_mentoria')
@@ -229,8 +229,8 @@ export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
   }));
 
   const avaliacoes = (avaliacoesRes.data ?? []).map((r: any) => ({
-    nota: r.escala,
-    indicador: r.indicador?.nome_criterio ?? '',
+    nota: r.nota,
+    indicador: r.indicador?.nome ?? '',
   }));
 
   const mentorias = (mentoriasRes.data ?? []).map((r: any) => {

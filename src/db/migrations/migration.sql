@@ -27,9 +27,10 @@ CREATE TABLE programa (
 
 -- Tabela indicador: criterios vinculados ao programa
 CREATE TABLE indicador (
-  id_indicador  SERIAL        PRIMARY KEY,
-  nome_criterio VARCHAR(100)  NOT NULL,
-  id_programa   INT           NOT NULL,
+  id_indicador SERIAL        PRIMARY KEY,
+  nome         VARCHAR(100)  NOT NULL,
+  descricao    TEXT,
+  id_programa  INT           NOT NULL,
   CONSTRAINT fk_indicador_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE
 );
@@ -215,20 +216,18 @@ CREATE TABLE realiza (
     REFERENCES mentoria (id_mentoria) ON DELETE CASCADE
 );
 
--- Tabela avaliacao: coordenador avalia aluno por indicador
+-- Tabela avaliacao: nota de um aluno em um indicador
 CREATE TABLE avaliacao (
-  id_indicador   INT NOT NULL,
-  id_aluno       INT NOT NULL,
-  id_coordenador INT NOT NULL,
-  escala         INT NOT NULL,
-  PRIMARY KEY (id_indicador, id_aluno, id_coordenador),
+  id_avaliacao   SERIAL    PRIMARY KEY,
+  nota           INT       NOT NULL,
+  data_avaliacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id_indicador   INT       NOT NULL,
+  id_aluno       INT       NOT NULL,
   CONSTRAINT fk_avaliacao_indicador FOREIGN KEY (id_indicador)
     REFERENCES indicador (id_indicador) ON DELETE CASCADE,
   CONSTRAINT fk_avaliacao_aluno FOREIGN KEY (id_aluno)
     REFERENCES aluno (id_usuario) ON DELETE CASCADE,
-  CONSTRAINT fk_avaliacao_coordenador FOREIGN KEY (id_coordenador)
-    REFERENCES coordenador (id_usuario) ON DELETE CASCADE,
-  CONSTRAINT chk_avaliacao_escala CHECK (escala BETWEEN 1 AND 5)
+  CONSTRAINT chk_avaliacao_nota CHECK (nota BETWEEN 1 AND 5)
 );
 
 
