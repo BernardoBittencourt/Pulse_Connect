@@ -1203,7 +1203,8 @@ classDiagram
 
     class Indicador {
         +id_indicador : UUID
-        +nome_criterio : String
+        +nome : String
+        +descricao : String
     }
 
     class Atividade {
@@ -1266,7 +1267,8 @@ classDiagram
     }
 
     class Avaliacao {
-        +escala : Int
+        +id_avaliacao : UUID
+        +nota : Int
         +data_avaliacao : Date
     }
 
@@ -1322,7 +1324,6 @@ classDiagram
     %% ============================================
     Avaliacao "0..*" --> "1" Aluno : avalia
     Avaliacao "0..*" --> "1" Indicador : baseada_em
-    Avaliacao "0..*" --> "1" Coordenador : aplicada_por
 ```
 
 ### Descrição do diagrama de classes
@@ -1335,7 +1336,7 @@ classDiagram
 >
 > Cada Aluno se conecta aos programas por meio da classe associativa Matricula, que armazena data de ingresso e status de conclusão. As atividades são vinculadas ao programa pela classe associativa DefinicaoAtividade (com atributo `ordem`), e os indicadores pertencem a um programa por meio do relacionamento 1:N, refletindo as FKs `id_programa` nas tabelas filhas. Dessa forma, o programa não guarda referências diretas a indicadores ou atividades, evitando dependência circular.
 >
-> Durante a jornada, o aluno executa Atividades por meio da classe associativa RealizaEntrega (com data de entrega) e participa de Eventos por meio da classe associativa ParticipacaoEvento (com presença booleana). A relação entre Evento e ParticipacaoEvento é modelada como agregação (`Evento o-- ParticipacaoEvento`): o evento existe independentemente das participações registradas, mas as agrega como parte de seu registro institucional. A avaliação de indicadores é modelada pela classe Avaliacao, que triangula Aluno, Indicador e Coordenador, registrando escala numérica e data da avaliação. A relação entre Aluno e Avaliacao é uma composição (`Aluno *-- Avaliacao`), uma vez que a avaliação pertence integralmente ao aluno avaliado e não faz sentido fora desse vínculo.
+> Durante a jornada, o aluno executa Atividades por meio da classe associativa RealizaEntrega (com data de entrega) e participa de Eventos por meio da classe associativa ParticipacaoEvento (com presença booleana). A relação entre Evento e ParticipacaoEvento é modelada como agregação (`Evento o-- ParticipacaoEvento`): o evento existe independentemente das participações registradas, mas as agrega como parte de seu registro institucional. A avaliação de indicadores é modelada pela classe Avaliacao, que vincula Aluno e Indicador, registrando a nota (escala numérica de 1 a 5) e a data da avaliação. A relação entre Aluno e Avaliacao é uma composição (`Aluno *-- Avaliacao`), uma vez que a avaliação pertence integralmente ao aluno avaliado e não faz sentido fora desse vínculo.
 >
 > A classe Mentor herda diretamente de Usuario, permitindo cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. A relação `acompanha` entre Mentor e Aluno modela o vínculo formal de mentoria, e a classe Mentoria registra cada encontro com tema, formato, data e duração. A participação do aluno em mentorias é modelada como associação direta (`Aluno -- Mentoria : participa`), sem classe intermediária, já que não há atributos próprios desse vínculo além dos já contidos na própria Mentoria. A relação opcional `foi_aluno` entre Mentor e Aluno reflete a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após cumprir um período mínimo de experiência pós-formação.
 >
@@ -3163,15 +3164,14 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 **programa** (<u>id_programa</u>, titulo, inicio, fim, organizacao_id)
 
-**indicador** (<u>id_indicador</u>, nome_criterio, id_programa, organizacao_id)
+**indicador** (<u>id_indicador</u>, nome, descricao, id_programa, organizacao_id)
 
 - id_programa → programa(id_programa)
 
-**avaliacao** (<u>id_indicador</u>, <u>id_aluno</u>, <u>id_coordenador</u>, escala)
+**avaliacao** (<u>id_avaliacao</u>, nota, data_avaliacao, id_indicador, id_aluno)
 
 - id_indicador → indicador(id_indicador)
 - id_aluno → aluno(id_usuario)
-- id_coordenador → coordenador(id_usuario)
 
 **atividade** (<u>id_atividade</u>, status, id_programa)
 
@@ -3263,7 +3263,8 @@ CREATE TABLE programa (
 -- Tabela indicador: criterios vinculados ao programa
 CREATE TABLE indicador (
   id_indicador   SERIAL        PRIMARY KEY,
-  nome_criterio  VARCHAR(100)  NOT NULL,
+  nome           VARCHAR(100)  NOT NULL,
+  descricao      TEXT,
   id_programa    INT           NOT NULL,
   organizacao_id INT,
   CONSTRAINT fk_indicador_programa FOREIGN KEY (id_programa)
@@ -3451,20 +3452,18 @@ CREATE TABLE realiza (
     REFERENCES mentoria (id_mentoria) ON DELETE CASCADE
 );
 
--- Tabela avaliacao: coordenador avalia aluno por indicador
+-- Tabela avaliacao: nota de um aluno em um indicador
 CREATE TABLE avaliacao (
-  id_indicador   INT NOT NULL,
-  id_aluno       INT NOT NULL,
-  id_coordenador INT NOT NULL,
-  escala         INT NOT NULL,
-  PRIMARY KEY (id_indicador, id_aluno, id_coordenador),
+  id_avaliacao   SERIAL    PRIMARY KEY,
+  nota           INT       NOT NULL,
+  data_avaliacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id_indicador   INT       NOT NULL,
+  id_aluno       INT       NOT NULL,
   CONSTRAINT fk_avaliacao_indicador FOREIGN KEY (id_indicador)
     REFERENCES indicador (id_indicador) ON DELETE CASCADE,
   CONSTRAINT fk_avaliacao_aluno FOREIGN KEY (id_aluno)
     REFERENCES aluno (id_usuario) ON DELETE CASCADE,
-  CONSTRAINT fk_avaliacao_coordenador FOREIGN KEY (id_coordenador)
-    REFERENCES coordenador (id_usuario) ON DELETE CASCADE,
-  CONSTRAINT chk_avaliacao_escala CHECK (escala BETWEEN 1 AND 5)
+  CONSTRAINT chk_avaliacao_nota CHECK (nota BETWEEN 1 AND 5)
 );
 
 
@@ -3517,7 +3516,7 @@ Esta subseção reúne as 14 consultas SQL compostas que sustentam o back-end, g
 | 4 — Registro de Indicadores (validação de vínculo e escala) | — RF002, RN03, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Expressão SQL**                                           | SELECT a.id_aluno, p.id_programa FROM aluno a JOIN programa p ON p.id_programa = $2 WHERE a.id_aluno = $1 AND a.ativo = true AND ($3 BETWEEN 1 AND 5);                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Proposições lógicas**                                     | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Programa ou evento informado existe no sistema (p.id_programa = $2) <br> $C$: Valor do indicador está dentro da escala permitida ($3 BETWEEN 1 AND 5)                                                                                                                                                                                                                                                                                                                                                   |
+| **Proposições lógicas**                                     | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Programa ou evento informado existe no sistema (p.id_programa = $2) <br> $C$: Nota está dentro da escala permitida ($3 BETWEEN 1 AND 5)                                                                                                                                                                                                                                                                                                                                                   |
 | **Expressão lógica proposicional**                          | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                          | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
@@ -3702,7 +3701,7 @@ A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausê
 | Camila (Coordenadora) | RF001 | —            | `/alunos`                          | GET    | Tela Lista de Alunos                                        | CT17        | HTTP 200 retornando somente alunos ativos por padrão                                                                     | Implementado             |
 | Camila (Coordenadora) | RF001 | RN01         | `/alunos/:id`                      | PUT    | Tela Perfil do Aluno                                        | CT21        | HTTP 200 com dados atualizados; HTTP 404 para ID inexistente                                                             | Implementado             |
 | Camila (Coordenadora) | RF002 | RN03         | `/indicadores`                     | POST   | Tela Registro de Frequência                                 | CT03        | HTTP 400 sem programa ou evento válido; HTTP 201 com vínculo correto                                                     | Implementado             |
-| Camila (Coordenadora) | RF002 | RN10         | `/avaliacoes`                      | POST   | Tela Registro de Frequência                                 | CT04        | HTTP 400 com escala = 0 ou escala = 6; HTTP 201 com escala entre 1 e 5                                                  | Implementado             |
+| Camila (Coordenadora) | RF002 | RN10         | `/avaliacoes`                      | POST   | Tela Registro de Frequência                                 | CT04        | HTTP 400 com nota = 0 ou nota = 6; HTTP 201 com nota entre 1 e 5                                                  | Implementado             |
 | Camila (Coordenadora) | RF002 | —            | `/avaliacoes`                      | GET    | Tela Registro de Frequência                                 | CT04        | HTTP 200 com lista de avaliações; HTTP 404 para ID inexistente                                                          | Implementado             |
 | Camila (Coordenadora) | RF003 | RN04         | `/alunos/:id/entregas`             | POST   | Tela Perfil do Aluno                                        | CT05        | HTTP 400 com data futura; HTTP 201 com data igual ou anterior à data atual                                               | Implementado             |
 | Camila (Coordenadora) | RF003 | —            | `/alunos/:id/entregas`             | GET    | Tela Perfil do Aluno                                        | CT05        | HTTP 200 com lista de entregas do aluno                                                                                  | Implementado             |

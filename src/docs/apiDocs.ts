@@ -585,7 +585,7 @@ const MODULES: ApiModule[] = [
         path: '/indicadores',
         summary: 'Lista todos os indicadores de avaliação.',
         responses: [
-          { code: '200', description: 'Lista de indicadores.', body: 'Array<{ id_indicador, nome_criterio, id_programa }>' },
+          { code: '200', description: 'Lista de indicadores.', body: 'Array<{ id_indicador, nome, descricao, id_programa }>' },
         ],
         rf: 'RF002',
       },
@@ -604,7 +604,7 @@ const MODULES: ApiModule[] = [
         method: 'POST',
         path: '/indicadores',
         summary: 'Cria novo indicador vinculado a um programa.',
-        body: '{ "nome_criterio": string, "id_programa": integer }',
+        body: '{ "nome": string, "descricao": string (opcional), "id_programa": integer }',
         responses: [
           { code: '201', description: 'Indicador criado.', body: 'objeto indicador criado' },
         ],
@@ -615,7 +615,7 @@ const MODULES: ApiModule[] = [
         path: '/indicadores/:id',
         summary: 'Atualiza o indicador.',
         pathParams: [{ name: 'id', type: 'integer' }],
-        body: 'Qualquer subconjunto de { nome_criterio, id_programa }',
+        body: 'Qualquer subconjunto de { nome, descricao, id_programa }',
         responses: [
           { code: '200', description: 'Indicador atualizado.', body: 'objeto indicador atualizado' },
           { code: '404', description: 'Indicador não encontrado.' },
