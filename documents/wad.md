@@ -3110,7 +3110,7 @@ _posicione aqui imagens e textos contendo exemplos padronizados de ícones e ima
  <figcaption>
     Wireframe Desktop Alta Fidelidade (Coordenador)
   </figcaption>
-  <img src="../documents/others/assets/wireframes/wireframeCoordenadorAlta.png" alt="Wireframe Coordenador" width="620">
+  <img src="../documents/others/assets/primeira-versao/paCoordenador.png" alt="Wireframe Coordenador" width="620">
   <figcaption>
     Fonte: Produção dos Autores (2026)
   </figcaption>
@@ -3154,7 +3154,7 @@ Modal de confirmação exibido quando o coordenador aciona a exclusão de um alu
 <figcaption>
    Wireframe Desktop Alta Fidelidade (Ex-Aluno)
  </figcaption>
- <img src="../documents/others/assets/wireframes/wireframeExAlunoAlta.png" alt="Wireframe Ex-Aluno" width="620">
+ <img src="../documents/others/assets/primeira-versao/paExAluno.png" alt="Wireframe Ex-Aluno" width="620">
  <figcaption>
    Fonte: Produção dos Autores (2026)
  </figcaption>
@@ -3186,7 +3186,7 @@ Página que exibe a trajetória completa do ex-aluno na Pulse Mais por meio de u
 <figcaption>
    Wireframe Desktop Alta Fidelidade (Ex-Aluno)
  </figcaption>
- <img src="../documents/others/assets/wireframes/wireframeAlunoAtivoAlta.png" alt="Wireframe Ex-Aluno" width="620">
+ <img src="../documents/others/assets/primeira-versao/paAlunoAtivo.png" alt="Wireframe Ex-Aluno" width="620">
  <figcaption>
    Fonte: Produção dos Autores (2026)
  </figcaption>
