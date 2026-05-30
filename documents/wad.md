@@ -730,19 +730,19 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 | ID    | Descrição                                                                                                                                                                                                                           | Prioridade | Status    |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
-| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse Mais)                                                                         | Alta       | Planejado |
-| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, a frequência em aulas e indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento                                   | Alta       | Planejado |
-| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno                                                                                                                                                     | Alta       | Planejado |
-| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores                                                                                                     | Alta       | Planejado |
-| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil                                                                                                               | Alta       | Planejado |
-| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos                                                                                                                               | Alta       | Planejado |
-| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma                                                                                                                         | Alta       | Planejado |
-| RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente | Alta       | Planejado |
-| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Alta       | Planejado |
-| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Alta       | Planejado |
-| RF011 | O sistema deve permitir que a equipe Pulse cadastre, edite e inative mentores da rede, registrando nome, e-mail, especialidade, tipo de vínculo e disponibilidade                                                                   | Alta       | Planejado |
-| RF012 | O sistema deve permitir registrar mentorias importadas a partir de relatórios padronizados entregues pelos mentores, vinculando cada registro a um aluno e a um mentor cadastrado e ativo                                           | Alta       | Planejado |
-| RF013 | O sistema deve disponibilizar ao mentor uma área de consulta somente leitura com os perfis dos alunos vinculados a ele, exibindo histórico de programas, indicadores e mentorias anteriores                                         | Alta       | Planejado |
+| RF001 | O sistema deve permitir que a equipe Pulse cadastre, edite e visualize o perfil completo de um aluno (dados pessoais, acadêmicos e histórico na Pulse Mais)                                                                         | Alta       | Implementado         |
+| RF002 | O sistema deve permitir que a equipe Pulse registre, para cada aluno, a frequência em aulas e indicadores de acompanhamento como participação, liderança e engajamento em cada programa ou evento                                   | Alta       | Implementado         |
+| RF003 | O sistema deve permitir registrar a entrega e avaliação de atividades por aluno                                                                                                                                                     | Alta       | Implementado         |
+| RF004 | O sistema deve exibir uma página individual do aluno com histórico consolidado de programas, eventos, observações e indicadores                                                                                                     | Alta       | Implementado         |
+| RF005 | O sistema deve disponibilizar um portal onde o aluno visualize seus dados cadastrais e atualize informações de perfil                                                                                                               | Alta       | Implementado         |
+| RF006 | O sistema deve permitir o upload de planilhas CSV/Excel para importação de dados históricos de alunos                                                                                                                               | Alta       | Implementado         |
+| RF007 | O sistema deve permitir o envio de e-mails informativos e convites para eventos diretamente pela plataforma                                                                                                                         | Alta       | Implementado (parcial) |
+| RF008 | O sistema deve exibir um dashboard de impacto com indicadores agregados (total de jovens empregados, concluintes por programa e taxa de retenção), calculados dinamicamente a partir dos dados reais do banco, sem cache permanente | Alta       | Implementado         |
+| RF009 | O sistema deve permitir buscas e filtragens de alunos por critérios como programa, status de empregabilidade, período e indicadores de risco                                                                                        | Alta       | Implementado         |
+| RF010 | O sistema deve permitir registrar e acompanhar indicadores de empregabilidade do aluno (conquista de emprego, cargo, renda, acesso ao ensino superior)                                                                              | Alta       | Implementado         |
+| RF011 | O sistema deve permitir que a equipe Pulse cadastre, edite e inative mentores da rede, registrando nome, e-mail, especialidade, tipo de vínculo e disponibilidade                                                                   | Alta       | Implementado         |
+| RF012 | O sistema deve permitir registrar mentorias importadas a partir de relatórios padronizados entregues pelos mentores, vinculando cada registro a um aluno e a um mentor cadastrado e ativo                                           | Alta       | Implementado (parcial) |
+| RF013 | O sistema deve disponibilizar ao mentor uma área de consulta somente leitura com os perfis dos alunos vinculados a ele, exibindo histórico de programas, indicadores e mentorias anteriores                                         | Alta       | Implementado (parcial) |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -803,7 +803,7 @@ A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo 
 | RF004 | Exibir página individual do aluno com histórico consolidado                              | —             | `/alunos/:id/perfil`                  | GET         | Implementado             |
 | RF005 | Portal do aluno para visualizar e atualizar dados cadastrais                             | RN07, RN09    | `/alunos/:id/portal`                  | PUT         | Implementado             |
 | RF006 | Upload de planilhas CSV/Excel para importação de dados históricos de alunos              | RN06, RN08    | `/importacao/alunos`                  | POST        | Implementado             |
-| RF007 | Envio de e-mails informativos e convites pela plataforma                                 | —             | Não implementado                      | —           | Planejado                |
+| RF007 | Envio de e-mails informativos e convites pela plataforma                                 | —             | `POST /eventos` (efeito colateral)    | POST        | Implementado (parcial)   |
 | RF008 | Dashboard de impacto com indicadores agregados calculados dinamicamente                  | —             | `/dashboard`                          | GET         | Implementado             |
 | RF009 | Busca e filtragem de alunos por critérios (programa, status, período, risco)            | —             | `/alunos?nome=&cpf=&email=&ativo=`    | GET         | Implementado             |
 | RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —             | `/alunos/:id/historico`               | POST        | Implementado             |
@@ -1341,6 +1341,160 @@ classDiagram
 > A classe Mentor herda diretamente de Usuario, permitindo cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. A relação `acompanha` entre Mentor e Aluno modela o vínculo formal de mentoria, e a classe Mentoria registra cada encontro com tema, formato, data e duração. A participação do aluno em mentorias é modelada como associação direta (`Aluno -- Mentoria : participa`), sem classe intermediária, já que não há atributos próprios desse vínculo além dos já contidos na própria Mentoria. A relação opcional `foi_aluno` entre Mentor e Aluno reflete a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após cumprir um período mínimo de experiência pós-formação.
 >
 > Para registros qualitativos da coordenação, a classe AnotacaoPrivada armazena observações textuais escritas por Coordenadores sobre Alunos específicos, preservando memória institucional do acompanhamento individual.
+
+### 3.2.3.1. Diagrama de Classes Arquitetural (sprint 3)
+
+O Diagrama de Classes Arquitetural representa os componentes centrais das camadas **Controller**, **Service**, **Repository** e **Model** do backend, ilustrando as responsabilidades de cada camada e os vínculos de dependência entre elas. O diagrama apresenta os cinco módulos principais do sistema — Aluno, Evento, Mentor, Mentoria e Programa — como representativos do padrão aplicado a todos os demais módulos.
+
+```mermaid
+classDiagram
+    %% ============================================
+    %% CAMADA CONTROLLER
+    %% ============================================
+    class AlunoController {
+        +listar(req, res)
+        +buscar(req, res)
+        +criar(req, res)
+        +atualizar(req, res)
+        +deletar(req, res)
+        +buscarPerfil(req, res)
+        +atualizarPortal(req, res)
+    }
+    class EventoController {
+        +listar(req, res)
+        +buscar(req, res)
+        +criar(req, res)
+        +atualizar(req, res)
+        +deletar(req, res)
+    }
+    class MentorController {
+        +listar(req, res)
+        +buscar(req, res)
+        +criar(req, res)
+        +atualizar(req, res)
+        +inativar(req, res)
+        +listarMentorandos(req, res)
+    }
+    class MentoriaController {
+        +listar(req, res)
+        +buscar(req, res)
+        +criar(req, res)
+        +atualizar(req, res)
+        +deletar(req, res)
+    }
+    class ProgramaController {
+        +listar(req, res)
+        +buscar(req, res)
+        +criar(req, res)
+        +atualizar(req, res)
+        +deletar(req, res)
+    }
+
+    %% ============================================
+    %% CAMADA SERVICE
+    %% ============================================
+    class AlunoService {
+        +listarAlunos(filtros)
+        +buscarAluno(id)
+        +criarAluno(data)
+        +atualizarAluno(id, data)
+        +deletarAluno(id)
+        +atualizarPortalAluno(id, data)
+        +buscarPerfilAluno(id)
+    }
+    class EventoService {
+        +listarEventos()
+        +buscarEvento(id)
+        +criarEvento(data)
+        +atualizarEvento(id, data)
+        +deletarEvento(id)
+    }
+    class MentorService {
+        +listarMentores()
+        +buscarMentor(id)
+        +criarMentor(data)
+        +atualizarMentor(id, data)
+        +inativarMentor(id)
+        +listarMentorandos(id)
+    }
+    class MentoriaService {
+        +listarMentorias()
+        +buscarMentoria(id)
+        +criarMentoria(data)
+        +atualizarMentoria(id, data)
+        +deletarMentoria(id)
+    }
+    class ProgramaService {
+        +listarProgramas()
+        +buscarPrograma(id)
+        +criarPrograma(data)
+        +atualizarPrograma(id, data)
+        +deletarPrograma(id)
+    }
+
+    %% ============================================
+    %% CAMADA REPOSITORY
+    %% ============================================
+    class AlunoRepository {
+        +findAll(filtros)
+        +findAllComUsuario(filtros)
+        +findById(id)
+        +findByIdIncludeInactive(id)
+        +findByIdComUsuario(id)
+        +findPerfilById(id)
+        +create(data)
+        +update(id, data)
+        +inactivate(id)
+    }
+    class EventoRepository {
+        +findAll()
+        +findById(id)
+        +create(data)
+        +update(id, data)
+        +remove(id)
+    }
+    class MentorRepository {
+        +findAll()
+        +findById(id)
+        +findByIdIncludeInactive(id)
+        +create(data)
+        +update(id, data)
+        +inactivate(id)
+    }
+    class MentoriaRepository {
+        +findAll()
+        +findById(id)
+        +create(data)
+        +update(id, data)
+        +remove(id)
+        +createRealiza(data)
+        +createParticipaMentoria(data)
+    }
+    class ProgramaRepository {
+        +findAll()
+        +findById(id)
+        +create(data)
+        +update(id, data)
+        +remove(id)
+    }
+
+    %% ============================================
+    %% DEPENDÊNCIAS ENTRE CAMADAS
+    %% ============================================
+    AlunoController ..> AlunoService : usa
+    EventoController ..> EventoService : usa
+    MentorController ..> MentorService : usa
+    MentoriaController ..> MentoriaService : usa
+    ProgramaController ..> ProgramaService : usa
+
+    AlunoService ..> AlunoRepository : usa
+    EventoService ..> EventoRepository : usa
+    MentorService ..> MentorRepository : usa
+    MentoriaService ..> MentoriaRepository : usa
+    ProgramaService ..> ProgramaRepository : usa
+```
+
+> **Nota:** O mesmo padrão arquitetural se aplica aos demais módulos do sistema: `Acompanha`, `Atividade`, `Avaliacao`, `Dashboard`, `Entrega`, `HistoricoProfissional`, `Importacao`, `Indicador` e `Usuario`. Cada um possui seu respectivo Controller, Service e Repository com responsabilidades equivalentes às descritas acima.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
@@ -2356,10 +2510,6 @@ sequenceDiagram
   end
 ```
 
-### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
-
-_Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções)._
-
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
 _Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP._
@@ -2378,14 +2528,21 @@ No projeto, esse padrão foi aplicado na pasta `repositories`, composta por arqu
 
 Exemplo:
 
+- `acompanhaRepository.ts`
 - `alunoRepository.ts`
+- `atividadeRepository.ts`
+- `avaliacaoRepository.ts`
+- `dashboardRepository.ts`
+- `entregaRepository.ts`
 - `eventoRepository.ts`
-- `mentoriaRepository.ts`
+- `historicoProfissionalRepository.ts`
+- `indicadorRepository.ts`
 - `mentorRepository.ts`
+- `mentoriaRepository.ts`
 - `programaRepository.ts`
 - `usuarioRepository.ts`
 
-No arquivo `alunoRepository.ts`, funções como `findAll`, `findById`, `create`, `update` e `remove` realizam operações diretamente no banco de dados utilizando o Supabase.
+No arquivo `alunoRepository.ts`, funções como `findAll`, `findById`, `create`, `update` e `inactivate` realizam operações diretamente no banco de dados utilizando o Supabase.
 
 #### Justificativa
 
@@ -2405,10 +2562,18 @@ Esse padrão foi implementado na pasta `services`, responsável pelo processamen
 
 Exemplo:
 
+- `acompanhaService.ts`
 - `alunoService.ts`
+- `atividadeService.ts`
+- `avaliacaoService.ts`
+- `dashboardService.ts`
+- `emailService.ts`
+- `entregaService.ts`
 - `eventoService.ts`
-- `mentoriaService.ts`
+- `importacaoService.ts`
+- `indicadorService.ts`
 - `mentorService.ts`
+- `mentoriaService.ts`
 - `programaService.ts`
 - `usuarioService.ts`
 
@@ -3494,85 +3659,85 @@ Esta subseção reúne as 14 consultas SQL compostas que sustentam o back-end, g
 
 | 1 — Cadastro de Aluno (verificação de CPF) | — RF001, RN01                                                                                                                                                                                                                                                                                |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                          | SELECT id_aluno, cpf, ativo FROM aluno WHERE cpf = $1 AND ativo = true;                                                                                                                                                                                                                      |
-| **Proposições lógicas**                    | $A$: CPF informado existe (cpf = $1) <br> $B$: Aluno está ativo (ativo = true)                                                                                                                                                                                                               |
+| **Expressão SQL**                          | SELECT u.id_usuario, u.cpf, a.ativo FROM usuario u JOIN aluno a ON a.id_usuario = u.id_usuario WHERE u.cpf = $1 AND a.ativo = true;                                                                                                                                                         |
+| **Proposições lógicas**                    | $A$: CPF informado existe (u.cpf = $1) <br> $B$: Aluno está ativo (a.ativo = true)                                                                                                                                                                                                          |
 | **Expressão lógica proposicional**         | $A \land B$                                                                                                                                                                                                                                                                                  |
 | **Tabela Verdade**                         | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 2 — Importação de Planilha (detecção de CPFs em conflito) | — RF006, RN06, RN08                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Expressão SQL**                                         | SELECT cpf FROM aluno WHERE cpf = ANY($1) AND (ativo = true OR status_emprego = true);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| **Proposições lógicas**                                   | $A$: CPF está na lista importada (cpf = ANY($1)) <br> $B$: Aluno está ativo (ativo = true) <br> $C$: Aluno está empregado (status_emprego = true)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **Expressão SQL**                                         | SELECT u.id_usuario, u.cpf, a.ativo FROM usuario u JOIN aluno a ON a.id_usuario = u.id_usuario WHERE u.cpf = ANY($1);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Proposições lógicas**                                   | $A$: CPF está na lista importada (u.cpf = ANY($1)) <br> $B$: Aluno está ativo (a.ativo = true) <br> $C$: Aluno está inativo (a.ativo = false)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | **Expressão lógica proposicional**                        | $A \land (B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | **Tabela Verdade**                                        | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$B \lor C$</th> <th>$A \land (B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 3 — Filtragem / Identificação de alunos em risco | — RF009, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                | SELECT a.id_aluno, a.cpf, r.status, r.frequencia FROM aluno a JOIN realiza r ON r.id_aluno = a.id_aluno WHERE a.ativo = true AND (r.status <> 'concluido' OR r.frequencia < $1);                                               f                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| **Proposições lógicas**                          | $A$: Aluno está ativo (a.ativo = true) <br> $B$: Status do programa é concluído (r.status = 'concluido') <br> $C$: Frequência está abaixo do limite (r.frequencia < $1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Expressão lógica proposicional**               | $A \land (\lnot B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Tabela Verdade**                               | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$\lnot B$</th> <th>$\lnot B \lor C$</th> <th>$A \land (\lnot B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| **Expressão SQL**                                | SELECT a.id_usuario, u.nome, av.nota FROM aluno a JOIN usuario u ON u.id_usuario = a.id_usuario JOIN avaliacao av ON av.id_aluno = a.id_usuario WHERE a.ativo = true AND av.nota < $1;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Proposições lógicas**                          | $A$: Aluno está ativo (a.ativo = true) <br> $B$: Aluno possui avaliação registrada (av.id_aluno = a.id_usuario) <br> $C$: Nota do indicador está abaixo do limiar de risco (av.nota < $1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| **Expressão lógica proposicional**               | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Tabela Verdade**                               | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 4 — Registro de Indicadores (validação de vínculo e escala) | — RF002, RN03, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                           | SELECT a.id_aluno, p.id_programa FROM aluno a JOIN programa p ON p.id_programa = $2 WHERE a.id_aluno = $1 AND a.ativo = true AND ($3 BETWEEN 1 AND 5);                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Proposições lógicas**                                     | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Programa ou evento informado existe no sistema (p.id_programa = $2) <br> $C$: Nota está dentro da escala permitida ($3 BETWEEN 1 AND 5)                                                                                                                                                                                                                                                                                                                                                   |
+| **Expressão SQL**                                           | SELECT a.id_usuario, p.id_programa FROM aluno a JOIN programa p ON p.id_programa = $2 WHERE a.id_usuario = $1 AND a.ativo = true AND ($3 BETWEEN 1 AND 5);                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Proposições lógicas**                                     | $A$: Aluno está cadastrado e ativo (a.id_usuario = $1 AND a.ativo = true) <br> $B$: Programa ou evento informado existe no sistema (p.id_programa = $2) <br> $C$: Nota está dentro da escala permitida ($3 BETWEEN 1 AND 5)                                                                                                                                                                                                                                                                                                                                                   |
 | **Expressão lógica proposicional**                          | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                          | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 5 — Registro de Entrega de Atividade (validação de cronologia) | — RF003, RN04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                              | SELECT re.id_entrega FROM realiza_entrega re JOIN aluno a ON a.id_aluno = re.id_aluno WHERE re.id_aluno = $1 AND re.id_atividade = $2 AND re.data_entrega <= CURRENT_DATE AND NOT EXISTS (SELECT 1 FROM realiza_entrega WHERE id_aluno = $1 AND id_atividade = $2);                                                                                                                                                                                                                                                                                                                       |
+| **Expressão SQL**                                              | SELECT re.id_atividade, re.id_aluno FROM realiza_entrega re JOIN aluno a ON a.id_usuario = re.id_aluno WHERE re.id_aluno = $1 AND re.id_atividade = $2 AND re.data_entrega <= CURRENT_DATE AND NOT EXISTS (SELECT 1 FROM realiza_entrega WHERE id_aluno = $1 AND id_atividade = $2);                                                                                                                                                                                                                                                                                                                       |
 | **Proposições lógicas**                                        | $A$: Aluno está vinculado à atividade (re.id_aluno = $1 AND re.id_atividade = $2) <br> $B$: Data de entrega informada é igual ou anterior à data atual (re.data_entrega <= CURRENT_DATE) <br> $C$: Não existe entrega prévia registrada para este aluno nesta atividade (NOT EXISTS subquery)                                                                                                                                                                                                                                                                                             |
 | **Expressão lógica proposicional**                             | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                             | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 6 — Consulta de Perfil pelo Mentor (controle de vínculo e restrição de acesso) | — RF013, RN14, RN15, RN16                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                                              | SELECT a.id_aluno, a.nome, a.email, a.ativo FROM aluno a JOIN mentor_aluno ma ON ma.id_aluno = a.id_aluno WHERE ma.id_mentor = $1 AND a.id_aluno = $2 AND a.ativo = true;                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| **Proposições lógicas**                                                        | $A$: Mentor está formalmente vinculado ao aluno consultado (ma.id_mentor = $1 AND ma.id_aluno = $2) <br> $B$: Aluno está ativo no sistema (a.ativo = true) <br> $C$: A consulta retorna apenas dados do perfil do aluno, excluindo observações qualitativas de outros mentores (filtradas na camada de aplicação por RN14)                                                                                                                                                                                                                                                                |
+| **Expressão SQL**                                                              | SELECT a.id_usuario, u.nome, u.email, a.ativo FROM aluno a JOIN usuario u ON u.id_usuario = a.id_usuario JOIN acompanha ac ON ac.id_aluno = a.id_usuario WHERE ac.id_mentor = $1 AND a.id_usuario = $2 AND a.ativo = true;                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Proposições lógicas**                                                        | $A$: Mentor está formalmente vinculado ao aluno consultado (ac.id_mentor = $1 AND ac.id_aluno = $2) <br> $B$: Aluno está ativo no sistema (a.ativo = true) <br> $C$: A consulta retorna apenas dados do perfil do aluno, excluindo observações qualitativas de outros mentores (filtradas na camada de aplicação por RN14)                                                                                                                                                                                                                                                                |
 | **Expressão lógica proposicional**                                             | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                                             | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 7 — Portal do Aluno (isolamento de dados por identidade autenticada) | — RF005, RN09, RN07                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                                    | SELECT a.id_aluno, a.nome, a.email, a.telefone, a.endereco FROM aluno a WHERE a.id_aluno = $1 AND a.ativo = true AND a.organizacao_id = $2;                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| **Proposições lógicas**                                              | $A$: O aluno consultado é o próprio usuário autenticado (a.id_aluno = $1) <br> $B$: O aluno está ativo no sistema (a.ativo = true) <br> $C$: O aluno pertence à organização do contexto da sessão (a.organizacao_id = $2)                                                                                                                                                                                                                                                                                                                                                                 |
+| **Expressão SQL**                                                    | SELECT a.id_usuario, u.nome, u.email FROM aluno a JOIN usuario u ON u.id_usuario = a.id_usuario WHERE a.id_usuario = $1 AND a.ativo = true;                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Proposições lógicas**                                              | $A$: O aluno consultado é o próprio usuário autenticado (a.id_usuario = $1) <br> $B$: O aluno está ativo no sistema (a.ativo = true) <br> $C$: O aluno está ativo no sistema e somente seus próprios dados são retornados (a.ativo = true)                                                                                                                                                                                                                                                                                                                                                                 |
 | **Expressão lógica proposicional**                                   | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                                   | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 8 — Visualizar Página do Aluno (histórico consolidado) | — RF004, RN05                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Expressão SQL**                                      | SELECT a.id_aluno, a.nome, a.cpf, m.id_programa, m.status_conclusao, m.data_ingresso FROM aluno a LEFT JOIN matricula m ON m.id_aluno = a.id_aluno WHERE a.id_aluno = $1 AND (a.ativo = true OR m.status_conclusao IS NOT NULL);                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Proposições lógicas**                                | $A$: Aluno existe no sistema (a.id_aluno = $1) <br> $B$: Aluno está ativo (a.ativo = true) <br> $C$: Aluno possui histórico de programa registrado (m.status_conclusao IS NOT NULL)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Expressão SQL**                                      | SELECT a.id_usuario, u.nome, u.cpf, m.id_programa, m.status_conclusao, m.data_ingresso FROM aluno a JOIN usuario u ON u.id_usuario = a.id_usuario LEFT JOIN matricula m ON m.id_aluno = a.id_usuario WHERE a.id_usuario = $1 AND (a.ativo = true OR m.status_conclusao IS NOT NULL);                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Proposições lógicas**                                | $A$: Aluno existe no sistema (a.id_usuario = $1) <br> $B$: Aluno está ativo (a.ativo = true) <br> $C$: Aluno possui histórico de programa registrado (m.status_conclusao IS NOT NULL)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | **Expressão lógica proposicional**                     | $A \land (B \lor C)$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | **Tabela Verdade**                                     | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$B \lor C$</th> <th>$A \land (B \lor C)$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 9 — Visualizar Dashboard (métricas de impacto por período) | — RF008, RN10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                          | SELECT a.id_aluno, a.status_emprego, m.id_programa, m.status_conclusao FROM aluno a JOIN matricula m ON m.id_aluno = a.id_aluno JOIN programa p ON p.id_programa = m.id_programa WHERE (a.ativo = true OR m.status_conclusao = 1) AND p.inicio >= $1 AND p.fim <= $2;                                                                                                                                                                                                                                                                                                                     |
+| **Expressão SQL**                                          | SELECT a.id_usuario, m.id_programa, m.status_conclusao FROM aluno a JOIN matricula m ON m.id_aluno = a.id_usuario JOIN programa p ON p.id_programa = m.id_programa WHERE (a.ativo = true OR m.status_conclusao = 1) AND p.inicio >= $1 AND p.fim <= $2;                                                                                                                                                                                                                                                                                                                     |
 | **Proposições lógicas**                                    | $A$: Aluno está ativo ou concluiu o programa (a.ativo = true OR m.status_conclusao = 1) <br> $B$: Programa se iniciou dentro do período de análise (p.inicio >= $1) <br> $C$: Programa se encerrou dentro do período de análise (p.fim <= $2)                                                                                                                                                                                                                                                                                                                                             |
 | **Expressão lógica proposicional**                         | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                         | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 10 — Registrar Empregabilidade (validação de vínculo e cronologia) | — RF010, RN03                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                                  | SELECT a.id_aluno FROM aluno a WHERE a.id_aluno = $1 AND a.ativo = true AND NOT EXISTS (SELECT 1 FROM historico_profissional hp WHERE hp.id_aluno = $1 AND hp.data_fim IS NULL) AND $2 <= CURRENT_DATE;                                                                                                                                                                                                                                                                                                                                                                                   |
-| **Proposições lógicas**                                            | $A$: Aluno está cadastrado e ativo (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Aluno não possui registro de emprego vigente em aberto (NOT EXISTS sobre historico_profissional) <br> $C$: Data de início do emprego é igual ou anterior à data atual ($2 <= CURRENT_DATE)                                                                                                                                                                                                                                                                                                              |
+| **Expressão SQL**                                                  | SELECT a.id_usuario FROM aluno a WHERE a.id_usuario = $1 AND a.ativo = true AND NOT EXISTS (SELECT 1 FROM historico_profissional hp WHERE hp.id_aluno = $1 AND hp.data_fim IS NULL) AND $2 <= CURRENT_DATE;                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Proposições lógicas**                                            | $A$: Aluno está cadastrado e ativo (a.id_usuario = $1 AND a.ativo = true) <br> $B$: Aluno não possui registro de emprego vigente em aberto (NOT EXISTS sobre historico_profissional) <br> $C$: Data de início do emprego é igual ou anterior à data atual ($2 <= CURRENT_DATE)                                                                                                                                                                                                                                                                                                              |
 | **Expressão lógica proposicional**                                 | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                                 | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 11 — Registrar / Consultar Prontuário (restrição de perfil) | — RF014, RN14                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 11 — Consultar Anotações Privadas (restrição por perfil de mentor) | — RF013, RN13                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                           | SELECT sm.id_saude_mental, sm.conteudo, sm.data_registro FROM saude_mental sm JOIN aluno a ON a.id_aluno = sm.id_aluno WHERE sm.id_aluno = $1 AND sm.id_psicologo = $2 AND a.ativo = true;                                                                                                                                                                                                                                                                                                                                                                                                |
-| **Proposições lógicas**                                     | $A$: Registros de prontuário pertencem ao aluno consultado (sm.id_aluno = $1) <br> $B$: O psicólogo autenticado é o responsável pelo registro (sm.id_psicologo = $2) <br> $C$: Aluno está ativo no sistema (a.ativo = true)                                                                                                                                                                                                                                                                                                                                                               |
+| **Expressão SQL**                                           | SELECT ap.conteudo_texto, ap.data_registro FROM anotacao_privada ap JOIN aluno a ON a.id_usuario = ap.id_aluno WHERE ap.id_aluno = $1 AND ap.id_mentor = $2 AND a.ativo = true;                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Proposições lógicas**                                     | $A$: Anotação pertence ao aluno consultado (ap.id_aluno = $1) <br> $B$: O mentor autenticado é o autor da anotação (ap.id_mentor = $2) <br> $C$: Aluno está ativo no sistema (a.ativo = true)                                                                                                                                                                                                                                                                                                                                                               |
 | **Expressão lógica proposicional**                          | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                          | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | 12 — Enviar E-mails / Convites (validação de destinatários) | — RF007                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                           | SELECT a.id_aluno, a.nome, a.email FROM aluno a WHERE a.id_aluno = ANY($1) AND a.ativo = true AND a.email IS NOT NULL;                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Proposições lógicas**                                     | $A$: Aluno está na lista de destinatários selecionados (a.id_aluno = ANY($1)) <br> $B$: Aluno está ativo no sistema (a.ativo = true) <br> $C$: Aluno possui e-mail cadastrado (a.email IS NOT NULL)                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Expressão SQL**                                           | SELECT a.id_usuario, u.nome, u.email FROM aluno a JOIN usuario u ON u.id_usuario = a.id_usuario WHERE a.id_usuario = ANY($1) AND a.ativo = true AND u.email IS NOT NULL;                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Proposições lógicas**                                     | $A$: Aluno está na lista de destinatários selecionados (a.id_usuario = ANY($1)) <br> $B$: Aluno está ativo no sistema (a.ativo = true) <br> $C$: Aluno possui e-mail cadastrado (u.email IS NOT NULL)                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Expressão lógica proposicional**                          | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                          | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
@@ -3585,8 +3750,8 @@ Esta subseção reúne as 14 consultas SQL compostas que sustentam o back-end, g
 
 | 14 — Importar Relatório de Mentoria (validação de vínculo e mentor ativo) | — RF012, RN11, RN13                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expressão SQL**                                                         | SELECT a.id_aluno, m.id_usuario AS id_mentor FROM aluno a JOIN acompanha ac ON ac.id_aluno = a.id_aluno AND ac.id_mentor = $2 JOIN mentor m ON m.id_usuario = ac.id_mentor WHERE a.id_aluno = $1 AND a.ativo = true AND m.ativo = true;                                                                                                                                                                                                                                                                                                                                                   |
-| **Proposições lógicas**                                                   | $A$: Aluno está cadastrado e ativo no sistema (a.id_aluno = $1 AND a.ativo = true) <br> $B$: Mentor referenciado está ativo na rede (m.ativo = true) <br> $C$: Existe vínculo formal entre o aluno e o mentor (ac.id_mentor = $2)                                                                                                                                                                                                                                                                                                                                                         |
+| **Expressão SQL**                                                         | SELECT a.id_usuario, m.id_usuario AS id_mentor FROM aluno a JOIN acompanha ac ON ac.id_aluno = a.id_usuario AND ac.id_mentor = $2 JOIN mentor m ON m.id_usuario = ac.id_mentor WHERE a.id_usuario = $1 AND a.ativo = true AND m.ativo = true;                                                                                                                                                                                                                                                                                                                                                   |
+| **Proposições lógicas**                                                   | $A$: Aluno está cadastrado e ativo no sistema (a.id_usuario = $1 AND a.ativo = true) <br> $B$: Mentor referenciado está ativo na rede (m.ativo = true) <br> $C$: Existe vínculo formal entre o aluno e o mentor (ac.id_mentor = $2)                                                                                                                                                                                                                                                                                                                                                         |
 | **Expressão lógica proposicional**                                        | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                                        | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
@@ -3633,7 +3798,7 @@ A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os d
 | `/mentores/:id/mentorandos`               | GET    | Lista alunos vinculados ao mentor                                    | RF013                |
 | `/mentores`                               | POST   | Cria novo mentor                                                     | RF011                |
 | `/mentores/:id`                           | PUT    | Atualiza mentor                                                      | RF011                |
-| `/mentores/:id`                           | DELETE | Inativa o mentor (exclusão lógica)                                   | RF011, RN13          |
+| `/mentores/:id`                           | DELETE | Inativa o mentor (exclusão lógica)                                   | RF011, RN12          |
 | `/mentorias`                              | GET    | Lista todas as mentorias                                             | RF012                |
 | `/mentorias/:id`                          | GET    | Busca mentoria por ID                                                | RF012                |
 | `/mentorias`                              | POST   | Cria nova mentoria vinculando mentor e aluno                         | RF012, RN12          |
@@ -3711,7 +3876,7 @@ A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausê
 | Camila (Coordenadora) | RF006 | RN08         | `/importacao/alunos`               | POST   | Tela Importação de Dados (a definir — sem protótipo)       | CT11        | HTTP 400 para arquivo `.txt` com mensagem de erro descritiva                                                             | Implementado             |
 | Camila (Coordenadora) | RF006 | RN06         | `/importacao/alunos`               | POST   | Tela Importação de Dados (a definir — sem protótipo)       | CT12        | HTTP 200 para CSV válido sem conflitos (`importados = 1`)                                                                | Implementado             |
 | Camila (Coordenadora) | RF006 | RN06         | `/importacao/alunos`               | POST   | Tela Importação de Dados (a definir — sem protótipo)       | CT13        | HTTP 207 para CSV com CPF duplicado; `conflitos[0].cpf` presente no body                                                | Implementado             |
-| Camila (Coordenadora) | RF007 | —            | Não implementado                   | —      | Tela Envio de Convites (a definir — sem protótipo)          | Sem teste   | `emailService.ts` existe mas sem rota exposta; funcionalidade não operacional                                           | Planejado                |
+| Camila (Coordenadora) | RF007 | —            | `POST /eventos` (efeito colateral) | POST   | Tela Envio de Convites (a definir — sem protótipo)          | Sem teste   | `emailService.ts` existe e é acionado por `POST /eventos`; sem rota dedicada de e-mail exposta                         | Implementado (parcial)   |
 | Camila (Coordenadora) | RF008 | —            | `/dashboard`                       | GET    | Tela Dashboard Institucional                                | CT16        | HTTP 200 com indicadores de impacto calculados dinamicamente sem cache permanente                                        | Implementado             |
 | Camila (Coordenadora) | RF009 | —            | `/alunos?nome=&cpf=&email=&ativo=` | GET    | Tela Lista de Alunos                                        | CT17        | HTTP 200 filtrando por nome parcial; `ativo=false` retorna somente inativos                                              | Implementado             |
 | Camila (Coordenadora) | RF010 | —            | `/alunos/:id/historico`            | POST   | Tela Perfil do Aluno                                        | CT19        | HTTP 201 com novo registro de empregabilidade criado                                                                     | Implementado             |
@@ -3799,7 +3964,7 @@ Para garantir a integridade dos dados e a rastreabilidade das regras de negócio
 
 | Campo | Descrição |
 |---|---|
-| Expressão SQL | `SELECT id_aluno, cpf, ativo FROM aluno WHERE cpf = $1 AND ativo = true;` |
+| Expressão SQL | `SELECT u.id_usuario, u.cpf, a.ativo FROM usuario u JOIN aluno a ON a.id_usuario = u.id_usuario WHERE u.cpf = $1 AND a.ativo = true;` |
 | Proposição A | CPF informado existe (cpf = $1) |
 | Proposição B | Aluno está ativo (ativo = true) |
 | Expressão lógica | A ∧ B |
@@ -4092,110 +4257,4 @@ _Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com 
 
 ## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
 
-_Liste e descreva os testes automatizados dos endpoints criados e planejados para sua solução, implementados com **Jest**. Cubra as duas abordagens:_
-
-- **_White-box_** _— testes unitários de Service que exercitam ramos internos, exceções e regras de negócio (conhecimento da implementação)._
-- **_Black-box_** _— testes de integração dos endpoints via Jest + Supertest, verificando apenas o contrato HTTP (status, body, efeito observável), sem depender da implementação interna._
-
-_Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown)._
-
-## 5.2. Testes de usabilidade (sprint 5)
-
-### 5.2.1. Relatório de testes de guerrilha
-
-_Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização)._
-
-### 5.2.2. Relatório de testes SUS (System Usability Scale)
-
-_Posicione aqui o relatório dos testes SUS realizados._
-
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
-
-## 6.1. Resumo Executivo
-
-_Preencher com até 300 palavras, sem necessidade de fonte_
-
-_Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos._
-
-## 6.2. Análise de Mercado
-
-_a) Visão Geral do Setor (até 250 palavras)_
-_Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis._
-
-_b) Tamanho e Crescimento do Mercado (até 250 palavras)_
-_Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis._
-
-_c) Tendências de Mercado (até 300 palavras)_
-_Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis._
-
-## 6.3. Análise da Concorrência
-
-_a) Principais Concorrentes (até 250 palavras)_
-_Liste os concorrentes diretos e indiretos, destacando suas principais características e posicionamento no mercado._
-
-_b) Vantagens Competitivas da Aplicação Web (até 250 palavras)_
-_Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes._
-
-## 6.4. Público-Alvo
-
-_a) Segmentação de Mercado (até 250 palavras)_
-_Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis._
-
-_b) Perfil do Público-Alvo (até 250 palavras)_
-_Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias._
-
-## 6.5. Posicionamento
-
-_a) Proposta de Valor Única (até 250 palavras)_
-_Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado._
-
-_b) Estratégia de Diferenciação (até 250 palavras)_
-_Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento._
-
-## 6.6. Estratégia de Marketing
-
-_a) Produto/Serviço (até 200 palavras)_
-_Descreva as funcionalidades, benefícios e diferenciais da aplicação_
-
-_b) Preço (até 200 palavras)_
-_Explique o modelo de precificação adotado e justifique com base nas análises anteriores._
-
-_c) Praça (Distribuição) (até 200 palavras)_
-_Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público._
-
-_d) Promoção (até 200 palavras)_
-_Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas._
-
-# <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
-
-_Escreva de que formas a solução da aplicação web atingiu os objetivos descritos na seção 2 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral._
-
-_Relacione os pontos de melhorias evidenciados nos testes com planos de ações para serem implementadas. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para ações futuras_
-
-_Relacione também quaisquer outras ideias que o grupo tenha para melhorias futuras_
-
-# <a name="c8"></a>8. Referências (sprints 1 a 5)
-
-INTELI; PULSE MAIS. TAPI — Termo de Abertura de Projeto Inteli: 1AMD2 — Aplicação Web Pulse Mais. São Paulo: Inteli, 2026.
-
-PULSE MAIS. Apresentação Executiva Pulse Mais 2026. São Paulo: Pulse Mais, 2026.
-
-PULSE MAIS. Apresentação Institucional Pulse Mais 2026. São Paulo: Pulse Mais, 2026.
-
-STRATEGYZER. https://www.strategyzer.com/library/the-value-proposition-canvas. São Paulo: strategyzer.com, 2026.
-
-PORTER, Michael E. The Five Competitive Forces That Shape Strategy. Harvard Business Review, 2008.
-
-MCKINSEY & COMPANY. Diversity wins: How inclusion matters, 2020.
-
-DELOITTE. Global Human Capital Trends, 2022.
-
-OECD. Digital Education Outlook, 2021.
-
-HOLONIQ. Global EdTech Market Trends, 2023.
-
-ABSTARTUPS. Relatório do Ecossistema de Startups no Brasil, 2023.
-
-# <a name="c9"></a>Anexos
-
-_Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)_
+_Liste e descreva os testes automatizados dos endpoints criados e planejados para su
