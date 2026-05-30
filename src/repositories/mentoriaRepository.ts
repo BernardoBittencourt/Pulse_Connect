@@ -68,6 +68,7 @@ export async function update(
   return result ?? null;
 }
 
+// exclui fisicamente; mentoria não adota inativação lógica como mentor (RN13 não se aplica aqui)
 export async function remove(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from("mentoria")

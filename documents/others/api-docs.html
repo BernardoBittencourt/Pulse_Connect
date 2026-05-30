@@ -2334,7 +2334,7 @@
         <tr>
           <td><span class="status status-success">200</span></td>
           <td>Lista de indicadores.</td>
-          <td><pre class="code">Array&lt;{ id_indicador, nome_criterio, id_programa }&gt;</pre></td>
+          <td><pre class="code">Array&lt;{ id_indicador, nome, descricao, id_programa }&gt;</pre></td>
         </tr></tbody>
       </table>
     </div>
@@ -2395,7 +2395,7 @@
       
       
       
-      <div class="block"><h4>Body</h4><pre class="code">{ "nome_criterio": string, "id_programa": integer }</pre></div>
+      <div class="block"><h4>Body</h4><pre class="code">{ "nome": string, "descricao": string (opcional), "id_programa": integer }</pre></div>
       
     <div class="block">
       <h4>Respostas</h4>
@@ -2434,7 +2434,7 @@
       </table>
     </div>
       
-      <div class="block"><h4>Body</h4><pre class="code">Qualquer subconjunto de { nome_criterio, id_programa }</pre></div>
+      <div class="block"><h4>Body</h4><pre class="code">Qualquer subconjunto de { nome, descricao, id_programa }</pre></div>
       
     <div class="block">
       <h4>Respostas</h4>

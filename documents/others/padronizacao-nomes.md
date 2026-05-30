@@ -354,7 +354,7 @@ Exemplos:
 
 ```sql
 chk_programa_periodo
-chk_avaliacao_escala
+chk_avaliacao_nota
 ```
 
 ### Indices

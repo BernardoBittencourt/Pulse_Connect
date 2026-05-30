@@ -15,7 +15,7 @@ export async function buscarMentoria(id: number) {
   return mentoria;
 }
 
-// RN12: mentoria requer aluno ativo e mentor ativo
+// RN12: mentoria requer mentor ativo e aluno ativo
 export async function criarMentoria(
   data: CreateMentoriaData & { id_mentor: number; id_aluno: number },
 ) {
