@@ -4257,4 +4257,100 @@ _Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com 
 
 ## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
 
-_Liste e descreva os testes automatizados dos endpoints criados e planejados para su
+*Liste e descreva os testes automatizados dos endpoints criados e planejados para sua solução, implementados com **Jest**. Cubra as duas abordagens:*
+
+- ***White-box*** *— testes unitários de Service que exercitam ramos internos, exceções e regras de negócio (conhecimento da implementação).*
+- ***Black-box*** *— testes de integração dos endpoints via Jest + Supertest, verificando apenas o contrato HTTP (status, body, efeito observável), sem depender da implementação interna.*
+
+*Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown).*
+
+## 5.2. Testes de usabilidade (sprint 5)
+
+### 5.2.1. Relatório de testes de guerrilha
+
+*Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização).*
+
+### 5.2.2. Relatório de testes SUS (System Usability Scale)
+
+*Posicione aqui o relatório dos testes SUS realizados.*
+
+# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+
+## 6.1 Resumo Executivo
+
+*Preencher com até 300 palavras, sem necessidade de fonte*
+
+*Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos.*
+
+## 6.2 Análise de Mercado
+
+*a) Visão Geral do Setor (até 250 palavras)*
+*Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis.*
+
+*b) Tamanho e Crescimento do Mercado (até 250 palavras)*
+*Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis.*
+
+*c) Tendências de Mercado (até 300 palavras)*
+*Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis.*
+
+## 6.3 Análise da Concorrência
+
+*a) Principais Concorrentes (até 250 palavras)*
+*Liste os concorrentes diretos e indiretos, destacando suas principais características e posicionamento no mercado.*
+
+*b) Vantagens Competitivas da Aplicação Web (até 250 palavras)*
+*Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes.*
+
+
+## 6.4 Público-Alvo
+
+*a) Segmentação de Mercado (até 250 palavras)*
+Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.*
+
+*b) Perfil do Público-Alvo (até 250 palavras)*
+*Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
+
+
+## 6.5 Posicionamento
+
+*a) Proposta de Valor Única (até 250 palavras)*
+*Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
+
+*b) Estratégia de Diferenciação (até 250 palavras)*
+*Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
+
+## 6.6 Estratégia de Marketing 
+
+*a) Produto/Serviço (até 200 palavras)*
+*Descreva as funcionalidades, benefícios e diferenciais da aplicação*
+
+*b) Preço (até 200 palavras)*
+*Explique o modelo de precificação adotado e justifique com base nas análises anteriores.*
+
+*c) Praça (Distribuição) (até 200 palavras)*
+*Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público.*
+
+*d) Promoção (até 200 palavras)*
+*Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
+
+# <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
+
+*Escreva de que formas a solução da aplicação web atingiu os objetivos descritos na seção 2 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral.*
+
+*Relacione os pontos de melhorias evidenciados nos testes com planos de ações para serem implementadas. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para ações futuras*
+
+*Relacione também quaisquer outras ideias que o grupo tenha para melhorias futuras*
+
+# <a name="c8"></a>8. Referências (sprints 1 a 5)
+
+_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
+
+LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
+SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
+
+INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
+SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
+
+# <a name="c9"></a>Anexos
+
+*Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
