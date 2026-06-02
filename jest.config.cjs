@@ -24,7 +24,7 @@ module.exports = {
     '**/__tests__/**/*.test.ts',
   ],
 
-  setupFiles: ['<rootDir>/jest.setup.ts'],
+  setupFiles: ['<rootDir>/src/tests/jest.setup.ts'],
 
   moduleFileExtensions: ['ts', 'js', 'json'],
   transform: {
