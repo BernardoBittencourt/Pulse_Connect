@@ -1,4 +1,4 @@
-import { supabase } from '../db/supabaseClient';
+import { supabase } from "../db/supabaseClient";
 
 export interface Aluno {
   id_usuario: number;
@@ -28,24 +28,24 @@ export interface AlunoFiltros {
 
 export async function findAll(filtros: AlunoFiltros = {}): Promise<Aluno[]> {
   let query = supabase
-    .from('aluno')
-    .select('*, usuario(nome, email, cpf)')
-    .order('id_usuario');
+    .from("aluno")
+    .select("*, usuario(nome, email, cpf)")
+    .order("id_usuario");
 
   if (filtros.ativo !== undefined) {
-    query = query.eq('ativo', filtros.ativo);
+    query = query.eq("ativo", filtros.ativo);
   } else {
-    query = query.eq('ativo', true);
+    query = query.eq("ativo", true);
   }
 
   if (filtros.nome) {
-    query = query.ilike('usuario.nome', `%${filtros.nome}%`);
+    query = query.ilike("usuario.nome", `%${filtros.nome}%`);
   }
   if (filtros.cpf) {
-    query = query.eq('usuario.cpf', filtros.cpf);
+    query = query.eq("usuario.cpf", filtros.cpf);
   }
   if (filtros.email) {
-    query = query.ilike('usuario.email', `%${filtros.email}%`);
+    query = query.ilike("usuario.email", `%${filtros.email}%`);
   }
 
   const { data, error } = await query;
@@ -54,30 +54,30 @@ export async function findAll(filtros: AlunoFiltros = {}): Promise<Aluno[]> {
 }
 
 export async function findAllComUsuario(
-  filtros: AlunoFiltros = {}
+  filtros: AlunoFiltros = {},
 ): Promise<AlunoComUsuario[]> {
   // !inner = INNER JOIN com usuario; necessário para que filtros em campos de
   // usuario (nome/cpf/email) eliminem linhas, em vez de virem como null.
   let query = supabase
-    .from('aluno')
-    .select('*, usuario!inner(nome, email, cpf)')
-    .order('id_usuario');
+    .from("aluno")
+    .select("*, usuario!inner(nome, email, cpf)")
+    .order("id_usuario");
 
   // 'ativo' mora na própria tabela aluno: filtro direto.
   if (filtros.ativo !== undefined) {
-    query = query.eq('ativo', filtros.ativo);
+    query = query.eq("ativo", filtros.ativo);
   }
 
   // nome / cpf / email moram em usuario: usar notação de relação embebida.
   // ilike para busca parcial case-insensitive; eq para match exato em cpf.
   if (filtros.nome) {
-    query = query.ilike('usuario.nome', `%${filtros.nome}%`);
+    query = query.ilike("usuario.nome", `%${filtros.nome}%`);
   }
   if (filtros.cpf) {
-    query = query.eq('usuario.cpf', filtros.cpf);
+    query = query.eq("usuario.cpf", filtros.cpf);
   }
   if (filtros.email) {
-    query = query.ilike('usuario.email', `%${filtros.email}%`);
+    query = query.ilike("usuario.email", `%${filtros.email}%`);
   }
 
   const { data, error } = await query;
@@ -87,39 +87,42 @@ export async function findAllComUsuario(
 
 export async function findById(id: number): Promise<Aluno | null> {
   const { data, error } = await supabase
-    .from('aluno')
-    .select('*')
-    .eq('id_usuario', id)
-    .eq('ativo', true)
+    .from("aluno")
+    .select("*")
+    .eq("id_usuario", id)
+    .eq("ativo", true)
     .single();
-  if (error && error.code !== 'PGRST116') throw error;
+  if (error && error.code !== "PGRST116") throw error;
   return data ?? null;
 }
 
-export async function findByIdIncludeInactive(id: number): Promise<Aluno | null> {
+export async function findByIdIncludeInactive(
+  id: number,
+): Promise<Aluno | null> {
   const { data, error } = await supabase
-    .from('aluno')
-    .select('*')
-    .eq('id_usuario', id)
+    .from("aluno")
+    .select("*")
+    .eq("id_usuario", id)
     .single();
-  if (error && error.code !== 'PGRST116') throw error;
+  if (error && error.code !== "PGRST116") throw error;
   return data ?? null;
 }
 
-
-export async function findByIdComUsuario(id: number): Promise<AlunoComUsuario | null> {
+export async function findByIdComUsuario(
+  id: number,
+): Promise<AlunoComUsuario | null> {
   const { data, error } = await supabase
-    .from('aluno')
-    .select('*, usuario(nome, email, cpf)')
-    .eq('id_usuario', id)
+    .from("aluno")
+    .select("*, usuario(nome, email, cpf)")
+    .eq("id_usuario", id)
     .single();
-  if (error && error.code !== 'PGRST116') throw error;
+  if (error && error.code !== "PGRST116") throw error;
   return data ?? null;
 }
 
 export async function create(data: CreateAlunoData): Promise<Aluno> {
   const { data: result, error } = await supabase
-    .from('aluno')
+    .from("aluno")
     .insert(data)
     .select()
     .single();
@@ -129,16 +132,16 @@ export async function create(data: CreateAlunoData): Promise<Aluno> {
 
 export async function update(
   id: number,
-  data: Partial<Omit<Aluno, 'id_usuario'>>
+  data: Partial<Omit<Aluno, "id_usuario">>,
 ): Promise<Aluno | null> {
   const { data: result, error } = await supabase
-    .from('aluno')
+    .from("aluno")
     .update(data)
-    .eq('id_usuario', id)
-    .eq('ativo', true)
+    .eq("id_usuario", id)
+    .eq("ativo", true)
     .select()
     .single();
-  if (error && error.code !== 'PGRST116') throw error;
+  if (error && error.code !== "PGRST116") throw error;
   return result ?? null;
 }
 
@@ -146,13 +149,13 @@ export async function update(
 // ou false se o aluno não existia (ou já estava inativo).
 export async function inactivate(id: number): Promise<boolean> {
   const { data, error } = await supabase
-    .from('aluno')
+    .from("aluno")
     .update({ ativo: false })
-    .eq('id_usuario', id)
-    .eq('ativo', true)
+    .eq("id_usuario", id)
+    .eq("ativo", true)
     .select()
     .single();
-  if (error && error.code !== 'PGRST116') throw error;
+  if (error && error.code !== "PGRST116") throw error;
   return data !== null;
 }
 
@@ -182,33 +185,28 @@ export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
     historicoRes,
   ] = await Promise.all([
     supabase
-      .from('aluno')
-      .select('ativo, usuario(nome, email, cpf)')
-      .eq('id_usuario', id)
+      .from("aluno")
+      .select("ativo, usuario(nome, email, cpf)")
+      .eq("id_usuario", id)
       .single(),
+    supabase.from("matricula").select("programa(titulo)").eq("id_aluno", id),
     supabase
-      .from('matricula')
-      .select('programa(titulo)')
-      .eq('id_aluno', id),
+      .from("participa_evento")
+      .select("evento(nome, data)")
+      .eq("id_aluno", id),
+    supabase.from("avaliacao").select("*").eq("id_aluno", id),
     supabase
-      .from('participa_evento')
-      .select('evento(nome, data)')
-      .eq('id_aluno', id),
+      .from("participa_mentoria")
+      .select("mentoria(id_mentoria, realiza(mentor(usuario(nome))))")
+      .eq("id_aluno", id),
     supabase
-      .from('avaliacao')
-      .select('nota, indicador(nome)')
-      .eq('id_aluno', id),
-    supabase
-      .from('participa_mentoria')
-      .select('mentoria(id_mentoria, realiza(mentor(usuario(nome))))')
-      .eq('id_aluno', id),
-    supabase
-      .from('historico_profissional')
-      .select('cargo, empresa, data_inicio, data_fim')
-      .eq('id_aluno', id),
+      .from("historico_profissional")
+      .select("cargo, empresa, data_inicio, data_fim")
+      .eq("id_aluno", id),
   ]);
 
-  if (alunoRes.error && alunoRes.error.code !== 'PGRST116') throw alunoRes.error;
+  if (alunoRes.error && alunoRes.error.code !== "PGRST116")
+    throw alunoRes.error;
   if (programasRes.error) throw programasRes.error;
   if (eventosRes.error) throw eventosRes.error;
   if (avaliacoesRes.error) throw avaliacoesRes.error;
@@ -220,23 +218,43 @@ export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
   if (!aluno.ativo) return null;
 
   const programas = (programasRes.data ?? []).map((r: any) => ({
-    nome: r.programa?.titulo ?? '',
+    nome: r.programa?.titulo ?? "",
   }));
 
   const eventos = (eventosRes.data ?? []).map((r: any) => ({
-    nome: r.evento?.nome ?? '',
-    data: r.evento?.data ?? '',
+    nome: r.evento?.nome ?? "",
+    data: r.evento?.data ?? "",
   }));
 
-  const avaliacoes = (avaliacoesRes.data ?? []).map((r: any) => ({
-    nota: r.nota,
-    indicador: r.indicador?.nome ?? '',
+  const avaliacoesRaw = avaliacoesRes.data ?? [];
+  const indicadorIds = Array.from(
+    new Set(
+      avaliacoesRaw.map((item: any) => item.id_indicador).filter(Boolean),
+    ),
+  );
+
+  const indicadoresById: Record<number, string> = {};
+  if (indicadorIds.length > 0) {
+    const { data: indicadoresData, error: indicadorError } = await supabase
+      .from("indicador")
+      .select("id_indicador, nome")
+      .in("id_indicador", indicadorIds);
+
+    if (indicadorError) throw indicadorError;
+    (indicadoresData ?? []).forEach((item: any) => {
+      indicadoresById[item.id_indicador] = item.nome;
+    });
+  }
+
+  const avaliacoes = avaliacoesRaw.map((r: any) => ({
+    nota: r.nota ?? r.valor ?? r.nota_avaliacao ?? null,
+    indicador: indicadoresById[r.id_indicador] ?? "",
   }));
 
   const mentorias = (mentoriasRes.data ?? []).map((r: any) => {
     const mentoria = r.mentoria ?? {};
     const realizaList: any[] = mentoria.realiza ?? [];
-    const nomeMentor = realizaList[0]?.mentor?.usuario?.nome ?? '';
+    const nomeMentor = realizaList[0]?.mentor?.usuario?.nome ?? "";
     return { id_mentoria: mentoria.id_mentoria, nome_mentor: nomeMentor };
   });
 
