@@ -1496,6 +1496,8 @@ classDiagram
 
 > **Nota:** O mesmo padrão arquitetural se aplica aos demais módulos do sistema: `Acompanha`, `Atividade`, `Avaliacao`, `Dashboard`, `Entrega`, `HistoricoProfissional`, `Importacao`, `Indicador` e `Usuario`. Cada um possui seu respectivo Controller, Service e Repository com responsabilidades equivalentes às descritas acima.
 
+> **Nota de Revisão (Sprint 4):** Identificada divergência entre a descrição da arquitetura e o diagrama: a camada Model/Entity é citada no texto, mas não está representada visualmente. Essa camada será incluida em futuras atualizações para manter a consistência entre a documentação e a arquitetura do sistema.
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 #### Diagrama 1 — Cadastro de Aluno (RF001 + RN01)
