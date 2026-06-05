@@ -13,6 +13,10 @@ import { avaliacaoRoutes } from './routes/avaliacaoRoutes';
 import { dashboardRoutes } from './routes/dashboardRoutes';
 import { atividadeRoutes } from './routes/atividadeRoutes';
 import { importacaoRoutes } from './routes/importacaoRoutes';
+import { matriculaRoutes } from './routes/matriculaRoutes';
+import { participaEventoRoutes } from './routes/participaEventoRoutes';
+import { gerenciaRoutes } from './routes/gerenciaRoutes';
+import { anotacaoPrivadaRoutes } from './routes/anotacaoPrivadaRoutes';
 import { apiDocsHtml } from './docs/apiDocs';
 
 const app = express();
@@ -46,6 +50,10 @@ app.use('/avaliacoes', avaliacaoRoutes);
 app.use('/dashboard', dashboardRoutes);
 app.use('/atividades', atividadeRoutes);
 app.use('/importacao', importacaoRoutes);
+app.use('/matriculas', matriculaRoutes);
+app.use('/participacoes-evento', participaEventoRoutes);
+app.use('/gerencias', gerenciaRoutes);
+app.use('/anotacoes', anotacaoPrivadaRoutes);
 
 app.get('/docs', (_req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

@@ -581,7 +581,7 @@ Fabrício representa um mentor voluntário comprometido com o desenvolvimento do
 
 ## 2.3. User Stories (sprints 1 a 5)
 
-Nesta seção estão listadas todas as User Stories levantadas para o projeto, organizadas de forma sequencial (US01 a US10). Todas as histórias seguem o modelo padrão e estão vinculadas ao quadro Kanban do projeto.
+Nesta seção estão listadas todas as User Stories levantadas para o projeto, organizadas de forma sequencial (US01 a US13). Todas as histórias seguem o modelo padrão e estão vinculadas ao quadro Kanban do projeto.
 As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério INVEST.
 
 | Identificação        | US01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -781,55 +781,79 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-A matriz a seguir relaciona cada Requisito Funcional (RF) às Regras de Negócio (RN) que o regem e aos endpoints de backend responsáveis por sua implementação. Como um mesmo RF pode ser realizado por múltiplos endpoints — cada um impondo restrições distintas —, cada combinação RF + RN + Endpoint ocupa uma linha própria, tornando explícito quais rotas cobrem cada requisito e quais regras de negócio incidem sobre cada operação.
+A matriz a seguir relaciona cada Requisito Funcional (RF) às Regras de Negócio (RN) que o regem e aos endpoints de backend responsáveis por sua implementação. Como um mesmo RF pode ser realizado por múltiplos endpoints — cada um impondo restrições distintas —, cada combinação RF + RN + Endpoint ocupa uma linha própria, tornando explícito quais rotas cobrem cada requisito e quais regras de negócio incidem sobre cada opera  ção.
 
 A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo endpoint da linha; traço (—) indica que a operação não aciona nenhuma regra de negócio específica além do comportamento CRUD padrão. A coluna "Status" reflete o estado atual de cada linha no código: "Implementado" significa que o endpoint existe em `src/routes/` e enforça todas as RNs listadas; "Implementado (parcial)" indica que o endpoint está funcional, mas ao menos uma RN associada depende de autenticação ainda não implementada; "Planejado" sinaliza funcionalidade especificada sem rota exposta no código atual. Ao final da matriz há ainda uma nota sobre recursos de suporte — entidades CRUD de `/programas`, `/eventos` e `/usuarios` — que não possuem RF próprio, mas são pré-requisito técnico de RFs centrais, em especial da RN03.
 
-| RF    | Descrição RF                                                                             | RN Associadas | Endpoint                              | Método HTTP | Status                   |
-| ----- | ---------------------------------------------------------------------------------------- | ------------- | ------------------------------------- | ----------- | ------------------------ |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN01          | `/alunos`                             | POST        | Implementado             |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | —             | `/alunos`                             | GET         | Implementado             |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | —             | `/alunos/:id`                         | GET         | Implementado             |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN01          | `/alunos/:id`                         | PUT         | Implementado             |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN02          | `/alunos/:id`                         | DELETE      | Implementado             |
-| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN03          | `/indicadores`                        | POST        | Implementado             |
-| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —             | `/indicadores`                        | GET         | Implementado             |
-| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN10          | `/avaliacoes`                         | POST        | Implementado             |
-| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —             | `/avaliacoes`                         | GET         | Implementado             |
-| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN04          | `/alunos/:id/entregas`                | POST        | Implementado             |
-| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —             | `/alunos/:id/entregas`                | GET         | Implementado             |
-| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN03          | `/atividades`                         | POST        | Implementado             |
-| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —             | `/atividades`                         | GET         | Implementado             |
-| RF004 | Exibir página individual do aluno com histórico consolidado                              | —             | `/alunos/:id/perfil`                  | GET         | Implementado             |
-| RF005 | Portal do aluno para visualizar e atualizar dados cadastrais                             | RN07, RN09    | `/alunos/:id/portal`                  | PUT         | Implementado             |
-| RF006 | Upload de planilhas CSV/Excel para importação de dados históricos de alunos              | RN06, RN08    | `/importacao/alunos`                  | POST        | Implementado             |
-| RF007 | Envio de e-mails informativos e convites pela plataforma                                 | —             | `POST /eventos` (efeito colateral)    | POST        | Implementado (parcial)   |
-| RF008 | Dashboard de impacto com indicadores agregados calculados dinamicamente                  | —             | `/dashboard`                          | GET         | Implementado             |
-| RF009 | Busca e filtragem de alunos por critérios (programa, status, período, risco)            | —             | `/alunos?nome=&cpf=&email=&ativo=`    | GET         | Implementado             |
-| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —             | `/alunos/:id/historico`               | POST        | Implementado             |
-| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —             | `/alunos/:id/historico`               | GET         | Implementado             |
-| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —             | `/alunos/:id/historico/:id_hist`      | PUT         | Implementado             |
-| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —             | `/alunos/:id/historico/:id_hist`      | DELETE      | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —             | `/mentores`                           | GET         | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | RN12          | `/mentores`                           | POST        | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —             | `/mentores/:id`                       | GET         | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | RN12          | `/mentores/:id`                       | PUT         | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | RN12          | `/mentores/:id`                       | DELETE      | Implementado             |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN11, RN13    | `/mentorias`                          | POST        | Implementado (parcial)   |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —             | `/mentorias`                          | GET         | Implementado (parcial)   |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —             | `/mentorias/:id`                      | GET         | Implementado (parcial)   |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —             | `/mentorias/:id`                      | PUT         | Implementado (parcial)   |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —             | `/mentorias/:id`                      | DELETE      | Implementado (parcial)   |
-| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14, RN15, RN16 | `/mentores/:id/mentorandos`        | GET         | Implementado (parcial)   |
-| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14          | `/acompanha`                          | POST        | Implementado             |
+| RF    | Descrição RF                                                                             | RN Associadas    | Endpoint                                        | Método HTTP | Status                   |
+| ----- | ---------------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------- | ----------- | ------------------------ |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN01             | `/alunos`                                       | POST        | Implementado             |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | —                | `/alunos`                                       | GET         | Implementado             |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | —                | `/alunos/:id`                                   | GET         | Implementado             |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN01             | `/alunos/:id`                                   | PUT         | Implementado             |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN02             | `/alunos/:id`                                   | DELETE      | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN03             | `/indicadores`                                  | POST        | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/indicadores`                                  | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/indicadores/:id`                              | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN03             | `/indicadores/:id`                              | PUT         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/indicadores/:id`                              | DELETE      | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN10             | `/avaliacoes`                                   | POST        | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/avaliacoes`                                   | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/avaliacoes/:id`                               | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN10             | `/avaliacoes/:id`                               | PUT         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/avaliacoes/:id`                               | DELETE      | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN03             | `/participacoes-evento`                         | POST        | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento`                         | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/:id_evento/:id_aluno`    | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/:id_evento/:id_aluno`    | PUT         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/:id_evento/:id_aluno`    | DELETE      | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN04             | `/alunos/:id/entregas`                          | POST        | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/alunos/:id/entregas`                          | GET         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN04             | `/alunos/:id/entregas/:id_atividade`            | PUT         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/alunos/:id/entregas/:id_atividade`            | DELETE      | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN03             | `/atividades`                                   | POST        | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades`                                   | GET         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades/:id`                               | GET         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades/:id`                               | PUT         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades/:id`                               | DELETE      | Implementado             |
+| RF004 | Exibir página individual do aluno com histórico consolidado                              | RN05             | `/alunos/:id/perfil`                            | GET         | Implementado             |
+| RF005 | Portal do aluno para visualizar e atualizar dados cadastrais                             | RN07, RN09       | `/alunos/:id/portal`                            | GET         | Implementado             |
+| RF005 | Portal do aluno para visualizar e atualizar dados cadastrais                             | RN07, RN09       | `/alunos/:id/portal`                            | PUT         | Implementado             |
+| RF006 | Upload de planilhas CSV/Excel para importação de dados históricos de alunos              | RN06, RN08       | `/importacao/alunos`                            | POST        | Implementado             |
+| RF007 | Envio de e-mails informativos e convites pela plataforma                                 | —                | `/eventos` (efeito colateral ao criar evento)   | POST        | Implementado (parcial)   |
+| RF008 | Dashboard de impacto com indicadores agregados calculados dinamicamente                  | —                | `/dashboard`                                    | GET         | Implementado             |
+| RF009 | Busca e filtragem de alunos por critérios (programa, status, período, risco)            | —                | `/alunos?nome=&cpf=&email=&ativo=`              | GET         | Implementado (parcial)   |
+| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico`                         | POST        | Implementado             |
+| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico`                         | GET         | Implementado             |
+| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico/:id_hist`                | PUT         | Implementado             |
+| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico/:id_hist`                | DELETE      | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores`                                     | GET         | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores`                                     | POST        | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores/:id`                                 | GET         | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores/:id`                                 | PUT         | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | RN12             | `/mentores/:id`                                 | DELETE      | Implementado             |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN11, RN13       | `/mentorias`                                    | POST        | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias`                                    | GET         | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias/:id`                                | GET         | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias/:id`                                | PUT         | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias/:id`                                | DELETE      | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN13             | `/anotacoes`                                    | POST        | Implementado             |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN13             | `/anotacoes/aluno/:id_aluno`                    | GET         | Implementado             |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN13             | `/anotacoes/aluno/:id_aluno/mentor/:id_mentor`  | GET         | Implementado             |
+| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14, RN15, RN16 | `/mentores/:id/mentorandos`                     | GET         | Implementado (parcial)   |
+| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14             | `/acompanha`                                    | POST        | Implementado             |
+| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN13, RN16       | `/anotacoes/mentor/:id_mentor`                  | GET         | Implementado             |
+| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN13             | `/anotacoes/mentor/:id_mentor/aluno/:id_aluno`  | DELETE      | Implementado             |
 
 **Recursos de suporte (sem RF próprio):** endpoints implementados em `src/routes/` e cobertos por testes de integração, mas sem requisito funcional dedicado na seção 3.1.1. São pré-requisitos técnicos de RFs centrais.
 
-| Endpoint      | Operações disponíveis          | Função no sistema                                                         |
-| ------------- | ------------------------------ | ------------------------------------------------------------------------- |
-| `/programas`  | GET, POST, PUT/:id, DELETE/:id | Gerenciar programas — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento) |
-| `/eventos`    | GET, POST, PUT/:id, DELETE/:id | Gerenciar eventos — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento)   |
-| `/usuarios`   | GET, POST, PUT/:id, DELETE/:id | Gerenciar usuários — entidade-base de identidade para alunos e mentores   |
+| Endpoint               | Operações disponíveis                           | Função no sistema                                                                                |
+| ---------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `/programas`           | GET, GET/:id, POST, PUT/:id, DELETE/:id         | Gerenciar programas — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento) |
+| `/eventos`             | GET, GET/:id, POST, PUT/:id, DELETE/:id         | Gerenciar eventos — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento)   |
+| `/usuarios`            | GET, GET/:id, POST, PUT/:id, DELETE/:id         | Gerenciar usuários — entidade-base de identidade para alunos e mentores                         |
+| `/matriculas`          | GET, POST, GET/:id_prog/:id_aluno, PUT/:id_prog/:id_aluno, DELETE/:id_prog/:id_aluno | Vínculo aluno ↔ programa — pré-requisito lógico de RN03 e RF002 |
+| `/gerencias`           | GET, POST, DELETE/:id_coord/:id_prog            | Vínculo coordenador ↔ programa                                                                  |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 

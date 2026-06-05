@@ -99,3 +99,17 @@ export async function buscarPerfilAluno(id: number): Promise<PerfilAluno> {
   if (!perfil) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return perfil;
 }
+
+// RF005 — Portal do Aluno: visualização dos próprios dados cadastrais (RN07, RN09)
+// Retorna apenas os dados cadastrais básicos do aluno (sem histórico institucional)
+export async function buscarDadosPortal(id: number) {
+  const aluno = await repo.findById(id);
+  if (!aluno || !aluno.ativo) {
+    throw new NotFoundError(`Aluno com id ${id} não encontrado ou inativo`);
+  }
+  // RN09: expõe apenas os dados do próprio aluno — sem senha
+  const usuario = await usuarioSvc.buscarUsuario(id);
+  if (!usuario) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  const { senha: _omit, ...dadosPublicos } = usuario as any;
+  return { ...aluno, usuario: dadosPublicos };
+}
