@@ -804,6 +804,8 @@ A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo 
 | RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/avaliacoes/:id`                               | DELETE      | Implementado             |
 | RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN03             | `/participacoes-evento`                         | POST        | Implementado             |
 | RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento`                         | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/evento/:id_evento`       | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/aluno/:id_aluno`         | GET         | Implementado             |
 | RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/:id_evento/:id_aluno`    | GET         | Implementado             |
 | RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/:id_evento/:id_aluno`    | PUT         | Implementado             |
 | RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/:id_evento/:id_aluno`    | DELETE      | Implementado             |
@@ -852,8 +854,8 @@ A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo 
 | `/programas`           | GET, GET/:id, POST, PUT/:id, DELETE/:id         | Gerenciar programas — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento) |
 | `/eventos`             | GET, GET/:id, POST, PUT/:id, DELETE/:id         | Gerenciar eventos — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento)   |
 | `/usuarios`            | GET, GET/:id, POST, PUT/:id, DELETE/:id         | Gerenciar usuários — entidade-base de identidade para alunos e mentores                         |
-| `/matriculas`          | GET, POST, GET/:id_prog/:id_aluno, PUT/:id_prog/:id_aluno, DELETE/:id_prog/:id_aluno | Vínculo aluno ↔ programa — pré-requisito lógico de RN03 e RF002 |
-| `/gerencias`           | GET, POST, DELETE/:id_coord/:id_prog            | Vínculo coordenador ↔ programa                                                                  |
+| `/matriculas`          | GET, POST, GET/aluno/:id_aluno, GET/programa/:id_programa, GET/:id_prog/:id_aluno, PUT/:id_prog/:id_aluno, DELETE/:id_prog/:id_aluno | Vínculo aluno ↔ programa — pré-requisito lógico de RN03 e RF002 |
+| `/gerencias`           | GET, POST, GET/programa/:id_programa, GET/coordenador/:id_coordenador, DELETE/:id_coord/:id_prog | Vínculo coordenador ↔ programa                            |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -889,16 +891,20 @@ Os controladores implementados atualmente no projeto são:
 
 * `AcompanhaController`
 * `AlunoController`
+* `AnotacaoPrivadaController`
 * `AtividadeController`
 * `AvaliacaoController`
 * `DashboardController`
 * `EntregaController`
 * `EventoController`
+* `GerenciaController`
 * `HistoricoProfissionalController`
 * `ImportacaoController`
 * `IndicadorController`
+* `MatriculaController`
 * `MentorController`
 * `MentoriaController`
+* `ParticipaEventoController`
 * `ProgramaController`
 * `UsuarioController`
 
@@ -919,16 +925,20 @@ Os serviços implementados atualmente são:
 
 * `AcompanhaService`
 * `AlunoService`
+* `AnotacaoPrivadaService`
 * `AtividadeService`
 * `AvaliacaoService`
 * `DashboardService`
 * `EmailService`
 * `EntregaService`
 * `EventoService`
+* `GerenciaService`
 * `ImportacaoService`
 * `IndicadorService`
+* `MatriculaService`
 * `MentorService`
 * `MentoriaService`
+* `ParticipaEventoService`
 * `ProgramaService`
 * `UsuarioService`
 
@@ -949,15 +959,19 @@ Os repositórios implementados atualmente são:
 
 * `AcompanhaRepository`
 * `AlunoRepository`
+* `AnotacaoPrivadaRepository`
 * `AtividadeRepository`
 * `AvaliacaoRepository`
 * `DashboardRepository`
 * `EntregaRepository`
 * `EventoRepository`
+* `GerenciaRepository`
 * `HistoricoProfissionalRepository`
 * `IndicadorRepository`
+* `MatriculaRepository`
 * `MentorRepository`
 * `MentoriaRepository`
+* `ParticipaEventoRepository`
 * `ProgramaRepository`
 * `UsuarioRepository`
 
@@ -1001,7 +1015,7 @@ Além disso, a estrutura adotada favorece a reutilização de componentes e a ap
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
-O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ator e nível de acesso. Quatro atores humanos foram identificados: Coordenador, Mentor, Aluno e Ex-Aluno, além do ator de sistema Planilha, utilizado no fluxo de importação de dados históricos e de relatórios de mentoria.
+O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ator e nível de acesso. Três atores humanos foram identificados: **Coordenador / Professor**, **Aluno** (que abrange tanto alunos ativos quanto ex-alunos) e **Mentor**. O diagrama cobre 17 casos de uso (UC01–UC17), incluindo os fluxos de importação de planilhas (UC09), relatórios de mentoria (UC13), gestão de programas e eventos (UC14–UC15), registro de presença (UC16) e anotações privadas (UC17). Relacionamentos de inclusão obrigatória («include») e extensão opcional («extend») são representados por setas tracejadas coloridas com estereótipo explícito.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -1015,7 +1029,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 > **Nota sobre o ator Aluno e Ex-Aluno:** O ator Aluno representa alunos ativos e o ator Ex-Aluno representa egressos da Pulse Mais. A distinção entre os dois perfis é controlada pelo campo `status` na entidade Aluno. Ambos acessam exclusivamente o Portal do Aluno (UC06), com permissões equivalentes.
 
-> **Nota sobre o ator Mentor:** O ator Mentor representa profissionais voluntários da rede Pulse Mais que oferecem mentorias aos alunos. O Mentor possui acesso de consulta somente leitura aos perfis dos alunos formalmente vinculados a ele como mentorandos (UC12), não realizando operações de escrita no sistema. Os relatórios de mentoria são produzidos fora da plataforma em template padronizado e importados ao sistema pela equipe Pulse Mais (UC14), preservando a equipe interna como custodiante única dos dados sensíveis.
+> **Nota sobre o ator Mentor:** O ator Mentor representa profissionais voluntários da rede Pulse Mais que oferecem mentorias aos alunos. O Mentor possui acesso de consulta somente leitura aos perfis dos alunos formalmente vinculados a ele como mentorandos (UC11), não realizando operações de escrita no sistema. Os relatórios de mentoria são produzidos fora da plataforma em template padronizado e importados ao sistema pela equipe Pulse Mais (UC13), preservando a equipe interna como custodiante única dos dados sensíveis.
 
 ---
 
@@ -1109,7 +1123,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-### UC09 — Buscar / Filtrar Alunos (RF009)
+### UC08 — Buscar / Filtrar Alunos (RF009)
 
 | Campo              | Descrição                                                                                                                                      |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1122,7 +1136,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-### UC10 — Importar Planilha CSV/Excel (RF006)
+### UC09 — Importar Planilha CSV/Excel (RF006)
 
 | Campo              | Descrição                                                                                                                                                                                                                    |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1136,7 +1150,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-### UC11 — Enviar E-mails / Convites (RF007)
+### UC10 — Enviar E-mails / Convites (RF007)
 
 | Campo              | Descrição                                                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
@@ -1146,7 +1160,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Fluxo principal    | O coordenador seleciona os destinatários, redige a mensagem ou convite e realiza o disparo diretamente pela plataforma |
 | Pós-condições      | O e-mail é enviado aos destinatários selecionados e o envio fica registrado no histórico da plataforma                 |
 
-#### UC12 — Consultar Perfil de Mentorando (RF013)
+#### UC11 — Consultar Perfil de Mentorando (RF013)
 
 | Campo              | Descrição                                                                                                                                                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1157,7 +1171,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Restrição          | A visualização é estritamente somente leitura (RN16). Observações qualitativas de outros mentores não são exibidas ao perfil Mentor (RN14). Mentores não podem consultar perfis de alunos não vinculados a eles (RN15) |
 | Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                                                                                                        |
 
-#### UC13 — Cadastrar / Editar Mentor (RF011)
+#### UC12 — Cadastrar / Editar Mentor (RF011)
 
 | Campo              | Descrição                                                                                                                                               |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1168,7 +1182,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Restrição          | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN12)     |
 | Pós-condições      | O mentor é registrado no banco e fica disponível para vinculação em mentorias e atribuição como responsável por mentorandos                             |
 
-#### UC14 — Importar Relatório de Mentoria (RF012)
+#### UC13 — Importar Relatório de Mentoria (RF012)
 
 | Campo              | Descrição                                                                                                                                                                           |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1179,6 +1193,57 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Include            | Validar formato do template: o sistema verifica a estrutura e os campos obrigatórios do relatório antes de importar. Arquivos fora do padrão são rejeitados com mensagem descritiva |
 | Restrição          | A mentoria importada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor ativo (RN11). Tentativas de vincular a mentores inativos são bloqueadas              |
 | Pós-condições      | A mentoria é registrada no histórico do aluno e fica disponível para visualização pelos perfis Coordenador e pelo Mentor autor do relato (RN14)                                     |
+
+---
+
+#### UC14 — Gerenciar Programas
+
+| Campo              | Descrição                                                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador                                                                                                                                     |
+| Atores secundários | Não se aplica                                                                                                                                   |
+| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador                                                                                         |
+| Fluxo principal    | O coordenador cria, edita ou remove programas da plataforma, definindo título, data de início e data de término                                 |
+| Restrição          | Um programa só pode ser removido se não houver alunos matriculados ativos vinculados a ele                                                      |
+| Pós-condições      | O programa fica disponível para matrícula de alunos, vinculação de indicadores e exibição no dashboard                                          |
+
+---
+
+#### UC15 — Gerenciar Eventos
+
+| Campo              | Descrição                                                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador                                                                                                                                     |
+| Atores secundários | Não se aplica                                                                                                                                   |
+| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador                                                                                         |
+| Fluxo principal    | O coordenador cria, edita ou remove eventos da plataforma, definindo nome, data e local; o sistema envia convites por e-mail aos alunos (RF007) |
+| Pós-condições      | O evento fica disponível para registro de presença e vinculação de indicadores (RN03)                                                           |
+
+---
+
+#### UC16 — Registrar Presença em Evento (RF002)
+
+| Campo              | Descrição                                                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ator principal     | Coordenador                                                                                                                                            |
+| Atores secundários | Não se aplica                                                                                                                                          |
+| Pré-condições      | O evento deve estar cadastrado no sistema; o aluno deve estar matriculado em um programa vinculado ao evento                                           |
+| Fluxo principal    | O coordenador seleciona o evento, localiza os alunos participantes e registra ou atualiza o campo de presença para cada um                             |
+| Restrição          | O registro de presença em evento exige que o aluno esteja previamente associado ao evento por meio de participação confirmada (RN03)                   |
+| Pós-condições      | A presença fica registrada e disponível para agregação nos indicadores de frequência do dashboard (RF008)                                              |
+
+---
+
+#### UC17 — Registrar Anotação Privada (RF012)
+
+| Campo              | Descrição                                                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ator principal     | Mentor                                                                                                                                                 |
+| Atores secundários | Não se aplica                                                                                                                                          |
+| Pré-condições      | O usuário deve estar autenticado com perfil Mentor; o aluno deve estar formalmente vinculado a ele como mentorando                                     |
+| Fluxo principal    | O mentor acessa o perfil do mentorando e registra uma observação qualitativa textual sobre o desenvolvimento do aluno                                  |
+| Restrição          | Anotações são privadas: o Mentor visualiza apenas as suas próprias; o Coordenador visualiza todas (RN13). O aluno não tem acesso a estas anotações     |
+| Pós-condições      | A anotação fica registrada com timestamp e vinculada ao par mentor–aluno, disponível para consulta conforme perfil de acesso (RN13)                    |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
@@ -1368,7 +1433,7 @@ classDiagram
 
 ### 3.2.3.1. Diagrama de Classes Arquitetural (sprint 3)
 
-O Diagrama de Classes Arquitetural representa os componentes centrais das camadas **Controller**, **Service**, **Repository** e **Model** do backend, ilustrando as responsabilidades de cada camada e os vínculos de dependência entre elas. O diagrama apresenta os cinco módulos principais do sistema — Aluno, Evento, Mentor, Mentoria e Programa — como representativos do padrão aplicado a todos os demais módulos.
+O Diagrama de Classes Arquitetural representa os componentes centrais das camadas **Controller**, **Service**, **Repository** e **Model** do backend, ilustrando as responsabilidades de cada camada e os vínculos de dependência entre elas. O diagrama apresenta cinco módulos — Aluno, Evento, Mentor, Mentoria e Programa — como representativos do padrão aplicado a todos os demais módulos do sistema, que totalizam nove ao incluir `AnotacaoPrivada`, `Gerencia`, `Matricula`, `ParticipaEvento` e os demais listados na nota abaixo.
 
 ```mermaid
 classDiagram
@@ -1518,7 +1583,7 @@ classDiagram
     ProgramaService ..> ProgramaRepository : usa
 ```
 
-> **Nota:** O mesmo padrão arquitetural se aplica aos demais módulos do sistema: `Acompanha`, `Atividade`, `Avaliacao`, `Dashboard`, `Entrega`, `HistoricoProfissional`, `Importacao`, `Indicador` e `Usuario`. Cada um possui seu respectivo Controller, Service e Repository com responsabilidades equivalentes às descritas acima.
+> **Nota:** O mesmo padrão arquitetural se aplica aos demais módulos do sistema: `Acompanha`, `AnotacaoPrivada`, `Atividade`, `Avaliacao`, `Dashboard`, `Entrega`, `Gerencia`, `HistoricoProfissional`, `Importacao`, `Indicador`, `Matricula`, `ParticipaEvento` e `Usuario`. Cada um possui seu respectivo Controller, Service e Repository com responsabilidades equivalentes às descritas acima.
 
 > **Nota de Revisão (Sprint 4):** Identificada divergência entre a descrição da arquitetura e o diagrama: a camada Model/Entity é citada no texto, mas não está representada visualmente. Essa camada será incluida em futuras atualizações para manter a consistência entre a documentação e a arquitetura do sistema.
 
@@ -4269,114 +4334,4 @@ Com a conclusão da Sprint 3, os próximos desenvolvimentos previstos para a Spr
 - Atualizações da Arquitetura;
 - Atualizações da WebAPI.
 
-O desenvolvimento continuará de forma iterativa, com validações constantes junto à Pulse Mais, garantindo que a plataforma evolua de acordo com as necessidades reais de centralização, rastreabilidade e análise de dados institucionais.
-
-## 4.2. Segunda versão da aplicação web (sprint 4)
-
-_Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
-
-## 4.3. Versão final da aplicação web (sprint 5)
-
-_Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas._
-
-# <a name="c5"></a>5. Testes
-
-## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
-
-*Liste e descreva os testes automatizados dos endpoints criados e planejados para sua solução, implementados com **Jest**. Cubra as duas abordagens:*
-
-- ***White-box*** *— testes unitários de Service que exercitam ramos internos, exceções e regras de negócio (conhecimento da implementação).*
-- ***Black-box*** *— testes de integração dos endpoints via Jest + Supertest, verificando apenas o contrato HTTP (status, body, efeito observável), sem depender da implementação interna.*
-
-*Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown).*
-
-## 5.2. Testes de usabilidade (sprint 5)
-
-### 5.2.1. Relatório de testes de guerrilha
-
-*Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização).*
-
-### 5.2.2. Relatório de testes SUS (System Usability Scale)
-
-*Posicione aqui o relatório dos testes SUS realizados.*
-
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
-
-## 6.1 Resumo Executivo
-
-*Preencher com até 300 palavras, sem necessidade de fonte*
-
-*Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos.*
-
-## 6.2 Análise de Mercado
-
-*a) Visão Geral do Setor (até 250 palavras)*
-*Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis.*
-
-*b) Tamanho e Crescimento do Mercado (até 250 palavras)*
-*Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis.*
-
-*c) Tendências de Mercado (até 300 palavras)*
-*Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis.*
-
-## 6.3 Análise da Concorrência
-
-*a) Principais Concorrentes (até 250 palavras)*
-*Liste os concorrentes diretos e indiretos, destacando suas principais características e posicionamento no mercado.*
-
-*b) Vantagens Competitivas da Aplicação Web (até 250 palavras)*
-*Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes.*
-
-
-## 6.4 Público-Alvo
-
-*a) Segmentação de Mercado (até 250 palavras)*
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.*
-
-*b) Perfil do Público-Alvo (até 250 palavras)*
-*Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
-
-
-## 6.5 Posicionamento
-
-*a) Proposta de Valor Única (até 250 palavras)*
-*Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
-
-*b) Estratégia de Diferenciação (até 250 palavras)*
-*Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
-
-## 6.6 Estratégia de Marketing 
-
-*a) Produto/Serviço (até 200 palavras)*
-*Descreva as funcionalidades, benefícios e diferenciais da aplicação*
-
-*b) Preço (até 200 palavras)*
-*Explique o modelo de precificação adotado e justifique com base nas análises anteriores.*
-
-*c) Praça (Distribuição) (até 200 palavras)*
-*Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público.*
-
-*d) Promoção (até 200 palavras)*
-*Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
-
-# <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
-
-*Escreva de que formas a solução da aplicação web atingiu os objetivos descritos na seção 2 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral.*
-
-*Relacione os pontos de melhorias evidenciados nos testes com planos de ações para serem implementadas. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para ações futuras*
-
-*Relacione também quaisquer outras ideias que o grupo tenha para melhorias futuras*
-
-# <a name="c8"></a>8. Referências (sprints 1 a 5)
-
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
-
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-
-INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
-
-# <a name="c9"></a>Anexos
-
-*Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
+O desenvolvimento continuará de forma iterativa, com validações constantes junto à Pulse Mais, garantindo que a plataforma evolua d
