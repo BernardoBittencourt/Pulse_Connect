@@ -4318,9 +4318,11 @@ Um segundo segmento compreende programas de responsabilidade social corporativa 
 
 Em ambos os segmentos, a necessidade converge, com 14,3% dos jovens de 14 a 24 anos desempregados no Brasil (IBGE, 2024), organizações que atuam nesse público enfrentam pressão crescente para demonstrar impacto longitudinal com dados auditáveis.
 
-*b) Perfil do Público-Alvo (até 250 palavras)*
-*Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
+### Perfil do Público-Alvo: 
 
+O público-alvo da aplicação é composto por dois grupos de usuários com perfis distintos e necessidades complementares. O primeiro grupo reúne profissionais da equipe gestora da Pulse Mais, residentes em São Paulo, com familiaridade básica com ferramentas digitais. Esses usuários atuam no acompanhamento de alunos, na geração de relatórios de impacto e na comunicação com parceiros institucionais. Seu cotidiano é marcado pelo retrabalho decorrente da fragmentação de dados em planilhas isoladas e registros dispersos em aplicativos de mensagens, comprometendo a visão longitudinal da trajetória de cada estudante e dificultando decisões estratégicas. A dependência da memória individual dos colaboradores e a perda de histórico institucional comprometem ainda a identificação precoce de situações de evasão. Esses usuários esperam uma plataforma que unifique registros, automatize indicadores de impacto e permita consultas ágeis ao perfil completo de cada jovem.
+
+O segundo grupo abrange os estudantes e ex-alunos atendidos pela organização, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, em busca da primeira inserção profissional em tecnologia. Esses usuários sofrem com a dispersão das informações sobre seu próprio progresso e com a dificuldade de identificar oportunidades compatíveis com sua trajetória. Esperam acesso a um portal próprio para acompanhar sua evolução, visualizar seu histórico e manter conexão com a rede da instituição após a conclusão do programa. A convergência dessas demandas justifica o desenvolvimento de uma solução centralizada que atenda à gestão institucional e ao acompanhamento individual dos estudantes.
 
 ## 6.5 Posicionamento
 
@@ -4366,6 +4368,10 @@ INSTITUTO DE PESQUISA ECONÔMICA APLICADA. Mapa das Organizações da Sociedade 
 GRUPO DE INSTITUTOS, FUNDAÇÕES E EMPRESAS. Censo GIFE 2024-2025. São Paulo: GIFE, 2025. Disponível em: https://gife.org.br/especial-redegife-investimento-social-privado-atinge-r5-8-bilhoes-censogife-2024-2025/. Acesso em: 2 jun. 2026. <br>
 
 INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. Pesquisa Nacional por Amostra de Domicílios Contínua: PNADC. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html. Acesso em: 2 jun. 2026. <br>
+
+IBGE – INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. Pesquisa Nacional por Amostra de Domicílios Contínua – PNAD Contínua: mercado de trabalho. Rio de Janeiro: IBGE, 2023. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html. Acesso em: 02 jun. 2026. <br>
+
+TAPI – TERMO DE ABERTURA DO PROJETO INTELI. Pulse Mais; Inteli. São Paulo, 2026. Documento interno. <br>
 
 # <a name="c9"></a>Anexos
 
