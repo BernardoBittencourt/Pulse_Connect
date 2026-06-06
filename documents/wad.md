@@ -4280,9 +4280,13 @@ _Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com 
 
 ## 6.1 Resumo Executivo
 
-*Preencher com até 300 palavras, sem necessidade de fonte*
+Converter impacto social em evidência auditável é o desafio central das organizações do terceiro setor no Brasil. Para a Pulse Mais, ONG que já formou mais de 130 jovens, empregou mais de 75 em tecnologia e impactou mais de 1.000 pessoas até 2025, esse desafio era agravado por dados fragmentados em planilhas isoladas e mensagens instantâneas, o que impedia visão consolidada da jornada do jovem, gerava dependência da memória individual da equipe e comprometia a gestão interna e a captação de recursos.
 
-*Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos.*
+A solução centraliza, em repositório único e auditável, perfis de alunos, registros de frequência, mentorias, eventos e indicadores de empregabilidade, além de um portal de acesso direto do jovem ao seu histórico. Com isso, a equipe reduz o tempo de consulta de horas para menos de dois minutos e passa a tomar decisões com base em dados reais, não em memória.
+
+Três diferenciais posicionam a solução acima de sistemas genéricos e plataformas de cursos avulsos. O acompanhamento longitudinal da jornada, do ingresso à empregabilidade e além da formação, garante continuidade que bootcamps e cursos online não oferecem. A preservação digital da memória institucional elimina a dependência de quem esteve presente. O portal do aluno cria vínculo contínuo pós-formação, mantendo o jovem ativo na rede da instituição. Painéis gerenciais de impacto reforçam a credibilidade junto a financiadores corporativos.
+
+Estrategicamente, a plataforma transforma a Pulse Mais em organização orientada por dados, capaz de escalar impacto sem ampliar custos proporcionalmente. Num contexto ESG, isso se traduz em vantagem direta na captação de recursos. A equipe ganha agilidade decisória e prevenção de evasão; os jovens, pertencimento ativo à rede; e os financiadores, transparência comprovável. Mais do que um problema operacional, a solução posiciona a Pulse Mais para demonstrar, a cada ciclo, que investir em jovens de baixa renda gera resultado mensurável.
 
 ## 6.2 Análise de Mercado
 
