@@ -4334,4 +4334,134 @@ Com a conclusão da Sprint 3, os próximos desenvolvimentos previstos para a Spr
 - Atualizações da Arquitetura;
 - Atualizações da WebAPI.
 
-O desenvolvimento continuará de forma iterativa, com validações constantes junto à Pulse Mais, garantindo que a plataforma evolua d
+O desenvolvimento continuará de forma iterativa, com validações constantes junto à Pulse Mais, garantindo que a plataforma evolua de acordo com as necessidades reais de centralização, rastreabilidade e análise de dados institucionais.
+
+## 4.2. Segunda versão da aplicação web (sprint 4)
+
+_Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
+
+## 4.3. Versão final da aplicação web (sprint 5)
+
+_Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas._
+
+# <a name="c5"></a>5. Testes
+
+## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
+
+*Liste e descreva os testes automatizados dos endpoints criados e planejados para sua solução, implementados com **Jest**. Cubra as duas abordagens:*
+
+- ***White-box*** *— testes unitários de Service que exercitam ramos internos, exceções e regras de negócio (conhecimento da implementação).*
+- ***Black-box*** *— testes de integração dos endpoints via Jest + Supertest, verificando apenas o contrato HTTP (status, body, efeito observável), sem depender da implementação interna.*
+
+*Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown).*
+
+## 5.2. Testes de usabilidade (sprint 5)
+
+### 5.2.1. Relatório de testes de guerrilha
+
+*Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização).*
+
+### 5.2.2. Relatório de testes SUS (System Usability Scale)
+
+*Posicione aqui o relatório dos testes SUS realizados.*
+
+# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+
+## 6.1 Resumo Executivo
+
+Converter impacto social em evidência auditável é o desafio central das organizações do terceiro setor no Brasil. Para a Pulse Mais, ONG que já formou mais de 130 jovens, empregou mais de 75 em tecnologia e impactou mais de 1.000 pessoas até 2025, esse desafio era agravado por dados fragmentados em planilhas isoladas e mensagens instantâneas, o que impedia visão consolidada da jornada do jovem, gerava dependência da memória individual da equipe e comprometia a gestão interna e a captação de recursos.
+
+A solução centraliza, em repositório único e auditável, perfis de alunos, registros de frequência, mentorias, eventos e indicadores de empregabilidade, além de um portal de acesso direto do jovem ao seu histórico. Com isso, a equipe reduz o tempo de consulta de horas para menos de dois minutos e passa a tomar decisões com base em dados reais, não em memória.
+
+Três diferenciais posicionam a solução acima de sistemas genéricos e plataformas de cursos avulsos. O acompanhamento longitudinal da jornada, do ingresso à empregabilidade e além da formação, garante continuidade que bootcamps e cursos online não oferecem. A preservação digital da memória institucional elimina a dependência de quem esteve presente. O portal do aluno cria vínculo contínuo pós-formação, mantendo o jovem ativo na rede da instituição. Painéis gerenciais de impacto reforçam a credibilidade junto a financiadores corporativos.
+
+Estrategicamente, a plataforma transforma a Pulse Mais em organização orientada por dados, capaz de escalar impacto sem ampliar custos proporcionalmente. Num contexto ESG, isso se traduz em vantagem direta na captação de recursos. A equipe ganha agilidade decisória e prevenção de evasão; os jovens, pertencimento ativo à rede; e os financiadores, transparência comprovável. Mais do que um problema operacional, a solução posiciona a Pulse Mais para demonstrar, a cada ciclo, que investir em jovens de baixa renda gera resultado mensurável.
+
+## 6.2 Análise de Mercado
+
+*a) Visão Geral do Setor (até 250 palavras)*
+*Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis.*
+
+*b) Tamanho e Crescimento do Mercado (até 250 palavras)*
+*Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis.*
+
+*c) Tendências de Mercado (até 300 palavras)*
+*Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis.*
+
+## 6.3 Análise da Concorrência
+
+*a) Principais Concorrentes (até 250 palavras)*
+*Liste os concorrentes diretos e indiretos, destacando suas principais características e posicionamento no mercado.*
+
+*b) Vantagens Competitivas da Aplicação Web (até 250 palavras)*
+*Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes.*
+
+
+## 6.4 Público-Alvo
+
+### Segmentação de Mercado:
+
+O Brasil conta com mais de 815 mil organizações da sociedade civil ativas, segundo o Mapa das Organizações da Sociedade Civil (IPEA, 2021). A solução desenvolvida para a Pulse Mais atende, primariamente, ao subconjunto dessas organizações com foco em educação e empregabilidade juvenil, segmento que compartilha o problema estrutural do projeto, registros de beneficiários dispersos em planilhas desconexas e canais informais de comunicação, inviabilizando o acompanhamento longitudinal de trajetórias e a geração de evidências de impacto auditáveis. Para esse segmento, a aplicação centraliza perfis de alunos e ex-alunos, registros de frequência e indicadores em uma única base, respondendo à necessidade de prestação de contas a financiadores sem retrabalho manual.
+
+Um segundo segmento compreende programas de responsabilidade social corporativa voltados à formação tecnológica de jovens de baixa renda. O Censo GIFE (GIFE, 2025) aponta que o Investimento Social Privado no Brasil atingiu R$5,8 bilhões, segundo maior valor da série histórica, refletindo a expansão das iniciativas ESG corporativas e a crescente exigência por evidências mensuráveis de retorno social. Essas iniciativas carecem de sistemas para registrar a progressão dos participantes e correlacionar dados de frequência, formação e inserção no mercado de trabalho, lacuna que a solução preenche por meio de cadastro centralizado, dashboards de indicadores e filtros avançados de busca.
+
+Em ambos os segmentos, a necessidade converge, com 14,3% dos jovens de 14 a 24 anos desempregados no Brasil (IBGE, 2024), organizações que atuam nesse público enfrentam pressão crescente para demonstrar impacto longitudinal com dados auditáveis.
+
+### Perfil do Público-Alvo: 
+
+O público-alvo da aplicação é composto por dois grupos de usuários com perfis distintos e necessidades complementares. O primeiro grupo reúne profissionais da equipe gestora da Pulse Mais, residentes em São Paulo, com familiaridade básica com ferramentas digitais. Esses usuários atuam no acompanhamento de alunos, na geração de relatórios de impacto e na comunicação com parceiros institucionais. Seu cotidiano é marcado pelo retrabalho decorrente da fragmentação de dados em planilhas isoladas e registros dispersos em aplicativos de mensagens, comprometendo a visão longitudinal da trajetória de cada estudante e dificultando decisões estratégicas. A dependência da memória individual dos colaboradores e a perda de histórico institucional comprometem ainda a identificação precoce de situações de evasão. Esses usuários esperam uma plataforma que unifique registros, automatize indicadores de impacto e permita consultas ágeis ao perfil completo de cada jovem.
+
+O segundo grupo abrange os estudantes e ex-alunos atendidos pela organização, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, em busca da primeira inserção profissional em tecnologia. Esses usuários sofrem com a dispersão das informações sobre seu próprio progresso e com a dificuldade de identificar oportunidades compatíveis com sua trajetória. Esperam acesso a um portal próprio para acompanhar sua evolução, visualizar seu histórico e manter conexão com a rede da instituição após a conclusão do programa. A convergência dessas demandas justifica o desenvolvimento de uma solução centralizada que atenda à gestão institucional e ao acompanhamento individual dos estudantes.
+
+## 6.5 Posicionamento
+
+*a) Proposta de Valor Única (até 250 palavras)*
+*Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
+
+*b) Estratégia de Diferenciação (até 250 palavras)*
+*Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
+
+## 6.6 Estratégia de Marketing 
+
+*a) Produto/Serviço (até 200 palavras)*
+*Descreva as funcionalidades, benefícios e diferenciais da aplicação*
+
+*b) Preço (até 200 palavras)*
+*Explique o modelo de precificação adotado e justifique com base nas análises anteriores.*
+
+*c) Praça (Distribuição) (até 200 palavras)*
+*Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público.*
+
+*d) Promoção (até 200 palavras)*
+*Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
+
+# <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
+
+*Escreva de que formas a solução da aplicação web atingiu os objetivos descritos na seção 2 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral.*
+
+*Relacione os pontos de melhorias evidenciados nos testes com planos de ações para serem implementadas. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para ações futuras*
+
+*Relacione também quaisquer outras ideias que o grupo tenha para melhorias futuras*
+
+# <a name="c8"></a>8. Referências (sprints 1 a 5)
+
+_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
+
+LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
+SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
+
+INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
+
+INSTITUTO DE PESQUISA ECONÔMICA APLICADA. Mapa das Organizações da Sociedade Civil. Brasília: IPEA, 2021. Disponível em: https://mapaosc.ipea.gov.br/. Acesso em: 2 jun. 2026. <br>
+
+GRUPO DE INSTITUTOS, FUNDAÇÕES E EMPRESAS. Censo GIFE 2024-2025. São Paulo: GIFE, 2025. Disponível em: https://gife.org.br/especial-redegife-investimento-social-privado-atinge-r5-8-bilhoes-censogife-2024-2025/. Acesso em: 2 jun. 2026. <br>
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. Pesquisa Nacional por Amostra de Domicílios Contínua: PNADC. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html. Acesso em: 2 jun. 2026. <br>
+
+IBGE – INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. Pesquisa Nacional por Amostra de Domicílios Contínua – PNAD Contínua: mercado de trabalho. Rio de Janeiro: IBGE, 2023. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html. Acesso em: 02 jun. 2026. <br>
+
+TAPI – TERMO DE ABERTURA DO PROJETO INTELI. Pulse Mais; Inteli. São Paulo, 2026. Documento interno. <br>
+
+# <a name="c9"></a>Anexos
+
+*Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
