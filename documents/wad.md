@@ -1496,6 +1496,8 @@ classDiagram
 
 > **Nota:** O mesmo padrão arquitetural se aplica aos demais módulos do sistema: `Acompanha`, `Atividade`, `Avaliacao`, `Dashboard`, `Entrega`, `HistoricoProfissional`, `Importacao`, `Indicador` e `Usuario`. Cada um possui seu respectivo Controller, Service e Repository com responsabilidades equivalentes às descritas acima.
 
+> **Nota de Revisão (Sprint 4):** Identificada divergência entre a descrição da arquitetura e o diagrama: a camada Model/Entity é citada no texto, mas não está representada visualmente. Essa camada será incluida em futuras atualizações para manter a consistência entre a documentação e a arquitetura do sistema.
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 #### Diagrama 1 — Cadastro de Aluno (RF001 + RN01)
@@ -4278,9 +4280,13 @@ _Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com 
 
 ## 6.1 Resumo Executivo
 
-*Preencher com até 300 palavras, sem necessidade de fonte*
+Converter impacto social em evidência auditável é o desafio central das organizações do terceiro setor no Brasil. Para a Pulse Mais, ONG que já formou mais de 130 jovens, empregou mais de 75 em tecnologia e impactou mais de 1.000 pessoas até 2025, esse desafio era agravado por dados fragmentados em planilhas isoladas e mensagens instantâneas, o que impedia visão consolidada da jornada do jovem, gerava dependência da memória individual da equipe e comprometia a gestão interna e a captação de recursos.
 
-*Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos.*
+A solução centraliza, em repositório único e auditável, perfis de alunos, registros de frequência, mentorias, eventos e indicadores de empregabilidade, além de um portal de acesso direto do jovem ao seu histórico. Com isso, a equipe reduz o tempo de consulta de horas para menos de dois minutos e passa a tomar decisões com base em dados reais, não em memória.
+
+Três diferenciais posicionam a solução acima de sistemas genéricos e plataformas de cursos avulsos. O acompanhamento longitudinal da jornada, do ingresso à empregabilidade e além da formação, garante continuidade que bootcamps e cursos online não oferecem. A preservação digital da memória institucional elimina a dependência de quem esteve presente. O portal do aluno cria vínculo contínuo pós-formação, mantendo o jovem ativo na rede da instituição. Painéis gerenciais de impacto reforçam a credibilidade junto a financiadores corporativos.
+
+Estrategicamente, a plataforma transforma a Pulse Mais em organização orientada por dados, capaz de escalar impacto sem ampliar custos proporcionalmente. Num contexto ESG, isso se traduz em vantagem direta na captação de recursos. A equipe ganha agilidade decisória e prevenção de evasão; os jovens, pertencimento ativo à rede; e os financiadores, transparência comprovável. Mais do que um problema operacional, a solução posiciona a Pulse Mais para demonstrar, a cada ciclo, que investir em jovens de baixa renda gera resultado mensurável.
 
 ## 6.2 Análise de Mercado
 
@@ -4308,12 +4314,19 @@ O setor de capacitação profissional em tecnologia no Brasil é atravessado por
 
 ## 6.4 Público-Alvo
 
-*a) Segmentação de Mercado (até 250 palavras)*
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.*
+### Segmentação de Mercado:
 
-*b) Perfil do Público-Alvo (até 250 palavras)*
-*Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
+O Brasil conta com mais de 815 mil organizações da sociedade civil ativas, segundo o Mapa das Organizações da Sociedade Civil (IPEA, 2021). A solução desenvolvida para a Pulse Mais atende, primariamente, ao subconjunto dessas organizações com foco em educação e empregabilidade juvenil, segmento que compartilha o problema estrutural do projeto, registros de beneficiários dispersos em planilhas desconexas e canais informais de comunicação, inviabilizando o acompanhamento longitudinal de trajetórias e a geração de evidências de impacto auditáveis. Para esse segmento, a aplicação centraliza perfis de alunos e ex-alunos, registros de frequência e indicadores em uma única base, respondendo à necessidade de prestação de contas a financiadores sem retrabalho manual.
 
+Um segundo segmento compreende programas de responsabilidade social corporativa voltados à formação tecnológica de jovens de baixa renda. O Censo GIFE (GIFE, 2025) aponta que o Investimento Social Privado no Brasil atingiu R$5,8 bilhões, segundo maior valor da série histórica, refletindo a expansão das iniciativas ESG corporativas e a crescente exigência por evidências mensuráveis de retorno social. Essas iniciativas carecem de sistemas para registrar a progressão dos participantes e correlacionar dados de frequência, formação e inserção no mercado de trabalho, lacuna que a solução preenche por meio de cadastro centralizado, dashboards de indicadores e filtros avançados de busca.
+
+Em ambos os segmentos, a necessidade converge, com 14,3% dos jovens de 14 a 24 anos desempregados no Brasil (IBGE, 2024), organizações que atuam nesse público enfrentam pressão crescente para demonstrar impacto longitudinal com dados auditáveis.
+
+### Perfil do Público-Alvo: 
+
+O público-alvo da aplicação é composto por dois grupos de usuários com perfis distintos e necessidades complementares. O primeiro grupo reúne profissionais da equipe gestora da Pulse Mais, residentes em São Paulo, com familiaridade básica com ferramentas digitais. Esses usuários atuam no acompanhamento de alunos, na geração de relatórios de impacto e na comunicação com parceiros institucionais. Seu cotidiano é marcado pelo retrabalho decorrente da fragmentação de dados em planilhas isoladas e registros dispersos em aplicativos de mensagens, comprometendo a visão longitudinal da trajetória de cada estudante e dificultando decisões estratégicas. A dependência da memória individual dos colaboradores e a perda de histórico institucional comprometem ainda a identificação precoce de situações de evasão. Esses usuários esperam uma plataforma que unifique registros, automatize indicadores de impacto e permita consultas ágeis ao perfil completo de cada jovem.
+
+O segundo grupo abrange os estudantes e ex-alunos atendidos pela organização, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, em busca da primeira inserção profissional em tecnologia. Esses usuários sofrem com a dispersão das informações sobre seu próprio progresso e com a dificuldade de identificar oportunidades compatíveis com sua trajetória. Esperam acesso a um portal próprio para acompanhar sua evolução, visualizar seu histórico e manter conexão com a rede da instituição após a conclusão do programa. A convergência dessas demandas justifica o desenvolvimento de uma solução centralizada que atenda à gestão institucional e ao acompanhamento individual dos estudantes.
 
 ## 6.5 Posicionamento
 
