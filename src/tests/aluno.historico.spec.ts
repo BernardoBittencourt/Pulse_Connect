@@ -19,7 +19,8 @@ const historicoPadrao = {
   empresa: 'Tech Co',
   data_inicio: '2023-01-01',
   data_fim: null,
-  id_usuario: 1,
+  renda: null,
+  id_aluno: 1,
 };
 
 // GET /alunos/:id/historico
@@ -27,7 +28,7 @@ describe('GET /alunos/:id/historico', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockedAlunoRepo.findById.mockResolvedValue(alunoAtivo);
-    mockedHistoricoRepo.findAllByUsuario.mockResolvedValue([historicoPadrao]);
+    mockedHistoricoRepo.findAllByAluno.mockResolvedValue([historicoPadrao]);
   });
 
   // sucesso
@@ -35,11 +36,11 @@ describe('GET /alunos/:id/historico', () => {
     const res = await request(app).get('/alunos/1/historico');
     expect(res.status).toBe(200);
     expect(res.body).toEqual([historicoPadrao]);
-    expect(mockedHistoricoRepo.findAllByUsuario).toHaveBeenCalledWith(1);
+    expect(mockedHistoricoRepo.findAllByAluno).toHaveBeenCalledWith(1);
   });
 
   it('200 — retorna lista vazia quando aluno não tem histórico', async () => {
-    mockedHistoricoRepo.findAllByUsuario.mockResolvedValue([]);
+    mockedHistoricoRepo.findAllByAluno.mockResolvedValue([]);
     const res = await request(app).get('/alunos/1/historico');
     expect(res.status).toBe(200);
     expect(res.body).toEqual([]);
@@ -50,14 +51,14 @@ describe('GET /alunos/:id/historico', () => {
     mockedAlunoRepo.findById.mockResolvedValue(null);
     const res = await request(app).get('/alunos/99/historico');
     expect(res.status).toBe(404);
-    expect(mockedHistoricoRepo.findAllByUsuario).not.toHaveBeenCalled();
+    expect(mockedHistoricoRepo.findAllByAluno).not.toHaveBeenCalled();
   });
 
   it('404 — aluno inativo', async () => {
     mockedAlunoRepo.findById.mockResolvedValue(alunoInativo);
     const res = await request(app).get('/alunos/2/historico');
     expect(res.status).toBe(404);
-    expect(mockedHistoricoRepo.findAllByUsuario).not.toHaveBeenCalled();
+    expect(mockedHistoricoRepo.findAllByAluno).not.toHaveBeenCalled();
   });
 });
 
@@ -78,7 +79,7 @@ describe('POST /alunos/:id/historico', () => {
     expect(res.status).toBe(201);
     expect(res.body).toEqual(historicoPadrao);
     expect(mockedHistoricoRepo.create).toHaveBeenCalledWith(
-      expect.objectContaining({ cargo: 'Desenvolvedor', id_usuario: 1 }),
+      expect.objectContaining({ cargo: 'Desenvolvedor', id_aluno: 1 }),
     );
   });
 
@@ -212,3 +213,4 @@ describe('DELETE /alunos/:id/historico/:id_hist', () => {
     expect(mockedHistoricoRepo.remove).not.toHaveBeenCalled();
   });
 });
+

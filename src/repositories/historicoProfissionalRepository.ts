@@ -2,11 +2,12 @@ import { supabase } from '../db/supabaseClient';
 
 export interface HistoricoProfissional {
   id_historico: number;
-  cargo: string;
-  empresa: string;
+  cargo: string | null;
+  empresa: string | null;
   data_inicio: string;
   data_fim: string | null;
-  id_usuario: number;
+  renda: number | null;
+  id_aluno: number;
 }
 
 export interface CreateHistoricoData {
@@ -14,16 +15,16 @@ export interface CreateHistoricoData {
   empresa: string;
   data_inicio: string;
   data_fim?: string | null;
-  id_usuario: number;
+  id_aluno: number;
 }
 
-export type UpdateHistoricoData = Partial<Omit<HistoricoProfissional, 'id_historico' | 'id_usuario'>>;
+export type UpdateHistoricoData = Partial<Omit<HistoricoProfissional, 'id_historico' | 'id_aluno'>>;
 
-export async function findAllByUsuario(idUsuario: number): Promise<HistoricoProfissional[]> {
+export async function findAllByAluno(idAluno: number): Promise<HistoricoProfissional[]> {
   const { data, error } = await supabase
     .from('historico_profissional')
     .select('*')
-    .eq('id_usuario', idUsuario)
+    .eq('id_aluno', idAluno)
     .order('data_inicio', { ascending: false });
   if (error) throw error;
   return data ?? [];
@@ -41,26 +42,26 @@ export async function create(data: CreateHistoricoData): Promise<HistoricoProfis
 
 export async function update(
   idHistorico: number,
-  idUsuario: number,
+  idAluno: number,
   data: UpdateHistoricoData,
 ): Promise<HistoricoProfissional | null> {
   const { data: result, error } = await supabase
     .from('historico_profissional')
     .update(data)
     .eq('id_historico', idHistorico)
-    .eq('id_usuario', idUsuario)
+    .eq('id_aluno', idAluno)
     .select()
     .single();
   if (error && error.code !== 'PGRST116') throw error;
   return result ?? null;
 }
 
-export async function remove(idHistorico: number, idUsuario: number): Promise<boolean> {
+export async function remove(idHistorico: number, idAluno: number): Promise<boolean> {
   const { error, count } = await supabase
     .from('historico_profissional')
     .delete({ count: 'exact' })
     .eq('id_historico', idHistorico)
-    .eq('id_usuario', idUsuario);
+    .eq('id_aluno', idAluno);
   if (error) throw error;
   return (count ?? 0) > 0;
 }
