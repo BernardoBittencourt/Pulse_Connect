@@ -4460,19 +4460,40 @@ O segundo grupo abrange os estudantes e ex-alunos atendidos pela organização, 
 *b) Estratégia de Diferenciação (até 250 palavras)*
 *Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
 
-## 6.6 Estratégia de Marketing 
+## 6.6 Estratégia de Marketing
 
-*a) Produto/Serviço (até 200 palavras)*
-*Descreva as funcionalidades, benefícios e diferenciais da aplicação*
+### a) Produto/Serviço
 
-*b) Preço (até 200 palavras)*
-*Explique o modelo de precificação adotado e justifique com base nas análises anteriores.*
+A plataforma desenvolvida para a Pulse Mais é uma aplicação web centralizada de gestão de impacto social voltada a organizações do terceiro setor que atuam na formação profissional de jovens em situação de vulnerabilidade. O produto entrega quatro grupos de funcionalidades principais: gestão de beneficiários, com cadastro, edição e busca de perfis de alunos e ex-alunos com histórico longitudinal; registro de indicadores de acompanhamento, com frequência, entregas, mentorias e empregabilidade; dashboards de impacto para geração de relatórios auditáveis destinados a financiadores e patrocinadores; e um portal do aluno que permite ao jovem acessar seu próprio histórico de formação e oportunidades pós-programa.
 
-*c) Praça (Distribuição) (até 200 palavras)*
-*Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público.*
+Os diferenciais em relação a soluções genéricas de gestão residem no acompanhamento longitudinal da trajetória do beneficiário, do ingresso ao primeiro emprego, na preservação da memória institucional sem dependência de indivíduos específicos, e na geração de evidências de impacto alinhadas às métricas exigidas por investidores ESG. A solução foi construída com arquitetura web responsiva, acessível por navegador sem necessidade de instalação, e adota padrões de segurança que garantem a confidencialidade dos dados dos beneficiários, aspecto crítico para a credibilidade institucional.
 
-*d) Promoção (até 200 palavras)*
-*Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
+---
+
+### b) Preço
+
+O modelo de precificação adotado parte de uma premissa estrutural que diferencia a plataforma dos concorrentes comerciais do setor: a solução foi desenvolvida integralmente como iniciativa de impacto social, sem fins lucrativos, e entregue à Pulse Mais sem custo de licenciamento, alinhando-se à lógica do software social para organizações sem fins lucrativos que prevalece no ecossistema de tecnologia cívica. Conforme mapeamento da Capterra, há um segmento consolidado de soluções de gestão para ONGs que operam sob modelos gratuitos ou freemium, reconhecendo a restrição orçamentária característica do terceiro setor.
+
+Para eventual escalonamento da solução a outras organizações congêneres, o modelo de referência seria o institucional escalonado: uma camada gratuita com funcionalidades essenciais de cadastro e indicadores básicos, e planos pagos para organizações com maior volume de beneficiários, que demandem relatórios avançados, integração com sistemas externos e suporte dedicado. Esse modelo preserva o acesso de pequenas ONGs sem capacidade de pagamento, ao mesmo tempo em que viabiliza sustentabilidade financeira mediante receita de organizações de maior porte. A precificação baseia-se no valor gerado — redução de horas de retrabalho, melhoria na captação de recursos e fortalecimento institucional — e não no custo de desenvolvimento, em linha com a abordagem de *value-based pricing* recomendada para SaaS de impacto social.
+
+---
+
+### c) Praça (Distribuição)
+
+A distribuição da plataforma ocorre exclusivamente por canais digitais, sem dependência de infraestrutura física ou software instalado localmente. O acesso se dá via navegador web, em qualquer dispositivo conectado à internet, eliminando barreiras técnicas de adoção para equipes de ONGs com limitada capacidade de TI. A hospedagem em nuvem garante disponibilidade contínua, atualizações automáticas e escalabilidade sem intervenção manual por parte da organização beneficiária.
+
+Para a Pulse Mais, a entrega da aplicação se deu diretamente à equipe gestora por meio de sessões de onboarding e documentação técnica, estratégia adequada com o perfil do cliente institucional B2N (*Business-to-Nonprofit*), que requer suporte próximo na fase de adoção. Em um modelo de expansão, os canais de distribuição naturais incluem parcerias com redes da sociedade civil como o GIFE — Grupo de Institutos, Fundações e Empresas — e plataformas de catálogo de software para ONGs como Capterra e TechSoup, onde organizações do terceiro setor buscam ativamente ferramentas de gestão. A distribuição em regime *open source*, via repositório público no GitHub, figuraria como canal complementar, permitindo que organizações com capacidade técnica própria adaptem e implantem a solução de forma autônoma, ampliando o alcance sem custo marginal de distribuição.
+
+---
+
+### d) Promoção
+
+A estratégia promocional estrutura-se em três frentes complementares, calibradas para o perfil institucional do público-alvo. A primeira é o marketing de conteúdo orientado a impacto: produção de artigos, relatórios de caso e estudos de dados que documentam os resultados da Pulse Mais em formato auditável e os distribuem via LinkedIn, plataforma prioritária para alcançar líderes corporativos, executivos de fundações e gestores de programas ESG. Segundo análise publicada pela Suno, o LinkedIn é o canal estratégico por excelência para organizações do terceiro setor construírem redes com tomadores de decisão e potenciais financiadores, viabilizando parcerias e patrocínios de alto valor.
+
+A segunda frente é a comunicação de impacto em redes sociais de amplo alcance — Instagram e WhatsApp —, baseada na divulgação de métricas de empregabilidade e histórias de transformação dos jovens atendidos, amplificadas por voluntários, ex-alunos e parceiros da rede da organização. Segundo o Portal do Impacto, a produção de conteúdo autêntico com narrativas de impacto real é a estratégia de maior engajamento para ONGs no ambiente digital. A terceira frente é o relacionamento com o ecossistema ESG, com presença em eventos do setor — como o Fórum GIFE e iniciativas de inovação social — e parcerias com empresas que destinam parte de seu Investimento Social Privado à formação tecnológica de jovens. Essas três frentes convergem para um posicionamento de marca que comunica transparência, mensurabilidade e impacto comprovável, atributos determinantes na decisão de financiamento de iniciativas sociais.
+
+---
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
