@@ -4379,14 +4379,18 @@ Estrategicamente, a plataforma transforma a Pulse Mais em organização orientad
 
 ## 6.2 Análise de Mercado
 
-*a) Visão Geral do Setor (até 250 palavras)*
-*Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis.*
+### a) Visão Geral do Setor
 
-*b) Tamanho e Crescimento do Mercado (até 250 palavras)*
-*Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis.*
+O setor de educação profissional em tecnologia no Brasil atravessa um momento de transformação estrutural, impulsionado pela convergência entre a digitalização da economia e uma demanda crescente por mão de obra qualificada em áreas como desenvolvimento de software, segurança da informação e inteligência artificial. As EdTechs, empresas que combinam tecnologia e modelos pedagógicos, consolidaram-se como protagonistas na formação de novos profissionais e no apoio a instituições que atuam na qualificação de jovens em situação de vulnerabilidade social. Do ponto de vista econômico, o mercado beneficia-se de um cenário em que a adoção de tecnologias digitais pelas empresas brasileiras aprofunda as exigências por competências técnicas que o sistema educacional tradicional ainda não consegue suprir de forma satisfatória. No plano regulatório e governamental, iniciativas como o Programa Bolsa Futuro Digital, lançado pelo Governo Federal em 2025 com a meta de formar 10 mil profissionais em TI nos próximos 24 meses, sinalizam uma aproximação entre políticas públicas e o ecossistema de capacitação tecnológica privado, criando condições favoráveis para organizações que atuam na formação de jovens de baixa renda. A aplicação desenvolvida para a Pulse Mais está inserida nesse setor de duas formas complementares: como plataforma de suporte à gestão de uma instituição de capacitação profissional em tecnologia e como ferramenta que contribui para a geração de evidências de impacto social, dimensão crescentemente valorizada por financiadores corporativos no contexto das agendas ESG.
 
-*c) Tendências de Mercado (até 300 palavras)*
-*Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis.*
+### b) Tamanho e Crescimento do Mercado
+
+O mercado brasileiro de EdTech atingiu 6 bilhões de dólares em 2025 e deve alcançar 15,6 bilhões até 2034, com taxa de crescimento anual composta de 11,12%, segundo o IMARC Group. No âmbito regional, o setor movimentou 7,5 bilhões de dólares na América Latina em 2025 e projeta expansão para 28,9 bilhões até 2035, a uma taxa anual de 14,5%, conforme estimativas da Future Market Insights. O Brasil lidera esse ecossistema, concentrando 68,93% das 898 empresas ativas no setor e absorvendo aproximadamente 80% dos investimentos realizados em toda a América Latina entre 2015 e 2024, o que equivale a 475,6 milhões de dólares captados no país no período, segundo levantamento da Startups.com.br com base em dados do Distrito. No que diz respeito à demanda por profissionais qualificados em TI, os dados da Brasscom evidenciam uma lacuna estrutural onde, entre 2019 e 2024, o mercado demandou 665.403 profissionais no Brasil, enquanto o sistema de ensino formou apenas 464.569 no mesmo período. Atualmente, o país forma cerca de 53 mil profissionais por ano, frente a uma demanda estimada em 159 mil vagas anuais, o que representa um déficit superior a 30%. Esse descompasso posiciona iniciativas de capacitação acelerada, como os programas da Pulse Mais, em um nicho de alta relevância econômica e social, cujo crescimento é sustentado tanto pela expansão do mercado de trabalho em tecnologia quanto pela insuficiência crônica da oferta formativa convencional.
+
+
+### c) Tendências de Mercado
+
+O setor de capacitação profissional em tecnologia no Brasil é atravessado por tendências que transformam simultaneamente a forma como o conhecimento é entregue e a maneira como as instituições gerenciam seus resultados. A tendência tecnológica que mais vem redefinindo o setor é a incorporação de inteligência artificial nas plataformas educacionais, que passa a viabilizar trilhas de aprendizado adaptativas e personalizadas de acordo com o ritmo e o perfil de cada estudante. O Distrito EdTech Report 2025 aponta que essa capacidade de personalização passou de um diferencial competitivo a um requisito operacional para as instituições que pretendem competir por financiamento e reconhecimento no setor. Uma segunda tendência relevante é a digitalização da gestão institucional em organizações do terceiro setor, que adotam de forma crescente ferramentas de software para controlar dados de beneficiários, frequência, resultados e prestação de contas a financiadores. Esse movimento é acelerado pela exigência de transparência por parte de empresas que alocam recursos via agendas ESG, as quais demandam métricas auditáveis e dados longitudinais para justificar seus investimentos sociais. A terceira tendência que molda o setor é o crescimento do modelo de aprendizado orientado à empregabilidade rápida, representado por bootcamps e programas intensivos de curta duração, que ganha tração especialmente junto ao público jovem de baixa renda em busca de inserção no mercado de trabalho em tecnologia. Segundo dados da HolonIQ, o segmento de qualificação profissional e empregabilidade é um dos mais fortes na América Latina no contexto EdTech de 2025, refletindo a pressão social e econômica por formação técnica acessível. A convergência dessas três tendências reforça a pertinência de uma plataforma como a desenvolvida para a Pulse Mais, que une gestão de dados, acompanhamento longitudinal e evidência de impacto em um único ambiente centralizado.
 
 ## 6.3 Análise da Concorrência
 
@@ -4445,23 +4449,21 @@ O segundo grupo abrange os estudantes e ex-alunos atendidos pela organização, 
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
+BRASSCOM. **Estudo da Brasscom aponta demanda de 797 mil profissionais de tecnologia até 2025**. 2021. Disponível em: https://brasscom.org.br/estudo-da-brasscom-aponta-demanda-de-797-mil-profissionais-de-tecnologia-ate-2025/. Acesso em: 2 jun. 2026.
 
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
+BRASSCOM. **Macrossetor de TIC pode gerar até 147 mil empregos formais no Brasil em 2025**. 2025. Disponível em: https://brasscom.org.br/macrossetor-de-tic-pode-gerar-ate-147-mil-empregos-formais-no-brasil-em-2025-aponta-estudo/. Acesso em: 2 jun. 2026.
 
-INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
+BRASIL. Secretaria de Comunicação Social. **Futuro Digital: Governo Federal lança programa para formar 10 mil profissionais em tecnologia**. 2025. Disponível em: https://www.gov.br/secom/pt-br/assuntos/noticias/2025/05/futuro-digital-governo-federal-lanca-programa-para-formar-10-mil-profissionais-em-tecnologia-1. Acesso em: 2 jun. 2026.
 
-INSTITUTO DE PESQUISA ECONÔMICA APLICADA. Mapa das Organizações da Sociedade Civil. Brasília: IPEA, 2021. Disponível em: https://mapaosc.ipea.gov.br/. Acesso em: 2 jun. 2026. <br>
+DISTRITO. **Distrito EdTech Report 2025**. São Paulo: Distrito, 2025. Disponível em: https://materiais.distrito.me/edtech-report-2025. Acesso em: 2 jun. 2026.
 
-GRUPO DE INSTITUTOS, FUNDAÇÕES E EMPRESAS. Censo GIFE 2024-2025. São Paulo: GIFE, 2025. Disponível em: https://gife.org.br/especial-redegife-investimento-social-privado-atinge-r5-8-bilhoes-censogife-2024-2025/. Acesso em: 2 jun. 2026. <br>
+FUTURE MARKET INSIGHTS. **EduTech Industry Analysis in Latin America**. 2024. Disponível em: https://www.futuremarketinsights.com/reports/edutech-industry-analysis-in-latin-america. Acesso em: 2 jun. 2026.
 
-INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. Pesquisa Nacional por Amostra de Domicílios Contínua: PNADC. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html. Acesso em: 2 jun. 2026. <br>
+HOLONIQ. **2025 Latin America EdTech 100**. 2025. Disponível em: https://www.holoniq.com/notes/2025-latin-america-edtech-100. Acesso em: 2 jun. 2026.
 
-IBGE – INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. Pesquisa Nacional por Amostra de Domicílios Contínua – PNAD Contínua: mercado de trabalho. Rio de Janeiro: IBGE, 2023. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html. Acesso em: 02 jun. 2026. <br>
+IMARC GROUP. **Brazil EdTech Market Size, Share, Trends and Forecast by Segment and Region, 2026-2034**. 2025. Disponível em: https://www.imarcgroup.com/brazil-edtech-market. Acesso em: 2 jun. 2026.
 
-TAPI – TERMO DE ABERTURA DO PROJETO INTELI. Pulse Mais; Inteli. São Paulo, 2026. Documento interno. <br>
-
+STARTUPS.COM.BR. **Brasil lidera mercado LatAm de EdTechs e movimenta US$ 475M em 10 anos**. 2024. Disponível em: https://startups.com.br/pesquisas/brasil-lidera-mercado-latam-de-edtechs-e-movimenta-us-475m-em-10-anos/. Acesso em: 2 jun. 2026.
 # <a name="c9"></a>Anexos
 
 *Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
