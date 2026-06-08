@@ -4454,11 +4454,24 @@ O segundo grupo abrange os estudantes e ex-alunos atendidos pela organização, 
 
 ## 6.5 Posicionamento
 
-*a) Proposta de Valor Única (até 250 palavras)*
-*Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
+### a) Proposta de Valor Única
 
-*b) Estratégia de Diferenciação (até 250 palavras)*
-*Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
+A plataforma desenvolvida para a Pulse Mais posiciona-se como a primeira solução de gestão de impacto social construída especificamente para organizações de formação profissional em tecnologia para jovens de baixa renda no Brasil. Sua proposta de valor central pode ser sintetizada em uma afirmação objetiva: transformar trajetórias fragmentadas em evidências auditáveis de impacto longitudinal.
+
+Soluções genéricas de gestão de projetos e CRM resolvem parte do problema operacional dessas organizações, mas não foram concebidas para capturar a jornada completa do beneficiário, do cadastro inicial ao primeiro emprego e ao acompanhamento pós-formação. A plataforma preenche exatamente essa lacuna integrando em um único ambiente os dados de frequência, mentorias, indicadores de empregabilidade e o histórico de cada jovem, tornando possível responder, em menos de dois minutos, a perguntas que antes exigiam horas de consulta em planilhas dispersas.
+
+Para os financiadores corporativos, público crescentemente no ecossistema de Investimento Social Privado, a proposta de valor é mais direta: a partir de 2026, empresas de capital aberto no Brasil estarão obrigadas a divulgar informações financeiras relacionadas à sustentabilidade conforme os Pronunciamentos Técnicos CBPS 01 e 02, o que torna métricas auditáveis de impacto social um ativo tanto estratégico quanto institucional. A plataforma converte os dados operacionais da Pulse Mais nesse tipo de evidência, posicionando a organização como parceira para empresas que precisam comprovar o retorno de seus investimentos ESG.
+
+---
+
+### b) Estratégia de Diferenciação
+
+A estratégia de diferenciação da plataforma fundamenta-se na lógica do SaaS vertical: enquanto soluções horizontais como Trello, Notion ou mesmo ferramentas de CRM genérico atendem múltiplos setores com funcionalidades amplas, a plataforma foi construída com profundidade para um nicho específico. Segundo análise da Vanquish, soluções verticais estão superando plataformas genéricas em crescimento, satisfação do cliente e retenção justamente porque especialização profunda vence generalização superficial, o cliente encontra, nativamente, o vocabulário, os fluxos e os indicadores do seu setor, sem necessidade de adaptação.
+
+No contexto do terceiro setor de formação tecnológica, a diferença tem teor mais estrutural. Plataformas genéricas de gestão não possuem os conceitos de ciclo formativo, indicador de empregabilidade, mentor-aluno-programa ou portal do beneficiário. Qualquer organização que tente usar essas ferramentas para os fins da Pulse Mais precisará construir workarounds que geram exatamente o tipo de fragmentação que a plataforma veio resolver.
+
+A diferenciação apoia-se ainda em três ativos intangíveis que concorrentes genéricos não conseguem replicar rapidamente: o conhecimento do fluxo operacional de ONGs de capacitação tecnológica, acumulado durante o desenvolvimento em parceria direta com a Pulse Mais, a lógica de acompanhamento longitudinal que vai além do ciclo de formação e persiste na rede pós-programa, e a arquitetura de dashboards de impacto orientada às métricas que financiadores ESG efetivamente demandam. Esses três elementos configuram uma barreira de entrada baseada em domínio setorial, não apenas em tecnologia, o que torna o posicionamento concreto mesmo diante de concorrentes com maior escala.
+
 
 ## 6.6 Estratégia de Marketing
 
