@@ -1247,11 +1247,14 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
+
 ```mermaid
 classDiagram
     %% ============================================
     %% SUPERCLASSE E HERANÇA
     %% ============================================
+
+
     class Usuario {
         +id_usuario : UUID
         +id_organizacao : UUID
@@ -1261,28 +1264,37 @@ classDiagram
         +cpf : String
     }
 
+
     class Coordenador {
         +area : String
     }
+
 
     class Mentor {
         +especialidade : String
         +disponibilidade : String
         +tipo_vinculo : String
-      +ativo : Boolean
+        +ativo : Boolean
     }
+
 
     class Aluno {
         +ativo : Boolean
     }
 
+
     Usuario <|-- Coordenador
     Usuario <|-- Mentor
     Usuario <|-- Aluno
 
+
+
+
     %% ============================================
     %% CLASSES PRINCIPAIS DO DOMÍNIO
     %% ============================================
+
+
     class Programa {
         +id_programa : UUID
         +titulo : String
@@ -1290,17 +1302,20 @@ classDiagram
         +fim : Date
     }
 
+
     class Indicador {
         +id_indicador : UUID
         +nome : String
         +descricao : String
     }
 
+
     class Atividade {
         +id_atividade : UUID
         +titulo : String
         +status : String
     }
+
 
     class Evento {
         +id_evento : UUID
@@ -1309,6 +1324,7 @@ classDiagram
         +local : String
     }
 
+
     class Mentoria {
         +id_mentoria : UUID
         +tema : String
@@ -1316,6 +1332,7 @@ classDiagram
         +data : Date
         +duracao : Int
     }
+
 
     class HistoricoProfissional {
         +id_historico : UUID
@@ -1326,34 +1343,51 @@ classDiagram
         +data_fim : Date
     }
 
+
     class AnotacaoPrivada {
         +id_anotacao : UUID
         +conteudo_texto : String
         +data_registro : Date
     }
 
+
+
+
     %% ============================================
     %% CLASSES ASSOCIATIVAS
     %% ============================================
+
+
     class Matricula {
         +data_ingresso : Date
         +status_conclusao : String
     }
 
-    class DefinicaoAtividade {
-        +ordem : Int
-    }
 
     class RealizaEntrega {
         +data_entrega : Date
     }
 
+
     class ParticipacaoEvento {
         +presenca : Boolean
     }
 
+
     class ParticipacaoMentoria {
     }
+
+
+    class Acompanhamento {
+        +data_inicio : Date
+        +status : String
+    }
+
+
+    class GestaoPrograma {
+        +data_inicio : Date
+    }
+
 
     class Avaliacao {
         +id_avaliacao : UUID
@@ -1361,79 +1395,142 @@ classDiagram
         +data_avaliacao : Date
     }
 
+
+
+
     %% ============================================
     %% RELACIONAMENTOS — COORDENADOR
     %% ============================================
+
+
     Coordenador "1" o-- "0..*" Mentor : cadastra
-    Coordenador "1..*" -- "1..*" Programa : gerencia
+    Coordenador "1" -- "0..*" GestaoPrograma : gerencia
+    GestaoPrograma "0..*" -- "1" Programa : referencia
+
+
     Coordenador "1" --> "0..*" AnotacaoPrivada : escreve
     AnotacaoPrivada "0..*" --> "1" Aluno : sobre
+
+
+
 
     %% ============================================
     %% RELACIONAMENTOS — PROGRAMA
     %% ============================================
-    DefinicaoAtividade "0..*" --> "1" Programa : vincula
-    DefinicaoAtividade "0..*" --> "1" Atividade : define
-    Indicador "0..*" --> "1" Programa : pertence
+
+
+    Programa "1" *-- "0..*" Atividade : possui
+    Programa "1" --> "0..*" Indicador : define
+
+
+
 
     %% ============================================
     %% RELACIONAMENTOS — MATRÍCULA
     %% ============================================
-    Aluno "1" -- "0..*" Matricula
-    Matricula "0..*" -- "1" Programa
+
+
+    Aluno "1" -- "0..*" Matricula : realiza
+    Matricula "0..*" -- "1" Programa : vincula
+
+
+
 
     %% ============================================
     %% RELACIONAMENTOS — ALUNO
     %% ============================================
+
+
     Aluno "1" *-- "0..*" HistoricoProfissional : possui
     Mentor "0..1" -- "0..1" Aluno : foi_aluno
-    Mentor "1..*" -- "0..*" Aluno : acompanha
+
+
+    Mentor "1" -- "0..*" Acompanhamento : acompanha
+    Acompanhamento "0..*" -- "1" Aluno : vincula
+
+
+
 
     %% ============================================
     %% RELACIONAMENTOS — MENTORIA
     %% ============================================
+
+
     Mentor "1" --> "0..*" Mentoria : realiza
-    Aluno "1" -- "0..*" ParticipacaoMentoria
-    ParticipacaoMentoria "0..*" -- "1" Mentoria
+    Aluno "1" -- "0..*" ParticipacaoMentoria : participa
+    ParticipacaoMentoria "0..*" -- "1" Mentoria : registra
+
+
+
 
     %% ============================================
     %% RELACIONAMENTOS — ENTREGA DE ATIVIDADE
     %% ============================================
-    Aluno "1" -- "0..*" RealizaEntrega
-    RealizaEntrega "0..*" -- "1" Atividade
+
+
+    Aluno "1" -- "0..*" RealizaEntrega : entrega
+    RealizaEntrega "0..*" -- "1" Atividade : refere_se
+
+
+
 
     %% ============================================
     %% RELACIONAMENTOS — EVENTO
     %% ============================================
-    Evento "1" o-- "0..*" ParticipacaoEvento
-    ParticipacaoEvento "0..*" -- "1" Aluno
+
+
+    Evento "1" o-- "0..*" ParticipacaoEvento : agrega
+    ParticipacaoEvento "0..*" -- "1" Aluno : registra
+
+
+
 
     %% ============================================
     %% RELACIONAMENTOS — AVALIAÇÃO
     %% ============================================
-    Avaliacao "0..*" --> "1" Aluno : avalia
+
+
+    Aluno "1" *-- "0..*" Avaliacao : possui
     Avaliacao "0..*" --> "1" Indicador : baseada_em
 ```
 
+
 ### Descrição do diagrama de classes
+
 
 > O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML e emprega herança, associação simples, agregação, composição, classes associativas e multiplicidades explicitadas nos dois lados de cada conexão.
 >
-> A classe Usuario funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema (id_usuario, id_organizacao, nome, email, senha, cpf). A partir dela, herdam três perfis principais — Coordenador, Aluno e Mentor —, cada um com atributos próprios. O conceito de "ex-aluno" é representado de forma não-estrutural: um Aluno torna-se ex-aluno conforme registros vinculados à classe HistoricoProfissional, que armazena empresa, cargo, renda, data de início e data de fim. Esse histórico é modelado como composição (`Aluno *-- HistoricoProfissional`), uma vez que os registros profissionais pertencem ao aluno e perdem sentido sem ele. A modelagem evita duplicação de entidades e permite que o mesmo Aluno transite entre os estados ativo e ex-aluno sem perda de histórico.
+> A classe `Usuario` funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema, como `id_usuario`, `id_organizacao`, `nome`, `email`, `senha` e `cpf`. A partir dela herdam três perfis principais: `Coordenador`, `Aluno` e `Mentor`, cada um com atributos específicos relacionados às suas funções dentro da plataforma.
 >
-> O Coordenador é responsável pela gestão dos programas oferecidos, mantendo uma associação muitos-para-muitos com a classe Programa por meio da relação `gerencia`. Além disso, o Coordenador agrega Mentores sob sua responsabilidade por meio da relação `cadastra`, modelada como agregação (`Coordenador o-- Mentor`): o Mentor é entidade autônoma, com vida própria, que apenas se vincula operacionalmente a um Coordenador, podendo ser reatribuído sem comprometer sua existência no sistema.
+> O conceito de ex-aluno é representado de forma não estrutural. Um `Aluno` pode tornar-se ex-aluno ao longo de sua trajetória, mantendo seus registros vinculados à classe `HistoricoProfissional`, responsável por armazenar informações como empresa, cargo, renda, data de início e data de fim. Esse relacionamento é modelado como composição (`Aluno *-- HistoricoProfissional`), pois os registros profissionais pertencem exclusivamente ao aluno e não possuem significado isoladamente.
 >
-> Cada Aluno se conecta aos programas por meio da classe associativa Matricula, que armazena data de ingresso e status de conclusão. As atividades são vinculadas ao programa pela classe associativa DefinicaoAtividade (com atributo `ordem`), e os indicadores pertencem a um programa por meio do relacionamento 1:N, refletindo as FKs `id_programa` nas tabelas filhas. Dessa forma, o programa não guarda referências diretas a indicadores ou atividades, evitando dependência circular.
+> O `Coordenador` é responsável pela gestão dos programas e pelo cadastro dos mentores da organização. O relacionamento entre `Coordenador` e `Mentor` é representado por agregação (`Coordenador o-- Mentor`), indicando que o mentor pode existir independentemente do coordenador ao qual está vinculado. A gestão dos programas é representada pela classe associativa `GestaoPrograma`, eliminando um relacionamento muitos-para-muitos direto e permitindo registrar informações específicas desse vínculo.
 >
-> Durante a jornada, o aluno executa Atividades por meio da classe associativa RealizaEntrega (com data de entrega) e participa de Eventos por meio da classe associativa ParticipacaoEvento (com presença booleana). A relação entre Evento e ParticipacaoEvento é modelada como agregação (`Evento o-- ParticipacaoEvento`): o evento existe independentemente das participações registradas, mas as agrega como parte de seu registro institucional. A avaliação de indicadores é modelada pela classe Avaliacao, que vincula Aluno e Indicador, registrando a nota (escala numérica de 1 a 5) e a data da avaliação. A relação entre Aluno e Avaliacao é uma composição (`Aluno *-- Avaliacao`), uma vez que a avaliação pertence integralmente ao aluno avaliado e não faz sentido fora desse vínculo.
+> A classe `Programa` representa os programas desenvolvidos pela Pulse Mais. As atividades são modeladas como composição em relação ao programa (`Programa *-- Atividade`), uma vez que fazem parte da estrutura do programa ao qual pertencem e não possuem existência independente dentro do domínio. Além disso, cada programa pode definir diversos indicadores que serão utilizados posteriormente nos processos de avaliação dos alunos.
 >
-> A classe Mentor herda diretamente de Usuario, permitindo cadastrar mentores externos como executivos, voluntários e profissionais da rede que não fazem parte da jornada acadêmica da Pulse Mais. A relação `acompanha` entre Mentor e Aluno modela o vínculo formal de mentoria, e a classe Mentoria registra cada encontro com tema, formato, data e duração. A participação do aluno em mentorias é modelada como associação direta (`Aluno -- Mentoria : participa`), sem classe intermediária, já que não há atributos próprios desse vínculo além dos já contidos na própria Mentoria. A relação opcional `foi_aluno` entre Mentor e Aluno reflete a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após cumprir um período mínimo de experiência pós-formação.
+> A participação dos alunos nos programas é registrada por meio da classe associativa `Matricula`, responsável por armazenar informações específicas do vínculo, como data de ingresso e status de conclusão. Essa modelagem elimina o relacionamento muitos-para-muitos direto entre `Aluno` e `Programa` e permite registrar atributos próprios da participação.
 >
-> Para registros qualitativos da coordenação, a classe AnotacaoPrivada armazena observações textuais escritas por Coordenadores sobre Alunos específicos, preservando memória institucional do acompanhamento individual.
+> Durante sua jornada na instituição, o aluno realiza atividades por meio da classe associativa `RealizaEntrega`, que registra a data de entrega e relaciona o aluno às atividades executadas. O aluno também pode participar de eventos institucionais, sendo essa participação registrada pela classe `ParticipacaoEvento`, que armazena informações sobre presença. O relacionamento entre `Evento` e `ParticipacaoEvento` é modelado como agregação (`Evento o-- ParticipacaoEvento`), pois o evento existe independentemente das participações registradas.
+>
+> A avaliação dos alunos é representada pela classe `Avaliacao`, que registra a nota atribuída e a data da avaliação. O relacionamento entre `Aluno` e `Avaliacao` é modelado como composição (`Aluno *-- Avaliacao`), uma vez que a avaliação pertence diretamente ao aluno avaliado e não possui significado fora desse contexto. Cada avaliação está associada a um `Indicador`, que representa o critério utilizado na análise.
+>
+> A classe `Mentor` herda diretamente de `Usuario`, permitindo o cadastro de mentores externos, profissionais parceiros, voluntários ou ex-alunos da organização. O relacionamento de acompanhamento entre mentor e aluno é representado pela classe associativa `Acompanhamento`, responsável por eliminar o relacionamento muitos-para-muitos direto entre essas entidades e permitir o registro de informações específicas do vínculo, como data de início e status do acompanhamento.
+>
+> A relação opcional `foi_aluno` entre `Mentor` e `Aluno` representa a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após adquirirem experiência profissional. Como nem todo mentor necessariamente passou pela instituição, esse relacionamento é modelado como opcional.
+>
+> As mentorias realizadas são registradas pela classe `Mentoria`, que armazena informações como tema, formato, data e duração. A participação dos alunos nessas mentorias é registrada por meio da classe associativa `ParticipacaoMentoria`, responsável por eliminar o relacionamento muitos-para-muitos entre `Aluno` e `Mentoria` e permitir futuras extensões da modelagem caso seja necessário registrar atributos específicos dessa participação.
+>
+> Por fim, a classe `AnotacaoPrivada` armazena observações qualitativas realizadas pelos coordenadores sobre alunos específicos. Essas anotações contribuem para a preservação da memória institucional da organização e auxiliam no acompanhamento individual dos participantes ao longo de sua trajetória.
+
 
 ### 3.2.3.1. Diagrama de Classes Arquitetural (sprint 3)
 
-O Diagrama de Classes Arquitetural representa os componentes centrais das camadas **Controller**, **Service**, **Repository** e **Model** do backend, ilustrando as responsabilidades de cada camada e os vínculos de dependência entre elas. O diagrama apresenta cinco módulos — Aluno, Evento, Mentor, Mentoria e Programa — como representativos do padrão aplicado a todos os demais módulos do sistema, que totalizam nove ao incluir `AnotacaoPrivada`, `Gerencia`, `Matricula`, `ParticipaEvento` e os demais listados na nota abaixo.
+
+O Diagrama de Classes Arquitetural representa os componentes centrais das camadas **Controller**, **Service**, **Repository** e **Model/Entity** do backend, ilustrando as responsabilidades de cada camada e os vínculos de dependência entre elas. O diagrama apresenta cinco módulos principais — Aluno, Evento, Mentor, Mentoria e Programa — como representativos do padrão aplicado aos demais módulos do sistema.
+
+
+A estrutura segue a arquitetura em camadas, na qual os **Controllers** recebem as requisições HTTP e encaminham as operações para os **Services**. Os **Services** concentram as regras de negócio e validações, enquanto os **Repositories** são responsáveis pelo acesso e persistência dos dados. A camada **Model/Entity** representa as entidades do domínio utilizadas pela aplicação, mantendo a consistência entre a arquitetura implementada e a modelagem conceitual do sistema.
+
 
 ```mermaid
 classDiagram
@@ -1449,6 +1546,8 @@ classDiagram
         +buscarPerfil(req, res)
         +atualizarPortal(req, res)
     }
+
+
     class EventoController {
         +listar(req, res)
         +buscar(req, res)
@@ -1456,6 +1555,8 @@ classDiagram
         +atualizar(req, res)
         +deletar(req, res)
     }
+
+
     class MentorController {
         +listar(req, res)
         +buscar(req, res)
@@ -1464,6 +1565,8 @@ classDiagram
         +inativar(req, res)
         +listarMentorandos(req, res)
     }
+
+
     class MentoriaController {
         +listar(req, res)
         +buscar(req, res)
@@ -1471,6 +1574,8 @@ classDiagram
         +atualizar(req, res)
         +deletar(req, res)
     }
+
+
     class ProgramaController {
         +listar(req, res)
         +buscar(req, res)
@@ -1478,6 +1583,9 @@ classDiagram
         +atualizar(req, res)
         +deletar(req, res)
     }
+
+
+
 
     %% ============================================
     %% CAMADA SERVICE
@@ -1491,6 +1599,8 @@ classDiagram
         +atualizarPortalAluno(id, data)
         +buscarPerfilAluno(id)
     }
+
+
     class EventoService {
         +listarEventos()
         +buscarEvento(id)
@@ -1498,6 +1608,8 @@ classDiagram
         +atualizarEvento(id, data)
         +deletarEvento(id)
     }
+
+
     class MentorService {
         +listarMentores()
         +buscarMentor(id)
@@ -1506,6 +1618,8 @@ classDiagram
         +inativarMentor(id)
         +listarMentorandos(id)
     }
+
+
     class MentoriaService {
         +listarMentorias()
         +buscarMentoria(id)
@@ -1513,6 +1627,8 @@ classDiagram
         +atualizarMentoria(id, data)
         +deletarMentoria(id)
     }
+
+
     class ProgramaService {
         +listarProgramas()
         +buscarPrograma(id)
@@ -1520,6 +1636,9 @@ classDiagram
         +atualizarPrograma(id, data)
         +deletarPrograma(id)
     }
+
+
+
 
     %% ============================================
     %% CAMADA REPOSITORY
@@ -1535,6 +1654,8 @@ classDiagram
         +update(id, data)
         +inactivate(id)
     }
+
+
     class EventoRepository {
         +findAll()
         +findById(id)
@@ -1542,6 +1663,8 @@ classDiagram
         +update(id, data)
         +remove(id)
     }
+
+
     class MentorRepository {
         +findAll()
         +findById(id)
@@ -1550,15 +1673,18 @@ classDiagram
         +update(id, data)
         +inactivate(id)
     }
+
+
     class MentoriaRepository {
         +findAll()
         +findById(id)
         +create(data)
         +update(id, data)
         +remove(id)
-        +createRealiza(data)
-        +createParticipaMentoria(data)
+        +createParticipacaoMentoria(data)
     }
+
+
     class ProgramaRepository {
         +findAll()
         +findById(id)
@@ -1566,6 +1692,54 @@ classDiagram
         +update(id, data)
         +remove(id)
     }
+
+
+
+
+    %% ============================================
+    %% CAMADA MODEL / ENTITY
+    %% ============================================
+    class Aluno {
+        +id_aluno : UUID
+        +ativo : Boolean
+    }
+
+
+    class Evento {
+        +id_evento : UUID
+        +nome : String
+        +data : Date
+        +local : String
+    }
+
+
+    class Mentor {
+        +id_mentor : UUID
+        +especialidade : String
+        +disponibilidade : String
+        +tipo_vinculo : String
+        +ativo : Boolean
+    }
+
+
+    class Mentoria {
+        +id_mentoria : UUID
+        +tema : String
+        +formato : String
+        +data : Date
+        +duracao : Int
+    }
+
+
+    class Programa {
+        +id_programa : UUID
+        +titulo : String
+        +inicio : Date
+        +fim : Date
+    }
+
+
+
 
     %% ============================================
     %% DEPENDÊNCIAS ENTRE CAMADAS
@@ -1576,16 +1750,26 @@ classDiagram
     MentoriaController ..> MentoriaService : usa
     ProgramaController ..> ProgramaService : usa
 
+
     AlunoService ..> AlunoRepository : usa
     EventoService ..> EventoRepository : usa
     MentorService ..> MentorRepository : usa
     MentoriaService ..> MentoriaRepository : usa
     ProgramaService ..> ProgramaRepository : usa
+
+
+    AlunoRepository ..> Aluno : persiste
+    EventoRepository ..> Evento : persiste
+    MentorRepository ..> Mentor : persiste
+    MentoriaRepository ..> Mentoria : persiste
+    ProgramaRepository ..> Programa : persiste
 ```
 
-> **Nota:** O mesmo padrão arquitetural se aplica aos demais módulos do sistema: `Acompanha`, `AnotacaoPrivada`, `Atividade`, `Avaliacao`, `Dashboard`, `Entrega`, `Gerencia`, `HistoricoProfissional`, `Importacao`, `Indicador`, `Matricula`, `ParticipaEvento` e `Usuario`. Cada um possui seu respectivo Controller, Service e Repository com responsabilidades equivalentes às descritas acima.
 
-> **Nota de Revisão (Sprint 4):** Identificada divergência entre a descrição da arquitetura e o diagrama: a camada Model/Entity é citada no texto, mas não está representada visualmente. Essa camada será incluida em futuras atualizações para manter a consistência entre a documentação e a arquitetura do sistema.
+> **Nota:** O mesmo padrão arquitetural se aplica aos demais módulos do sistema: `Acompanhamento`, `AnotacaoPrivada`, `Atividade`, `Avaliacao`, `Dashboard`, `Entrega`, `GestaoPrograma`, `HistoricoProfissional`, `Importacao`, `Indicador`, `Matricula`, `ParticipacaoEvento`, `ParticipacaoMentoria` e `Usuario`. Cada módulo possui, quando aplicável, seu respectivo Controller, Service, Repository e Model/Entity, mantendo a separação de responsabilidades entre as camadas.
+
+
+> **Nota de Revisão (Sprint 4):** A camada Model/Entity foi incluída no diagrama para corrigir a divergência entre a descrição textual e a representação visual da arquitetura. Além disso, os nomes das entidades associativas foram atualizados para refletir a revisão do domínio, substituindo nomenclaturas anteriores como `Gerencia` e `ParticipaEvento` por nomes mais consistentes, como `GestaoPrograma` e `ParticipacaoEvento`.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
