@@ -49,6 +49,12 @@ export const buscarPerfil = asyncHandler(async (req: Request, res: Response) => 
   res.json(perfil);
 });
 
+// RF005 — Portal do Aluno: visualização dos próprios dados cadastrais (RN07, RN09)
+export const buscarPortal = asyncHandler(async (req: Request, res: Response) => {
+  const dados = await svc.buscarDadosPortal(Number(req.params.id));
+  res.json(dados);
+});
+
 export const atualizarPortal = asyncHandler(async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   if (isNaN(id)) throw new BadRequestError('ID inválido');

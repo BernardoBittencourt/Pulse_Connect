@@ -581,7 +581,7 @@ Fabrício representa um mentor voluntário comprometido com o desenvolvimento do
 
 ## 2.3. User Stories (sprints 1 a 5)
 
-Nesta seção estão listadas todas as User Stories levantadas para o projeto, organizadas de forma sequencial (US01 a US10). Todas as histórias seguem o modelo padrão e estão vinculadas ao quadro Kanban do projeto.
+Nesta seção estão listadas todas as User Stories levantadas para o projeto, organizadas de forma sequencial (US01 a US13). Todas as histórias seguem o modelo padrão e estão vinculadas ao quadro Kanban do projeto.
 As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério INVEST.
 
 | Identificação        | US01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -781,55 +781,81 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-A matriz a seguir relaciona cada Requisito Funcional (RF) às Regras de Negócio (RN) que o regem e aos endpoints de backend responsáveis por sua implementação. Como um mesmo RF pode ser realizado por múltiplos endpoints — cada um impondo restrições distintas —, cada combinação RF + RN + Endpoint ocupa uma linha própria, tornando explícito quais rotas cobrem cada requisito e quais regras de negócio incidem sobre cada operação.
+A matriz a seguir relaciona cada Requisito Funcional (RF) às Regras de Negócio (RN) que o regem e aos endpoints de backend responsáveis por sua implementação. Como um mesmo RF pode ser realizado por múltiplos endpoints — cada um impondo restrições distintas —, cada combinação RF + RN + Endpoint ocupa uma linha própria, tornando explícito quais rotas cobrem cada requisito e quais regras de negócio incidem sobre cada opera  ção.
 
 A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo endpoint da linha; traço (—) indica que a operação não aciona nenhuma regra de negócio específica além do comportamento CRUD padrão. A coluna "Status" reflete o estado atual de cada linha no código: "Implementado" significa que o endpoint existe em `src/routes/` e enforça todas as RNs listadas; "Implementado (parcial)" indica que o endpoint está funcional, mas ao menos uma RN associada depende de autenticação ainda não implementada; "Planejado" sinaliza funcionalidade especificada sem rota exposta no código atual. Ao final da matriz há ainda uma nota sobre recursos de suporte — entidades CRUD de `/programas`, `/eventos` e `/usuarios` — que não possuem RF próprio, mas são pré-requisito técnico de RFs centrais, em especial da RN03.
 
-| RF    | Descrição RF                                                                             | RN Associadas | Endpoint                              | Método HTTP | Status                   |
-| ----- | ---------------------------------------------------------------------------------------- | ------------- | ------------------------------------- | ----------- | ------------------------ |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN01          | `/alunos`                             | POST        | Implementado             |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | —             | `/alunos`                             | GET         | Implementado             |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | —             | `/alunos/:id`                         | GET         | Implementado             |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN01          | `/alunos/:id`                         | PUT         | Implementado             |
-| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN02          | `/alunos/:id`                         | DELETE      | Implementado             |
-| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN03          | `/indicadores`                        | POST        | Implementado             |
-| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —             | `/indicadores`                        | GET         | Implementado             |
-| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN10          | `/avaliacoes`                         | POST        | Implementado             |
-| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —             | `/avaliacoes`                         | GET         | Implementado             |
-| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN04          | `/alunos/:id/entregas`                | POST        | Implementado             |
-| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —             | `/alunos/:id/entregas`                | GET         | Implementado             |
-| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN03          | `/atividades`                         | POST        | Implementado             |
-| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —             | `/atividades`                         | GET         | Implementado             |
-| RF004 | Exibir página individual do aluno com histórico consolidado                              | —             | `/alunos/:id/perfil`                  | GET         | Implementado             |
-| RF005 | Portal do aluno para visualizar e atualizar dados cadastrais                             | RN07, RN09    | `/alunos/:id/portal`                  | PUT         | Implementado             |
-| RF006 | Upload de planilhas CSV/Excel para importação de dados históricos de alunos              | RN06, RN08    | `/importacao/alunos`                  | POST        | Implementado             |
-| RF007 | Envio de e-mails informativos e convites pela plataforma                                 | —             | `POST /eventos` (efeito colateral)    | POST        | Implementado (parcial)   |
-| RF008 | Dashboard de impacto com indicadores agregados calculados dinamicamente                  | —             | `/dashboard`                          | GET         | Implementado             |
-| RF009 | Busca e filtragem de alunos por critérios (programa, status, período, risco)            | —             | `/alunos?nome=&cpf=&email=&ativo=`    | GET         | Implementado             |
-| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —             | `/alunos/:id/historico`               | POST        | Implementado             |
-| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —             | `/alunos/:id/historico`               | GET         | Implementado             |
-| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —             | `/alunos/:id/historico/:id_hist`      | PUT         | Implementado             |
-| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —             | `/alunos/:id/historico/:id_hist`      | DELETE      | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —             | `/mentores`                           | GET         | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | RN12          | `/mentores`                           | POST        | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —             | `/mentores/:id`                       | GET         | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | RN12          | `/mentores/:id`                       | PUT         | Implementado             |
-| RF011 | Cadastrar, editar e inativar mentores da rede                                            | RN12          | `/mentores/:id`                       | DELETE      | Implementado             |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN11, RN13    | `/mentorias`                          | POST        | Implementado (parcial)   |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —             | `/mentorias`                          | GET         | Implementado (parcial)   |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —             | `/mentorias/:id`                      | GET         | Implementado (parcial)   |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —             | `/mentorias/:id`                      | PUT         | Implementado (parcial)   |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —             | `/mentorias/:id`                      | DELETE      | Implementado (parcial)   |
-| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14, RN15, RN16 | `/mentores/:id/mentorandos`        | GET         | Implementado (parcial)   |
-| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14          | `/acompanha`                          | POST        | Implementado             |
+| RF    | Descrição RF                                                                             | RN Associadas    | Endpoint                                        | Método HTTP | Status                   |
+| ----- | ---------------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------- | ----------- | ------------------------ |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN01             | `/alunos`                                       | POST        | Implementado             |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | —                | `/alunos`                                       | GET         | Implementado             |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | —                | `/alunos/:id`                                   | GET         | Implementado             |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN01             | `/alunos/:id`                                   | PUT         | Implementado             |
+| RF001 | Cadastrar, editar e visualizar perfil completo do aluno                                  | RN02             | `/alunos/:id`                                   | DELETE      | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN03             | `/indicadores`                                  | POST        | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/indicadores`                                  | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/indicadores/:id`                              | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN03             | `/indicadores/:id`                              | PUT         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/indicadores/:id`                              | DELETE      | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN10             | `/avaliacoes`                                   | POST        | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/avaliacoes`                                   | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/avaliacoes/:id`                               | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN10             | `/avaliacoes/:id`                               | PUT         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/avaliacoes/:id`                               | DELETE      | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | RN03             | `/participacoes-evento`                         | POST        | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento`                         | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/evento/:id_evento`       | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/aluno/:id_aluno`         | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/:id_evento/:id_aluno`    | GET         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/:id_evento/:id_aluno`    | PUT         | Implementado             |
+| RF002 | Registrar frequência e indicadores de acompanhamento por programa ou evento              | —                | `/participacoes-evento/:id_evento/:id_aluno`    | DELETE      | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN04             | `/alunos/:id/entregas`                          | POST        | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/alunos/:id/entregas`                          | GET         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN04             | `/alunos/:id/entregas/:id_atividade`            | PUT         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/alunos/:id/entregas/:id_atividade`            | DELETE      | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN03             | `/atividades`                                   | POST        | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades`                                   | GET         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades/:id`                               | GET         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades/:id`                               | PUT         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades/:id`                               | DELETE      | Implementado             |
+| RF004 | Exibir página individual do aluno com histórico consolidado                              | RN05             | `/alunos/:id/perfil`                            | GET         | Implementado             |
+| RF005 | Portal do aluno para visualizar e atualizar dados cadastrais                             | RN07, RN09       | `/alunos/:id/portal`                            | GET         | Implementado             |
+| RF005 | Portal do aluno para visualizar e atualizar dados cadastrais                             | RN07, RN09       | `/alunos/:id/portal`                            | PUT         | Implementado             |
+| RF006 | Upload de planilhas CSV/Excel para importação de dados históricos de alunos              | RN06, RN08       | `/importacao/alunos`                            | POST        | Implementado             |
+| RF007 | Envio de e-mails informativos e convites pela plataforma                                 | —                | `/eventos` (efeito colateral ao criar evento)   | POST        | Implementado (parcial)   |
+| RF008 | Dashboard de impacto com indicadores agregados calculados dinamicamente                  | —                | `/dashboard`                                    | GET         | Implementado             |
+| RF009 | Busca e filtragem de alunos por critérios (programa, status, período, risco)            | —                | `/alunos?nome=&cpf=&email=&ativo=`              | GET         | Implementado (parcial)   |
+| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico`                         | POST        | Implementado             |
+| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico`                         | GET         | Implementado             |
+| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico/:id_hist`                | PUT         | Implementado             |
+| RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico/:id_hist`                | DELETE      | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores`                                     | GET         | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores`                                     | POST        | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores/:id`                                 | GET         | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores/:id`                                 | PUT         | Implementado             |
+| RF011 | Cadastrar, editar e inativar mentores da rede                                            | RN12             | `/mentores/:id`                                 | DELETE      | Implementado             |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN11, RN13       | `/mentorias`                                    | POST        | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias`                                    | GET         | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias/:id`                                | GET         | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias/:id`                                | PUT         | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias/:id`                                | DELETE      | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN13             | `/anotacoes`                                    | POST        | Implementado             |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN13             | `/anotacoes/aluno/:id_aluno`                    | GET         | Implementado             |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN13             | `/anotacoes/aluno/:id_aluno/mentor/:id_mentor`  | GET         | Implementado             |
+| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14, RN15, RN16 | `/mentores/:id/mentorandos`                     | GET         | Implementado (parcial)   |
+| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN14             | `/acompanha`                                    | POST        | Implementado             |
+| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN13, RN16       | `/anotacoes/mentor/:id_mentor`                  | GET         | Implementado             |
+| RF013 | Área de consulta somente leitura para mentor com perfis dos alunos vinculados a ele     | RN13             | `/anotacoes/mentor/:id_mentor/aluno/:id_aluno`  | DELETE      | Implementado             |
 
 **Recursos de suporte (sem RF próprio):** endpoints implementados em `src/routes/` e cobertos por testes de integração, mas sem requisito funcional dedicado na seção 3.1.1. São pré-requisitos técnicos de RFs centrais.
 
-| Endpoint      | Operações disponíveis          | Função no sistema                                                         |
-| ------------- | ------------------------------ | ------------------------------------------------------------------------- |
-| `/programas`  | GET, POST, PUT/:id, DELETE/:id | Gerenciar programas — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento) |
-| `/eventos`    | GET, POST, PUT/:id, DELETE/:id | Gerenciar eventos — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento)   |
-| `/usuarios`   | GET, POST, PUT/:id, DELETE/:id | Gerenciar usuários — entidade-base de identidade para alunos e mentores   |
+| Endpoint               | Operações disponíveis                           | Função no sistema                                                                                |
+| ---------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `/programas`           | GET, GET/:id, POST, PUT/:id, DELETE/:id         | Gerenciar programas — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento) |
+| `/eventos`             | GET, GET/:id, POST, PUT/:id, DELETE/:id         | Gerenciar eventos — pré-requisito de RN03 (indicadores exigem vínculo com programa ou evento)   |
+| `/usuarios`            | GET, GET/:id, POST, PUT/:id, DELETE/:id         | Gerenciar usuários — entidade-base de identidade para alunos e mentores                         |
+| `/matriculas`          | GET, POST, GET/aluno/:id_aluno, GET/programa/:id_programa, GET/:id_prog/:id_aluno, PUT/:id_prog/:id_aluno, DELETE/:id_prog/:id_aluno | Vínculo aluno ↔ programa — pré-requisito lógico de RN03 e RF002 |
+| `/gerencias`           | GET, POST, GET/programa/:id_programa, GET/coordenador/:id_coordenador, DELETE/:id_coord/:id_prog | Vínculo coordenador ↔ programa                            |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -865,16 +891,20 @@ Os controladores implementados atualmente no projeto são:
 
 * `AcompanhaController`
 * `AlunoController`
+* `AnotacaoPrivadaController`
 * `AtividadeController`
 * `AvaliacaoController`
 * `DashboardController`
 * `EntregaController`
 * `EventoController`
+* `GerenciaController`
 * `HistoricoProfissionalController`
 * `ImportacaoController`
 * `IndicadorController`
+* `MatriculaController`
 * `MentorController`
 * `MentoriaController`
+* `ParticipaEventoController`
 * `ProgramaController`
 * `UsuarioController`
 
@@ -895,16 +925,20 @@ Os serviços implementados atualmente são:
 
 * `AcompanhaService`
 * `AlunoService`
+* `AnotacaoPrivadaService`
 * `AtividadeService`
 * `AvaliacaoService`
 * `DashboardService`
 * `EmailService`
 * `EntregaService`
 * `EventoService`
+* `GerenciaService`
 * `ImportacaoService`
 * `IndicadorService`
+* `MatriculaService`
 * `MentorService`
 * `MentoriaService`
+* `ParticipaEventoService`
 * `ProgramaService`
 * `UsuarioService`
 
@@ -925,15 +959,19 @@ Os repositórios implementados atualmente são:
 
 * `AcompanhaRepository`
 * `AlunoRepository`
+* `AnotacaoPrivadaRepository`
 * `AtividadeRepository`
 * `AvaliacaoRepository`
 * `DashboardRepository`
 * `EntregaRepository`
 * `EventoRepository`
+* `GerenciaRepository`
 * `HistoricoProfissionalRepository`
 * `IndicadorRepository`
+* `MatriculaRepository`
 * `MentorRepository`
 * `MentoriaRepository`
+* `ParticipaEventoRepository`
 * `ProgramaRepository`
 * `UsuarioRepository`
 
@@ -977,7 +1015,7 @@ Além disso, a estrutura adotada favorece a reutilização de componentes e a ap
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
-O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ator e nível de acesso. Quatro atores humanos foram identificados: Coordenador, Mentor, Aluno e Ex-Aluno, além do ator de sistema Planilha, utilizado no fluxo de importação de dados históricos e de relatórios de mentoria.
+O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ator e nível de acesso. Três atores humanos foram identificados: **Coordenador / Professor**, **Aluno** (que abrange tanto alunos ativos quanto ex-alunos) e **Mentor**. O diagrama cobre 17 casos de uso (UC01–UC17), incluindo os fluxos de importação de planilhas (UC09), relatórios de mentoria (UC13), gestão de programas e eventos (UC14–UC15), registro de presença (UC16) e anotações privadas (UC17). Relacionamentos de inclusão obrigatória («include») e extensão opcional («extend») são representados por setas tracejadas coloridas com estereótipo explícito.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -991,7 +1029,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 > **Nota sobre o ator Aluno e Ex-Aluno:** O ator Aluno representa alunos ativos e o ator Ex-Aluno representa egressos da Pulse Mais. A distinção entre os dois perfis é controlada pelo campo `status` na entidade Aluno. Ambos acessam exclusivamente o Portal do Aluno (UC06), com permissões equivalentes.
 
-> **Nota sobre o ator Mentor:** O ator Mentor representa profissionais voluntários da rede Pulse Mais que oferecem mentorias aos alunos. O Mentor possui acesso de consulta somente leitura aos perfis dos alunos formalmente vinculados a ele como mentorandos (UC12), não realizando operações de escrita no sistema. Os relatórios de mentoria são produzidos fora da plataforma em template padronizado e importados ao sistema pela equipe Pulse Mais (UC14), preservando a equipe interna como custodiante única dos dados sensíveis.
+> **Nota sobre o ator Mentor:** O ator Mentor representa profissionais voluntários da rede Pulse Mais que oferecem mentorias aos alunos. O Mentor possui acesso de consulta somente leitura aos perfis dos alunos formalmente vinculados a ele como mentorandos (UC11), não realizando operações de escrita no sistema. Os relatórios de mentoria são produzidos fora da plataforma em template padronizado e importados ao sistema pela equipe Pulse Mais (UC13), preservando a equipe interna como custodiante única dos dados sensíveis.
 
 ---
 
@@ -1085,7 +1123,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-### UC09 — Buscar / Filtrar Alunos (RF009)
+### UC08 — Buscar / Filtrar Alunos (RF009)
 
 | Campo              | Descrição                                                                                                                                      |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1098,7 +1136,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-### UC10 — Importar Planilha CSV/Excel (RF006)
+### UC09 — Importar Planilha CSV/Excel (RF006)
 
 | Campo              | Descrição                                                                                                                                                                                                                    |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1112,7 +1150,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-### UC11 — Enviar E-mails / Convites (RF007)
+### UC10 — Enviar E-mails / Convites (RF007)
 
 | Campo              | Descrição                                                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
@@ -1122,7 +1160,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Fluxo principal    | O coordenador seleciona os destinatários, redige a mensagem ou convite e realiza o disparo diretamente pela plataforma |
 | Pós-condições      | O e-mail é enviado aos destinatários selecionados e o envio fica registrado no histórico da plataforma                 |
 
-#### UC12 — Consultar Perfil de Mentorando (RF013)
+#### UC11 — Consultar Perfil de Mentorando (RF013)
 
 | Campo              | Descrição                                                                                                                                                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1133,7 +1171,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Restrição          | A visualização é estritamente somente leitura (RN16). Observações qualitativas de outros mentores não são exibidas ao perfil Mentor (RN14). Mentores não podem consultar perfis de alunos não vinculados a eles (RN15) |
 | Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                                                                                                        |
 
-#### UC13 — Cadastrar / Editar Mentor (RF011)
+#### UC12 — Cadastrar / Editar Mentor (RF011)
 
 | Campo              | Descrição                                                                                                                                               |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1144,7 +1182,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Restrição          | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN12)     |
 | Pós-condições      | O mentor é registrado no banco e fica disponível para vinculação em mentorias e atribuição como responsável por mentorandos                             |
 
-#### UC14 — Importar Relatório de Mentoria (RF012)
+#### UC13 — Importar Relatório de Mentoria (RF012)
 
 | Campo              | Descrição                                                                                                                                                                           |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1155,6 +1193,57 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Include            | Validar formato do template: o sistema verifica a estrutura e os campos obrigatórios do relatório antes de importar. Arquivos fora do padrão são rejeitados com mensagem descritiva |
 | Restrição          | A mentoria importada deve estar obrigatoriamente vinculada a um aluno cadastrado e a um mentor ativo (RN11). Tentativas de vincular a mentores inativos são bloqueadas              |
 | Pós-condições      | A mentoria é registrada no histórico do aluno e fica disponível para visualização pelos perfis Coordenador e pelo Mentor autor do relato (RN14)                                     |
+
+---
+
+#### UC14 — Gerenciar Programas
+
+| Campo              | Descrição                                                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador                                                                                                                                     |
+| Atores secundários | Não se aplica                                                                                                                                   |
+| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador                                                                                         |
+| Fluxo principal    | O coordenador cria, edita ou remove programas da plataforma, definindo título, data de início e data de término                                 |
+| Restrição          | Um programa só pode ser removido se não houver alunos matriculados ativos vinculados a ele                                                      |
+| Pós-condições      | O programa fica disponível para matrícula de alunos, vinculação de indicadores e exibição no dashboard                                          |
+
+---
+
+#### UC15 — Gerenciar Eventos
+
+| Campo              | Descrição                                                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ator principal     | Coordenador                                                                                                                                     |
+| Atores secundários | Não se aplica                                                                                                                                   |
+| Pré-condições      | O usuário deve estar autenticado com perfil Coordenador                                                                                         |
+| Fluxo principal    | O coordenador cria, edita ou remove eventos da plataforma, definindo nome, data e local; o sistema envia convites por e-mail aos alunos (RF007) |
+| Pós-condições      | O evento fica disponível para registro de presença e vinculação de indicadores (RN03)                                                           |
+
+---
+
+#### UC16 — Registrar Presença em Evento (RF002)
+
+| Campo              | Descrição                                                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ator principal     | Coordenador                                                                                                                                            |
+| Atores secundários | Não se aplica                                                                                                                                          |
+| Pré-condições      | O evento deve estar cadastrado no sistema; o aluno deve estar matriculado em um programa vinculado ao evento                                           |
+| Fluxo principal    | O coordenador seleciona o evento, localiza os alunos participantes e registra ou atualiza o campo de presença para cada um                             |
+| Restrição          | O registro de presença em evento exige que o aluno esteja previamente associado ao evento por meio de participação confirmada (RN03)                   |
+| Pós-condições      | A presença fica registrada e disponível para agregação nos indicadores de frequência do dashboard (RF008)                                              |
+
+---
+
+#### UC17 — Registrar Anotação Privada (RF012)
+
+| Campo              | Descrição                                                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ator principal     | Mentor                                                                                                                                                 |
+| Atores secundários | Não se aplica                                                                                                                                          |
+| Pré-condições      | O usuário deve estar autenticado com perfil Mentor; o aluno deve estar formalmente vinculado a ele como mentorando                                     |
+| Fluxo principal    | O mentor acessa o perfil do mentorando e registra uma observação qualitativa textual sobre o desenvolvimento do aluno                                  |
+| Restrição          | Anotações são privadas: o Mentor visualiza apenas as suas próprias; o Coordenador visualiza todas (RN13). O aluno não tem acesso a estas anotações     |
+| Pós-condições      | A anotação fica registrada com timestamp e vinculada ao par mentor–aluno, disponível para consulta conforme perfil de acesso (RN13)                    |
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
@@ -1344,7 +1433,7 @@ classDiagram
 
 ### 3.2.3.1. Diagrama de Classes Arquitetural (sprint 3)
 
-O Diagrama de Classes Arquitetural representa os componentes centrais das camadas **Controller**, **Service**, **Repository** e **Model** do backend, ilustrando as responsabilidades de cada camada e os vínculos de dependência entre elas. O diagrama apresenta os cinco módulos principais do sistema — Aluno, Evento, Mentor, Mentoria e Programa — como representativos do padrão aplicado a todos os demais módulos.
+O Diagrama de Classes Arquitetural representa os componentes centrais das camadas **Controller**, **Service**, **Repository** e **Model** do backend, ilustrando as responsabilidades de cada camada e os vínculos de dependência entre elas. O diagrama apresenta cinco módulos — Aluno, Evento, Mentor, Mentoria e Programa — como representativos do padrão aplicado a todos os demais módulos do sistema, que totalizam nove ao incluir `AnotacaoPrivada`, `Gerencia`, `Matricula`, `ParticipaEvento` e os demais listados na nota abaixo.
 
 ```mermaid
 classDiagram
@@ -1494,7 +1583,7 @@ classDiagram
     ProgramaService ..> ProgramaRepository : usa
 ```
 
-> **Nota:** O mesmo padrão arquitetural se aplica aos demais módulos do sistema: `Acompanha`, `Atividade`, `Avaliacao`, `Dashboard`, `Entrega`, `HistoricoProfissional`, `Importacao`, `Indicador` e `Usuario`. Cada um possui seu respectivo Controller, Service e Repository com responsabilidades equivalentes às descritas acima.
+> **Nota:** O mesmo padrão arquitetural se aplica aos demais módulos do sistema: `Acompanha`, `AnotacaoPrivada`, `Atividade`, `Avaliacao`, `Dashboard`, `Entrega`, `Gerencia`, `HistoricoProfissional`, `Importacao`, `Indicador`, `Matricula`, `ParticipaEvento` e `Usuario`. Cada um possui seu respectivo Controller, Service e Repository com responsabilidades equivalentes às descritas acima.
 
 > **Nota de Revisão (Sprint 4):** Identificada divergência entre a descrição da arquitetura e o diagrama: a camada Model/Entity é citada no texto, mas não está representada visualmente. Essa camada será incluida em futuras atualizações para manter a consistência entre a documentação e a arquitetura do sistema.
 

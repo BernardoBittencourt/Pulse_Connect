@@ -5,7 +5,7 @@ const mentoriaRoutes = Router();
 
 mentoriaRoutes.get('/', listar);
 mentoriaRoutes.get('/:id', buscar);
-mentoriaRoutes.post('/', criar);    // exige mentor ativo e aluno ativo (RN12)
+mentoriaRoutes.post('/', criar);    // exige mentor ativo e aluno ativo (RN11)
 mentoriaRoutes.put('/:id', atualizar);
 mentoriaRoutes.delete('/:id', deletar); // exclusão física (sem soft-delete)
 
