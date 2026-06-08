@@ -14,7 +14,7 @@ async function resolveAlunoAtivo(id: number) {
 
 export const listar = asyncHandler(async (req: Request, res: Response) => {
   const aluno = await resolveAlunoAtivo(Number(req.params.id));
-  const historico = await repo.findAllByUsuario(aluno.id_usuario);
+  const historico = await repo.findAllByAluno(aluno.id_usuario);
   res.json(historico);
 });
 
@@ -26,7 +26,7 @@ export const criar = asyncHandler(async (req: Request, res: Response) => {
     empresa,
     data_inicio,
     data_fim: data_fim ?? null,
-    id_usuario: aluno.id_usuario,
+    id_aluno: aluno.id_usuario,
   });
   res.status(201).json(registro);
 });
@@ -40,7 +40,7 @@ export const atualizar = asyncHandler(async (req: Request, res: Response) => {
   if (empresa !== undefined) payload.empresa = empresa;
   if (data_inicio !== undefined) payload.data_inicio = data_inicio;
   if (data_fim !== undefined) payload.data_fim = data_fim;
-  const atualizado = await repo.update(idHist, aluno.id_usuario, payload);
+  const atualizado = await repo.update(idHist, aluno.id_usuario, payload); // id_usuario = id_aluno (PK compartilhada)
   if (!atualizado) throw new NotFoundError(`Histórico com id ${idHist} não encontrado`);
   res.json(atualizado);
 });
