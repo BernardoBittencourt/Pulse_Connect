@@ -3054,10 +3054,72 @@ O Modelo ER é a representação conceitual da estrutura do banco de dados. Ele 
 No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fonte da Verdade" (SSOT). Sua função principal é eliminar a fragmentação de dados atualmente dispersos em planilhas e mensagens de WhatsApp , permitindo que a instituição tenha uma visão consolidada da jornada do jovem, desde o primeiro contato até a sua inserção no mercado de trabalho.
 
 <div align="center">
-  <img src="others/assets/modeloER.jpg" alt="Modelo Entidade-Relacionamento">
+  <img src="others/assets/modeloER_chen.png" alt="Modelo Entidade-Relacionamento — Notação Chen">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
+
+#### Legenda do Diagrama
+
+**Notação Visual (Notação Chen)**
+
+| Símbolo | Cor | Significado |
+|---|---|---|
+| Retângulo | Azul | Entidade regular (forte) — possui identidade própria no domínio |
+| Retângulo | Laranja | Entidade associativa — representa um relacionamento N:N que possui atributos próprios |
+| Losango | Verde | Relacionamento — descreve a associação entre duas ou mais entidades |
+| Elipse | Amarela | Atributo — propriedade de uma entidade ou de um relacionamento |
+| Linha | — | Conexão entre entidade e atributo, ou entre entidade e relacionamento |
+
+**Cardinalidade (min, max)**
+
+| Notação | Significado |
+|---|---|
+| (0,1) | Participação opcional, no máximo um |
+| (1,1) | Participação obrigatória, exatamente um |
+| (0,n) | Participação opcional, pode haver múltiplos |
+| (1,n) | Participação obrigatória, deve haver ao menos um |
+
+**Entidades Regulares**
+
+| Entidade | Atributos principais | Descrição |
+|---|---|---|
+| `usuario` | `nome`, `email`, `senha`, `cpf` | Ponto de entrada de qualquer pessoa no sistema; base para todos os perfis |
+| `coordenador` | `area` | Especialização de `usuario`; gerencia programas e supervisiona mentores |
+| `mentor` | `tipo_vinculo`, `disponibilidade`, `especialidade`, `ativo` | Especialização de `usuario`; orienta alunos dentro de programas |
+| `aluno` | `ativo` | Especialização de `usuario`; jovem atendido pela ONG |
+| `programa` | `titulo`, `inicio`, `fim` | Trilha formativa oferecida pela ONG com período definido |
+| `atividade` | `status` | Tarefa pertencente a um programa, com estado de execução |
+| `indicador` | `nome`, `descricao` | Critério de avaliação de qualidade vinculado a um programa |
+| `mentoria` | `formato`, `tema`, `duracao`, `data` | Sessão de orientação realizada por um mentor |
+| `evento` | `nome`, `data`, `local` | Atividade aberta para participação dos alunos |
+| `anotacao_privada` | `conteudo_texto`, `data_registro` | Registro confidencial feito por um mentor sobre um aluno específico |
+| `historico_profissional` | `data_inicio`, `data_fim`, `cargo`, `empresa`, `renda` | Experiências de carreira do aluno para mensuração de impacto da ONG |
+
+**Entidades Associativas**
+
+| Entidade | Entidades conectadas | Atributos | Descrição |
+|---|---|---|---|
+| `gerencia` | `coordenador` ↔ `programa` | — | Vínculo N:N entre coordenador e programa |
+| `avaliacao` | `aluno` ↔ `indicador` | `nota`, `data_avaliacao` | Nota de um aluno em um critério de avaliação |
+| `matricula` | `aluno` ↔ `programa` | `status_conclusao`, `data_ingresso` | Inscrição e acompanhamento de um aluno em um programa |
+| `realiza_entrega` | `aluno` ↔ `atividade` | `data_entrega` | Entrega de uma atividade por um aluno |
+| `participa_mentoria` | `aluno` ↔ `mentoria` | — | Participação de um aluno em uma sessão de mentoria |
+| `participa_evento` | `aluno` ↔ `evento` | `presenca` | Participação e confirmação de presença de um aluno em evento |
+
+**Relacionamentos**
+
+| Relacionamento | Entidades | Cardinalidade | Descrição |
+|---|---|---|---|
+| `é um` | `usuario` → `coordenador` / `mentor` / `aluno` | (1,1) : (0,1) | Herança de especialização — um usuário pode assumir um dos três perfis |
+| `cadastra` | `coordenador` → `mentor` | (0,n) : (1,1) | Um coordenador supervisiona múltiplos mentores; cada mentor tem exatamente um coordenador |
+| `escreve` | `mentor` → `anotacao_privada` | (0,n) : (1,1) | Um mentor pode escrever múltiplas anotações privadas |
+| `sobre` | `anotacao_privada` → `aluno` | (0,n) : (1,1) | Cada anotação é sobre um aluno específico |
+| `possui` | `programa` → `indicador` | (1,1) : (0,n) | Um programa possui múltiplos indicadores de avaliação |
+| `define` | `programa` → `atividade` | (1,1) : (0,n) | Um programa define múltiplas atividades |
+| `acompanha` *(ternário)* | `mentor` + `aluno` + `programa` | (0,n) : (0,n) : (0,n) | Um mentor acompanha um aluno dentro de um programa específico |
+| `realiza` | `mentor` → `mentoria` | (0,n) : (1,1) | Um mentor realiza múltiplas sessões de mentoria |
+| `possui` | `aluno` → `historico_profissional` | (1,1) : (0,n) | Um aluno pode ter múltiplos registros de histórico profissional |
 
 #### Explicação das Entidades
 
