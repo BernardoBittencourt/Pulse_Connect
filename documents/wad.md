@@ -3092,47 +3092,281 @@ A modelagem apresentada é o que permite que o sistema deixe de ser apenas um re
 
 #### Introdução ao Diagrama Entidade-Relacionamento (DER)
 
-O Diagrama ER é como a "planta baixa" visual do nosso sistema. Ele mostra, através de tabelas e linhas, como todas as informações serão organizadas e conectadas no banco de dados. Ter esse mapeamento visual garante que o sistema funcione de forma rápida, sem erros e que a equipe de tecnologia saiba exatamente o que precisa ser construído, evitando falhas de comunicação.
+O Diagrama ER é como a "planta baixa" visual do nosso sistema. Ele mostra, através de tabelas e linhas, como todas as informações serão organizadas e conectadas no banco de dados. Ter esse mapeamento visual garante que o sistema funcione de forma rápida, sem erros e que a equipe de tecnologia saiba exatamente o que precisa ser construído, evitando falhas de comunicação
 
-#### Para que serve o Diagrama no Projeto Pulse Mais?
+### Diagrama
 
-Ele ilustra a criação de um lugar único e confiável para guardar as informações de todo mundo. Em vez de ter dados perdidos em várias planilhas ou conversas de WhatsApp, o diagrama desenha como o sistema conecta a gestão, o ensino e a mentoria. Assim, a ONG consegue visualizar e acompanhar de perto toda a jornada do jovem: desde o dia em que ele se cadastra até o momento em que consegue um emprego.
+```mermaid
+erDiagram
 
-<div align="center">
-  <img src="others/assets/diagramaER.png" alt="Diagrama Entidade-Relacionamento">
+    usuario {
+        int id_usuario PK
+        varchar nome
+        varchar email
+        varchar senha
+        varchar cpf
+    }
 
-  <p>Fonte: Produção dos autores (2026) </p>
-</div>
+    coordenador {
+        int id_usuario PK, FK
+        varchar area
+    }
 
-#### As Peças Principais (Entidades)
+    mentor {
+        int id_usuario PK, FK
+        varchar tipo_vinculo
+        varchar disponibilidade
+        varchar especialidade
+        boolean ativo
+        int id_coordenador FK
+    }
 
-As entidades são as "caixinhas" principais desenhadas no diagrama, representando as pessoas e o que elas fazem:
+    aluno {
+        int id_usuario PK, FK
+        int id_mentor FK
+        boolean ativo
+    }
 
-- **Pessoas (Usuário, Aluno, Coordenador e Mentor):** Tudo começa no cadastro de "Usuário" (login e senha). A partir dele, o diagrama ramifica quem é aluno, quem coordena e quem é mentor, dando a cada um os acessos corretos sem repetir informações.
-- **Educação (Programa, Atividade, Evento e Mentoria):** É onde a mágica acontece. O "Programa" é o curso principal. Ele é formado por "Atividades" (tarefas), "Eventos" (aulas ou encontros) e "Mentorias" (apoio direto).
-- **Mercado de Trabalho (Histórico Profissional):** Uma peça fundamental desenhada para acompanhar a carreira do aluno depois que ele se forma. É aqui que medimos se ele realmente conseguiu entrar no mercado.
-- **Controle (Indicador e Avaliação):** Ferramentas usadas pela coordenação para medir a qualidade das aulas e o desempenho dos alunos.
+    programa {
+        int id_programa PK
+        varchar titulo
+        date inicio
+        date fim
+    }
 
-#### Os Detalhes que Importam (Atributos)
+    atividade {
+        int id_atividade PK
+        varchar status
+        int id_programa FK
+    }
 
-Os atributos são as informações listadas dentro de cada caixinha no diagrama. Eles são essenciais para gerar nossos relatórios de impacto:
+    indicador {
+        int id_indicador PK
+        varchar nome
+        varchar descricao
+        int id_programa FK
+    }
 
-- **Acesso e Organização:** Dados simples como _nome_, _email_ e _CPF_ para login. Para os mentores, listamos a _disponibilidade_ de horários para facilitar os agendamentos.
-- **Jornada de Estudos:** Datas de matrícula e entrega de tarefas ajudam a ver se o aluno está participando ativamente ou se corre o risco de abandonar o curso.
-- **Acompanhamento Humano:** Os mentores têm um espaço mapeado para _anotações privadas_. Isso permite registrar, de forma segura, como o aluno está evoluindo técnica e emocionalmente.
-- **Impacto Social Real:** O diagrama prevê guardar informações como _renda_, _cargo_ e _empresa_ atual do aluno, o que serve para provar, com números, que o projeto está ajudando a aumentar a renda e a empregabilidade dos jovens.
+    mentoria {
+        int id_mentoria PK
+        varchar formato
+        varchar tema
+        int duracao
+        datetime data
+    }
 
-#### Como tudo se conecta (Relacionamentos)
+    evento {
+        int id_evento PK
+        varchar nome
+        datetime data
+        varchar local
+    }
 
-As linhas que ligam as caixinhas no diagrama mostram como as pessoas e as ações se cruzam no dia a dia:
+    anotacao_privada {
+        int id_mentor PK, FK
+        int id_aluno PK, FK
+        timestamp data_registro PK
+        varchar conteudo_texto
+    }
 
-- **Jornada Flexível:** As conexões mostram que um aluno pode participar de vários cursos, eventos e mentorias diferentes ao longo do tempo. O sistema guarda o histórico de tudo o que ele já fez.
-- **Rede de Apoio:** O desenho liga cada Aluno ao seu Mentor. Isso permite que a coordenação saiba exatamente quem está ajudando quem.
-- **Gestão Geral:** As linhas partindo do Coordenador mostram que ele consegue administrar vários cursos ao mesmo tempo e cruzar as notas e avaliações de todos os alunos facilmente.
+    gerencia {
+        int id_coordenador PK, FK
+        int id_programa PK, FK
+    }
 
-#### Conclusão
+    avaliacao {
+        int id_avaliacao PK
+        int nota
+        timestamp data_avaliacao
+        int id_indicador FK
+        int id_aluno FK
+    }
 
-Esse diagrama mostra visualmente que o nosso sistema não é apenas um lugar para guardar nomes; ele é o "cérebro" da Pulse Mais. Ao cruzar e desenhar as conexões entre o que o aluno estuda, quem o apoia e para onde ele vai no mercado de trabalho, a ONG ganha um mapa claro para construir uma ferramenta poderosa. Com esse desenho pronto, a equipe de tecnologia consegue criar um sistema perfeito para agir rápido, evitar desistências e provar que o projeto realmente transforma vidas através da educação.
+    matricula {
+        int id_programa PK, FK
+        int id_aluno PK, FK
+        int status_conclusao
+        date data_ingresso
+    }
+
+    realiza_entrega {
+        int id_atividade PK, FK
+        int id_aluno PK, FK
+        date data_entrega
+    }
+
+    participa_evento {
+        int id_aluno PK, FK
+        int id_evento PK, FK
+        boolean presenca
+    }
+
+    acompanha {
+        int id_mentor PK, FK
+        int id_aluno PK, FK
+        int id_programa PK, FK
+    }
+
+    realiza {
+        int id_mentor PK, FK
+        int id_mentoria PK, FK
+    }
+
+    participa_mentoria {
+        int id_mentoria PK, FK
+        int id_aluno PK, FK
+    }
+
+    historico_profissional {
+        int id_historico PK
+        int id_aluno FK
+        date data_inicio
+        date data_fim
+        float renda
+        varchar cargo
+        varchar empresa
+    }
+
+    %% Herança de usuario
+    usuario ||--|| coordenador : "é"
+    usuario ||--|| mentor : "é"
+    usuario ||--|| aluno : "é"
+
+    %% Coordenador
+    coordenador ||--o{ gerencia : "gerencia"
+    coordenador ||--o{ mentor : "supervisiona"
+
+    %% Programa
+    gerencia }o--|| programa : "referencia"
+    programa ||--o{ indicador : "avaliado_por"
+    programa ||--o{ atividade : "contem"
+    programa ||--o{ matricula : "recebe"
+    programa ||--o{ acompanha : "contextualiza"
+
+    %% Indicador e Avaliacao
+    indicador ||--o{ avaliacao : "mede"
+
+    %% Atividade e Entregas
+    atividade ||--o{ realiza_entrega : "gera"
+
+    %% Mentor
+    mentor ||--o{ acompanha : "acompanha"
+    mentor ||--o{ realiza : "executa"
+    mentor ||--o{ anotacao_privada : "registra"
+
+    %% Mentoria
+    realiza }o--|| mentoria : "referencia"
+    mentoria ||--o{ participa_mentoria : "tem"
+
+    %% Aluno — todas as participações
+    aluno ||--o{ matricula : "realiza"
+    aluno ||--o{ realiza_entrega : "entrega"
+    aluno ||--o{ avaliacao : "recebe"
+    aluno ||--o{ acompanha : "pertence"
+    aluno ||--o{ participa_mentoria : "participa"
+    aluno ||--o{ participa_evento : "participa"
+    aluno ||--o{ historico_profissional : "possui"
+    aluno ||--o{ anotacao_privada : "referenciada_em"
+
+    %% Evento
+    evento ||--o{ participa_evento : "contem"
+```
+
+---
+
+### Domínio de Pessoas
+
+#### `usuario`
+Ponto de entrada de todos no sistema. Qualquer pessoa — seja aluno, mentor ou coordenador — começa com um cadastro de `usuario`, que armazena as credenciais de acesso (`email`, `senha`) e dados de identificação pessoal (`nome`, `cpf`). O campo `id_usuario` é a chave primária que liga essa tabela às tabelas especializadas.
+
+#### `coordenador`
+Especialização de `usuario` para quem coordena programas. Além do vínculo com `usuario` via `id_usuario` (FK), armazena a `area` de atuação do coordenador dentro da ONG. Um coordenador pode gerenciar múltiplos programas e supervisionar múltiplos mentores.
+
+#### `mentor`
+Especialização de `usuario` para quem realiza mentorias. O campo `id_usuario` é simultaneamente PK e FK, garantindo que cada mentor tenha exatamente um perfil de usuário. Armazena o `tipo_vinculo` (ex: voluntário, contratado), a `disponibilidade` de horários para facilitar agendamentos e o `id_coordenador` que indica qual coordenador supervisiona esse mentor.
+
+#### `aluno`
+Especialização de `usuario` para os jovens atendidos pela ONG. Além do vínculo com `usuario`, guarda o `id_mentor` que indica qual mentor acompanha esse aluno, criando um elo direto entre o jovem e seu apoio humano.
+
+---
+
+### Domínio de Educação
+
+#### `programa`
+É o curso principal oferecido pela ONG. Armazena o `titulo`, as datas de `inicio` e `fim`, além de referências diretas ao seu `id_indicador` e `id_atividade` padrão. Um programa é a estrutura-mãe que organiza atividades, eventos e mentorias.
+
+#### `atividade`
+Representa as tarefas que compõem um programa. Cada atividade tem um `status` (ex: aberta, encerrada) e pertence a um programa via `id_programa` (FK). As atividades são o elemento mais granular de avaliação do esforço do aluno no dia a dia.
+
+#### `indicador`
+Define os critérios de avaliação de qualidade de um programa. O campo `nome_criterio` descreve o que está sendo medido (ex: taxa de presença, nota média) e `id_programa` vincula o indicador ao seu programa. Os indicadores são a base sobre a qual as avaliações são construídas.
+
+#### `mentoria`
+Representa uma sessão de mentoria. Armazena o `formato` (ex: online, presencial), o `tema` abordado, a `duracao` em minutos, a `data` da sessão e o `id_mentoria` como chave primária. Uma mesma mentoria pode ter múltiplos alunos participando.
+
+#### `evento`
+Representa aulas coletivas ou encontros do programa. Armazena o `nome` do evento, a `data`, o `local` e o `id_evento` como chave primária. Eventos são diferentes de mentorias por serem coletivos e não terem um mentor designado individualmente.
+
+---
+
+### Domínio de Acompanhamento
+
+#### `anotacao_privada`
+Espaço seguro para que mentores registrem observações sobre seus alunos. Os campos `conteudo_texto` e `data_registro` guardam o conteúdo e a data da anotação, enquanto `id_mentor` e `id_aluno` (ambos FK) identificam quem escreveu e sobre quem. Essas anotações são privadas e servem para monitorar a evolução técnica e emocional do jovem.
+
+---
+
+### Domínio de Mercado de Trabalho
+
+#### `historico_profissional`
+Tabela fundamental para medir o impacto real da ONG. Vinculada ao aluno via `id_aluno` (FK), registra cada experiência profissional com `data_inicio`, `data_fim`, `renda`, `cargo` e `empresa`. É com esses dados que a Pulse Mais prova, com números, que os jovens formados estão entrando no mercado de trabalho e aumentando sua renda.
+
+---
+
+### Domínio de Controle
+
+#### `avaliacao`
+Registra a avaliação de um aluno em um determinado indicador, aplicada por um coordenador. O campo `escala` guarda a nota ou pontuação. A tabela cruza três entidades — `indicador`, `aluno` e `coordenador` — permitindo relatórios detalhados de desempenho e qualidade pedagógica.
+
+---
+
+### Tabelas de Relacionamento (Laranjas — N:N com dados próprios)
+
+#### `gerencia`
+Resolve o relacionamento muitos-para-muitos entre `coordenador` e `programa`: um coordenador pode gerenciar vários programas, e um programa pode ter mais de um coordenador responsável. A chave primária composta é formada por `id_coordenador` + `id_programa`.
+
+#### `matricula`
+Relaciona alunos e programas, registrando o momento em que um jovem entra em um curso. Além da chave composta (`id_programa` + `id_aluno`), armazena o `status_conclusao` (ex: em andamento, concluído, evadido) e a `data_ingresso`. É com esses dados que a equipe detecta risco de evasão.
+
+#### `realiza_entrega`
+Registra a entrega de uma atividade por um aluno. A chave composta (`id_atividade` + `id_aluno`) garante unicidade, e `data_entrega` permite acompanhar a pontualidade e o engajamento de cada jovem ao longo do programa.
+
+#### `participa_evento`
+Relaciona alunos e eventos, registrando presença. O campo `presenca` (booleano) permite gerar relatórios de frequência que ajudam a identificar alunos com risco de abandono.
+
+---
+
+### Tabelas de Relacionamento (Verdes — N:N simples)
+
+#### `acompanha`
+Liga cada mentor ao(s) aluno(s) que ele acompanha. A chave composta (`id_mentor` + `id_aluno`) permite que a coordenação saiba exatamente quem está apoiando quem, viabilizando uma gestão clara da rede de mentoria.
+
+#### `realiza`
+Associa mentores às sessões de mentoria que eles conduziram. A chave composta (`id_mentor` + `id_mentoria`) permite rastrear a produtividade e o histórico de cada mentor dentro do sistema.
+
+#### `participa_mentoria`
+Registra quais alunos participaram de cada sessão de mentoria. A chave composta (`id_mentoria` + `id_aluno`) permite acompanhar a jornada do aluno nas mentorias ao longo do tempo.
+
+---
+
+### Como tudo se conecta
+
+O núcleo do sistema é o aluno. A tabela `aluno` se conecta a praticamente todas as outras: ela é matriculada em programas (`matricula`), entrega atividades (`realiza_entrega`), participa de mentorias (`participa_mentoria`) e eventos (`participa_evento`), é avaliada (`avaliacao`), recebe acompanhamento de um mentor (`acompanha`) e acumula um histórico profissional (`historico_profissional`). Esse hub central é o que permite à ONG ver a jornada completa de cada jovem em um único lugar.
+
+O segundo eixo de conexão é o `programa`, que organiza as atividades, define os indicadores de qualidade e recebe as matrículas dos alunos. O terceiro eixo é o `coordenador`, responsável por gerenciar programas, supervisionar mentores e aplicar avaliações.
+
+---
+
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
