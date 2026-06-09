@@ -4195,25 +4195,59 @@ O segundo grupo abrange os estudantes e ex-alunos atendidos pela organização, 
 
 ## 6.5 Posicionamento
 
-*a) Proposta de Valor Única (até 250 palavras)*
-*Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
+### a) Proposta de Valor Única
 
-*b) Estratégia de Diferenciação (até 250 palavras)*
-*Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
+A plataforma desenvolvida para a Pulse Mais posiciona-se como a primeira solução de gestão de impacto social construída especificamente para organizações de formação profissional em tecnologia para jovens de baixa renda no Brasil. Sua proposta de valor central pode ser sintetizada em uma afirmação objetiva: transformar trajetórias fragmentadas em evidências auditáveis de impacto longitudinal.
 
-## 6.6 Estratégia de Marketing 
+Soluções genéricas de gestão de projetos e CRM resolvem parte do problema operacional dessas organizações, mas não foram concebidas para capturar a jornada completa do beneficiário, do cadastro inicial ao primeiro emprego e ao acompanhamento pós-formação. A plataforma preenche exatamente essa lacuna integrando em um único ambiente os dados de frequência, mentorias, indicadores de empregabilidade e o histórico de cada jovem, tornando possível responder, em menos de dois minutos, a perguntas que antes exigiam horas de consulta em planilhas dispersas.
 
-*a) Produto/Serviço (até 200 palavras)*
-*Descreva as funcionalidades, benefícios e diferenciais da aplicação*
+Para os financiadores corporativos, público crescentemente no ecossistema de Investimento Social Privado, a proposta de valor é mais direta: a partir de 2026, empresas de capital aberto no Brasil estarão obrigadas a divulgar informações financeiras relacionadas à sustentabilidade conforme os Pronunciamentos Técnicos CBPS 01 e 02, o que torna métricas auditáveis de impacto social um ativo tanto estratégico quanto institucional. A plataforma converte os dados operacionais da Pulse Mais nesse tipo de evidência, posicionando a organização como parceira para empresas que precisam comprovar o retorno de seus investimentos ESG.
 
-*b) Preço (até 200 palavras)*
-*Explique o modelo de precificação adotado e justifique com base nas análises anteriores.*
+---
 
-*c) Praça (Distribuição) (até 200 palavras)*
-*Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público.*
+### b) Estratégia de Diferenciação
 
-*d) Promoção (até 200 palavras)*
-*Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
+A estratégia de diferenciação da plataforma fundamenta-se na lógica do SaaS vertical: enquanto soluções horizontais como Trello, Notion ou mesmo ferramentas de CRM genérico atendem múltiplos setores com funcionalidades amplas, a plataforma foi construída com profundidade para um nicho específico. Segundo análise da Vanquish, soluções verticais estão superando plataformas genéricas em crescimento, satisfação do cliente e retenção justamente porque especialização profunda vence generalização superficial, o cliente encontra, nativamente, o vocabulário, os fluxos e os indicadores do seu setor, sem necessidade de adaptação.
+
+No contexto do terceiro setor de formação tecnológica, a diferença tem teor mais estrutural. Plataformas genéricas de gestão não possuem os conceitos de ciclo formativo, indicador de empregabilidade, mentor-aluno-programa ou portal do beneficiário. Qualquer organização que tente usar essas ferramentas para os fins da Pulse Mais precisará construir workarounds que geram exatamente o tipo de fragmentação que a plataforma veio resolver.
+
+A diferenciação apoia-se ainda em três ativos intangíveis que concorrentes genéricos não conseguem replicar rapidamente: o conhecimento do fluxo operacional de ONGs de capacitação tecnológica, acumulado durante o desenvolvimento em parceria direta com a Pulse Mais, a lógica de acompanhamento longitudinal que vai além do ciclo de formação e persiste na rede pós-programa, e a arquitetura de dashboards de impacto orientada às métricas que financiadores ESG efetivamente demandam. Esses três elementos configuram uma barreira de entrada baseada em domínio setorial, não apenas em tecnologia, o que torna o posicionamento concreto mesmo diante de concorrentes com maior escala.
+
+
+## 6.6 Estratégia de Marketing
+
+### a) Produto/Serviço
+
+A plataforma desenvolvida para a Pulse Mais é uma aplicação web centralizada de gestão de impacto social voltada a organizações do terceiro setor que atuam na formação profissional de jovens em situação de vulnerabilidade. O produto entrega quatro grupos de funcionalidades principais: gestão de beneficiários, com cadastro, edição e busca de perfis de alunos e ex-alunos com histórico longitudinal; registro de indicadores de acompanhamento, com frequência, entregas, mentorias e empregabilidade; dashboards de impacto para geração de relatórios auditáveis destinados a financiadores e patrocinadores; e um portal do aluno que permite ao jovem acessar seu próprio histórico de formação e oportunidades pós-programa.
+
+Os diferenciais em relação a soluções genéricas de gestão residem no acompanhamento longitudinal da trajetória do beneficiário, do ingresso ao primeiro emprego, na preservação da memória institucional sem dependência de indivíduos específicos, e na geração de evidências de impacto alinhadas às métricas exigidas por investidores ESG. A solução foi construída com arquitetura web responsiva, acessível por navegador sem necessidade de instalação, e adota padrões de segurança que garantem a confidencialidade dos dados dos beneficiários, aspecto crítico para a credibilidade institucional.
+
+---
+
+### b) Preço
+
+O modelo de precificação adotado parte de uma premissa estrutural que diferencia a plataforma dos concorrentes comerciais do setor: a solução foi desenvolvida integralmente como iniciativa de impacto social, sem fins lucrativos, e entregue à Pulse Mais sem custo de licenciamento, alinhando-se à lógica do software social para organizações sem fins lucrativos que prevalece no ecossistema de tecnologia cívica. Conforme mapeamento da Capterra, há um segmento consolidado de soluções de gestão para ONGs que operam sob modelos gratuitos ou freemium, reconhecendo a restrição orçamentária característica do terceiro setor.
+
+Para eventual escalonamento da solução a outras organizações congêneres, o modelo de referência seria o institucional escalonado: uma camada gratuita com funcionalidades essenciais de cadastro e indicadores básicos, e planos pagos para organizações com maior volume de beneficiários, que demandem relatórios avançados, integração com sistemas externos e suporte dedicado. Esse modelo preserva o acesso de pequenas ONGs sem capacidade de pagamento, ao mesmo tempo em que viabiliza sustentabilidade financeira mediante receita de organizações de maior porte. A precificação baseia-se no valor gerado — redução de horas de retrabalho, melhoria na captação de recursos e fortalecimento institucional — e não no custo de desenvolvimento, em linha com a abordagem de *value-based pricing* recomendada para SaaS de impacto social.
+
+---
+
+### c) Praça (Distribuição)
+
+A distribuição da plataforma ocorre exclusivamente por canais digitais, sem dependência de infraestrutura física ou software instalado localmente. O acesso se dá via navegador web, em qualquer dispositivo conectado à internet, eliminando barreiras técnicas de adoção para equipes de ONGs com limitada capacidade de TI. A hospedagem em nuvem garante disponibilidade contínua, atualizações automáticas e escalabilidade sem intervenção manual por parte da organização beneficiária.
+
+Para a Pulse Mais, a entrega da aplicação se deu diretamente à equipe gestora por meio de sessões de onboarding e documentação técnica, estratégia adequada com o perfil do cliente institucional B2N (*Business-to-Nonprofit*), que requer suporte próximo na fase de adoção. Em um modelo de expansão, os canais de distribuição naturais incluem parcerias com redes da sociedade civil como o GIFE — Grupo de Institutos, Fundações e Empresas — e plataformas de catálogo de software para ONGs como Capterra e TechSoup, onde organizações do terceiro setor buscam ativamente ferramentas de gestão. A distribuição em regime *open source*, via repositório público no GitHub, figuraria como canal complementar, permitindo que organizações com capacidade técnica própria adaptem e implantem a solução de forma autônoma, ampliando o alcance sem custo marginal de distribuição.
+
+---
+
+### d) Promoção
+
+A estratégia promocional estrutura-se em três frentes complementares, calibradas para o perfil institucional do público-alvo. A primeira é o marketing de conteúdo orientado a impacto: produção de artigos, relatórios de caso e estudos de dados que documentam os resultados da Pulse Mais em formato auditável e os distribuem via LinkedIn, plataforma prioritária para alcançar líderes corporativos, executivos de fundações e gestores de programas ESG. Segundo análise publicada pela Suno, o LinkedIn é o canal estratégico por excelência para organizações do terceiro setor construírem redes com tomadores de decisão e potenciais financiadores, viabilizando parcerias e patrocínios de alto valor.
+
+A segunda frente é a comunicação de impacto em redes sociais de amplo alcance — Instagram e WhatsApp —, baseada na divulgação de métricas de empregabilidade e histórias de transformação dos jovens atendidos, amplificadas por voluntários, ex-alunos e parceiros da rede da organização. Segundo o Portal do Impacto, a produção de conteúdo autêntico com narrativas de impacto real é a estratégia de maior engajamento para ONGs no ambiente digital. A terceira frente é o relacionamento com o ecossistema ESG, com presença em eventos do setor — como o Fórum GIFE e iniciativas de inovação social — e parcerias com empresas que destinam parte de seu Investimento Social Privado à formação tecnológica de jovens. Essas três frentes convergem para um posicionamento de marca que comunica transparência, mensurabilidade e impacto comprovável, atributos determinantes na decisão de financiamento de iniciativas sociais.
+
+---
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
