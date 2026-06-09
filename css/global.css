@@ -1,0 +1,436 @@
+/* =============================================
+  GOOGLE FONTS — Importa a fonte Poppins
+  ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =============================================
+   VARIÁVEIS DE DESIGN (tokens do guia de estilos)
+   ============================================= */
+:root {
+  /* Cores primárias */
+  --color-primary: #003870;
+  --color-accent:  #25B057;
+
+  /* Superfícies */
+  --color-white:  #FFFFFF;
+  --color-gray:   #F5F5F5;
+  --color-border: #DDDDDD;
+
+  /* Textos */
+  --color-text:         #1E293B;
+  --color-text-support: #6B7280;
+
+  /* Semânticas */
+  --color-danger:  #DC2626;
+  --color-warning: #F59E0B;
+
+  /* Sidebar */
+  --sidebar-width: 240px;
+
+  /* Arredondamentos */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Sombras */
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* =============================================
+   RESET BÁSICO — Remove margens e paddings padrão
+   ============================================= */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =============================================
+   CORPO DA PÁGINA
+   ============================================= */
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  background-color: var(--color-gray);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* =============================================
+   LAYOUT PRINCIPAL (sidebar + conteúdo)
+   ============================================= */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =============================================
+   SIDEBAR — Barra lateral de navegação
+   ============================================= */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: #FDFCFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 100;
+  background-image: url('../assets/images/wave-top.png'), url('../assets/images/wave-bottom.png');
+  background-position: top center, bottom center;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+
+/* Seção superior com avatar e navegação */
+.sidebar__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 120px;
+  width: 100%;
+}
+
+.sidebar__nav {
+  margin-top: 20px;
+}
+
+/* Espaçador flexível */
+.sidebar__spacer {
+  flex: 1 1 auto;
+}
+
+/* Seção inferior com logo e logout */
+.sidebar__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 80px;
+  width: 100%;
+}
+
+/* Logo da Pulse Mais na sidebar (parte inferior, acima da onda) */
+.sidebar__logo {
+  width: 120px;
+}
+
+.sidebar__logo img {
+  width: 100%;
+  height: auto;
+}
+
+/* Foto/avatar do coordenador */
+.sidebar__avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 0;
+  object-fit: cover;
+  border: none;
+}
+
+/* Nome do coordenador na sidebar */
+.sidebar__name {
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Links de navegação */
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-radius: 6px;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: 2px solid var(--color-primary);
+  background: var(--color-white);
+  width: 160px;
+  height: 44px;
+  text-align: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sidebar__link:hover {
+  background-color: #f0f0f0;
+}
+
+.sidebar__link.ativo {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+}
+
+/* Barra verde vertical no botão ativo */
+.sidebar__link.ativo::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 36px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* Ícones SVG dos links */
+.sidebar__link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Botão de sair (logout) */
+.sidebar__logout {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.sidebar__logout .sidebar__link {
+  background: #f0f0f0;
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.sidebar__logout .sidebar__link:hover {
+  background-color: rgba(220, 38, 38, 0.1);
+}
+
+/* =============================================
+   ÁREA DE CONTEÚDO (ao lado da sidebar)
+   ============================================= */
+.main-content {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  padding: 100px 32px 32px;
+  min-height: 100vh;
+}
+
+.page-topbar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  z-index: 10;
+  width: calc(100% - var(--sidebar-width));
+  margin: 0;
+  background: #FDFCFF;
+  padding: 20px 24px;
+  border-bottom: 2px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-topbar h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* =============================================
+   CABEÇALHO DAS PÁGINAS INTERNAS
+   ============================================= */
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.page-header p {
+  font-size: 14px;
+  color: var(--color-text-support);
+  margin-top: 4px;
+}
+
+/* =============================================
+   CARDS GENÉRICOS
+   ============================================= */
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+
+/* =============================================
+   BOTÕES
+   ============================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s, transform 0.1s;
+  text-decoration: none;
+}
+
+.btn:hover   { opacity: 0.9; }
+.btn:active  { transform: scale(0.98); }
+
+.btn--primary { background: var(--color-primary); color: var(--color-white); }
+.btn--accent  { background: var(--color-accent);  color: var(--color-white); }
+.btn--danger  { background: var(--color-danger);  color: var(--color-white); }
+.btn--outline {
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* =============================================
+   BADGES DE STATUS
+   ============================================= */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge--ativo    { background: rgba(37,176,87,0.15); color: var(--color-accent); }
+.badge--inativo  { background: rgba(220,38,38,0.15); color: var(--color-danger); }
+.badge--pendente { background: rgba(245,158,11,0.15); color: var(--color-warning); }
+
+/* =============================================
+   MODAIS
+   ============================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.modal-overlay.aberto {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  max-width: 440px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  transform: scale(0.95);
+  transition: transform 0.2s;
+}
+
+.modal-overlay.aberto .modal {
+  transform: scale(1);
+}
+
+.modal__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(220,38,38,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.modal__icon svg { color: var(--color-danger); }
+
+.modal h2 {
+  text-align: center;
+  font-size: 20px;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.modal p {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-support);
+  margin-bottom: 24px;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* =============================================
+   CAMPOS DE FORMULÁRIO
+   ============================================= */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  color: var(--color-text);
+  background: var(--color-white);
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--color-primary);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--color-text-support);
+}
