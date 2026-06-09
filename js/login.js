@@ -1,44 +1,68 @@
-// Aguarda o DOM carregar antes de executar
 document.addEventListener('DOMContentLoaded', function() {
 
-  // Pega o formulário pelo ID
   const form = document.getElementById('loginForm');
   const mensagemErro = document.getElementById('mensagemErro');
   const btnEntrar = document.getElementById('btnEntrar');
 
-  // Quando o formulário for enviado...
+  /*
+   * MOCKS de credenciais para demonstração dos três fluxos.
+   * Substituir por chamada real à API de autenticação quando disponível.
+   *
+   * Fluxo 1 — Coordenador:  qualquer email que não seja aluno/exaluno + senha ≥ 6 chars
+   * Fluxo 2 — Aluno Ativo:  aluno@pulsemais.org  (senha qualquer ≥ 6)
+   * Fluxo 3 — Ex-Aluno:     exaluno@pulsemais.org (senha qualquer ≥ 6)
+   */
+  const MOCK_USUARIOS = [
+    {
+      email: 'aluno@pulsemais.org',
+      perfil: 'aluno',
+      nome: 'Luana Santos',
+      idAluno: '42',
+      destino: 'pages/homepageAluno.html'
+    },
+    {
+      email: 'exaluno@pulsemais.org',
+      perfil: 'exaluno',
+      nome: 'Pedro Alves',
+      idAluno: '17',
+      destino: 'pages/homepageExAluno.html'
+    }
+  ];
+
   form.addEventListener('submit', function(e) {
-    // Evita o recarregamento da página (comportamento padrão do form)
     e.preventDefault();
 
-    // Pega os valores digitados nos campos
-    const email = document.getElementById('email').value;
+    const email = document.getElementById('email').value.trim().toLowerCase();
     const senha = document.getElementById('senha').value;
 
-    // Feedback visual: desabilita o botão enquanto "processa"
     btnEntrar.textContent = 'Entrando...';
     btnEntrar.disabled = true;
 
-    // Simula uma verificação (aqui você conectará com o backend depois)
-    // Credenciais de teste: qualquer email + senha com 6+ caracteres
     setTimeout(function() {
 
-      if (email && senha.length >= 6) {
-        // Salva o nome do usuário no navegador (para usar nas outras páginas)
-        localStorage.setItem('nomeUsuario', 'Carlos');
-        localStorage.setItem('perfilUsuario', 'coordenador');
-
-        // Redireciona para a homepage
-        window.location.href = 'pages/homepage.html';
-
-      } else {
-        // Mostra a mensagem de erro
+      if (!email || senha.length < 6) {
         mensagemErro.style.display = 'block';
         btnEntrar.textContent = 'Entrar';
         btnEntrar.disabled = false;
+        return;
       }
 
-    }, 800); // 800ms de espera simulada
+      const usuarioMock = MOCK_USUARIOS.find(u => u.email === email);
+
+      if (usuarioMock) {
+        localStorage.setItem('nomeUsuario', usuarioMock.nome);
+        localStorage.setItem('perfilUsuario', usuarioMock.perfil);
+        localStorage.setItem('idAluno', usuarioMock.idAluno);
+        window.location.href = usuarioMock.destino;
+      } else {
+        // Credencial padrão: qualquer outro e-mail válido → Coordenador
+        localStorage.setItem('nomeUsuario', 'Carlos');
+        localStorage.setItem('perfilUsuario', 'coordenador');
+        localStorage.removeItem('idAluno');
+        window.location.href = 'pages/homepage.html';
+      }
+
+    }, 800);
   });
 
 });

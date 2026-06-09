@@ -1,0 +1,315 @@
+/* ==============================================
+   MEU PERFIL — PORTAL DO ALUNO ATIVO
+   ============================================== */
+
+/* Badge do portal (topbar) */
+.portal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-accent);
+  background: rgba(37, 176, 87, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ---- Aviso de permissões ---- */
+.aviso-permissoes {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(0, 56, 112, 0.06);
+  border: 1px solid rgba(0, 56, 112, 0.15);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: var(--color-primary);
+}
+
+.aviso-permissoes svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.aviso-permissoes p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---- Layout duas colunas ---- */
+.perfil-portal-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+/* ---- Coluna esquerda ---- */
+.perfil-portal-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.perfil-portal-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.perfil-portal-identity__foto {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--color-accent);
+}
+
+.perfil-portal-identity__nome {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ---- Indicadores laterais ---- */
+.perfil-portal-indicadores {
+  padding: 16px;
+}
+
+.perfil-portal-indicadores__titulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-support);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.indicadores-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.indicador-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.indicador-linha__label {
+  font-size: 12px;
+  color: var(--color-text-support);
+}
+
+.indicador-linha__valor {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ---- Formulário ---- */
+.perfil-portal-form-card {
+  padding: 28px;
+}
+
+/* Feedback */
+.feedback-sucesso,
+.feedback-erro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.feedback-sucesso {
+  background: rgba(37, 176, 87, 0.1);
+  color: #15803d;
+  border: 1px solid rgba(37, 176, 87, 0.3);
+}
+
+.feedback-erro {
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--color-danger);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+/* Seções do formulário */
+.form-section {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.form-section:last-of-type {
+  border-bottom: none;
+}
+
+.form-section__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.form-section__header--edit {
+  color: var(--color-primary);
+  background: rgba(0, 56, 112, 0.05);
+}
+
+.form-section__header--readonly {
+  color: var(--color-text-support);
+  background: var(--color-gray);
+}
+
+.form-section__badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.form-section__badge--edit {
+  background: rgba(37, 176, 87, 0.15);
+  color: #15803d;
+}
+
+.form-section__badge--readonly {
+  background: rgba(107, 114, 128, 0.15);
+  color: var(--color-text-support);
+}
+
+/* Grid 2 colunas */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+/* Campo somente leitura */
+.input-readonly {
+  background: var(--color-gray) !important;
+  color: var(--color-text-support) !important;
+  cursor: not-allowed !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Mensagem de erro inline */
+.form-erro {
+  font-size: 12px;
+  color: var(--color-danger);
+  margin-top: 2px;
+  display: block;
+  min-height: 16px;
+}
+
+/* Ações do formulário */
+.form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+/* ---- Histórico de participação ---- */
+.historico-portal {
+  margin-bottom: 24px;
+}
+
+.historico-portal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.historico-portal__header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.historico-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.historico-item:last-child {
+  border-bottom: none;
+}
+
+.historico-item__nome {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.historico-item__periodo {
+  font-size: 12px;
+  color: var(--color-text-support);
+  margin-top: 2px;
+}
+
+.historico-vazio {
+  padding: 16px 0;
+  font-size: 14px;
+  color: var(--color-text-support);
+  text-align: center;
+}
+
+/* ---- Responsividade ---- */
+@media (max-width: 900px) {
+  .perfil-portal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-portal-aside {
+    flex-direction: row;
+  }
+
+  .perfil-portal-identity,
+  .perfil-portal-indicadores {
+    flex: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-portal-aside {
+    flex-direction: column;
+  }
+
+  .form-acoes {
+    flex-direction: column;
+  }
+
+  .form-acoes .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
