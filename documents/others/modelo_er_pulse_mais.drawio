@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Claude" version="21.0.2" type="device">
+  <diagram name="Modelo ER - Pulse Mais" id="pulse-mais-er">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_usuario" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="usuario" vertex="1">
+          <mxGeometry height="60" width="120" x="120" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mentor" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="mentor" vertex="1">
+          <mxGeometry height="60" width="120" x="700" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_coordenador" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="coordenador" vertex="1">
+          <mxGeometry height="60" width="120" x="400" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="e_aluno" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="aluno" vertex="1">
+          <mxGeometry height="60" width="120" x="700" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="e_programa" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="programa" vertex="1">
+          <mxGeometry height="60" width="120" x="528" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="e_atividade" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="atividade" vertex="1">
+          <mxGeometry height="60" width="120" x="810" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="e_anotacao" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="anotacao_privada" vertex="1">
+          <mxGeometry height="60" width="150" x="970" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mentoria" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="mentoria" vertex="1">
+          <mxGeometry height="60" width="120" x="1200" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="e_evento" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="evento" vertex="1">
+          <mxGeometry height="60" width="120" x="1190" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="e_historico" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="historico_profissional" vertex="1">
+          <mxGeometry height="60" width="170" x="1180" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="e_indicador" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="indicador" vertex="1">
+          <mxGeometry height="60" width="120" x="380" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_gerencia" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" value="gerencia" vertex="1">
+          <mxGeometry height="60" width="120" x="440" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_avaliacao" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" value="avaliacao" vertex="1">
+          <mxGeometry height="60" width="120" x="360" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_matricula" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" value="matricula" vertex="1">
+          <mxGeometry height="60" width="120" x="540" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_realiza_entrega" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" value="realiza_entrega" vertex="1">
+          <mxGeometry height="60" width="130" x="700" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_participa_m" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" value="participa_mentoria" vertex="1">
+          <mxGeometry height="60" width="140" x="1000" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_participa_e" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" value="participa_evento" vertex="1">
+          <mxGeometry height="60" width="130" x="990" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_eum_mentor" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="é um" vertex="1">
+          <mxGeometry height="60" width="120" x="270" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_eum_coord" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="é um" vertex="1">
+          <mxGeometry height="60" width="120" x="280" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_eum_aluno" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="é um" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_cadastra" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="cadastra" vertex="1">
+          <mxGeometry height="60" width="120" x="560" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_escreve" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="escreve" vertex="1">
+          <mxGeometry height="60" width="120" x="870" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_possui_ind" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="possui" vertex="1">
+          <mxGeometry height="60" width="100" x="410" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_define" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="define" vertex="1">
+          <mxGeometry height="60" width="100" x="670" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_acompanha" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="acompanha" vertex="1">
+          <mxGeometry height="60" width="120" x="810" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_sobre" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="sobre" vertex="1">
+          <mxGeometry height="60" width="100" x="1090" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_realiza" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="realiza" vertex="1">
+          <mxGeometry height="60" width="100" x="1110" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_possui_hist" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="possui" vertex="1">
+          <mxGeometry height="60" width="100" x="1010" y="760" as="geometry" />
+        </mxCell>
+        <!-- Atributos usuario -->
+        <mxCell id="atr_nome_u" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="nome" vertex="1"><mxGeometry height="40" width="80" x="10" y="500" as="geometry" /></mxCell>
+        <mxCell id="atr_email" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="email" vertex="1"><mxGeometry height="40" width="80" x="10" y="420" as="geometry" /></mxCell>
+        <mxCell id="atr_senha" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="senha" vertex="1"><mxGeometry height="40" width="80" x="50" y="360" as="geometry" /></mxCell>
+        <mxCell id="atr_cpf" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="cpf" vertex="1"><mxGeometry height="40" width="80" x="10" y="460" as="geometry" /></mxCell>
+        <!-- Atributos mentor -->
+        <mxCell id="atr_especialidade" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="especialidade" vertex="1"><mxGeometry height="40" width="110" x="610" y="10" as="geometry" /></mxCell>
+        <mxCell id="atr_tipo_vinculo" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="tipo_vinculo" vertex="1"><mxGeometry height="40" width="100" x="740" y="10" as="geometry" /></mxCell>
+        <mxCell id="atr_disponibilidade" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="disponibilidade" vertex="1"><mxGeometry height="40" width="115" x="855" y="80" as="geometry" /></mxCell>
+        <mxCell id="atr_ativo_mentor" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="ativo" vertex="1"><mxGeometry height="40" width="80" x="850" y="10" as="geometry" /></mxCell>
+        <!-- Atributos coordenador -->
+        <mxCell id="atr_area" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="area" vertex="1"><mxGeometry height="40" width="80" x="370" y="185" as="geometry" /></mxCell>
+        <!-- Atributos aluno -->
+        <mxCell id="atr_ativo" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="ativo" vertex="1"><mxGeometry height="40" width="80" x="700" y="835" as="geometry" /></mxCell>
+        <!-- Atributos programa -->
+        <mxCell id="atr_titulo" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="titulo" vertex="1"><mxGeometry height="40" width="80" x="480" y="470" as="geometry" /></mxCell>
+        <mxCell id="atr_inicio" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="inicio" vertex="1"><mxGeometry height="40" width="80" x="565" y="470" as="geometry" /></mxCell>
+        <mxCell id="atr_fim" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="fim" vertex="1"><mxGeometry height="40" width="70" x="648" y="460" as="geometry" /></mxCell>
+        <!-- Atributos atividade -->
+        <mxCell id="atr_status" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="status" vertex="1"><mxGeometry height="40" width="80" x="855" y="278" as="geometry" /></mxCell>
+        <!-- Atributos anotacao_privada -->
+        <mxCell id="atr_conteudo_texto" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="conteudo_texto" vertex="1"><mxGeometry height="40" width="115" x="940" y="175" as="geometry" /></mxCell>
+        <mxCell id="atr_data_registro" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="data_registro" vertex="1"><mxGeometry height="40" width="105" x="1070" y="175" as="geometry" /></mxCell>
+        <!-- Atributos mentoria -->
+        <mxCell id="atr_duracao" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="duracao" vertex="1"><mxGeometry height="40" width="80" x="1200" y="315" as="geometry" /></mxCell>
+        <mxCell id="atr_data_m" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="data" vertex="1"><mxGeometry height="40" width="70" x="1300" y="330" as="geometry" /></mxCell>
+        <mxCell id="atr_tema" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="tema" vertex="1"><mxGeometry height="40" width="70" x="1300" y="455" as="geometry" /></mxCell>
+        <mxCell id="atr_formato" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="formato" vertex="1"><mxGeometry height="40" width="80" x="1200" y="455" as="geometry" /></mxCell>
+        <!-- Atributos evento -->
+        <mxCell id="atr_nome_e" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="nome" vertex="1"><mxGeometry height="40" width="70" x="1195" y="530" as="geometry" /></mxCell>
+        <mxCell id="atr_data_e" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="data" vertex="1"><mxGeometry height="40" width="70" x="1300" y="560" as="geometry" /></mxCell>
+        <mxCell id="atr_local" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="local" vertex="1"><mxGeometry height="40" width="70" x="1300" y="615" as="geometry" /></mxCell>
+        <!-- Atributos historico_profissional -->
+        <mxCell id="atr_data_inicio" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="data_inicio" vertex="1"><mxGeometry height="40" width="90" x="1180" y="825" as="geometry" /></mxCell>
+        <mxCell id="atr_data_fim" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="data_fim" vertex="1"><mxGeometry height="40" width="80" x="1285" y="825" as="geometry" /></mxCell>
+        <mxCell id="atr_empresa" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="empresa" vertex="1"><mxGeometry height="40" width="80" x="1395" y="745" as="geometry" /></mxCell>
+        <mxCell id="atr_cargo" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="cargo" vertex="1"><mxGeometry height="40" width="80" x="1395" y="795" as="geometry" /></mxCell>
+        <mxCell id="atr_renda" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="renda" vertex="1"><mxGeometry height="40" width="70" x="1395" y="845" as="geometry" /></mxCell>
+        <!-- Atributos indicador -->
+        <mxCell id="atr_nome_ind" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="nome" vertex="1"><mxGeometry height="40" width="80" x="270" y="520" as="geometry" /></mxCell>
+        <mxCell id="atr_descricao_ind" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="descricao" vertex="1"><mxGeometry height="40" width="80" x="270" y="570" as="geometry" /></mxCell>
+        <!-- Atributos avaliacao -->
+        <mxCell id="atr_nota" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="nota" vertex="1"><mxGeometry height="40" width="80" x="270" y="630" as="geometry" /></mxCell>
+        <mxCell id="atr_data_avaliacao" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="data_avaliacao" vertex="1"><mxGeometry height="40" width="110" x="260" y="680" as="geometry" /></mxCell>
+        <!-- Atributos matricula -->
+        <mxCell id="atr_data_ingresso" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="data_ingresso" vertex="1"><mxGeometry height="40" width="108" x="490" y="650" as="geometry" /></mxCell>
+        <mxCell id="atr_status_conclusao" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="status_conclusao" vertex="1"><mxGeometry height="40" width="118" x="608" y="650" as="geometry" /></mxCell>
+        <!-- Atributos realiza_entrega -->
+        <mxCell id="atr_data_entrega" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="data_entrega" vertex="1"><mxGeometry height="40" width="105" x="705" y="615" as="geometry" /></mxCell>
+        <!-- Atributo presenca em participa_evento -->
+        <mxCell id="atr_presenca" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="presenca" vertex="1"><mxGeometry height="40" width="80" x="1010" y="660" as="geometry" /></mxCell>
+        <!-- Arestas de relacionamento -->
+        <mxCell id="redge_eum_m_1" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="e_usuario" target="rel_eum_mentor" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_eum_m_2" value="(0,1)" style="endArrow=none;startArrow=none;" edge="1" source="rel_eum_mentor" target="e_mentor" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_eum_c_1" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="e_usuario" target="rel_eum_coord" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_eum_c_2" value="(0,1)" style="endArrow=none;startArrow=none;" edge="1" source="rel_eum_coord" target="e_coordenador" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_eum_a_1" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="e_usuario" target="rel_eum_aluno" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_eum_a_2" value="(0,1)" style="endArrow=none;startArrow=none;" edge="1" source="rel_eum_aluno" target="e_aluno" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_cad_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_coordenador" target="rel_cadastra" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_cad_2" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="rel_cadastra" target="e_mentor" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_esc_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_mentor" target="rel_escreve" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_esc_2" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="rel_escreve" target="e_anotacao" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_ger_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_coordenador" target="assoc_gerencia" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_ger_2" value="(1,n)" style="endArrow=none;startArrow=none;" edge="1" source="assoc_gerencia" target="e_programa" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_pos_ind_1" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="e_programa" target="rel_possui_ind" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_pos_ind_2" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="rel_possui_ind" target="e_indicador" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_def_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_programa" target="rel_define" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_def_2" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="rel_define" target="e_atividade" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_aco_mentor" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_mentor" target="rel_acompanha" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_aco_aluno" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="rel_acompanha" target="e_aluno" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_aco_programa" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="rel_acompanha" target="e_programa" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_sob_1" value="" style="endArrow=none;startArrow=none;" edge="1" source="e_anotacao" target="rel_sobre" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_sob_2" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="rel_sobre" target="e_aluno" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_rea_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_mentor" target="rel_realiza" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_rea_2" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="rel_realiza" target="e_mentoria" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_ph_1" value="(1,1)" style="endArrow=none;startArrow=none;" edge="1" source="e_aluno" target="rel_possui_hist" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_ph_2" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="rel_possui_hist" target="e_historico" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_aval_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_aluno" target="assoc_avaliacao" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_aval_2" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="assoc_avaliacao" target="e_indicador" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_mat_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_aluno" target="assoc_matricula" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_mat_2" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="assoc_matricula" target="e_programa" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_re_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_aluno" target="assoc_realiza_entrega" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_re_2" value="(1,n)" style="endArrow=none;startArrow=none;" edge="1" source="assoc_realiza_entrega" target="e_atividade" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_pm_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_aluno" target="assoc_participa_m" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_pm_2" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="assoc_participa_m" target="e_mentoria" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_pe_1" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="e_aluno" target="assoc_participa_e" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="redge_pe_2" value="(0,n)" style="endArrow=none;startArrow=none;" edge="1" source="assoc_participa_e" target="e_evento" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Arestas de atributos -->
+        <mxCell id="ae_nome_u" style="endArrow=none;startArrow=none;" edge="1" source="e_usuario" target="atr_nome_u" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_email" style="endArrow=none;startArrow=none;" edge="1" source="e_usuario" target="atr_email" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_senha" style="endArrow=none;startArrow=none;" edge="1" source="e_usuario" target="atr_senha" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_cpf" style="endArrow=none;startArrow=none;" edge="1" source="e_usuario" target="atr_cpf" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_especialidade" style="endArrow=none;startArrow=none;" edge="1" source="e_mentor" target="atr_especialidade" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_tipo_vinculo" style="endArrow=none;startArrow=none;" edge="1" source="e_mentor" target="atr_tipo_vinculo" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_disponibilidade" style="endArrow=none;startArrow=none;" edge="1" source="e_mentor" target="atr_disponibilidade" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_ativo_mentor" style="endArrow=none;startArrow=none;" edge="1" source="e_mentor" target="atr_ativo_mentor" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_area" style="endArrow=none;startArrow=none;" edge="1" source="e_coordenador" target="atr_area" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_ativo" style="endArrow=none;startArrow=none;" edge="1" source="e_aluno" target="atr_ativo" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_titulo" style="endArrow=none;startArrow=none;" edge="1" source="e_programa" target="atr_titulo" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_inicio" style="endArrow=none;startArrow=none;" edge="1" source="e_programa" target="atr_inicio" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_fim" style="endArrow=none;startArrow=none;" edge="1" source="e_programa" target="atr_fim" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_status" style="endArrow=none;startArrow=none;" edge="1" source="e_atividade" target="atr_status" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_conteudo" style="endArrow=none;startArrow=none;" edge="1" source="e_anotacao" target="atr_conteudo_texto" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_data_reg" style="endArrow=none;startArrow=none;" edge="1" source="e_anotacao" target="atr_data_registro" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_duracao" style="endArrow=none;startArrow=none;" edge="1" source="e_mentoria" target="atr_duracao" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_data_m" style="endArrow=none;startArrow=none;" edge="1" source="e_mentoria" target="atr_data_m" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_tema" style="endArrow=none;startArrow=none;" edge="1" source="e_mentoria" target="atr_tema" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_formato" style="endArrow=none;startArrow=none;" edge="1" source="e_mentoria" target="atr_formato" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_nome_e" style="endArrow=none;startArrow=none;" edge="1" source="e_evento" target="atr_nome_e" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_data_e" style="endArrow=none;startArrow=none;" edge="1" source="e_evento" target="atr_data_e" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_local" style="endArrow=none;startArrow=none;" edge="1" source="e_evento" target="atr_local" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_data_inicio" style="endArrow=none;startArrow=none;" edge="1" source="e_historico" target="atr_data_inicio" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_data_fim" style="endArrow=none;startArrow=none;" edge="1" source="e_historico" target="atr_data_fim" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_empresa" style="endArrow=none;startArrow=none;" edge="1" source="e_historico" target="atr_empresa" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_cargo" style="endArrow=none;startArrow=none;" edge="1" source="e_historico" target="atr_cargo" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_renda" style="endArrow=none;startArrow=none;" edge="1" source="e_historico" target="atr_renda" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_nome_ind" style="endArrow=none;startArrow=none;" edge="1" source="e_indicador" target="atr_nome_ind" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_descricao_ind" style="endArrow=none;startArrow=none;" edge="1" source="e_indicador" target="atr_descricao_ind" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_nota" style="endArrow=none;startArrow=none;" edge="1" source="assoc_avaliacao" target="atr_nota" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_data_aval" style="endArrow=none;startArrow=none;" edge="1" source="assoc_avaliacao" target="atr_data_avaliacao" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_data_ingresso" style="endArrow=none;startArrow=none;" edge="1" source="assoc_matricula" target="atr_data_ingresso" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_status_conc" style="endArrow=none;startArrow=none;" edge="1" source="assoc_matricula" target="atr_status_conclusao" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_data_entrega" style="endArrow=none;startArrow=none;" edge="1" source="assoc_realiza_entrega" target="atr_data_entrega" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae_presenca" style="endArrow=none;startArrow=none;" edge="1" source="assoc_participa_e" target="atr_presenca" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Legenda -->
+        <mxCell id="legenda" value="LEGENDA:   🔵 Entidade regular   🟠 Entidade associativa   🟢 Relacionamento   🟡 Atributo" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontStyle=0;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry height="40" width="600" x="10" y="920" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
