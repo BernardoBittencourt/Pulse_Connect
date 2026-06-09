@@ -2,256 +2,140 @@
    DASHBOARD DE DESEMPENHO — ALUNO ATIVO
    ============================================== */
 
-/* Reutiliza .portal-badge definido em homepageAluno.css
-   (copiado aqui para evitar dependência de CSS cruzado) */
-.portal-badge {
-  display: inline-flex;
+/* ---- Search bar ---- */
+.dash-search {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-accent);
-  background: rgba(37, 176, 87, 0.1);
-  padding: 4px 10px;
-  border-radius: 20px;
-}
-
-/* ---- KPI Cards ---- */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 24px;
-  margin-bottom: 24px;
-}
-
-.kpi-card {
+  gap: 10px;
   background: var(--color-white);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  border-top: 3px solid transparent;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  color: var(--color-text-support);
 }
 
-.kpi-card--blue { border-top-color: var(--color-primary); }
-.kpi-card--green { border-top-color: var(--color-accent); }
-
-.kpi-card__valor {
-  font-size: 28px;
-  font-weight: 700;
+.dash-search input {
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
   color: var(--color-text);
-  line-height: 1;
+  background: transparent;
+  width: 100%;
 }
 
-.kpi-card--blue .kpi-card__valor { color: var(--color-primary); }
-.kpi-card--green .kpi-card__valor { color: var(--color-accent); }
-
-.kpi-card__label {
-  font-size: 12px;
-  color: var(--color-text-support);
-  font-weight: 500;
-}
-
-/* ---- Grid de desempenho ---- */
-.desempenho-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.desempenho-card {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.desempenho-card__header {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.desempenho-card__header h2 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.desempenho-card__subtitulo {
-  font-size: 12px;
+.dash-search input::placeholder {
   color: var(--color-text-support);
 }
 
-/* ---- Soft Skills ---- */
-.soft-skills-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.skill-row {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.skill-row__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.skill-row__nome {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-text);
-}
-
-.skill-row__valor {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.skill-row__valor small {
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--color-text-support);
-}
-
-.skill-bar {
-  height: 7px;
-  background: var(--color-border);
-  border-radius: 4px;
+/* ---- Dashboard card ---- */
+.dash-card {
+  margin-bottom: 20px;
+  padding: 0;
   overflow: hidden;
 }
 
-.skill-bar__fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 0.5s ease;
-}
-
-/* ---- Etapa no programa ---- */
-.etapa-programa {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.etapa-programa__info h2 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.etapa-programa__info p {
-  font-size: 13px;
-  color: var(--color-text-support);
-  margin-top: 2px;
-}
-
-.etapa-steps {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  flex-wrap: nowrap;
-}
-
-.etapa-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.etapa-step__bolinha {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--color-border);
-  color: var(--color-text-support);
-  font-size: 13px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--color-border);
-}
-
-.etapa-step--ok .etapa-step__bolinha {
-  background: var(--color-accent);
-  color: var(--color-white);
-  border-color: var(--color-accent);
-}
-
-.etapa-step--atual .etapa-step__bolinha {
+.dash-card__header {
   background: var(--color-primary);
   color: var(--color-white);
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(0,56,112,0.15);
+  padding: 20px 28px;
 }
 
-.etapa-step__label {
-  font-size: 11px;
-  color: var(--color-text-support);
-  text-align: center;
-  white-space: nowrap;
+.dash-card__header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
 }
 
-.etapa-step--atual .etapa-step__label {
-  color: var(--color-primary);
-  font-weight: 600;
+.dash-card__sub {
+  font-size: 13px;
+  opacity: 0.8;
 }
 
-.etapa-step__linha {
-  width: 40px;
-  height: 2px;
-  background: var(--color-border);
-  margin-bottom: 14px;
+/* ---- Barras de programas ---- */
+.programa-bars {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.prog-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.prog-row__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  min-width: 160px;
   flex-shrink: 0;
 }
 
-.etapa-step__linha--ok {
+.prog-row__track {
+  flex: 1;
+  height: 10px;
+  background: var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.prog-row__fill {
+  height: 100%;
+  border-radius: 6px;
   background: var(--color-accent);
+  transition: width 0.6s ease;
 }
 
-/* ---- Tabela de atividades ---- */
+.prog-row__pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* ---- Próximas atividades ---- */
 .proximas-card {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
-.proximas-card h2 {
-  font-size: 16px;
+.proximas-card h3 {
+  font-size: 15px;
   font-weight: 700;
   color: var(--color-primary);
-  margin-bottom: 2px;
+  margin-bottom: 16px;
 }
 
-.proximas-card__subtitulo {
-  font-size: 12px;
+.tabela-header {
+  display: grid;
+  grid-template-columns: 1fr 100px 100px 110px;
+  padding: 8px 0;
+  border-bottom: 2px solid var(--color-border);
+  margin-bottom: 4px;
+}
+
+.tabela-header span {
+  font-size: 11px;
+  font-weight: 700;
   color: var(--color-text-support);
-  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .tabela-atividades {
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
 .tabela-row {
   display: grid;
-  grid-template-columns: 1fr auto auto auto;
+  grid-template-columns: 1fr 100px 100px 110px;
   align-items: center;
-  gap: 16px;
   padding: 12px 0;
   border-bottom: 1px solid var(--color-border);
 }
@@ -266,17 +150,23 @@
   color: var(--color-text);
 }
 
-.tabela-row__tipo {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 20px;
-}
-
 .tabela-row__data {
   font-size: 13px;
   color: var(--color-text-support);
-  min-width: 100px;
-  text-align: right;
+}
+
+.tabela-row__tipo {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-support);
+}
+
+.tabela-row__status {
+  display: inline-flex;
+}
+
+.tabela-row__status .badge {
+  font-size: 11px;
 }
 
 .estado-vazio {
@@ -287,32 +177,21 @@
 }
 
 /* ---- Responsividade ---- */
-@media (max-width: 960px) {
-  .kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 768px) {
+  .prog-row__label {
+    min-width: 100px;
+    font-size: 12px;
   }
 
-  .desempenho-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .kpi-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
+  .tabela-header,
   .tabela-row {
     grid-template-columns: 1fr auto;
   }
 
-  .tabela-row__tipo,
-  .tabela-row__data {
+  .tabela-header span:nth-child(2),
+  .tabela-header span:nth-child(3),
+  .tabela-row__data,
+  .tabela-row__tipo {
     display: none;
-  }
-
-  .etapa-steps {
-    overflow-x: auto;
-    padding-bottom: 4px;
   }
 }

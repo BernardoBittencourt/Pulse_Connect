@@ -79,6 +79,8 @@ body {
   left: 0;
   height: 100vh;
   z-index: 100;
+  overflow-y: auto;
+  overflow-x: hidden;
   background-image: url('../assets/images/wave-top.png'), url('../assets/images/wave-bottom.png');
   background-position: top center, bottom center;
   background-repeat: no-repeat;
@@ -91,7 +93,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding-top: 120px;
+  padding-top: clamp(40px, 10vh, 120px);
   width: 100%;
 }
 
@@ -99,9 +101,10 @@ body {
   margin-top: 20px;
 }
 
-/* Espaçador flexível */
+/* Espaçador flexível — min-height: 0 permite comprimir em janelas pequenas */
 .sidebar__spacer {
   flex: 1 1 auto;
+  min-height: 0;
 }
 
 /* Seção inferior com logo e logout */
@@ -110,8 +113,12 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 24px;
-  padding-bottom: 80px;
+  padding-bottom: clamp(16px, 5vh, 80px);
+  padding-top: 8px;
   width: 100%;
+  background: #FDFCFF;
+  position: sticky;
+  bottom: 0;
 }
 
 /* Logo da Pulse Mais na sidebar (parte inferior, acima da onda) */
@@ -124,6 +131,42 @@ body {
   height: auto;
 }
 
+/* Wrapper clicável do avatar (link para Meu Perfil) */
+.sidebar__avatar-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  position: relative;
+  border-radius: var(--radius-sm);
+  outline-offset: 3px;
+}
+
+.sidebar__avatar-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+/* Hint "Meu Perfil" abaixo do avatar */
+.sidebar__avatar-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-primary);
+  opacity: 0;
+  transition: opacity 0.15s;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.sidebar__avatar-link:hover .sidebar__avatar-hint,
+.sidebar__avatar-link:focus-visible .sidebar__avatar-hint {
+  opacity: 1;
+}
+
+.sidebar__avatar-link:hover .sidebar__avatar {
+  opacity: 0.85;
+}
+
 /* Foto/avatar do coordenador */
 .sidebar__avatar {
   width: 160px;
@@ -131,6 +174,8 @@ body {
   border-radius: 0;
   object-fit: cover;
   border: none;
+  transition: opacity 0.15s;
+  cursor: pointer;
 }
 
 /* Nome do coordenador na sidebar */
