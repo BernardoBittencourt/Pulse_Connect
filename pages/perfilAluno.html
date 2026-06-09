@@ -57,26 +57,82 @@
     <div class="perfil-layout">
       <section class="perfil-card perfil-card--main">
         <div class="perfil-main-grid">
+          
+          <!-- COLUNA 1: IDENTIDADE (4 colunas) -->
           <aside class="perfil-identity">
             <img src="../assets/images/avatar.png" class="perfil-card__foto" id="perfilFoto" alt="Avatar da aluna">
-            <span class="badge badge--ativo">Programa atual</span>
-            <p class="perfil-card__programa" id="perfilPrograma">Conectadas 2025</p>
+            <p class="perfil-card__programa" id="perfilPrograma" style="margin-top: 16px;"></p>
           </aside>
 
+          <!-- COLUNA 2: DADOS (8 colunas) -->
           <div class="perfil-info">
-            <article class="perfil-section">
-              <h3>Nome Completo</h3>
-              <p id="perfilNome">Ana Beatriz</p>
-            </article>
-            <article class="perfil-section">
-              <h3>E-mail</h3>
-              <p id="perfilEmail">ana.beatriz@email.com</p>
-            </article>
-            <article class="perfil-section">
-              <h3>Telefone</h3>
-              <p id="perfilTelefone">(11) 98765-4321</p>
+            
+            <!-- DADOS PESSOAIS -->
+            <div class="perfil-info-group">
+              <div class="registration-section-header registration-section-header--blue">
+                <span>Dados pessoais</span>
+              </div>
+              <div class="perfil-info-grid">
+                <article class="perfil-section">
+                  <h3>Nome Completo</h3>
+                  <p id="perfilNome"></p>
+                </article>
+                <article class="perfil-section">
+                  <h3>CPF</h3>
+                  <p id="perfilCpf"></p>
+                </article>
+                <article class="perfil-section">
+                  <h3>E-mail</h3>
+                  <p id="perfilEmail"></p>
+                </article>
+                <article class="perfil-section">
+                  <h3>Telefone</h3>
+                  <p id="perfilTelefone"></p>
+                </article>
+                <article class="perfil-section">
+                  <h3>Data de Nascimento</h3>
+                  <p id="perfilDataNascimento"></p>
+                </article>
+                <article class="perfil-section">
+                  <h3>Naturalidade</h3>
+                  <p><span id="perfilCidade"></span> - <span id="perfilEstado"></span></p>
+                </article>
+              </div>
+            </div>
+
+            <!-- DADOS ACADÊMICOS -->
+            <div class="perfil-info-group">
+              <div class="registration-section-header registration-section-header--green">
+                <span>Dados acadêmicos</span>
+              </div>
+              <div class="perfil-info-grid-3">
+                <article class="perfil-section">
+                  <h3>Data de Ingresso</h3>
+                  <p id="perfilDataIngresso"></p>
+                </article>
+                <article class="perfil-section">
+                  <h3>Escolaridade</h3>
+                  <p id="perfilEscolaridade"></p>
+                </article>
+                <article class="perfil-section">
+                  <h3>Status Profissional</h3>
+                  <p id="perfilStatusProfissional"></p>
+                </article>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- COLUNA 3: OBSERVAÇÕES (4 colunas) -->
+          <div class="perfil-observation-area">
+            <div class="registration-section-header" style="background: var(--color-gray); color: var(--color-text-support);">
+              <span>Observações</span>
+            </div>
+            <article class="perfil-section" style="flex: 1; min-height: 200px;">
+              <p id="perfilObservacoes"></p>
             </article>
           </div>
+
         </div>
 
         <div class="perfil-indicadores">
@@ -132,7 +188,7 @@
         </div>
 
         <div class="perfil-footer">
-          <button class="btn btn--outline">Editar Dados</button>
+          <button class="btn btn--outline" id="btnEditar">Editar Dados</button>
           <button class="btn btn--danger" id="btnExcluir">Excluir Perfil</button>
         </div>
       </section>

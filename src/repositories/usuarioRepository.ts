@@ -6,6 +6,7 @@ export interface Usuario {
   email: string;
   senha: string;
   cpf: string;
+  foto_url?: string;
 }
 
 export interface CreateUsuarioData {
@@ -13,6 +14,7 @@ export interface CreateUsuarioData {
   email: string;
   senha: string;
   cpf: string;
+  foto_url?: string;
 }
 
 export async function findAll(): Promise<Usuario[]> {

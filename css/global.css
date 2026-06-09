@@ -326,39 +326,42 @@ body {
 .badge--pendente { background: rgba(245,158,11,0.15); color: var(--color-warning); }
 
 /* =============================================
-   MODAIS
+   MODAIS (Corrigidos para aparecerem acima de tudo)
    ============================================= */
-.modal-overlay {
+.modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999;
+  z-index: 9999; /* Acima da sidebar (100) e topbar (10) */
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s;
+  transition: all 0.3s ease;
 }
 
-.modal-overlay.aberto {
+.modal.aberto {
   opacity: 1;
   pointer-events: all;
 }
 
-.modal {
+.modal__content {
   background: var(--color-white);
   border-radius: var(--radius-lg);
   padding: 32px;
   max-width: 440px;
   width: 90%;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-  transform: scale(0.95);
-  transition: transform 0.2s;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transform: translateY(20px);
+  transition: all 0.3s ease;
 }
 
-.modal-overlay.aberto .modal {
-  transform: scale(1);
+.modal.aberto .modal__content {
+  transform: translateY(0);
 }
 
 .modal__icon {
@@ -433,4 +436,68 @@ body {
 .form-group input::placeholder,
 .form-group textarea::placeholder {
   color: var(--color-text-support);
+}
+
+/* =============================================
+   RESPONSIVIDADE (Mobile) — Sem afetar Desktop
+   ============================================= */
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 10000;
+    width: 260px;
+  }
+
+  .sidebar.aberta {
+    transform: translateX(0);
+  }
+
+  /* Overlay para fechar sidebar ao clicar fora */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+    display: none;
+  }
+
+  .sidebar-overlay.ativa {
+    display: block;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding: 80px 20px 32px !important;
+  }
+
+  .page-topbar {
+    left: 0 !important;
+    width: 100% !important;
+    padding: 12px 20px !important;
+  }
+
+  .page-topbar h2 {
+    font-size: 18px;
+  }
+
+  .btn {
+    width: 100%; /* Botões ocupam largura total no mobile */
+    justify-content: center;
+  }
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
 }

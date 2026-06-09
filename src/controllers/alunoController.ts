@@ -20,6 +20,7 @@ export const listar = asyncHandler(async (req: Request, res: Response) => {
   // indefinido, e o service aplica o default = true.
 
   const alunos = await svc.listarAlunos(filtros);
+  console.log(`[API] Listando ${alunos.length} alunos (Filtros: ${JSON.stringify(filtros)})`);
   res.json(alunos);
 });
 

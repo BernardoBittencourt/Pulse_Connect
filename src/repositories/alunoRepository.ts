@@ -4,11 +4,31 @@ export interface Aluno {
   id_usuario: number;
   id_mentor: number | null;
   ativo: boolean;
+  telefone?: string;
+  data_nascimento?: string;
+  cidade_nascimento?: string;
+  estado_nascimento?: string;
+  programa_ingresso?: string;
+  data_ingresso?: string;
+  escolaridade?: string;
+  status_profissional?: string;
+  observacoes?: string;
 }
 
 export interface CreateAlunoData {
-  id_usuario: number;
-  id_mentor?: number | null;
+  nome: string;
+  email: string;
+  cpf: string;
+  telefone?: string;
+  data_nascimento?: string;
+  cidade_nascimento?: string;
+  estado_nascimento?: string;
+  programa_ingresso?: string;
+  data_ingresso?: string;
+  escolaridade?: string;
+  status_profissional?: string;
+  observacoes?: string;
+  foto_url?: string;
 }
 
 export interface AlunoComUsuario extends Aluno {
@@ -16,6 +36,7 @@ export interface AlunoComUsuario extends Aluno {
     nome: string;
     email: string;
     cpf: string;
+    foto_url?: string;
   };
 }
 
@@ -121,11 +142,44 @@ export async function findByIdComUsuario(
 }
 
 export async function create(data: CreateAlunoData): Promise<Aluno> {
-  const { data: result, error } = await supabase
-    .from("aluno")
-    .insert(data)
+  // 1. Criar o usuário primeiro (usando o repo de usuário ou direto via supabase)
+  // Nota: Como não temos o service de usuário aqui de forma limpa sem circular, 
+  // vamos assumir que o service chamador cuida disso ou fazemos via transação manual.
+  // Para manter a simplicidade e seguir o padrão do projeto:
+  
+  const { data: usuario, error: userError } = await supabase
+    .from("usuario")
+    .insert({
+      nome: data.nome,
+      email: data.email,
+      cpf: data.cpf,
+      senha: "pulse-mais-default", // Senha temporária padrão
+      foto_url: data.foto_url
+    })
     .select()
     .single();
+
+  if (userError) throw userError;
+
+  // 2. Criar o registro do aluno vinculado
+  const { data: result, error } = await supabase
+    .from("aluno")
+    .insert({
+      id_usuario: usuario.id_usuario,
+      telefone: data.telefone,
+      data_nascimento: data.data_nascimento,
+      cidade_nascimento: data.cidade_nascimento,
+      estado_nascimento: data.estado_nascimento,
+      programa_ingresso: data.programa_ingresso,
+      data_ingresso: data.data_ingresso,
+      escolaridade: data.escolaridade,
+      status_profissional: data.status_profissional,
+      observacoes: data.observacoes,
+      ativo: true
+    })
+    .select()
+    .single();
+
   if (error) throw error;
   return result;
 }

@@ -1,4 +1,5 @@
 import express from 'express';
+import path from 'path';
 import { errorHandler } from './middlewares/errorHandler';
 import { supabase } from './db/supabaseClient';
 import { usuarioRoutes } from './routes/usuarioRoutes';
@@ -22,6 +23,9 @@ import { apiDocsHtml } from './docs/apiDocs';
 const app = express();
 
 app.use(express.json());
+
+// Servir arquivos estáticos (Frontend)
+app.use(express.static(path.join(__dirname, '../')));
 
 app.get("/health", async (_req, res) => {
   try {
