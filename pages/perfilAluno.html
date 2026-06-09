@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Mais — Perfil da Aluna</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/perfil.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- Seção superior: avatar, nome e navegação -->
+    <div class="sidebar__top">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+        <img src="../assets/images/avatar.png" class="sidebar__avatar" alt="Avatar do usuário">
+      </div>
+      <nav class="sidebar__nav">
+        <a href="homepage.html" class="sidebar__link">Homepage</a>
+        <a href="alunos.html" class="sidebar__link ativo">Alunos</a>
+        <a href="dashboard.html" class="sidebar__link">Dashboard</a>
+      </nav>
+    </div>
+
+    <!-- Espaçador flexível -->
+    <div class="sidebar__spacer"></div>
+
+    <!-- Seção inferior: logo e logout -->
+    <div class="sidebar__bottom">
+      <div class="sidebar__logo">
+        <img src="../assets/images/logoAzul.png" alt="Pulse Mais">
+      </div>
+      <div class="sidebar__logout">
+        <button class="sidebar__link" onclick="logout()"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>Sair</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content">
+
+    <div class="page-topbar">
+      <h2>Perfil</h2>
+    </div>
+
+    <div class="page-header">
+      <a href="alunos.html" style="display:inline-flex; align-items:center; gap:6px; color:var(--color-text-support); font-size:13px; text-decoration:none; margin-bottom:12px;">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Voltar para Alunos
+      </a>
+      <h1>Perfil da Aluna</h1>
+    </div>
+
+    <div class="perfil-layout">
+      <section class="perfil-card perfil-card--main">
+        <div class="perfil-main-grid">
+          <aside class="perfil-identity">
+            <img src="../assets/images/avatar.png" class="perfil-card__foto" id="perfilFoto" alt="Avatar da aluna">
+            <span class="badge badge--ativo">Programa atual</span>
+            <p class="perfil-card__programa" id="perfilPrograma">Conectadas 2025</p>
+          </aside>
+
+          <div class="perfil-info">
+            <article class="perfil-section">
+              <h3>Nome Completo</h3>
+              <p id="perfilNome">Ana Beatriz</p>
+            </article>
+            <article class="perfil-section">
+              <h3>E-mail</h3>
+              <p id="perfilEmail">ana.beatriz@email.com</p>
+            </article>
+            <article class="perfil-section">
+              <h3>Telefone</h3>
+              <p id="perfilTelefone">(11) 98765-4321</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="perfil-indicadores">
+          <h3>Indicadores</h3>
+          <div class="indicadores-grid">
+            <article class="indicador-card indicador-card--blue">
+              <span class="indicador-card__valor">96%</span>
+              <span class="indicador-card__label">Frequência</span>
+            </article>
+            <article class="indicador-card indicador-card--green">
+              <span class="indicador-card__valor">3</span>
+              <span class="indicador-card__label">Programas</span>
+            </article>
+            <article class="indicador-card indicador-card--blue">
+              <span class="indicador-card__valor">12</span>
+              <span class="indicador-card__label">Eventos</span>
+            </article>
+            <article class="indicador-card indicador-card--green">
+              <span class="indicador-card__valor">4</span>
+              <span class="indicador-card__label">Mentorias</span>
+            </article>
+            <article class="indicador-card indicador-card--button">
+              <a id="btnFrequencia" href="frequencia.html?id=1" class="btn btn--primary">Registrar Frequência</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="perfil-historico">
+          <h3>Histórico de Programas</h3>
+          <div class="card">
+            <div class="historico-item">
+              <div>
+                <p class="historico-item__nome">Conectadas 2024</p>
+                <p class="historico-item__data">Jan 2024 — Dez 2024</p>
+              </div>
+              <span class="badge badge--ativo">Concluído</span>
+            </div>
+            <div class="historico-item">
+              <div>
+                <p class="historico-item__nome">Conectadas 2025</p>
+                <p class="historico-item__data">Jan 2025 — Em andamento</p>
+              </div>
+              <span class="badge badge--pendente">Em andamento</span>
+            </div>
+            <div class="historico-item">
+              <div>
+                <p class="historico-item__nome">Evento Demo Day</p>
+                <p class="historico-item__data">Jun 2024</p>
+              </div>
+              <span class="badge badge--ativo">Participou</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="perfil-footer">
+          <button class="btn btn--outline">Editar Dados</button>
+          <button class="btn btn--danger" id="btnExcluir">Excluir Perfil</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO -->
+<div class="modal-overlay" id="modalExclusao">
+  <div class="modal">
+
+    <div class="modal__icon">
+      <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#DC2626" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+    </div>
+
+    <h2>Excluir perfil?</h2>
+    <p>Tem certeza que deseja excluir o perfil de <strong id="nomeExcluir">Ana Beatriz</strong>? Esta ação desativará o registro da aluna na plataforma.</p>
+
+    <div class="modal__actions">
+      <button class="btn btn--outline" id="btnCancelarExclusao">Cancelar</button>
+      <button class="btn btn--danger" id="btnConfirmarExclusao">Sim, excluir</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/perfilAluno.js"></script>
+</body>
+</html>
