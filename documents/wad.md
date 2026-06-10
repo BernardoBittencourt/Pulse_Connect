@@ -2440,7 +2440,7 @@ O `asyncHandler` recebe uma função assíncrona como parâmetro e retorna uma n
 
 #### Justificativa
 
-A adoção desse padrão evitou repetição de blocos `try/catch` em todos os Controllers da aplicação. Com isso, o código ficou mais limpo, padronizado e de mais fácil manutenção.
+A adoção desse padrão evitou repetição de blocos do tipo `try/catch` em todos os Controllers da aplicação. Com isso, o código ficou mais limpo, padronizado e de mais fácil manutenção.
 
 ---
 
