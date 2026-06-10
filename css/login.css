@@ -58,28 +58,38 @@ body {
 }
 
 .left__logo {
-  width: 200px;
-  /* SUBSTITUA: <img src="assets/images/logo.png" class="left__logo"> */
-  background: rgba(255,255,255,0.1);
-  height: 80px;
-  border-radius: 12px;
+  width: 160px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
 }
 
-.left__title {
+.left__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.left__logo-text {
   color: var(--color-white);
-  font-size: 28px;
+  font-size: 20px;
   font-weight: 700;
-  text-align: center;
+  letter-spacing: 2px;
+}
+
+.left__connect {
+  color: #00E5FF;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 .left__subtitle {
   color: rgba(255,255,255,0.7);
-  font-size: 15px;
+  font-size: 14px;
   text-align: center;
-  max-width: 320px;
+  max-width: 280px;
 }
 
 /* Lado direito: formulário de login */
@@ -94,10 +104,11 @@ body {
 }
 
 .right h2 {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-text);
   margin-bottom: 8px;
+  letter-spacing: -0.5px;
 }
 
 .right .subtitulo {
@@ -157,6 +168,55 @@ form {
 }
 
 .btn-entrar:hover { opacity: 0.9; }
+
+/* Checkbox "Lembrar meu nome" */
+.lembrar-grupo {
+  margin-top: -4px;
+}
+
+.lembrar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-support);
+  cursor: pointer;
+}
+
+.lembrar-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Botão Cadastre-se */
+.btn-cadastrar {
+  padding: 13px;
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn-cadastrar:hover {
+  background: rgba(0, 56, 112, 0.06);
+}
+
+/* Link de acesso */
+.link-acesso {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: -4px;
+}
 
 .mensagem-erro {
   color: #DC2626;

@@ -1,0 +1,81 @@
+/* Reutiliza os estilos da homepage do aluno ativo */
+@import url('./homepageAluno.css');
+
+/* Badge do ex-aluno */
+.portal-badge--exaluno {
+  color: var(--color-warning);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+/* Banner do ex-aluno */
+.banner-exaluno {
+  background: linear-gradient(135deg, #003870 0%, #005ba5 100%);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  margin-bottom: 28px;
+  margin-top: 24px;
+  color: var(--color-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-exaluno::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+
+.banner-exaluno__ola {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.banner-exaluno__nome {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.banner-exaluno__desc {
+  font-size: 14px;
+  opacity: 0.85;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.banner-exaluno__badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Grid de ação do ex-aluno (3 cards) */
+.acoes-grid-exaluno {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 900px) {
+  .acoes-grid-exaluno {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .acoes-grid-exaluno {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-exaluno {
+    padding: 24px 20px;
+  }
+}

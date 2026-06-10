@@ -14,27 +14,24 @@
   <!-- LADO ESQUERDO: Azul com logo e frase -->
   <div class="left">
     <div class="left__logo">
-      <!--
-        SUBSTITUA ESTE BLOCO PELA TAG ABAIXO:
-        <img src="assets/images/logo.png" alt="Logo Pulse Mais" style="width:200px;">
-      -->
-      <span style="color:white; font-size:18px; font-weight:700;">PULSE MAIS</span>
+      <img src="assets/images/logo.png" alt="Logo Pulse Mais" onerror="this.style.display='none'">
+      <span class="left__logo-text">PULSE MAIS</span>
     </div>
-    <h1 class="left__title">Transformando vidas<br>pela tecnologia</h1>
+    <span class="left__connect">PULSE CONNECT</span>
     <p class="left__subtitle">
-      Plataforma centralizada de gestão de alunos e impacto social da Pulse Mais.
+      Conectando talentos, construindo futuros.
     </p>
   </div>
 
   <!-- LADO DIREITO: Formulário de login -->
   <div class="right">
-    <h2>Bem-vindo(a)</h2>
-    <p class="subtitulo">Acesse sua conta para continuar</p>
+    <h2>BEM-VINDO(A)!</h2>
+    <p class="subtitulo">Faça login para acessar sua conta</p>
 
     <form id="loginForm">
 
       <div class="input-group">
-        <label for="email">E-mail</label>
+        <label for="email">E-mail ou usuário</label>
         <input
           type="email"
           id="email"
@@ -55,6 +52,12 @@
         >
       </div>
 
+      <div class="lembrar-grupo">
+        <label class="lembrar-label">
+          <input type="checkbox" id="lembrarNome"> Lembrar meu nome
+        </label>
+      </div>
+
       <!-- Mensagem de erro (fica oculta até ser ativada pelo JS) -->
       <p class="mensagem-erro" id="mensagemErro">
         E-mail ou senha inválidos. Tente novamente.
@@ -63,6 +66,12 @@
       <button type="submit" class="btn-entrar" id="btnEntrar">
         Entrar
       </button>
+
+      <button type="button" class="btn-cadastrar">
+        Cadastre-se
+      </button>
+
+      <p class="link-acesso">Aqui está seu acesso?</p>
 
     </form>
   </div>
