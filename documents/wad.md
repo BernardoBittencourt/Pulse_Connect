@@ -992,14 +992,20 @@ As entidades identificadas no projeto incluem:
 
 * `Acompanha`
 * `Aluno`
+* `AnotacaoPrivada`
 * `Atividade`
 * `Avaliacao`
+* `Dashboard`
 * `Entrega`
 * `Evento`
+* `Gerencia`
 * `HistoricoProfissional`
+* `Importacao`
 * `Indicador`
+* `Matricula`
 * `Mentor`
 * `Mentoria`
+* `ParticipaEvento`
 * `Programa`
 * `Usuario`
 
@@ -1012,6 +1018,8 @@ Essas entidades são responsáveis por representar os objetos de negócio e seus
 A utilização da arquitetura em camadas permite separar responsabilidades específicas dentro do sistema, tornando o desenvolvimento mais organizado e reduzindo o acoplamento entre componentes. Essa organização facilita a manutenção do código, a implementação de novas funcionalidades e futuras expansões da aplicação.
 
 Além disso, a estrutura adotada favorece a reutilização de componentes e a aplicação de boas práticas de desenvolvimento, permitindo que alterações em uma camada causem menor impacto nas demais partes do sistema.
+
+> **Nota de Revisão (Sprint 4):** Como apontado no feedback da professora, o Banco de Dados está na camada Modelo do diagrama, sendo uma infraestrutura separada da arquitetura. A estrutura será corrigida antes da entrega da sprint 4.
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
