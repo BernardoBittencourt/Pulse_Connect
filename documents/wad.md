@@ -2367,15 +2367,19 @@ Exemplo:
 
 - `acompanhaRepository.ts`
 - `alunoRepository.ts`
+- `anotacaoPrivadaRepository.ts`
 - `atividadeRepository.ts`
 - `avaliacaoRepository.ts`
 - `dashboardRepository.ts`
 - `entregaRepository.ts`
 - `eventoRepository.ts`
+- `gerenciaRepository.ts`
 - `historicoProfissionalRepository.ts`
 - `indicadorRepository.ts`
-- `mentorRepository.ts`
+- `matriculaRepository.ts`
 - `mentoriaRepository.ts`
+- `mentorRepository.ts`
+- `participaEventoRepository.ts`
 - `programaRepository.ts`
 - `usuarioRepository.ts`
 
@@ -2401,16 +2405,20 @@ Exemplo:
 
 - `acompanhaService.ts`
 - `alunoService.ts`
+- `anotacaoPrivadaService.ts`
 - `atividadeService.ts`
 - `avaliacaoService.ts`
 - `dashboardService.ts`
 - `emailService.ts`
 - `entregaService.ts`
 - `eventoService.ts`
+- `gerenciaService.ts`
 - `importacaoService.ts`
 - `indicadorService.ts`
-- `mentorService.ts`
+- `matriculaService.ts`
 - `mentoriaService.ts`
+- `mentorService.ts`
+- `participaEventoService.ts`
 - `programaService.ts`
 - `usuarioService.ts`
 
@@ -2494,6 +2502,8 @@ Por exemplo:
 #### Benefícios
 
 A aplicação do SRP reduziu o acoplamento entre as camadas e tornou o sistema mais organizado, reutilizável e de fácil manutenção.
+
+> **Nota de Revisão (Sprint 4):** A documentação dos padrões de projeto foi atualizada para refletir a estrutura atual da aplicação após a consolidação da camada de negócio. Foram revisados os exemplos utilizados nas seções de Repository Pattern e Service Layer, substituindo referências desatualizadas por entidades efetivamente presentes no projeto. Além disso, foram incluídos os repositórios e serviços adicionados durante a evolução do domínio, garantindo alinhamento entre a documentação arquitetural e a implementação mais recente do sistema.
 
 ## 3.3. Wireframes (sprint 2)
 
