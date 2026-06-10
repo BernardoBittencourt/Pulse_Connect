@@ -1,162 +1,156 @@
-// =============================================
-// DADOS DE EXEMPLO (futuramente virão da API)
-// =============================================
-const alunos = [
-  { id: 1, nome: 'Ana Beatriz',    programa: 'Conectadas 2025',  inicial: 'A' },
-  { id: 2, nome: 'Carla Souza',    programa: 'Capacitadas 2024', inicial: 'C' },
-  { id: 3, nome: 'Fernanda Lima',  programa: 'Conectadas 2025',  inicial: 'F' },
-  { id: 4, nome: 'Juliana Ramos',  programa: 'Transformadas',    inicial: 'J' },
-  { id: 5, nome: 'Maria Clara',    programa: 'Conectadas 2024',  inicial: 'M' },
-  { id: 6, nome: 'Patrícia Alves', programa: 'Capacitadas 2025', inicial: 'P' },
-  { id: 7, nome: 'Roberta Nunes',  programa: 'Conectadas 2025',  inicial: 'R' },
-  { id: 8, nome: 'Tatiane Melo',   programa: 'Transformadas',    inicial: 'T' },
-];
+document.addEventListener('DOMContentLoaded', function() {
 
-// Pega os elementos do HTML
-const listaAlunos  = document.getElementById('listaAlunos');
-const campoBusca   = document.getElementById('campoBusca');
-const contador     = document.getElementById('contador');
-const estadoVazio  = document.getElementById('estadoVazio');
-const filterToggle = document.getElementById('filterToggle');
-const filterMenu = document.getElementById('filterMenu');
-const filterItems = document.querySelectorAll('.filter-dropdown__item');
+  const campoBusca   = document.getElementById('campoBusca');
+  const filterToggle = document.getElementById('filterToggle');
+  const filterMenu   = document.getElementById('filterMenu');
+  const listaAlunos  = document.getElementById('listaAlunos');
+  const contador     = document.getElementById('contador');
+  const filterItems  = document.querySelectorAll('.filter-dropdown__item');
 
-// Variável para armazenar a categoria selecionada
-let categoriaFiltrada = 'todas';
+  let alunos = [];
+  let categoriaFiltro = 'todas';
 
-// =============================================
-// FUNÇÃO: Renderiza os cards de alunos
-// =============================================
-function renderizarAlunos(lista) {
+  let todosAlunosRaw = []; // Guarda a lista bruta da API para saber se o banco está vazio
 
-  // Limpa o conteúdo atual
-  listaAlunos.innerHTML = '';
+  // =============================================
+  // CARREGAR ALUNOS DA API
+  // =============================================
+  async function carregarAlunos() {
+    try {
+      contador.textContent = 'Carregando alunos...';
+      const response = await fetch('/alunos');
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Erro na resposta da API:', response.status, errorText);
+        throw new Error(`Erro ${response.status}: Falha ao buscar alunos no servidor.`);
+      }
+      
+      const data = await response.json();
+      console.log('Dados carregados:', data); // Log para debug no console do navegador
+      todosAlunosRaw = data;
+      
+      // Mapeia os dados da API garantindo que usuario exista
+      alunos = data.map(item => {
+        const nome = item.usuario ? item.usuario.nome : 'Sem Nome';
+        const programa = item.programa_ingresso || 'Não informado';
+        
+        return {
+          id: item.id_usuario,
+          nome: nome,
+          programa: programa,
+          inicial: nome.charAt(0).toUpperCase(),
+          categoria: programa.toLowerCase(),
+          foto: item.usuario.foto_url // Pega a foto do banco
+        };
+      });
 
-  // Se a lista estiver vazia, mostra o estado vazio
-  if (lista.length === 0) {
-    estadoVazio.style.display = 'flex';
-    listaAlunos.style.display = 'none';
-    contador.textContent = 'Nenhum aluno encontrado';
-    return;
+      filtrarAlunos();
+    } catch (error) {
+      console.error('Erro detalhado:', error);
+      contador.textContent = 'Erro ao carregar alunos.';
+      listaAlunos.innerHTML = `
+        <div style="grid-column: 1/-1; text-align:center; padding: 40px;">
+          <p style="color: var(--color-danger); font-weight: 600; margin-bottom: 12px;">Não foi possível carregar a lista de alunos.</p>
+          <p style="font-size: 13px; color: var(--color-text-support);">Certifique-se de que o servidor backend está rodando e conectado ao banco de dados.</p>
+          <button class="btn btn--outline" onclick="location.reload()" style="margin-top: 20px;">Tentar novamente</button>
+        </div>
+      `;
+    }
   }
 
-  // Esconde o estado vazio e mostra a grade
-  estadoVazio.style.display = 'none';
-  listaAlunos.style.display = 'grid';
+  function renderizarAlunos(lista) {
+    listaAlunos.innerHTML = '';
+    const estadoVazio = document.getElementById('estadoVazio');
+    const msgVazia   = document.getElementById('estadoVazioMensagem');
+    const btnVazio   = document.getElementById('btnEstadoVazio');
 
-  // Atualiza o contador
-  contador.textContent = `Exibindo ${lista.length} aluno(s)`;
-
-  // Cria um card para cada aluno da lista
-  lista.forEach(function(aluno) {
-
-    // Cria o elemento <a> (link clicável)
-    const card = document.createElement('a');
-    card.href = `perfilAluno.html?id=${aluno.id}`;
-    card.className = 'aluno-card';
-
-    // Define o conteúdo interno do card (retângulo com ícone SVG, infos abaixo)
-    card.innerHTML = `
-      <div class="aluno-card__foto">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7h14c0-3.866-3.134-7-7-7z" />
-        </svg>
-      </div>
-      <div class="aluno-card__info">
-        <span class="aluno-card__nome">${aluno.nome}</span>
-        <span class="aluno-card__programa">${aluno.programa}</span>
-        <span class="badge badge--ativo">Ativo</span>
-      </div>
-    `;
-
-    // Adiciona o card à grade
-    listaAlunos.appendChild(card);
-  });
-}
-
-// =============================================
-// FUNÇÃO: Filtra alunos pelo texto da busca
-// =============================================
-function filtrarAlunos() {
-  // Pega o texto digitado, converte para minúsculas
-  const texto = campoBusca.value.toLowerCase().trim();
-
-  // Filtra o array de alunos
-  const filtrados = alunos.filter(function(aluno) {
-    // Filtro por texto (nome ou programa)
-    const correspondeTexto = (
-      aluno.nome.toLowerCase().includes(texto) ||
-      aluno.programa.toLowerCase().includes(texto)
-    );
-
-    // Filtro por categoria
-    let correspondeCategoria = true;
-    if (categoriaFiltrada !== 'todas') {
-      const programaLower = aluno.programa.toLowerCase();
-      if (categoriaFiltrada === 'capacitado') {
-        correspondeCategoria = programaLower.includes('capacitadas') || programaLower.includes('capacitado');
-      } else if (categoriaFiltrada === 'transformado') {
-        correspondeCategoria = programaLower.includes('transformadas') || programaLower.includes('transformado');
-      } else if (categoriaFiltrada === 'conectado') {
-        correspondeCategoria = programaLower.includes('conectadas') || programaLower.includes('conectado');
-      }
+    // Caso 1: Banco de dados totalmente vazio
+    if (todosAlunosRaw.length === 0) {
+      estadoVazio.style.display = 'flex';
+      msgVazia.textContent = 'Não há alunos a ser carregados ainda. Que tal cadastrar o primeiro e começar a gerenciar sua turma?';
+      btnVazio.style.display = 'inline-flex';
+      contador.textContent = '0 alunos no sistema';
+      return;
     }
 
-    return correspondeTexto && correspondeCategoria;
-  });
+    // Caso 2: Existem alunos, mas o filtro atual não retornou nada
+    if (lista.length === 0) {
+      estadoVazio.style.display = 'flex';
+      msgVazia.textContent = 'Nenhum aluno encontrado para os critérios de busca selecionados.';
+      btnVazio.style.display = 'none';
+      contador.textContent = '0 alunos encontrados';
+      return;
+    }
 
-  // Re-renderiza com os resultados filtrados
-  renderizarAlunos(filtrados);
-}
+    // Caso 3: Existem alunos a serem exibidos
+    estadoVazio.style.display = 'none';
+    contador.textContent = `${lista.length} aluno(s) encontrado(s)`;
 
-// =============================================
-// INICIALIZAÇÃO
-// =============================================
-document.addEventListener('DOMContentLoaded', function() {
-  // Atualiza o nome na sidebar
-  const nome = localStorage.getItem('nomeUsuario') || 'C';
-  const avatarLetra = document.getElementById('avatarLetra');
-  const nomeCoord   = document.getElementById('nomeCoord');
-  if (avatarLetra) avatarLetra.textContent = nome.charAt(0).toUpperCase();
-  if (nomeCoord) nomeCoord.textContent = nome;
+    lista.forEach(aluno => {
+      const card = document.createElement('a');
+      card.href = `perfilAluno.html?id=${aluno.id}`;
+      card.className = 'aluno-card';
+      
+      const conteudoFoto = aluno.foto 
+        ? `<img src="${aluno.foto}" alt="Avatar de ${aluno.nome}" style="width: 100%; height: 100%; object-fit: cover;">`
+        : `<svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color: var(--color-accent); opacity: 0.8;">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>`;
 
-  // Mostra todos os alunos ao carregar
-  renderizarAlunos(alunos);
+      card.innerHTML = `
+        <div class="aluno-card__foto">
+          ${conteudoFoto}
+        </div>
+        <div class="aluno-card__info">
+          <h3 class="aluno-card__nome">${aluno.nome}</h3>
+          <p class="aluno-card__programa">${aluno.programa}</p>
+        </div>
+      `;
+      listaAlunos.appendChild(card);
+    });
+  }
 
-  // Escuta o campo de busca e filtra conforme o usuário digita
+  function filtrarAlunos() {
+    const termo = campoBusca.value.toLowerCase();
+
+    const filtrados = alunos.filter(aluno => {
+      const matchTermo = aluno.nome.toLowerCase().includes(termo) || 
+                         aluno.programa.toLowerCase().includes(termo);
+      
+      let matchCategoria = true;
+      if (categoriaFiltro !== 'todas') {
+        matchCategoria = aluno.categoria.includes(categoriaFiltro);
+      }
+
+      return matchTermo && matchCategoria;
+    });
+
+    renderizarAlunos(filtrados);
+  }
+
+  // Eventos
   campoBusca.addEventListener('input', filtrarAlunos);
 
-  // Toggle do menu de filtros
-  filterToggle.addEventListener('click', function() {
-    filterMenu.classList.toggle('active');
+  filterToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    filterMenu.classList.toggle('show');
   });
 
-  // Fecha o menu ao clicar fora
-  document.addEventListener('click', function(e) {
-    if (!filterToggle.contains(e.target) && !filterMenu.contains(e.target)) {
-      filterMenu.classList.remove('active');
-    }
-  });
+  document.addEventListener('click', () => filterMenu.classList.remove('show'));
 
-  // Adiciona event listeners aos itens do dropdown de filtro
-  filterItems.forEach(function(item) {
+  filterItems.forEach(item => {
     item.addEventListener('click', function() {
-      // Remove a classe 'active' de todos os itens
       filterItems.forEach(i => i.classList.remove('active'));
-      
-      // Adiciona a classe 'active' ao item clicado
-      item.classList.add('active');
-      
-      // Atualiza a categoria filtrada
-      categoriaFiltrada = item.getAttribute('data-category');
-      
-      // Fecha o menu
-      filterMenu.classList.remove('active');
-      
-      // Re-filtra os alunos
+      this.classList.add('active');
+      categoriaFiltro = this.dataset.category;
       filtrarAlunos();
     });
   });
+
+  // Inicialização
+  carregarAlunos();
+
 });
 
 function logout() {

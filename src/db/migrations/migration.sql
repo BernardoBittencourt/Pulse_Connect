@@ -9,6 +9,7 @@ CREATE TABLE usuario (
   email      VARCHAR(150)  NOT NULL,
   senha      VARCHAR(255)  NOT NULL,
   cpf        VARCHAR(11)   NOT NULL,
+  foto_url   TEXT,
   CONSTRAINT uq_usuario_email UNIQUE (email),
   CONSTRAINT uq_usuario_cpf   UNIQUE (cpf)
 );
@@ -91,6 +92,15 @@ CREATE TABLE aluno (
   id_usuario INT      PRIMARY KEY,
   id_mentor  INT,
   ativo      BOOLEAN  NOT NULL DEFAULT TRUE,
+  telefone            VARCHAR(20),
+  data_nascimento     DATE,
+  cidade_nascimento   VARCHAR(100),
+  estado_nascimento   VARCHAR(2),
+  programa_ingresso   VARCHAR(100),
+  data_ingresso       DATE,
+  escolaridade        VARCHAR(100),
+  status_profissional VARCHAR(100),
+  observacoes         TEXT,
   CONSTRAINT fk_aluno_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
   CONSTRAINT fk_aluno_mentor FOREIGN KEY (id_mentor)

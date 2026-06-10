@@ -1,0 +1,186 @@
+@import url('../css/global.css');
+@import url('../css/perfil.css');
+
+/* Alinhamento de margens laterais conforme o padrão */
+.page-header,
+.dashboard-content {
+  margin-left: 48px;
+  margin-right: 48px;
+}
+
+.dashboard-section {
+  margin-bottom: 48px;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 32px;
+}
+
+.dashboard-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 32px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Reuso do grid de indicadores do perfil */
+.indicadores-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+/* Gráficos */
+.graficos-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.grafico-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.grafico-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-support);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
+}
+
+/* Tabela de Evasão */
+.evasao-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 0;
+  overflow: hidden;
+}
+
+.evasao-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.evasao-table th {
+  background: var(--color-gray);
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-support);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.evasao-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.evasao-table tr:last-child td {
+  border-bottom: none;
+}
+
+.evasao-table tr:hover td {
+  background: rgba(0, 56, 112, 0.02);
+}
+
+.aluno-info-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aluno-avatar-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--color-primary);
+}
+
+.freq-valor {
+  font-weight: 700;
+}
+
+.freq-valor--baixa { color: var(--color-danger); }
+.freq-valor--media { color: var(--color-warning); }
+
+
+@media (max-width: 1024px) {
+  .indicadores-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header,
+  .dashboard-content {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .indicadores-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .graficos-container {
+    grid-template-columns: 1fr;
+  }
+
+  .grafico-card {
+    min-height: 350px;
+  }
+
+  .evasao-table thead {
+    display: none; /* Esconde cabeçalho no mobile muito pequeno se necessário */
+  }
+
+  .evasao-table, .evasao-table tbody, .evasao-table tr, .evasao-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .evasao-table tr {
+    margin-bottom: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .evasao-table td {
+    border: none;
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .evasao-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--color-text-support);
+  }
+}
+

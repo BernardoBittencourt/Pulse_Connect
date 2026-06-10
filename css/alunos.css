@@ -126,7 +126,6 @@
   margin-right: 48px;
 }
 
-/* Estado vazio (nenhum aluno encontrado) */
 .estado-vazio {
   display: flex;
   flex-direction: column;
@@ -142,7 +141,6 @@
 .estado-vazio svg { opacity: 0.4; }
 .estado-vazio p { font-size: 15px; }
 
-/* Filtro de categorias (deprecated - agora é um dropdown no toolbar) */
 .category-filter {
   display: none;
 }
@@ -210,7 +208,6 @@
   height: 18px;
 }
 
-/* Dropdown menu de filtros */
 .filter-dropdown {
   position: relative;
 }
@@ -268,4 +265,46 @@
 
 .filter-dropdown__item.active svg {
   opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .alunos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header,
+  .toolbar,
+  .alunos-grid,
+  .contador,
+  .estado-vazio {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .alunos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .filter-dropdown {
+    width: 100%;
+  }
+
+  .filter-btn {
+    width: 100%;
+  }
+
+  .filter-dropdown__menu {
+    width: 100%;
+  }
 }
