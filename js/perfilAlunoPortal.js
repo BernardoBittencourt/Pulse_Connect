@@ -4,7 +4,15 @@ document.addEventListener('DOMContentLoaded', function () {
   const btnSalvar = document.getElementById('btnSalvar');
   const btnCancelar = document.getElementById('btnCancelar');
 
-  let dadosOriginais = {};
+  let dadosOriginais = {}; // Cópia dos dados para restaurar ao cancelar
+
+  // Formata o telefone progressivamente conforme o usuário digita
+  document.getElementById('portalInputTelefone').addEventListener('input', function () {
+    var pos = this.selectionStart;
+    var oldLen = this.value.length;
+    this.value = formatarTelefone(this.value);
+    this.selectionStart = this.selectionEnd = pos + (this.value.length - oldLen);
+  });
 
   getMockAluno().then(function (aluno) {
     dadosOriginais = { ...aluno };
@@ -15,12 +23,12 @@ document.addEventListener('DOMContentLoaded', function () {
   function preencherFormulario(aluno) {
     setValue('portalInputNome', aluno.nome);
     setValue('portalInputEmail', aluno.email);
-    setValue('portalInputTelefone', aluno.telefone);
+    setValue('portalInputTelefone', formatarTelefone(aluno.telefone || ''));
     setValue('portalInputEndereco', aluno.endereco);
     setSelectValue('portalInputStatus', aluno.statusProfissional);
 
     setValue('portalRoPrograma', aluno.programa + ' — ' + aluno.turma);
-    setValue('portalRoIngresso', formatarData(aluno.dataIngresso));
+    setValue('portalRoIngresso', formatarDataLonga(aluno.dataIngresso));
   }
 
   function preencherIdentidade(aluno) {
@@ -49,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (resp.ok) {
           dadosOriginais = { ...resp.data };
           preencherIdentidade(resp.data);
-          localStorage.setItem('nomeUsuario', dadosAtualizados.nome.split(' ')[0]);
+          localStorage.setItem('nomeUsuario', dadosAtualizados.nome.split(' ')[0]); // Sincroniza o nome exibido na sidebar
           mostrarFeedback('sucesso');
         } else {
           mostrarFeedback('erro', 'Erro ao salvar. Tente novamente.');
@@ -125,13 +133,17 @@ document.addEventListener('DOMContentLoaded', function () {
     if (el) el.textContent = val || '—';
   }
 
-  function formatarData(isoDate) {
-    if (!isoDate) return '';
-    const d = new Date(isoDate + 'T00:00:00');
-    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-  }
-
 });
+
+// Aplica máscara brasileira progressiva: (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
+function formatarTelefone(valor) {
+  var d = valor.replace(/\D/g, '').substring(0, 11);
+  if (d.length === 0) return '';
+  if (d.length <= 2) return '(' + d;
+  if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+  if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+  return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+}
 
 function previewFoto(input) {
   if (input.files && input.files[0]) {
@@ -141,14 +153,5 @@ function previewFoto(input) {
       if (foto) foto.src = e.target.result;
     };
     reader.readAsDataURL(input.files[0]);
-  }
-}
-
-function logout() {
-  if (confirm('Deseja realmente sair?')) {
-    localStorage.removeItem('nomeUsuario');
-    localStorage.removeItem('perfilUsuario');
-    localStorage.removeItem('idAluno');
-    window.location.href = '../index.html';
   }
 }
