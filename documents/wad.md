@@ -816,7 +816,7 @@ A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo 
 | RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN03             | `/atividades`                                   | POST        | Implementado             |
 | RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades`                                   | GET         | Implementado             |
 | RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades/:id`                               | GET         | Implementado             |
-| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades/:id`                               | PUT         | Implementado             |
+| RF003 | Registrar entrega e avaliação de atividades por aluno                                   | RN03             | `/atividades/:id`                               | PUT         | Implementado             |
 | RF003 | Registrar entrega e avaliação de atividades por aluno                                   | —                | `/atividades/:id`                               | DELETE      | Implementado             |
 | RF004 | Exibir página individual do aluno com histórico consolidado                              | RN05             | `/alunos/:id/perfil`                            | GET         | Implementado             |
 | RF005 | Portal do aluno para visualizar e atualizar dados cadastrais                             | RN07, RN09       | `/alunos/:id/portal`                            | GET         | Implementado             |
