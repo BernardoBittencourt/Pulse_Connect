@@ -61,10 +61,17 @@ export const atualizarPortal = asyncHandler(async (req: Request, res: Response) 
   if (isNaN(id)) throw new BadRequestError('ID inválido');
 
   // extrai apenas os campos permitidos para evitar sobrescrita de campos não autorizados
-  const { nome, email, senha, cpf } = req.body as svc.UpdatePortalData;
-  const usuario = await svc.atualizarPortalAluno(id, { nome, email, senha, cpf });
+  const {
+    nome, email, senha, cpf,
+    telefone, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria,
+  } = req.body as svc.UpdatePortalData;
+
+  const resultado = await svc.atualizarPortalAluno(id, {
+    nome, email, senha, cpf,
+    telefone, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria,
+  });
 
   // remove a senha do retorno — campo sensível nunca é exposto na resposta
-  const { senha: _omit, ...dadosPublicos } = usuario;
+  const { senha: _omit, ...dadosPublicos } = resultado as any;
   res.json(dadosPublicos);
 });

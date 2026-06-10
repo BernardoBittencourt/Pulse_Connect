@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', function() {
     {
       email: 'exaluno@pulsemais.org',
       perfil: 'exaluno',
-      nome: 'Pedro Alves',
-      idAluno: '17',
+      nome: 'Rafael Souza',
+      idAluno: '2494',
       destino: 'pages/homepageExAluno.html'
     }
   ];

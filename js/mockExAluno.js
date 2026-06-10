@@ -8,8 +8,8 @@
 
 const MOCK_EX_ALUNO = {
   id: '17',
-  nome: 'Pedro Alves',
-  email: 'pedro.alves@email.com',
+  nome: 'Rafael Souza',
+  email: 'rafael.souza@email.com',
   telefone: '(11) 97766-5544',
   cidade: 'São Paulo',
   estado: 'SP',
@@ -19,13 +19,25 @@ const MOCK_EX_ALUNO = {
   empresaAtual: 'LogiStart Tecnologia',
   cargoAtual: 'Desenvolvedor Júnior',
   salarioFaixa: 'R$ 2.000 – R$ 3.500',
+  areaInteresse: 'Desenvolvimento Web',
+  disponibilidadeMentoria: 'Não',
 
   // Campos somente leitura
   programa: 'Capacitados',
   turma: 'Turma 2024.2',
   dataIngresso: '2024-02-01',
   dataConclusao: '2024-11-30',
+  dataFormatura: '2024-11-30',
   statusAluno: 'Concluído',
+
+  // Jornada na Pulse Mais (linha do tempo horizontal)
+  // mentor: null → ex-aluno ainda não é mentor (não há alunos mentores)
+  jornada: {
+    conectado:    '2024-02-01',
+    capacitado:   '2024-11-30',
+    transformado: '2025-01-15',
+    mentor:       null
+  },
 
   // Indicadores históricos
   frequencia: 94,
@@ -134,7 +146,8 @@ function getMockExAluno() {
 
 function putMockExAluno(dadosAtualizados) {
   const CAMPOS_PERMITIDOS = ['nome', 'email', 'telefone', 'cidade', 'estado', 'endereco',
-                              'escolaridade', 'statusProfissional', 'empresaAtual', 'cargoAtual', 'salarioFaixa'];
+                              'escolaridade', 'statusProfissional', 'empresaAtual', 'cargoAtual', 'salarioFaixa',
+                              'areaInteresse', 'disponibilidadeMentoria'];
   CAMPOS_PERMITIDOS.forEach(function (campo) {
     if (dadosAtualizados[campo] !== undefined) {
       MOCK_EX_ALUNO[campo] = dadosAtualizados[campo];

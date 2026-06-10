@@ -13,6 +13,22 @@ export interface Aluno {
   escolaridade?: string;
   status_profissional?: string;
   observacoes?: string;
+  // Campos do Portal do Ex-Aluno (RF005 / Fluxo Principal 3)
+  empresa_atual?: string | null;
+  cargo_atual?: string | null;
+  area_interesse?: string | null;
+  disponibilidade_mentoria?: boolean | null;
+  data_formatura?: string | null;
+}
+
+// Campos do Portal que o próprio aluno/ex-aluno pode editar na tabela `aluno`.
+// `data_formatura` NÃO entra aqui: é dado institucional (somente leitura).
+export interface UpdateAlunoPortalData {
+  telefone?: string;
+  empresa_atual?: string | null;
+  cargo_atual?: string | null;
+  area_interesse?: string | null;
+  disponibilidade_mentoria?: boolean | null;
 }
 
 export interface CreateAlunoData {
@@ -196,6 +212,29 @@ export async function update(
     .select()
     .single();
   if (error && error.code !== "PGRST116") throw error;
+  return result ?? null;
+}
+
+// Atualiza os campos do Portal na tabela `aluno`. Diferente de `update`, NÃO
+// filtra por ativo = true, pois o Portal do Ex-Aluno (RF005) precisa permitir
+// que egressos (ativo = false) editem os próprios dados.
+export async function updateDadosPortal(
+  id: number,
+  data: UpdateAlunoPortalData,
+): Promise<Aluno | null> {
+  const { data: result, error } = await supabase
+    .from("aluno")
+    .update(data)
+    .eq("id_usuario", id)
+    .select()
+    .single();
+  if (error) {
+    // PGRST116 = nenhuma linha; PGRST204 = coluna ainda não existe no schema cache
+    // (migration 002 ainda não aplicada). Em ambos, não é erro fatal: seguimos
+    // sem gravar os campos do Portal, mantendo a atualização dos dados de usuário.
+    if (error.code === "PGRST116" || error.code === "PGRST204") return null;
+    throw error;
+  }
   return result ?? null;
 }
 
