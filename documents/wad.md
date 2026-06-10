@@ -4579,16 +4579,7 @@ O mercado brasileiro de EdTech atingiu 6 bilhões de dólares em 2025 e deve alc
 
 O setor de capacitação profissional em tecnologia no Brasil é atravessado por tendências que transformam simultaneamente a forma como o conhecimento é entregue e a maneira como as instituições gerenciam seus resultados. A tendência tecnológica que mais vem redefinindo o setor é a incorporação de inteligência artificial nas plataformas educacionais, que passa a viabilizar trilhas de aprendizado adaptativas e personalizadas de acordo com o ritmo e o perfil de cada estudante. O Distrito EdTech Report 2025 aponta que essa capacidade de personalização passou de um diferencial competitivo a um requisito operacional para as instituições que pretendem competir por financiamento e reconhecimento no setor. Uma segunda tendência relevante é a digitalização da gestão institucional em organizações do terceiro setor, que adotam de forma crescente ferramentas de software para controlar dados de beneficiários, frequência, resultados e prestação de contas a financiadores. Esse movimento é acelerado pela exigência de transparência por parte de empresas que alocam recursos via agendas ESG, as quais demandam métricas auditáveis e dados longitudinais para justificar seus investimentos sociais. A terceira tendência que molda o setor é o crescimento do modelo de aprendizado orientado à empregabilidade rápida, representado por bootcamps e programas intensivos de curta duração, que ganha tração especialmente junto ao público jovem de baixa renda em busca de inserção no mercado de trabalho em tecnologia. Segundo dados da HolonIQ, o segmento de qualificação profissional e empregabilidade é um dos mais fortes na América Latina no contexto EdTech de 2025, refletindo a pressão social e econômica por formação técnica acessível. A convergência dessas três tendências reforça a pertinência de uma plataforma como a desenvolvida para a Pulse Mais, que une gestão de dados, acompanhamento longitudinal e evidência de impacto em um único ambiente centralizado.
 
-## 6.3 Análise da Concorrência
-
-*a) Principais Concorrentes (até 250 palavras)*
-*Liste os concorrentes diretos e indiretos, destacando suas principais características e posicionamento no mercado.*
-
-*b) Vantagens Competitivas da Aplicação Web (até 250 palavras)*
-*Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes.*
-
-
-## 6.4 Público-Alvo
+## 6.3 Público-Alvo
 
 ### Segmentação de Mercado:
 
@@ -4604,7 +4595,7 @@ O público-alvo da aplicação é composto por dois grupos de usuários com perf
 
 O segundo grupo abrange os estudantes e ex-alunos atendidos pela organização, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, em busca da primeira inserção profissional em tecnologia. Esses usuários sofrem com a dispersão das informações sobre seu próprio progresso e com a dificuldade de identificar oportunidades compatíveis com sua trajetória. Esperam acesso a um portal próprio para acompanhar sua evolução, visualizar seu histórico e manter conexão com a rede da instituição após a conclusão do programa. A convergência dessas demandas justifica o desenvolvimento de uma solução centralizada que atenda à gestão institucional e ao acompanhamento individual dos estudantes.
 
-## 6.5 Posicionamento
+## 6.4 Posicionamento
 
 ### a) Proposta de Valor Única
 
@@ -4624,6 +4615,68 @@ No contexto do terceiro setor de formação tecnológica, a diferença tem teor 
 
 A diferenciação apoia-se ainda em três ativos intangíveis que concorrentes genéricos não conseguem replicar rapidamente: o conhecimento do fluxo operacional de ONGs de capacitação tecnológica, acumulado durante o desenvolvimento em parceria direta com a Pulse Mais, a lógica de acompanhamento longitudinal que vai além do ciclo de formação e persiste na rede pós-programa, e a arquitetura de dashboards de impacto orientada às métricas que financiadores ESG efetivamente demandam. Esses três elementos configuram uma barreira de entrada baseada em domínio setorial, não apenas em tecnologia, o que torna o posicionamento concreto mesmo diante de concorrentes com maior escala.
 
+## 6.5 Business Model Canvas
+
+<div style="text-align: center;">
+  <p><strong>Figura 34: Ameaças – Matriz de Risco</strong></p>
+
+  <img src="others/assets/bmc.png" alt="Matriz de Ameaças">
+
+  <p>Fonte: Produção dos autores (2026) </p>
+</div>
+
+
+### 1 - Segmentos de Clientes
+
+Os segmentos vão além dos usuários internos porque o modelo de sustentabilidade da Pulse Mais depende de múltiplos atores. Os coordenadores são os usuários primários do sistema, mas alumni e investidores ESG são igualmente críticos: os primeiros fornecem dados longitudinais de carreira que comprovam o impacto real do programa, enquanto os segundos são a principal fonte de financiamento da ONG. Ignorar esses segmentos seria tratar a plataforma como ferramenta operacional, quando ela é, na essência, um instrumento de comprovação de impacto social.
+
+---
+
+### 2 - Proposta de Valor
+
+A proposta de valor opera em duas camadas simultâneas: operacional e estratégica. Operacionalmente, resolve o problema de fragmentação de dados que força coordenadores a cruzar informações manualmente entre planilhas e mensagens de WhatsApp. Estrategicamente, transforma dados dispersos em evidência auditável de impacto social — o que permite à Pulse Mais não apenas gerir melhor seus alunos, mas atrair e reter financiadores ESG com exigências crescentes de transparência e rastreabilidade. A métrica de 2 minutos ancora a proposta na realidade do coordenador, evitando abstração.
+
+---
+
+### 3 - Canais
+
+Cada canal serve um segmento específico, eliminando a armadilha de tratar todos os usuários da mesma forma. Coordenadores acessam a plataforma no dia a dia via web. Investidores não usam o sistema diretamente — consomem relatórios exportados e um portal público de indicadores. Alumni são alcançados por um canal próprio de engajamento. A capacitação presencial não é um canal recorrente, mas está aqui como ponto de entrada crítico para a adoção inicial da plataforma pela equipe da ONG.
+
+---
+
+### 4 - Relacionamento com Clientes
+
+O relacionamento é diferenciado por segmento porque cada um tem uma expectativa distinta da plataforma. Coordenadores precisam de proximidade e granularidade — acompanhar cada aluno individualmente. Investidores precisam de distância e síntese — ver o impacto agregado com credibilidade auditável. Alumni precisam de pertencimento — um canal que mantenha vínculo com o programa e incentive o retorno de dados de carreira.
+
+---
+
+### 5 - Fontes de Receita
+
+A lógica de receita é indireta e coerente com o modelo de uma ONG. A plataforma não gera receita por si mesma — ela gera a evidência que justifica o repasse de recursos por financiadores ESG. Relatórios auditáveis aumentam a credibilidade da Pulse Mais em processos de captação, e a comprovação longitudinal de redução de evasão diferencia a ONG de concorrentes que ainda dependem de métricas superficiais. A ausência de licenças é uma escolha estratégica consciente: o valor está na atração sustentável de capital, não na monetização direta do software.
+
+---
+
+### 6 - Recursos Principais
+
+Os recursos refletem o que é genuinamente necessário para entregar a proposta de valor. A equipe Inteli é o recurso humano central do desenvolvimento. O Planilhão de Jovens e os CSVs exportados são o ativo de dados sem o qual o sistema não tem conteúdo para operar — e representam anos de coleta que precisam ser migrados com rigor. A stack open-source é uma escolha estratégica que elimina custos de licenciamento e mantém a solução sustentável para uma ONG com orçamento restrito.
+
+---
+
+### 7 - Atividades-Chave
+
+A migração e higienização dos dados históricos é a atividade mais crítica e frequentemente subestimada em projetos desse tipo. Sem ela, a SSOT nasce vazia e perde seu principal diferencial — a visão longitudinal do aluno. As demais atividades garantem a operação contínua: ingestão mantém os dados atualizados, dashboards traduzem dados em decisões, e os ciclos de validação de usabilidade garantem que o sistema evolua junto com as necessidades reais dos coordenadores e alunos.
+
+---
+
+### 8 - Parcerias Principais
+
+As parcerias são atores externos dos quais a Pulse Mais depende para entregar ou sustentar seu modelo, mas que não controla diretamente. A Inteli é parceira institucional, responsável pelo desenvolvimento e UX da plataforma. O provedor cloud é essencial para a operação sustentável pós-entrega. Auditores e certificadoras ESG conferem credibilidade aos relatórios que sustentam a captação de recursos. Fundações como Instituto Itaú Social e Fundação Lemann representam o ecossistema de financiamento que a plataforma precisa impressionar para garantir a sustentabilidade financeira da ONG.
+
+---
+
+### 9 - Estrutura de Custo
+
+A estrutura de custo é enxuta e compatível com a realidade de uma ONG de pequeno porte. O maior custo não-recorrente é a migração de dados históricos, que exige tempo significativo da equipe da ONG para validação e limpeza. O custo recorrente mais relevante é a hospedagem em nuvem, que deve ser planejada com escalabilidade controlada para não onerar o orçamento futuro. A ausência de licenças de software — viabilizada pela stack open-source — é um alívio estrutural que diferencia este modelo de soluções proprietárias pagas.
 
 ## 6.6 Estratégia de Marketing
 
@@ -4658,7 +4711,6 @@ A estratégia promocional estrutura-se em três frentes complementares, calibrad
 A segunda frente é a comunicação de impacto em redes sociais de amplo alcance — Instagram e WhatsApp —, baseada na divulgação de métricas de empregabilidade e histórias de transformação dos jovens atendidos, amplificadas por voluntários, ex-alunos e parceiros da rede da organização. Segundo o Portal do Impacto, a produção de conteúdo autêntico com narrativas de impacto real é a estratégia de maior engajamento para ONGs no ambiente digital. A terceira frente é o relacionamento com o ecossistema ESG, com presença em eventos do setor — como o Fórum GIFE e iniciativas de inovação social — e parcerias com empresas que destinam parte de seu Investimento Social Privado à formação tecnológica de jovens. Essas três frentes convergem para um posicionamento de marca que comunica transparência, mensurabilidade e impacto comprovável, atributos determinantes na decisão de financiamento de iniciativas sociais.
 
 ---
-
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
