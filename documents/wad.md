@@ -771,10 +771,10 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | Eixo                        | Requisito                                                                                                                                                                                                     | Métrica / Critério                                                                                                                                                                                                                                                                             | Como atendido                                                                                                                                                                                                                                                |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | USAB — Usabilidade          | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio                                                       | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal. Verificável por inspeção de navegação e testes funcionais com usuários reais da equipe Pulse Mais                           | Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação                                                                                                                        |
-| CONF — Confiabilidade       | O sistema deve garantir que exclusões não destruam dados históricos e que o comportamento dos endpoints seja verificável de forma automatizada                                                                 | 0 registros removidos fisicamente do banco em operações de deleção de alunos e mentores; 100% dos testes de integração passando antes de qualquer merge na branch principal. Verificável pelo campo `ativo` no banco após operações de exclusão e pela suíte Supertest executada em cada merge | Soft-delete implementado para alunos (RN02) e mentores (RN12), preservando integridade histórica; constraints do PostgreSQL/Supabase garantem consistência referencial; suíte de testes de integração Supertest cobre todos os controllers e endpoints principais |
-| DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                            | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante testes funcionais e por testes de integração Supertest medindo tempo de resposta dos endpoints                                                 | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                                                                             |
+| CONF — Confiabilidade       | O sistema deve garantir que exclusões não destruam dados históricos e que o comportamento dos endpoints seja verificável de forma automatizada                                                                 | 0 registros removidos fisicamente do banco em operações de deleção de alunos e mentores; 100% dos testes de integração passando antes de qualquer merge na branch principal. Verificável pelo campo `ativo` no banco após operações de exclusão e pela suíte Supertest executada em cada merge | Soft-delete implementado para alunos (RN02) e mentores (RN12), preservando integridade histórica; constraints do PostgreSQL/Supabase garantem consistência referencial; suíte de testes cobre os principais fluxos dos controllers: CRUD de alunos, mentores, mentorias, atividades, avaliações, dashboard, participações em eventos, anotações privadas, matrículas e gerências, com cobertura tanto em camada de serviço (unit tests com mocks) quanto em camada HTTP (Supertest) |
+| DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                            | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante testes funcionais                                                 | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                                                                             |
 | SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                 | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                                                                                     | Aplicação web acessada via navegador; back-end desenvolvido em TypeScript e compilado para JavaScript via `tsc`, sem dependências de instalação local; layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript                            |
-| SEG — Segurança             | O sistema deve proteger dados sensíveis armazenados e separar as áreas administrativa e pública por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma                             | Senhas de usuário armazenadas exclusivamente como hash bcrypt (fator de custo 10), nunca em texto plano; rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados pessoais identificáveis não armazenados no banco de desenvolvimento sem anonimização | Hash de senha implementado via `bcryptjs` em todas as operações de criação e atualização de usuários; separação de rotas implementada no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identifica a plataforma como ambiente de aprendizado |
+| SEG — Segurança             | O sistema deve proteger dados sensíveis armazenados e separar as áreas administrativa e pública por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma                             | Senhas de usuário armazenadas exclusivamente como hash bcrypt (fator de custo 10), nunca em texto plano; rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados pessoais identificáveis não armazenados no banco de desenvolvimento sem anonimização | Hash de senha via `bcryptjs` (fator de custo 10) aplicado exclusivamente na atualização de senha do Portal do Aluno (`alunoService.atualizarPortalAluno`); criação de usuário via importação CSV não aplica hash — limitação conhecida do escopo acadêmico atual; separação de rotas implementada no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identifica a plataforma como ambiente de aprendizado |
 | CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                      | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` no Supabase                                                                                              | Estrutura relacional no PostgreSQL (via Supabase) com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                                                                                        |
 | REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                    | Ausência de qualquer dependência paga ou fora da stack definida (TypeScript/JavaScript, Node.js, PostgreSQL via Supabase free tier). Verificável pelo `package.json` e estrutura de pastas do repositório                                                                                      | Arquitetura de três camadas (cliente, servidor, banco) implementada com TypeScript no back-end, Node.js/Express como servidor, PostgreSQL hospedado via Supabase (plano gratuito), HTML/CSS/JavaScript no front-end, sem dependências externas pagas         |
 | ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal                                                                     | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                                                                                |
@@ -1257,11 +1257,11 @@ classDiagram
 
     class Usuario {
         +id_usuario : UUID
-        +id_organizacao : UUID
         +nome : String
         +email : String
         +senha : String
         +cpf : String
+        +foto_url : String
     }
 
 
@@ -1280,6 +1280,15 @@ classDiagram
 
     class Aluno {
         +ativo : Boolean
+        +telefone : String
+        +data_nascimento : Date
+        +cidade_nascimento : String
+        +estado_nascimento : String
+        +programa_ingresso : String
+        +data_ingresso : Date
+        +escolaridade : String
+        +status_profissional : String
+        +observacoes : String
     }
 
 
@@ -1312,7 +1321,6 @@ classDiagram
 
     class Atividade {
         +id_atividade : UUID
-        +titulo : String
         +status : String
     }
 
@@ -1345,7 +1353,6 @@ classDiagram
 
 
     class AnotacaoPrivada {
-        +id_anotacao : UUID
         +conteudo_texto : String
         +data_registro : Date
     }
@@ -1379,13 +1386,10 @@ classDiagram
 
 
     class Acompanhamento {
-        +data_inicio : Date
-        +status : String
     }
 
 
     class GestaoPrograma {
-        +data_inicio : Date
     }
 
 
@@ -1408,7 +1412,7 @@ classDiagram
     GestaoPrograma "0..*" -- "1" Programa : referencia
 
 
-    Coordenador "1" --> "0..*" AnotacaoPrivada : escreve
+    Mentor "1" --> "0..*" AnotacaoPrivada : escreve
     AnotacaoPrivada "0..*" --> "1" Aluno : sobre
 
 
@@ -1447,6 +1451,7 @@ classDiagram
 
     Mentor "1" -- "0..*" Acompanhamento : acompanha
     Acompanhamento "0..*" -- "1" Aluno : vincula
+    Acompanhamento "0..*" -- "1" Programa : contextualiza
 
 
 
@@ -1500,11 +1505,11 @@ classDiagram
 
 > O diagrama representa a estrutura conceitual do sistema Pulse Mais, modelando as principais entidades do domínio e seus relacionamentos. A modelagem segue a notação UML e emprega herança, associação simples, agregação, composição, classes associativas e multiplicidades explicitadas nos dois lados de cada conexão.
 >
-> A classe `Usuario` funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema, como `id_usuario`, `id_organizacao`, `nome`, `email`, `senha` e `cpf`. A partir dela herdam três perfis principais: `Coordenador`, `Aluno` e `Mentor`, cada um com atributos específicos relacionados às suas funções dentro da plataforma.
+> A classe `Usuario` funciona como superclasse e centraliza os atributos comuns a todos os perfis do sistema, como `id_usuario`, `nome`, `email`, `senha`, `cpf` e `foto_url`. A partir dela herdam três perfis principais: `Coordenador`, `Aluno` e `Mentor`, cada um com atributos específicos relacionados às suas funções dentro da plataforma.
 >
 > O conceito de ex-aluno é representado de forma não estrutural. Um `Aluno` pode tornar-se ex-aluno ao longo de sua trajetória, mantendo seus registros vinculados à classe `HistoricoProfissional`, responsável por armazenar informações como empresa, cargo, renda, data de início e data de fim. Esse relacionamento é modelado como composição (`Aluno *-- HistoricoProfissional`), pois os registros profissionais pertencem exclusivamente ao aluno e não possuem significado isoladamente.
 >
-> O `Coordenador` é responsável pela gestão dos programas e pelo cadastro dos mentores da organização. O relacionamento entre `Coordenador` e `Mentor` é representado por agregação (`Coordenador o-- Mentor`), indicando que o mentor pode existir independentemente do coordenador ao qual está vinculado. A gestão dos programas é representada pela classe associativa `GestaoPrograma`, eliminando um relacionamento muitos-para-muitos direto e permitindo registrar informações específicas desse vínculo.
+> O `Coordenador` é responsável pela gestão dos programas e pelo cadastro dos mentores da organização. O relacionamento entre `Coordenador` e `Mentor` é representado por agregação (`Coordenador o-- Mentor`), indicando que o mentor pode existir independentemente do coordenador ao qual está vinculado. A gestão dos programas é representada pela classe associativa `GestaoPrograma`, que elimina o relacionamento muitos-para-muitos direto entre `Coordenador` e `Programa`.
 >
 > A classe `Programa` representa os programas desenvolvidos pela Pulse Mais. As atividades são modeladas como composição em relação ao programa (`Programa *-- Atividade`), uma vez que fazem parte da estrutura do programa ao qual pertencem e não possuem existência independente dentro do domínio. Além disso, cada programa pode definir diversos indicadores que serão utilizados posteriormente nos processos de avaliação dos alunos.
 >
@@ -1514,13 +1519,13 @@ classDiagram
 >
 > A avaliação dos alunos é representada pela classe `Avaliacao`, que registra a nota atribuída e a data da avaliação. O relacionamento entre `Aluno` e `Avaliacao` é modelado como composição (`Aluno *-- Avaliacao`), uma vez que a avaliação pertence diretamente ao aluno avaliado e não possui significado fora desse contexto. Cada avaliação está associada a um `Indicador`, que representa o critério utilizado na análise.
 >
-> A classe `Mentor` herda diretamente de `Usuario`, permitindo o cadastro de mentores externos, profissionais parceiros, voluntários ou ex-alunos da organização. O relacionamento de acompanhamento entre mentor e aluno é representado pela classe associativa `Acompanhamento`, responsável por eliminar o relacionamento muitos-para-muitos direto entre essas entidades e permitir o registro de informações específicas do vínculo, como data de início e status do acompanhamento.
+> A classe `Mentor` herda diretamente de `Usuario`, permitindo o cadastro de mentores externos, profissionais parceiros, voluntários ou ex-alunos da organização. O acompanhamento de um aluno por um mentor no contexto de um programa específico é representado pela classe associativa `Acompanhamento`, que resolve o relacionamento ternário entre `Mentor`, `Aluno` e `Programa`, eliminando os relacionamentos muitos-para-muitos diretos entre essas entidades.
 >
 > A relação opcional `foi_aluno` entre `Mentor` e `Aluno` representa a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após adquirirem experiência profissional. Como nem todo mentor necessariamente passou pela instituição, esse relacionamento é modelado como opcional.
 >
 > As mentorias realizadas são registradas pela classe `Mentoria`, que armazena informações como tema, formato, data e duração. A participação dos alunos nessas mentorias é registrada por meio da classe associativa `ParticipacaoMentoria`, responsável por eliminar o relacionamento muitos-para-muitos entre `Aluno` e `Mentoria` e permitir futuras extensões da modelagem caso seja necessário registrar atributos específicos dessa participação.
 >
-> Por fim, a classe `AnotacaoPrivada` armazena observações qualitativas realizadas pelos coordenadores sobre alunos específicos. Essas anotações contribuem para a preservação da memória institucional da organização e auxiliam no acompanhamento individual dos participantes ao longo de sua trajetória.
+> Por fim, a classe `AnotacaoPrivada` armazena observações qualitativas realizadas pelos mentores sobre alunos específicos, visíveis apenas ao Coordenador e ao Mentor autor do relato. Essas anotações contribuem para a preservação da memória institucional da organização e auxiliam no acompanhamento individual dos participantes ao longo de sua trajetória.
 
 
 ### 3.2.3.1. Diagrama de Classes Arquitetural (sprint 3)
@@ -3084,10 +3089,10 @@ No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fon
 
 | Entidade | Atributos principais | Descrição |
 |---|---|---|
-| `usuario` | `nome`, `email`, `senha`, `cpf` | Ponto de entrada de qualquer pessoa no sistema; base para todos os perfis |
+| `usuario` | `nome`, `email`, `senha`, `cpf`, `foto_url` | Ponto de entrada de qualquer pessoa no sistema; base para todos os perfis |
 | `coordenador` | `area` | Especialização de `usuario`; gerencia programas e supervisiona mentores |
 | `mentor` | `tipo_vinculo`, `disponibilidade`, `especialidade`, `ativo` | Especialização de `usuario`; orienta alunos dentro de programas |
-| `aluno` | `ativo` | Especialização de `usuario`; jovem atendido pela ONG |
+| `aluno` | `ativo`, `telefone`, `data_nascimento`, `cidade_nascimento`, `estado_nascimento`, `programa_ingresso`, `data_ingresso`, `escolaridade`, `status_profissional`, `observacoes` | Especialização de `usuario`; jovem atendido pela ONG |
 | `programa` | `titulo`, `inicio`, `fim` | Trilha formativa oferecida pela ONG com período definido |
 | `atividade` | `status` | Tarefa pertencente a um programa, com estado de execução |
 | `indicador` | `nome`, `descricao` | Critério de avaliação de qualidade vinculado a um programa |
@@ -3130,11 +3135,11 @@ O modelo utiliza uma estrutura de especialização. Todos partem da entidade "Us
 
 **Programa, Evento e Mentoria:** Representam as frentes de atuação da ONG. O "Programa" é a estrutura maior (cursos), enquanto "Eventos" e "Mentorias" são as interações práticas da formação.
 
-**Ex-Aluno:** Uma entidade estratégica para o monitoramento de impacto a longo prazo, focada em empregabilidade e retenção no mercado.
+**Histórico Profissional:** Entidade estratégica para o monitoramento de impacto a longo prazo, focada em empregabilidade e retenção no mercado. O conceito de "ex-aluno" não é uma entidade separada: ele é representado pelo atributo `ativo` da entidade `aluno` (que distingue alunos ativos de egressos) somado aos registros de `historico_profissional` acumulados ao longo da trajetória do jovem.
 
 #### Significado e Função dos Atributos
 
-Os atributos são os detalhes que permitem a análise de indicadores de impacto: Identificação e Acesso: Nome, Email e Senha na entidade Usuário garantem a segurança e personalização do acesso.Perfil Socioeconômico: Atributos como Renda e Status_Emprego no Aluno permitem medir a transformação social gerada pela Pulse Mais. Histórico Acadêmico e Profissional: No Ex-Aluno, campos como Data_Formatura, Cargo e Empresa são essenciais para gerar os dashboards de empregabilidade desejados pela coordenação. Dados Qualitativos: O atributo Observacoes_Privadas no Mentor permite um atendimento humanizado e consultivo, registrando anotações de mentoria visíveis apenas ao Coordenador e ao Mentor autor do relato.
+Os atributos são os detalhes que permitem a análise de indicadores de impacto: **Identificação e Acesso:** `nome`, `email`, `senha` e `cpf` na entidade `usuario` garantem a segurança e a personalização do acesso. **Perfil Socioeconômico:** atributos como `escolaridade`, `status_profissional`, `data_nascimento` e `cidade_nascimento`/`estado_nascimento` na entidade `aluno` permitem caracterizar o perfil do jovem e medir a transformação social gerada pela Pulse Mais. **Histórico Acadêmico e Profissional:** na entidade `historico_profissional`, campos como `data_inicio`, `data_fim`, `cargo`, `empresa` e `renda` são essenciais para gerar os dashboards de empregabilidade desejados pela coordenação. **Dados Qualitativos:** o atributo `conteudo_texto` na entidade `anotacao_privada` permite um atendimento humanizado e consultivo, registrando anotações de mentoria visíveis apenas ao Coordenador e ao Mentor autor do relato.
 
 #### Relacionamentos e Cardinalidades
 
@@ -3142,7 +3147,7 @@ Os relacionamentos definem como as entidades interagem, e as cardinalidades esta
 
 **Jornada de Formação (N:N):** Um Aluno pode estar matriculado em vários Programas e participar de diversos Eventos. No diagrama, isso é representado pelo símbolo (0,n), indicando que a participação é flexível e acumulativa ao longo dos anos.
 
-**Ciclo de Vida (1:1):** A relação entre Aluno e Ex-Aluno mostra a evolução do jovem. A cardinalidade indica que um aluno, ao concluir sua trajetória, torna-se um único registro de ex-aluno para fins de histórico.
+**Ciclo de Vida (1:N):** A evolução do jovem é registrada pela relação entre `aluno` e `historico_profissional`: um aluno acumula múltiplos registros de experiência profissional ao longo do tempo (0,n). A transição para egresso não cria um novo registro, e sim altera o atributo `ativo` do próprio aluno, preservando todo o seu histórico para fins de mensuração de impacto.
 
 **Gestão e Mentoria (1:N):** Um Coordenador gerencia múltiplos programas, enquanto um Mentor pode oferecer diversas sessões de mentoria. Isso organiza a hierarquia de responsabilidades dentro da plataforma.
 
@@ -3167,6 +3172,7 @@ erDiagram
         varchar email
         varchar senha
         varchar cpf
+        text foto_url
     }
 
     coordenador {
@@ -3187,6 +3193,15 @@ erDiagram
         int id_usuario PK, FK
         int id_mentor FK
         boolean ativo
+        varchar telefone
+        date data_nascimento
+        varchar cidade_nascimento
+        varchar estado_nascimento
+        varchar programa_ingresso
+        date data_ingresso
+        varchar escolaridade
+        varchar status_profissional
+        text observacoes
     }
 
     programa {
@@ -3411,7 +3426,7 @@ Relaciona alunos e eventos, registrando presença. O campo `presenca` (booleano)
 ### Tabelas de Relacionamento (Verdes — N:N simples)
 
 #### `acompanha`
-Liga cada mentor ao(s) aluno(s) que ele acompanha. A chave composta (`id_mentor` + `id_aluno`) permite que a coordenação saiba exatamente quem está apoiando quem, viabilizando uma gestão clara da rede de mentoria.
+Liga cada mentor ao(s) aluno(s) que ele acompanha dentro de um programa específico. A chave composta (`id_mentor` + `id_aluno` + `id_programa`) permite que a coordenação saiba exatamente quem está apoiando quem e em qual contexto, viabilizando uma gestão clara da rede de mentoria.
 
 #### `realiza`
 Associa mentores às sessões de mentoria que eles conduziram. A chave composta (`id_mentor` + `id_mentoria`) permite rastrear a produtividade e o histórico de cada mentor dentro do sistema.
@@ -3436,7 +3451,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 ### Modelo Relacional:
 
-**usuario** (<u>id_usuario</u>, nome, email\*, senha, cpf\*)
+**usuario** (<u>id_usuario</u>, nome, email\*, senha, cpf\*, foto_url)
 
 - email é UNIQUE
 - cpf é UNIQUE
@@ -3450,14 +3465,14 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 - id_coordenador → coordenador(id_usuario)
 
-**aluno** (<u>id_usuario</u>, id_mentor, ativo, organizacao_id)
+**aluno** (<u>id_usuario</u>, id_mentor, ativo, telefone, data_nascimento, cidade_nascimento, estado_nascimento, programa_ingresso, data_ingresso, escolaridade, status_profissional, observacoes)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 - id_mentor → mentor(id_usuario)
 
-**programa** (<u>id_programa</u>, titulo, inicio, fim, organizacao_id)
+**programa** (<u>id_programa</u>, titulo, inicio, fim)
 
-**indicador** (<u>id_indicador</u>, nome, descricao, id_programa, organizacao_id)
+**indicador** (<u>id_indicador</u>, nome, descricao, id_programa)
 
 - id_programa → programa(id_programa)
 
@@ -3470,7 +3485,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 
 - id_programa → programa(id_programa)
 
-**evento** (<u>id_evento</u>, nome, data, local, organizacao_id)
+**evento** (<u>id_evento</u>, nome, data, local)
 
 **mentoria** (<u>id_mentoria</u>, formato, tema, duracao, data)
 
@@ -3503,10 +3518,11 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_mentoria → mentoria(id_mentoria)
 - id_aluno → aluno(id_usuario)
 
-**acompanha** (<u>id_mentor</u>, <u>id_aluno</u>)
+**acompanha** (<u>id_mentor</u>, <u>id_aluno</u>, <u>id_programa</u>)
 
 - id_mentor → mentor(id_usuario)
 - id_aluno → aluno(id_usuario)
+- id_programa → programa(id_programa)
 
 **realiza** (<u>id_mentor</u>, <u>id_mentoria</u>)
 
@@ -3536,6 +3552,7 @@ CREATE TABLE usuario (
   email      VARCHAR(150)  NOT NULL,
   senha      VARCHAR(255)  NOT NULL,
   cpf        VARCHAR(11)   NOT NULL,
+  foto_url   TEXT,
   CONSTRAINT uq_usuario_email UNIQUE (email),
   CONSTRAINT uq_usuario_cpf   UNIQUE (cpf)
 );
@@ -3549,7 +3566,6 @@ CREATE TABLE programa (
   titulo         VARCHAR(150)  NOT NULL,
   inicio         DATE          NOT NULL,
   fim            DATE          NOT NULL,
-  organizacao_id INT,
   CONSTRAINT chk_programa_periodo CHECK (fim >= inicio)
 );
 
@@ -3559,7 +3575,6 @@ CREATE TABLE indicador (
   nome           VARCHAR(100)  NOT NULL,
   descricao      TEXT,
   id_programa    INT           NOT NULL,
-  organizacao_id INT,
   CONSTRAINT fk_indicador_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE
 );
@@ -3578,8 +3593,7 @@ CREATE TABLE evento (
   id_evento      SERIAL        PRIMARY KEY,
   nome           VARCHAR(150)  NOT NULL,
   data           TIMESTAMP     NOT NULL,
-  local          VARCHAR(200)  NOT NULL,
-  organizacao_id INT
+  local          VARCHAR(200)  NOT NULL
 );
 
 -- Tabela mentoria: encontros com formato, tema, duracao e data
@@ -3620,10 +3634,18 @@ CREATE TABLE mentor (
 
 -- Tabela aluno: perfil de aluno ligado ao usuario
 CREATE TABLE aluno (
-  id_usuario     INT      PRIMARY KEY,
-  id_mentor      INT,
-  ativo          BOOLEAN  NOT NULL DEFAULT TRUE,
-  organizacao_id INT,
+  id_usuario          INT      PRIMARY KEY,
+  id_mentor           INT,
+  ativo               BOOLEAN  NOT NULL DEFAULT TRUE,
+  telefone            VARCHAR(20),
+  data_nascimento     DATE,
+  cidade_nascimento   VARCHAR(100),
+  estado_nascimento   VARCHAR(2),
+  programa_ingresso   VARCHAR(100),
+  data_ingresso       DATE,
+  escolaridade        VARCHAR(100),
+  status_profissional VARCHAR(100),
+  observacoes         TEXT,
   CONSTRAINT fk_aluno_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
   CONSTRAINT fk_aluno_mentor FOREIGN KEY (id_mentor)
@@ -3723,15 +3745,18 @@ CREATE TABLE participa_mentoria (
     REFERENCES aluno (id_usuario) ON DELETE CASCADE
 );
 
--- Tabela acompanha: mentor acompanha aluno
+-- Tabela acompanha: mentor acompanha aluno no contexto de um programa
 CREATE TABLE acompanha (
-  id_mentor INT NOT NULL,
-  id_aluno  INT NOT NULL,
-  PRIMARY KEY (id_mentor, id_aluno),
+  id_mentor   INT NOT NULL,
+  id_aluno    INT NOT NULL,
+  id_programa INT NOT NULL,
+  PRIMARY KEY (id_mentor, id_aluno, id_programa),
   CONSTRAINT fk_acompanha_mentor FOREIGN KEY (id_mentor)
     REFERENCES mentor (id_usuario) ON DELETE CASCADE,
   CONSTRAINT fk_acompanha_aluno FOREIGN KEY (id_aluno)
-    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT fk_acompanha_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE
 );
 
 -- Tabela realiza: mentor realiza mentoria
@@ -3774,6 +3799,7 @@ CREATE INDEX idx_participa_evento_id_aluno   ON participa_evento (id_aluno);
 CREATE INDEX idx_participa_mentoria_id_aluno ON participa_mentoria (id_aluno);
 CREATE INDEX idx_realiza_entrega_id_aluno    ON realiza_entrega (id_aluno);
 CREATE INDEX idx_acompanha_id_aluno          ON acompanha (id_aluno);
+CREATE INDEX idx_acompanha_id_programa       ON acompanha (id_programa);
 CREATE INDEX idx_realiza_id_mentor           ON realiza (id_mentor);
 CREATE INDEX idx_avaliacao_id_aluno          ON avaliacao (id_aluno);
 CREATE INDEX idx_historico_id_aluno          ON historico_profissional (id_aluno);
@@ -3913,10 +3939,13 @@ A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os d
 | `/alunos/:id/perfil`                      | GET    | Perfil consolidado do aluno (somente-leitura)                        | RF004, RN05          |
 | `/alunos`                                 | POST   | Cria vínculo de aluno                                                | RF001                |
 | `/alunos/:id`                             | PUT    | Atualiza dados do aluno                                              | RF001                |
+| `/alunos/:id/portal`                      | GET    | Consulta dados cadastrais via Portal do Aluno (somente-leitura)     | RF005, RN09          |
 | `/alunos/:id/portal`                      | PUT    | Atualiza dados via Portal do Aluno                                   | RF005, RN09          |
 | `/alunos/:id`                             | DELETE | Inativa o aluno (exclusão lógica)                                    | RF001, RN02          |
 | `/alunos/:id/entregas`                    | GET    | Lista entregas de atividades do aluno                                | RF003                |
 | `/alunos/:id/entregas`                    | POST   | Registra entrega de atividade                                        | RF003, RN04          |
+| `/alunos/:id/entregas/:id_atividade`      | PUT    | Atualiza entrega de atividade                                        | RF003, RN04          |
+| `/alunos/:id/entregas/:id_atividade`      | DELETE | Remove entrega de atividade                                          | RF003                |
 | `/alunos/:id/historico`                   | GET    | Lista histórico profissional                                         | RF010                |
 | `/alunos/:id/historico`                   | POST   | Cria registro de histórico profissional                              | RF010                |
 | `/alunos/:id/historico/:id_hist`          | PUT    | Atualiza registro do histórico                                       | RF010                |
@@ -3960,6 +3989,30 @@ A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os d
 | `/importacao/alunos`                      | POST   | Importa alunos a partir de CSV/XLSX (multipart)                      | RF006, RN06, RN08    |
 | `/dashboard`                              | GET    | Indicadores agregados de impacto institucional                       | RF008                |
 | `/acompanha`                              | POST   | Cria vínculo de acompanhamento mentor↔aluno↔programa                 | RF013                |
+| `/participacoes-evento`                   | GET    | Lista todas as participações em eventos                               | RF002                |
+| `/participacoes-evento`                   | POST   | Registra participação de aluno em evento                              | RF002, RN03          |
+| `/participacoes-evento/evento/:id_evento` | GET    | Lista participações de um evento específico                           | RF002                |
+| `/participacoes-evento/aluno/:id_aluno`   | GET    | Lista participações de um aluno específico                            | RF002                |
+| `/participacoes-evento/:id_evento/:id_aluno` | GET   | Busca participação específica (evento + aluno)                        | RF002                |
+| `/participacoes-evento/:id_evento/:id_aluno` | PUT   | Atualiza presença do aluno no evento                                  | RF002                |
+| `/participacoes-evento/:id_evento/:id_aluno` | DELETE | Remove participação do aluno no evento                               | RF002                |
+| `/anotacoes`                              | POST   | Cria anotação qualitativa de mentoria                                 | RF012, RN13          |
+| `/anotacoes/aluno/:id_aluno`              | GET    | Lista anotações de um aluno (visível para coordenador e mentor autor) | RF012, RN13          |
+| `/anotacoes/aluno/:id_aluno/mentor/:id_mentor` | GET | Lista anotações do par aluno–mentor específico                       | RF012, RN13          |
+| `/anotacoes/mentor/:id_mentor`            | GET    | Lista todas as anotações de um mentor (somente-leitura)               | RF013, RN13, RN16    |
+| `/anotacoes/mentor/:id_mentor/aluno/:id_aluno` | DELETE | Remove anotação do par mentor–aluno                               | RF013, RN13          |
+| `/matriculas`                             | GET    | Lista todas as matrículas                                             | —                    |
+| `/matriculas`                             | POST   | Cria vínculo de matrícula aluno ↔ programa                            | —                    |
+| `/matriculas/aluno/:id_aluno`             | GET    | Lista matrículas de um aluno                                          | —                    |
+| `/matriculas/programa/:id_programa`       | GET    | Lista matrículas de um programa                                       | —                    |
+| `/matriculas/:id_programa/:id_aluno`      | GET    | Busca matrícula específica (programa + aluno)                         | —                    |
+| `/matriculas/:id_programa/:id_aluno`      | PUT    | Atualiza matrícula específica                                         | —                    |
+| `/matriculas/:id_programa/:id_aluno`      | DELETE | Remove matrícula específica                                           | —                    |
+| `/gerencias`                              | GET    | Lista todos os vínculos coordenador ↔ programa                        | —                    |
+| `/gerencias`                              | POST   | Cria vínculo coordenador ↔ programa                                   | —                    |
+| `/gerencias/programa/:id_programa`        | GET    | Lista gerências de um programa                                        | —                    |
+| `/gerencias/coordenador/:id_coordenador`  | GET    | Lista gerências de um coordenador                                     | —                    |
+| `/gerencias/:id_coordenador/:id_programa` | DELETE | Remove vínculo coordenador ↔ programa                                | —                    |
 
 Todos os erros seguem o formato padrão `{ "error": "mensagem descritiva" }`. Os status codes utilizados pelo sistema são: **200** (sucesso em GET/PUT), **201** (criação), **204** (deleção/inativação sem corpo), **207** (importação parcial), **400** (dados inválidos — `BadRequestError`), **404** (recurso não encontrado — `NotFoundError`), **409** (conflito — `ConflictError`) e **500** (erro interno).
 
@@ -3985,7 +4038,7 @@ _Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, re
 
 A Matriz de Rastreabilidade (RTM) consolida, em uma única tabela, a cadeia completa entre personas, requisitos e implementação. Para cada fluxo do sistema, a matriz registra qual persona o aciona, qual RF e RN o fundamentam, qual endpoint e método HTTP o realizam, em qual tela ele se manifesta, qual caso de teste (CT) o valida e qual evidência HTTP é esperada. Com isso, é possível verificar de forma objetiva se cada requisito está implementado, se há cobertura de testes e se a rastreabilidade entre especificação e código está íntegra.
 
-A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausência de cobertura de testes para aquele comportamento; uma linha com status "Planejado" indica que o requisito ainda não foi desenvolvido; e uma linha com "Implementado (sem auth)" sinaliza que o endpoint existe e funciona, mas as regras de controle de acesso por perfil dependem de autenticação ainda não implementada. Telas marcadas como "(a definir)" indicam ausência de protótipo documentado na seção 3.3, e não comprometem a validade do rastreamento de backend.
+A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausência de cobertura de testes para aquele comportamento; uma linha com status "Planejado" indica que o requisito ainda não foi desenvolvido; e uma linha com "Implementado (parcial)" sinaliza que o endpoint existe e funciona, mas ao menos uma regra de controle de acesso por perfil depende de autenticação ainda não implementada. Telas marcadas como "(a definir)" indicam ausência de protótipo documentado na seção 3.3, e não comprometem a validade do rastreamento de backend.
 
 | Persona               | RF    | RN           | Endpoint                           | Método | Tela                                                        | Teste       | Evidência                                                                                                                 | Status                   |
 | --------------------- | ----- | ------------ | ---------------------------------- | ------ | ----------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
@@ -4007,7 +4060,7 @@ A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausê
 | Camila (Coordenadora) | RF006 | RN06         | `/importacao/alunos`               | POST   | Tela Importação de Dados (a definir — sem protótipo)       | CT13        | HTTP 207 para CSV com CPF duplicado; `conflitos[0].cpf` presente no body                                                | Implementado             |
 | Camila (Coordenadora) | RF007 | —            | `POST /eventos` (efeito colateral) | POST   | Tela Envio de Convites (a definir — sem protótipo)          | Sem teste   | `emailService.ts` existe e é acionado por `POST /eventos`; sem rota dedicada de e-mail exposta                         | Implementado (parcial)   |
 | Camila (Coordenadora) | RF008 | —            | `/dashboard`                       | GET    | Tela Dashboard Institucional                                | CT16        | HTTP 200 com indicadores de impacto calculados dinamicamente sem cache permanente                                        | Implementado             |
-| Camila (Coordenadora) | RF009 | —            | `/alunos?nome=&cpf=&email=&ativo=` | GET    | Tela Lista de Alunos                                        | CT17        | HTTP 200 filtrando por nome parcial; `ativo=false` retorna somente inativos                                              | Implementado             |
+| Camila (Coordenadora) | RF009 | —            | `/alunos?nome=&cpf=&email=&ativo=` | GET    | Tela Lista de Alunos                                        | CT17        | HTTP 200 filtrando por nome parcial; `ativo=false` retorna somente inativos                                              | Implementado (parcial)   |
 | Camila (Coordenadora) | RF010 | —            | `/alunos/:id/historico`            | POST   | Tela Perfil do Aluno                                        | CT19        | HTTP 201 com novo registro de empregabilidade criado                                                                     | Implementado             |
 | Camila (Coordenadora) | RF010 | —            | `/alunos/:id/historico`            | GET    | Tela Perfil do Aluno                                        | CT18        | HTTP 200 com histórico profissional completo do aluno                                                                   | Implementado             |
 | Pedro (Ex-Aluno)      | RF010 | —            | `/alunos/:id/historico`            | GET    | Tela Perfil Ex-Aluno                                        | CT18        | HTTP 200 com histórico de empregabilidade pós-formação                                                                  | Implementado             |
@@ -4017,10 +4070,10 @@ A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausê
 | Camila (Coordenadora) | RF011 | RN12         | `/mentores/:id`                    | DELETE | Tela Gestão de Mentores (a definir — sem protótipo)        | CT07        | HTTP 204 com inativação lógica (`ativo = false`); histórico preservado no banco                                         | Implementado             |
 | Camila (Coordenadora) | RF012 | RN11         | `/mentorias`                       | POST   | Tela Registro de Mentorias (a definir — sem protótipo)     | CT08        | HTTP 400 com mentor inativo; HTTP 201 com aluno e mentor ativos e vinculados                                             | Implementado (parcial)   |
 | Camila (Coordenadora) | RF012 | RN11         | `/mentorias`                       | POST   | Tela Registro de Mentorias (a definir — sem protótipo)     | CT20        | HTTP 400 com aluno inativo; vínculo bloqueado pelo sistema                                                              | Implementado (parcial)   |
-| Camila (Coordenadora) | RF012 | RN13         | `/mentorias`                       | GET    | Tela Registro de Mentorias (a definir — sem protótipo)     | Sem teste   | Controle de acesso por perfil (HTTP 403 para Aluno) depende de autenticação — não implementado           | Planejado                |
-| Fabrício (Mentor)     | RF013 | RN14, RN15   | `/mentores/:id/mentorandos`        | GET    | Tela Perfil do Mentorando (a definir — sem protótipo)      | CT15        | HTTP 200 com lista de alunos vinculados; HTTP 404 para mentor inexistente; HTTP 200 com `[]` para mentor sem mentorandos | Implementado (sem auth)  |
+| Camila (Coordenadora) | RF012 | RN13         | `/mentorias`                       | GET    | Tela Registro de Mentorias (a definir — sem protótipo)     | Sem teste   | Controle de acesso por perfil (HTTP 403 para Aluno) depende de autenticação — não implementado           | Implementado (parcial)   |
+| Fabrício (Mentor)     | RF013 | RN14, RN15   | `/mentores/:id/mentorandos`        | GET    | Tela Perfil do Mentorando (a definir — sem protótipo)      | CT15        | HTTP 200 com lista de alunos vinculados; HTTP 404 para mentor inexistente; HTTP 200 com `[]` para mentor sem mentorandos | Implementado (parcial)   |
 | Fabrício (Mentor)     | RF013 | RN14         | `/acompanha`                       | POST   | Tela Gestão de Mentorias (a definir — sem protótipo)       | CT15        | HTTP 201 criando vínculo mentor–aluno; HTTP 404 para mentor inexistente                                                  | Implementado             |
-| Fabrício (Mentor)     | RF013 | RN16         | `/mentores/:id/mentorandos`        | GET    | Tela Perfil do Mentorando (a definir — sem protótipo)      | Sem teste   | Filtragem de observações privadas por perfil depende de autenticação — não implementado                  | Planejado                |
+| Fabrício (Mentor)     | RF013 | RN16         | `/mentores/:id/mentorandos`        | GET    | Tela Perfil do Mentorando (a definir — sem protótipo)      | Sem teste   | Filtragem de observações privadas por perfil depende de autenticação — não implementado                  | Implementado (parcial)   |
 | Camila (Coordenadora) | RF001 | —            | `/alunos/:id`                      | GET    | Tela Perfil do Aluno                                        | Sem teste   | HTTP 200 com dados do aluno; HTTP 404 para ID inexistente                                                                | Implementado             |
 | Camila (Coordenadora) | RF002 | —            | `/indicadores`                     | GET    | Tela Registro de Frequência                                 | Sem teste   | HTTP 200 com lista de indicadores                                                                                        | Implementado             |
 | Camila (Coordenadora) | RF002 | —            | `/indicadores/:id`                 | GET    | Tela Registro de Frequência                                 | Sem teste   | HTTP 200 com indicador específico; HTTP 404 para ID inexistente                                                          | Implementado             |
@@ -4029,13 +4082,13 @@ A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausê
 | Camila (Coordenadora) | RF002 | —            | `/avaliacoes/:id`                  | GET    | Tela Registro de Frequência                                 | Sem teste   | HTTP 200 com avaliação específica; HTTP 404 para ID inexistente                                                          | Implementado             |
 | Camila (Coordenadora) | RF002 | RN10         | `/avaliacoes/:id`                  | PUT    | Tela Registro de Frequência                                 | Sem teste   | HTTP 200 com nota atualizada; HTTP 400 com nota fora do intervalo 1–5                                                    | Implementado             |
 | Camila (Coordenadora) | RF002 | —            | `/avaliacoes/:id`                  | DELETE | Tela Registro de Frequência                                 | Sem teste   | HTTP 204 com avaliação removida; HTTP 404 para ID inexistente                                                            | Implementado             |
-| Camila (Coordenadora) | RF002 | RN03         | `/participacoes-evento`            | POST   | Tela Registro de Frequência                                 | Sem teste   | HTTP 201 criando participação; HTTP 400 sem evento válido                                                                | Implementado             |
-| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento`            | GET    | Tela Registro de Frequência                                 | Sem teste   | HTTP 200 com lista de participações                                                                                      | Implementado             |
-| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/evento/:id_evento`       | GET    | Tela Registro de Frequência                    | Sem teste   | HTTP 200 com participações do evento; HTTP 404 para evento inexistente                                                   | Implementado             |
-| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/aluno/:id_aluno`         | GET    | Tela Registro de Frequência                    | Sem teste   | HTTP 200 com participações do aluno; HTTP 404 para aluno inexistente                                                     | Implementado             |
-| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/:id_evento/:id_aluno`    | GET    | Tela Registro de Frequência                    | Sem teste   | HTTP 200 com participação específica; HTTP 404 para combinação inexistente                                               | Implementado             |
-| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/:id_evento/:id_aluno`    | PUT    | Tela Registro de Frequência                    | Sem teste   | HTTP 200 com participação atualizada; HTTP 404 para combinação inexistente                                               | Implementado             |
-| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/:id_evento/:id_aluno`    | DELETE | Tela Registro de Frequência                    | Sem teste   | HTTP 204 com participação removida; HTTP 404 para combinação inexistente                                                 | Implementado             |
+| Camila (Coordenadora) | RF002 | RN03         | `/participacoes-evento`            | POST   | Tela Registro de Frequência                                 | CT24        | HTTP 201 criando participação; HTTP 400 sem evento válido                                                                | Implementado             |
+| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento`            | GET    | Tela Registro de Frequência                                 | CT23        | HTTP 200 com lista de participações                                                                                      | Implementado             |
+| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/evento/:id_evento`       | GET    | Tela Registro de Frequência                    | CT25        | HTTP 200 com participações do evento; HTTP 404 para evento inexistente                                                   | Implementado             |
+| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/aluno/:id_aluno`         | GET    | Tela Registro de Frequência                    | CT26        | HTTP 200 com participações do aluno; HTTP 404 para aluno inexistente                                                     | Implementado             |
+| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/:id_evento/:id_aluno`    | GET    | Tela Registro de Frequência                    | CT27        | HTTP 200 com participação específica; HTTP 404 para combinação inexistente                                               | Implementado             |
+| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/:id_evento/:id_aluno`    | PUT    | Tela Registro de Frequência                    | CT28        | HTTP 200 com participação atualizada; HTTP 404 para combinação inexistente                                               | Implementado             |
+| Camila (Coordenadora) | RF002 | —            | `/participacoes-evento/:id_evento/:id_aluno`    | DELETE | Tela Registro de Frequência                    | CT29        | HTTP 204 com participação removida; HTTP 404 para combinação inexistente                                                 | Implementado             |
 | Camila (Coordenadora) | RF003 | RN04         | `/alunos/:id/entregas/:id_atividade`            | PUT    | Tela Perfil do Aluno                           | Sem teste   | HTTP 200 com entrega atualizada; HTTP 400 com data futura                                                                | Implementado             |
 | Camila (Coordenadora) | RF003 | —            | `/alunos/:id/entregas/:id_atividade`            | DELETE | Tela Perfil do Aluno                           | Sem teste   | HTTP 204 com entrega removida; HTTP 404 para ID inexistente                                                              | Implementado             |
 | Camila (Coordenadora) | RF003 | RN03         | `/atividades`                      | POST   | Tela Perfil do Aluno                                        | Sem teste   | HTTP 201 criando atividade; HTTP 400 sem programa ou evento válido                                                       | Implementado             |
@@ -4050,11 +4103,11 @@ A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausê
 | Camila (Coordenadora) | RF012 | —            | `/mentorias/:id`                   | GET    | Tela Registro de Mentorias (a definir — sem protótipo)     | Sem teste   | HTTP 200 com mentoria específica; HTTP 404 para ID inexistente                                                           | Implementado (parcial)   |
 | Camila (Coordenadora) | RF012 | —            | `/mentorias/:id`                   | PUT    | Tela Registro de Mentorias (a definir — sem protótipo)     | Sem teste   | HTTP 200 com mentoria atualizada; HTTP 404 para ID inexistente                                                           | Implementado (parcial)   |
 | Camila (Coordenadora) | RF012 | —            | `/mentorias/:id`                   | DELETE | Tela Registro de Mentorias (a definir — sem protótipo)     | Sem teste   | HTTP 204 com mentoria removida; HTTP 404 para ID inexistente                                                             | Implementado (parcial)   |
-| Camila (Coordenadora) | RF012 | RN13         | `/anotacoes`                       | POST   | Tela Registro de Mentorias (a definir — sem protótipo)     | Sem teste   | HTTP 201 criando anotação qualitativa; visível apenas para Coordenador e Mentor autor                                    | Implementado             |
-| Camila (Coordenadora) | RF012 | RN13         | `/anotacoes/aluno/:id_aluno`       | GET    | Tela Registro de Mentorias (a definir — sem protótipo)     | Sem teste   | HTTP 200 com anotações do aluno filtradas por perfil; HTTP 404 para aluno inexistente                                    | Implementado             |
-| Camila (Coordenadora) | RF012 | RN13         | `/anotacoes/aluno/:id_aluno/mentor/:id_mentor`  | GET    | Tela Registro de Mentorias (a definir — sem protótipo) | Sem teste | HTTP 200 com anotações do par aluno–mentor específico                                                      | Implementado             |
-| Fabrício (Mentor)     | RF013 | RN13, RN16   | `/anotacoes/mentor/:id_mentor`     | GET    | Tela Perfil do Mentorando (a definir — sem protótipo)      | Sem teste   | HTTP 200 com anotações do mentor autenticado; observações de outros mentores bloqueadas                                  | Implementado             |
-| Fabrício (Mentor)     | RF013 | RN13         | `/anotacoes/mentor/:id_mentor/aluno/:id_aluno`  | DELETE | Tela Perfil do Mentorando (a definir — sem protótipo) | Sem teste | HTTP 204 removendo anotação do par mentor–aluno específico                                                 | Implementado             |
+| Camila (Coordenadora) | RF012 | RN13         | `/anotacoes`                       | POST   | Tela Registro de Mentorias (a definir — sem protótipo)     | CT30        | HTTP 201 criando anotação qualitativa; visível apenas para Coordenador e Mentor autor                                    | Implementado             |
+| Camila (Coordenadora) | RF012 | RN13         | `/anotacoes/aluno/:id_aluno`       | GET    | Tela Registro de Mentorias (a definir — sem protótipo)     | CT31        | HTTP 200 com anotações do aluno filtradas por perfil; HTTP 404 para aluno inexistente                                    | Implementado             |
+| Camila (Coordenadora) | RF012 | RN13         | `/anotacoes/aluno/:id_aluno/mentor/:id_mentor`  | GET    | Tela Registro de Mentorias (a definir — sem protótipo) | CT32      | HTTP 200 com anotações do par aluno–mentor específico                                                      | Implementado             |
+| Fabrício (Mentor)     | RF013 | RN13, RN16   | `/anotacoes/mentor/:id_mentor`     | GET    | Tela Perfil do Mentorando (a definir — sem protótipo)      | CT33        | HTTP 200 com anotações do mentor autenticado; observações de outros mentores bloqueadas                                  | Implementado             |
+| Fabrício (Mentor)     | RF013 | RN13         | `/anotacoes/mentor/:id_mentor/aluno/:id_aluno`  | DELETE | Tela Perfil do Mentorando (a definir — sem protótipo) | CT34      | HTTP 204 removendo anotação do par mentor–aluno específico                                                 | Implementado             |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
