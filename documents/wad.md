@@ -775,13 +775,13 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                            | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante testes funcionais                                                 | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                                                                             |
 | SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                 | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                                                                                     | Aplicação web acessada via navegador; back-end desenvolvido em TypeScript e compilado para JavaScript via `tsc`, sem dependências de instalação local; layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript                            |
 | SEG — Segurança             | O sistema deve proteger dados sensíveis armazenados e separar as áreas administrativa e pública por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma                             | Senhas de usuário armazenadas exclusivamente como hash bcrypt (fator de custo 10), nunca em texto plano; rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados pessoais identificáveis não armazenados no banco de desenvolvimento sem anonimização | Hash de senha via `bcryptjs` (fator de custo 10) aplicado exclusivamente na atualização de senha do Portal do Aluno (`alunoService.atualizarPortalAluno`); criação de usuário via importação CSV não aplica hash — limitação conhecida do escopo acadêmico atual; separação de rotas implementada no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identifica a plataforma como ambiente de aprendizado |
-| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                      | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` no Supabase                                                                                              | Estrutura relacional no PostgreSQL (via Supabase) com índices criados nas colunas de busca mais frequentes (CPF, programa, status de empregabilidade)                                                                                                        |
+| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                      | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` no Supabase                                                                                              | Estrutura relacional no PostgreSQL (via Supabase) com índices criados nas colunas de busca mais frequentes (e-mail e CPF em `usuario`, `ativo` e `id_mentor` em `aluno`, além das chaves estrangeiras `id_aluno`/`id_programa`/`id_mentor` das tabelas de relacionamento)                                                                                                        |
 | REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                    | Ausência de qualquer dependência paga ou fora da stack definida (TypeScript/JavaScript, Node.js, PostgreSQL via Supabase free tier). Verificável pelo `package.json` e estrutura de pastas do repositório                                                                                      | Arquitetura de três camadas (cliente, servidor, banco) implementada com TypeScript no back-end, Node.js/Express como servidor, PostgreSQL hospedado via Supabase (plano gratuito), HTML/CSS/JavaScript no front-end, sem dependências externas pagas         |
 | ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal                                                                     | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                                                                                |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-A matriz a seguir relaciona cada Requisito Funcional (RF) às Regras de Negócio (RN) que o regem e aos endpoints de backend responsáveis por sua implementação. Como um mesmo RF pode ser realizado por múltiplos endpoints — cada um impondo restrições distintas —, cada combinação RF + RN + Endpoint ocupa uma linha própria, tornando explícito quais rotas cobrem cada requisito e quais regras de negócio incidem sobre cada opera  ção.
+A matriz a seguir relaciona cada Requisito Funcional (RF) às Regras de Negócio (RN) que o regem e aos endpoints de backend responsáveis por sua implementação. Como um mesmo RF pode ser realizado por múltiplos endpoints — cada um impondo restrições distintas —, cada combinação RF + RN + Endpoint ocupa uma linha própria, tornando explícito quais rotas cobrem cada requisito e quais regras de negócio incidem sobre cada operação.
 
 A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo endpoint da linha; traço (—) indica que a operação não aciona nenhuma regra de negócio específica além do comportamento CRUD padrão. A coluna "Status" reflete o estado atual de cada linha no código: "Implementado" significa que o endpoint existe em `src/routes/` e enforça todas as RNs listadas; "Implementado (parcial)" indica que o endpoint está funcional, mas ao menos uma RN associada depende de autenticação ainda não implementada; "Planejado" sinaliza funcionalidade especificada sem rota exposta no código atual. Ao final da matriz há ainda uma nota sobre recursos de suporte — entidades CRUD de `/programas`, `/eventos` e `/usuarios` — que não possuem RF próprio, mas são pré-requisito técnico de RFs centrais, em especial da RN03.
 
@@ -992,14 +992,20 @@ As entidades identificadas no projeto incluem:
 
 * `Acompanha`
 * `Aluno`
+* `AnotacaoPrivada`
 * `Atividade`
 * `Avaliacao`
+* `Dashboard`
 * `Entrega`
 * `Evento`
+* `Gerencia`
 * `HistoricoProfissional`
+* `Importacao`
 * `Indicador`
+* `Matricula`
 * `Mentor`
 * `Mentoria`
+* `ParticipaEvento`
 * `Programa`
 * `Usuario`
 
@@ -1012,6 +1018,8 @@ Essas entidades são responsáveis por representar os objetos de negócio e seus
 A utilização da arquitetura em camadas permite separar responsabilidades específicas dentro do sistema, tornando o desenvolvimento mais organizado e reduzindo o acoplamento entre componentes. Essa organização facilita a manutenção do código, a implementação de novas funcionalidades e futuras expansões da aplicação.
 
 Além disso, a estrutura adotada favorece a reutilização de componentes e a aplicação de boas práticas de desenvolvimento, permitindo que alterações em uma camada causem menor impacto nas demais partes do sistema.
+
+> **Nota de Revisão (Sprint 4):** Como apontado no feedback da professora, o Banco de Dados está na camada Modelo do diagrama, sendo uma infraestrutura separada da arquitetura. A estrutura será corrigida antes da entrega da sprint 4.
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
@@ -2827,9 +2835,11 @@ Algumas orientações gerais antes de usar o guia:
 
 O guia de estilos da plataforma Pulse Mais estabelece as diretrizes visuais que garantem consistência, acessibilidade e coerência em todas as telas da aplicação. Todos os componentes: botões, campos de formulário, cards, tabelas, badges de status e elementos de navegação seguem as definições de cor, tipografia e espaçamento descritas nesta seção. O objetivo é que qualquer membro da equipe consiga criar ou ajustar uma tela nova sem divergir do padrão visual já estabelecido.
 
-A identidade visual foi construída a partir da marca da Pulse Mais, preservando suas cores institucionais como base e expandindo-as com um conjunto de cores funcionais para feedback de interface, estados e semântica de informação.
+A identidade visual foi construída a partir das diretrizes visuais da Pulse Mais, preservando suas cores institucionais como base e expandindo-as com um conjunto de cores funcionais para feedback de interface, estados e semântica de informação. Cabe distinguir que a **identidade visual** compreende o sistema de cores, tipografia e elementos gráficos que comunicam a personalidade da instituição, diferenciando-se da **marca** em sentido estrito, que se refere ao registro nominativo (nome e logotipo protegidos). O guia aqui documentado é derivado da identidade visual, não do registro de marca.
 
 A paleta da plataforma é dividida em três grupos: cores primárias (identidade institucional), cores de superfície (estrutura e layout) e cores semânticas (feedback e estados). Nenhuma cor foi escolhida de forma ornamental aleatória, cada uma tem função, aplicação e semântica definidas.
+
+
 
 ### Cores Primárias
 
@@ -2861,28 +2871,35 @@ Definem o fundo e a estrutura visual das telas, criando as camadas de profundida
 
 Usadas exclusivamente para comunicar estados do sistema, feedback ao usuário e níveis de alerta. Não devem ser reutilizadas para fins decorativos.
 
-| Token           | Hex       | Aplicação                                                                                                                                                                                  |
-| --------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `color-danger`  | `#DC2626` | Ações destrutivas (botão "Remover", "Excluir"), badges de ausência na frequência, alertas críticos, estado de erro em formulários. Sempre acompanhada de texto explicativo, nunca sozinha. |
-| `color-warning` | `#F59E0B` | Badge de status "Pendente", alertas moderados, indicadores de atenção que não chegam a ser críticos.                                                                                       |
+| Token             | Hex       | Aplicação                                                                                                                                                                                  |
+| ----------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `color-success`   | `#25B057` | Confirmação de ação concluída, badge de status "Presente" na frequência, mensagens de sucesso em formulários, indicadores de meta atingida. Reutiliza o verde institucional com semântica de confirmação explícita. |
+| `color-danger`    | `#DC2626` | Ações destrutivas (botão "Remover", "Excluir"), badges de ausência na frequência, alertas críticos, estado de erro em formulários. Sempre acompanhada de texto explicativo, nunca sozinha. |
+| `color-warning`   | `#F59E0B` | Badge de status "Pendente", alertas moderados, indicadores de atenção que não chegam a ser críticos.                                                                                       |
 
 ### Regras de aplicação de cor
 
 - **Sobre fundo `#003870`:** usar texto branco (`#FFFFFF`) para garantir contraste adequado.
 - **Sobre fundo `#25B057`:** usar texto branco (`#FFFFFF`) para garantir legibilidade.
 - **Sobre fundo `#F5F5F5` ou `#FFFFFF`:** usar `#1E293B` para texto principal e `#6B7280` para texto de suporte.
-- As cores semânticas (`#DC2626` e `#F59E0B`) podem ser usadas em versão com 15% de opacidade como fundo de badge, com o texto na cor sólida correspondente, padrão observado nos componentes de frequência e status.
+- As cores semânticas (`#25B057`, `#DC2626` e `#F59E0B`) podem ser usadas em versão com 15% de opacidade como fundo de badge, com o texto na cor sólida correspondente, padrão observado nos componentes de frequência e status.
 - Nunca usar `color-danger` como cor decorativa sem intenção de comunicar erro ou perigo.
+
+- **Células de calendário com evento:** fundo `rgba(37,176,87,0.15)` (padrão dos badges `color-success`), número do dia e label em `#25B057`. Dias sem evento: fundo `#FFFFFF`, número em `#1E293B`.
+- **Header de tabela e de calendário:** fundo `#003870`, texto `#FFFFFF`. Nunca usar fundo claro com texto escuro nesse contexto, a inversão é intencional e comunica hierarquia estrutural.
+- **Modal com cabeçalho colorido:** quando o modal apresenta cabeçalho destacado (ex: "Novo Relatório de Mentoria", "Agendar Nova Mentoria"), o fundo do cabeçalho é `#003870` com título em `#FFFFFF` 16px / 700. O corpo do modal permanece `#FFFFFF`.
+- **Linha de destaque sob título de página:** `#25B057`, altura 3px, largura 100%, border-radius 2px. Usada em títulos de seção de alto nível como "Dados do Aluno" e "Agenda de Mentorias".
+- **Linha selecionada em lista de busca:** fundo `rgba(37,176,87,0.12)` sobre a linha ativa em resultados de search dentro de modal.
 
 ### 3.4.2. Tipografia
 
 A plataforma utiliza exclusivamente a família tipográfica Inter em toda a interface, com `system-ui` e `sans-serif` como fallbacks para garantir renderização em qualquer ambiente.
 
 ```css
-font-family: "Inter", system-ui, sans-serif;
+font-family: "Poppins", system-ui, sans-serif;
 ```
 
-Inter foi escolhida por sua excelente legibilidade em telas de baixa e alta resolução, ampla variedade de pesos disponíveis e presença consolidada em interfaces de produtos digitais. Seu design neutro e geométrico é compatível com a seriedade institucional da Pulse Mais e com a clareza necessária em uma plataforma de gestão de dados.
+Poppins foi escolhida por sua excelente legibilidade em telas de baixa e alta resolução, ampla variedade de pesos disponíveis e presença consolidada em interfaces de produtos digitais. Seu design neutro e geométrico é compatível com a seriedade institucional da Pulse Mais e com a clareza necessária em uma plataforma de gestão de dados.
 
 ### Escala tipográfica
 
@@ -2894,7 +2911,7 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 | **H1**      | 28px    | 700 (Bold) | `#003870`  | Saudações personalizadas de homepage (ex: "Olá, Carlos."). Um por tela.                                                                       |
 | **H2**      | 22–24px | 700 (Bold) | `#003870`  | Títulos de seção dentro de uma tela (ex: "Perfil do Aluno", "Dashboard"). Orienta a navegação visual.                                         |
 | **H3**      | 18–20px | 700 (Bold) | `#003870`  | Subtítulos de card, rótulos de categoria, cabeçalhos de grupo (ex: "O que é possível fazer?").                                                |
-| **Body**    | 13–14px | 400–600    | `#1E293B`  | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 500 para conteúdo. |
+| **Body**    | 13–14px | 500–600    | `#1E293B`  | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 500 para conteúdo. |
 | **Caption** | 11–12px | 500–600    | `#6B7280`  | Metadados, legendas, texto de suporte, badges de status. Nunca abaixo de 11px para manter legibilidade.                                       |
 
 ### Pesos utilizados
@@ -2925,7 +2942,8 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
   **Telas de gestão (dashboard, lista de alunos, frequência):**
 - Título da tela → 22px / 700 / `#003870`
 - Métricas numéricas de destaque → 24px / 700 / `#25B057` ou `#003870`
-- Cabeçalho de coluna de tabela → 12px / 600 / `#6B7280`
+- - Cabeçalho de coluna de tabela (estilo claro) → 12px / 600 / `#6B7280`, sem fundo especial, tabelas da Coordenadora (dashboard, frequência)
+- Cabeçalho de coluna de tabela (estilo escuro) → 12px / 600 / `#FFFFFF` sobre fundo `#003870` tabelas do Mentor (alunos, histórico de mentorias)
 - Conteúdo de célula de tabela → 13–14px / 500 / `#1E293B`
 - Badge de status → 11px / 600 / cor semântica correspondente
 
@@ -2943,13 +2961,191 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 
 A progressão de tamanhos cria uma hierarquia visual onde o olho do usuário percorre a tela do maior para o menor, encontrando naturalmente o ponto de entrada certo em cada contexto.
 
+### Aplicações práticas dos tokens em componentes
+
+Esta subseção materializa as regras acima em componentes concretos, funcionando como referência rápida para implementação.
+
+#### Botões
+
+| Variante         | Background     | Texto        | Tamanho/Peso     | Caso de uso                                      |
+| ---------------- | -------------- | ------------ | ---------------- | ------------------------------------------------ |
+| Primário         | `#003870`      | `#FFFFFF`    | 14px / 600       | Ação principal da tela (ex: "Salvar", "Entrar")  |
+| Sucesso          | `#25B057`      | `#FFFFFF`    | 14px / 600       | Confirmação positiva (ex: "Confirmar Presença")  |
+| Perigo           | `#DC2626`      | `#FFFFFF`    | 14px / 600       | Ação destrutiva (ex: "Excluir Aluno")            |
+| Secundário       | `#FFFFFF`      | `#003870`    | 14px / 600       | Ação alternativa com borda `#003870` 1px         |
+| Desabilitado     | `#DDDDDD`      | `#6B7280`    | 14px / 500       | Ação indisponível no contexto atual              |
+
+#### Badges de status
+
+| Status        | Background (15% opacidade) | Texto (sólido) | Exemplo de uso                        |
+| ------------- | -------------------------- | -------------- | ------------------------------------- |
+| Presente      | `#25B057` @ 15%            | `#25B057`      | Frequência — aula com presença        |
+| Ausente       | `#DC2626` @ 15%            | `#DC2626`      | Frequência — aula sem presença        |
+| Pendente      | `#F59E0B` @ 15%            | `#F59E0B`      | Tarefa ou status aguardando resolução |
+| Ativo         | `#25B057` @ 15%            | `#25B057`      | Status do aluno no programa           |
+
+#### Campos de formulário
+
+- **Label:** 12px / 500 / `#1E293B`
+- **Input (estado padrão):** fundo `#FFFFFF`, borda `#DDDDDD` 1px, texto `#1E293B` 14px / 500, placeholder `#6B7280`
+- **Input (foco):** borda `#003870` 2px
+- **Input (erro):** borda `#DC2626` 1px, mensagem de erro em `#DC2626` 12px / 500 abaixo do campo
+
+#### Cards de métrica (Dashboard)
+
+- **Número de destaque:** 24px / 700 / `#25B057` (métricas positivas) ou `#003870` (totais)
+- **Label da métrica:** 12px / 600 / `#6B7280` (uppercase, letter-spacing: 0.05em)
+- **Fundo do card:** `#FFFFFF`, sombra `box-shadow: 0 1px 3px rgba(0,0,0,0.08)`, borda-radius: 8px
+
+#### Tabelas de dados
+
+| Elemento              | Estilo                                                               |
+| --------------------- | -------------------------------------------------------------------- |
+| Header row            | Background `#003870`, texto `#FFFFFF`, 12px / 600, uppercase         |
+| Linha padrão          | Background `#FFFFFF`, border-bottom `1px solid #DDDDDD`              |
+| Linha hover           | Background `#F5F5F5`                                                 |
+| Nome clicável na linha | 14px / 500 / `#003870`, sublinhado no hover                         |
+| Botão de ação inline  | `.btn--outline` compacto: padding 6px 14px, font-size 12px           |
+| Ícone de ação inline  | 18×18px, `#003870`, cursor pointer, margem-left 8px do botão         |
+
+#### Campos somente leitura (exibição de dados)
+
+Usados quando a tela exibe dados cadastrais sem edição imediata (ex: "Dados do Aluno" na visão do mentor):
+
+- **Label:** 12px / 600 / `#003870`, uppercase, letter-spacing: 0.04em
+- **Valor:** caixa com fundo `#FFFFFF`, borda `1px solid #DDDDDD`, border-radius 6px, padding 10px 14px, 14px / 500 / `#1E293B`
+- Diferença em relação ao campo de formulário editável: sem `outline` no foco, cursor padrão (não texto), sem `:focus` border-color
+
+#### Calendário de mentorias
+
+| Elemento                      | Estilo                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| Header de navegação (mês/ano) | Título 18px / 700 / `#003870`; botões `<` e `>` outline `#003870`, 32×32px |
+| Header de dias da semana      | Background `#003870`, texto `#FFFFFF`, 13px / 700, altura 40px              |
+| Célula vazia (sem evento)     | Background `#FFFFFF`, borda `1px solid #DDDDDD`, altura mínima 80px        |
+| Célula com evento             | Background `rgba(37,176,87,0.15)`, borda `1px solid #25B057`               |
+| Número do dia com evento      | 14px / 700 / `#25B057`                                                      |
+| Label "Mentoria"              | 11px / 600 / `#25B057`                                                      |
+| Nome do aluno na célula       | 11px / 500 / `#25B057`, truncado com `text-overflow: ellipsis`              |
+| Legenda (rodapé do calendário)| Quadrado 12×12px `rgba(37,176,87,0.15)` com borda `#25B057` + texto 12px / 500 / `#6B7280` |
+
+#### Pills de filtro (segmented control)
+
+Usados dentro de modais para alternar o critério de busca (ex: Nome / CPF / E-mail):
+
+| Estado    | Background   | Borda          | Texto                        |
+| --------- | ------------ | -------------- | ---------------------------- |
+| Ativo     | `#003870`    | `#003870` 1px  | `#FFFFFF`, 12px / 600        |
+| Inativo   | `#FFFFFF`    | `#003870` 1px  | `#003870`, 12px / 500        |
+| Hover     | `#F5F5F5`    | `#003870` 1px  | `#003870`, 12px / 500        |
+
+- border-radius: 20px (pill completo)
+- padding: 5px 14px
+- Grupo de pills: `display: flex; gap: 8px`
+
 ### 3.4.3. Iconografia e imagens
 
-_(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)_
+A plataforma utiliza exclusivamente ícones da biblioteca **Lucide Icons** (versão open-source, estilo _outline_), garantindo uniformidade visual em todos os componentes. A escolha foi motivada pela consistência do traçado fino e geométrico, compatível com a seriedade institucional da Pulse Mais, e pela cobertura completa das necessidades funcionais da interface.
 
-_posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução_
+
+#### Regras gerais de uso
+
+- **Estilo único:** todos os ícones devem ser do tipo _outline_ (linha, sem preenchimento sólido), com espessura de traço de 1,5px a 2px. Nunca misturar ícones _filled_ e _outline_ na mesma tela.
+- **Tamanho:** 16×16px em elementos de lista e tabela; 20×20px em botões e labels de navegação; 24×24px em cabeçalhos de seção e sidebar.
+- **Cor:** ícones seguem a cor do texto ao qual estão associados. Em fundo escuro (`#003870`), usar branco (`#FFFFFF`). Em fundo claro, usar `#6B7280` para ícones de suporte e `#1E293B` para ícones de ação primária.
+- **Acessibilidade:** todo ícone interativo deve possuir `aria-label` descritivo. Ícones puramente decorativos devem receber `aria-hidden="true"`.
+
+#### Mapeamento funcional dos ícones
+
+| Ícone (Lucide)    | Contexto de uso                                                    | Semântica                                      |
+| ----------------- | ------------------------------------------------------------------ | ---------------------------------------------- |
+| `Home`            | Sidebar — item "Homepage"                                          | Ponto de entrada / início da navegação         |
+| `Users`           | Sidebar — item "Gerenciar Alunos"; cabeçalho de lista de alunos   | Pessoas, grupo, gestão de usuários             |
+| `LayoutDashboard` | Sidebar — item "Dashboard"; cabeçalho de painéis de indicadores   | Visão geral / painel de controle               |
+| `ClipboardList`   | Sidebar — item "Registro de Frequência"                           | Registro, lista de controle                    |
+| `UserCheck`       | Badge / indicador de aluno ativo ou presente                      | Confirmação de presença / status positivo      |
+| `UserX`           | Badge / indicador de ausência ou aluno inativo                    | Ausência / status negativo                     |
+| `Award`           | Tela Conquistas e Certificados do ex-aluno                        | Conquista, certificação, reconhecimento        |
+| `Briefcase`       | Tela Oportunidades; campo de emprego no perfil                    | Mercado de trabalho, emprego                   |
+| `Download`        | Botão de download de certificado PDF                              | Download — seta para baixo com bandeja         |
+| `Search`          | Campo de busca em listas de alunos e oportunidades                | Busca / pesquisa                               |
+| `Plus`            | Botão "Adicionar novo aluno"                                      | Criação / adição de item                       |
+| `Trash2`          | Botão "Excluir" / modal de confirmação de exclusão                | Ação destrutiva — requer sempre `color-danger` |
+| `Pencil`          | Botão "Editar" em perfis e formulários                            | Edição de dado existente                       |
+| `LogOut`          | Botão de encerramento de sessão                                   | Saída do sistema                               |
+| `ChevronRight`    | Indicador de navegação em cards e listas com link interno         | Avanço / ver mais                     |
+| `Bell`            | Notificações e alertas do sistema                                 | Notificação / atenção                          |
+| `FileText`        | Botão de ação "Ver Relatório" em tabela de histórico     | Documento / relatório escrito       |
+| `Calendar`        | Sidebar — item "Agendas"; cabeçalho da tela de calendário | Agenda, datas, sessões agendadas   |
+| `X`               | Botão de fechar modal com cabeçalho colorido              | Fechar / descartar                  |
+| `ChevronLeft`     | Navegação de mês anterior no calendário                   | Voltar                              |
+| `UserCircle`      | Avatar placeholder quando não há foto de perfil           | Identidade / silhueta de pessoa     |
+
+#### Imagens e fotografias
+
+A plataforma não utiliza ilustrações decorativas. As únicas imagens presentes são:
+
+- **Foto de perfil** do coordenador, aluno e ex-aluno: formato circular (border-radius: 50%), dimensão de exibição 64×64px em perfis compactos e 96×96px em páginas de perfil completas. Placeholder padrão: inicial do nome sobre fundo `#003870`.
+- **Logotipo Pulse Mais ("P+")**: exibido na sidebar e no cabeçalho da tela de login. Fonte ExtraBold (800), cor branca sobre fundo `#003870`.
+- **Gráficos e visualizações de dados**: gerados dinamicamente pela interface (barras, linhas), não são imagens estáticas. Seguem a paleta de cores da plataforma — barras primárias em `#003870`, barras de destaque em `#25B057`.
 
 ## 3.5. Protótipo de alta fidelidade (sprint 3)
+
+O protótipo de alta fidelidade foi desenvolvido no Figma e cobre os quatro perfis de usuário da plataforma: Coordenadora (Camila), Aluno Ativo (Luana), Ex-Aluno (Pedro) e Mentor (Fabrício). As telas seguem o Guia de Estilos definido na seção 3.4, com aplicação consistente do sistema de grid, paleta de cores, tipografia e iconografia da plataforma.
+
+### Mapa de Navegação por Perfil
+
+O mapa abaixo explicita os caminhos de navegação entre as telas de cada perfil, permitindo rastrear a cobertura do protótipo em relação às User Stories priorizadas.
+
+**Coordenadora (Camila)**
+
+```
+Login
+ └── Homepage (Coordenadora)
+      ├── [Sidebar] Gerenciar Alunos → Lista de Alunos
+      │     ├── Cadastro de Novo Aluno
+      │     └── Perfil do Aluno
+      │           ├── Editar dados do aluno
+      │           ├── Ver Frequência → Registro de Frequência  ←── também acessível pela sidebar
+      │           └── [Modal] Confirmar Exclusão de Perfil
+      ├── [Sidebar] Dashboard → Dashboard Geral dos Alunos
+      ├── [Sidebar] Registro de Frequência → Registro de Frequência (acesso direto)
+      └── [Sidebar] Meu Perfil → Perfil do Coordenador
+```
+
+**Ex-Aluno (Pedro)**
+
+```
+Login
+ └── Homepage (Ex-Aluno)
+      ├── [Sidebar] Meu Perfil → Perfil do Ex-Aluno
+      ├── [Sidebar] Oportunidades → Lista de Vagas e Programas
+      └── [Sidebar] Conquistas → Conquistas e Certificados (download de PDF)
+```
+
+**Aluno Ativo (Luana)**
+
+```
+Login
+ └── Homepage (Aluno Ativo)
+      ├── [Sidebar] Meu Perfil → Perfil do Aluno Ativo
+      └── [Sidebar] Meu Desempenho → Dashboard de Desempenho Individual
+```
+**Mentor (Rafael)**
+
+```
+
+Login
+ └── Homepage (Mentor)
+      ├── [Sidebar] Alunos Associados → Lista de Alunos Mentorados
+      │     └── Dados do Aluno
+      │           ├── Ver Relatório → conteúdo da sessão registrada
+      │           └── [Modal] Novo Relatório de Mentoria
+      └── [Sidebar] Agendas → Agenda de Mentorias
+            └── [Modal] Agendar Nova Mentoria
+```
+
+---
 
 ## 3.5.1 Protótipo de Alta Fidelidade Coordenador
 
@@ -2991,6 +3187,8 @@ Página individual do aluno consolidando histórico completo: dados pessoais, in
 
 **8. Tela: Registro de Frequência**
 Tela dedicada ao acompanhamento de frequência de um aluno específico, exibindo a listagem de aulas com data e status de presença ou ausência em cada uma, além da frequência média. Permite monitorar o engajamento individual e identificar precocemente alunos com risco de evasão.
+
+> **Caminho de navegação:** Sidebar → "Registro de Frequência" (acesso direto) **ou** Lista de Alunos → Perfil do Aluno → botão "Ver Frequência". A tela recebe o `id` do aluno como parâmetro e exibe o histórico filtrado por aquele registro. Este fluxo está implementado no protótipo de alta fidelidade do Figma e acessível pela sidebar da coordenadora como item independente do menu principal.
 
 **9. Tela: Modal de Exclusão de Perfil**
 Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com mensagem de alerta e botões de cancelar e deletar. Garante que a ação seja intencional e evita exclusões acidentais de registros.
@@ -3056,6 +3254,86 @@ Exibe os dados cadastrais do aluno — nome completo, e-mail, telefone, endereç
 **4. Tela: Dashboard de Desempenho**
 Painel individual do aluno exibindo seu progresso ao longo da jornada na Pulse Mais. Apresenta barras de evolução para soft skills (Comunicação, Liderança, Trabalho em equipe, Resolução de problemas, Adaptabilidade) e hard skills com gráfico de barras por evento. Exibe também uma tabela de próximas atividades com nome, data, tipo e status de cada uma. Permite que o aluno acompanhe sua evolução de forma visual e se organize para as próximas etapas do programa
 
+## 3.5.4 Funcionalidades Não Prototipadas — Backlog de Design
+
+Durante o desenvolvimento do protótipo de alta fidelidade, duas funcionalidades previstas no escopo da coordenadora não foram incluídas no fluxo navegável do Figma. Ambas estão documentadas abaixo como backlog de design, com escopo funcional definido para orientar a implementação visual em iterações futuras.
+
+### Gestão de Mentores
+
+A Gestão de Mentores é uma funcionalidade voltada exclusivamente para o perfil da Coordenadora (Camila), responsável por cadastrar, editar e acompanhar os mentores vinculados à plataforma. Sua ausência no protótipo atual foi reconhecida pelo grupo e representa uma lacuna na jornada completa da coordenadora.
+
+**Telas previstas:**
+
+**1. Tela: Lista de Mentores**
+Listagem paginada dos mentores cadastrados, exibindo nome, especialidade, número de mentorias realizadas e status de disponibilidade. Conta com campo de busca e filtro por área de atuação. Ponto de entrada para o gerenciamento individual de cada mentor.
+
+> **Caminho de navegação previsto:** Sidebar → "Mentores"
+
+**2. Tela: Cadastro / Edição de Mentor**
+Formulário de registro de novo mentor ou edição de mentor existente, com campos de dados pessoais (nome, e-mail, telefone), dados profissionais (empresa, cargo, área de atuação) e configuração de disponibilidade para mentorias. Permite também a inserção de observações privadas visíveis apenas à coordenação.
+
+**3. Tela: Perfil do Mentor**
+## 3.5.4 Protótipo de Alta Fidelidade Mentor
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+  <figcaption>
+    Wireframe Desktop Alta Fidelidade (Mentor)
+  </figcaption>
+  <img src="../documents/others/assets/primeira-versao/paMentor.png" alt="Wireframe Mentor" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+  <figcaption>
+    <a href="https://www.figma.com/design/tbywXDgyQnEVAlPvYls3Vw/telas_mentor?node-id=0-1&p=f&t=rgnrJDEf5Vt9xezi-0" target="_blank">
+      Link de Acesso ao protótipo
+    </a>
+  </figcaption>
+</figure>
+
+**1. Tela: Homepage — Mentor**
+Tela de boas-vindas exibida após o login do mentor, com saudação personalizada e
+descrição das funcionalidades disponíveis para esse perfil. Apresenta três cards de
+métricas: total de alunos envolvidos, número de mentorias realizadas e data da próxima
+mentoria agendada. Abaixo dos cards, exibe a tabela "Alunos Mentorados" com as colunas
+Nome, E-mail, Programa e Status, permitindo acesso rápido aos alunos vinculados. Serve
+como painel de controle centralizado para o mentor acompanhar sua atuação na plataforma.
+
+**2. Tela: Alunos Associados**
+Listagem completa dos alunos vinculados ao mentor em formato de tabela com as colunas
+Nome, E-mail, Programa e Status. Inclui campo de busca por nome, CPF ou e-mail. Clicar
+no nome de um aluno navega para seus dados individuais. Centraliza a visão do mentor
+sobre os jovens que acompanha, sem dependência de consultas externas ao sistema.
+
+**3. Tela: Dados do Aluno**
+Página individual do aluno na perspectiva do mentor, exibindo os dados cadastrais
+relevantes — nome completo, e-mail, programa e telefone — em campos de visualização
+somente leitura. Abaixo, a seção "Histórico de Mentorias" lista as sessões registradas
+em tabela com as colunas Data, Tema da Mentoria e Ações, onde cada linha oferece o botão
+"Ver Relatório" e um ícone de documento para acesso ao conteúdo registrado. Inclui botão
+"+ Novo Relatório" e botão "Voltar" para retorno à lista de alunos.
+
+**4. Tela: Modal — Novo Relatório de Mentoria**
+Modal sobreposto à tela de Dados do Aluno, acionado pelo botão "+ Novo Relatório".
+Apresenta cabeçalho em azul institucional com o título em branco. Contém os campos:
+Aluno (preenchido automaticamente), Data da Mentoria, Relatório (textarea para registro
+do conteúdo abordado e observações) e Encaminhamentos (textarea para ações acordadas).
+Botões "Cancelar" e "Salvar" finalizam o fluxo. Garante o registro estruturado de cada
+sessão sem abandonar o contexto do aluno.
+
+**5. Tela: Agenda de Mentorias**
+Painel de calendário mensal com todas as sessões agendadas pelo mentor no mês
+selecionado. O cabeçalho contém navegação entre meses, mês e ano em destaque e o botão
+"+ Agendar Mentoria". Dias com sessões marcadas recebem fundo verde claro com o nome
+abreviado do aluno e o rótulo "Mentoria". Uma legenda ao rodapé identifica o padrão de
+marcação. Apoia o planejamento de sessões e a gestão do tempo do mentor.
+
+**6. Tela: Modal — Agendar Nova Mentoria**
+Modal sobreposto à Agenda, acionado pelo botão "+ Agendar Mentoria". Apresenta cabeçalho
+azul com título e botão de fechar (ícone X). Contém campo de busca de aluno com pills de
+filtro selecionáveis (Nome, CPF, E-mail) e lista de resultados com destaque na linha
+selecionada. Abaixo, campos Data e Horário lado a lado, seguidos de textarea opcional de
+Observações. Botões "Cancelar" e "Agendar" encerram o fluxo. Permite registrar uma nova
+sessão sem sair da tela de agenda.
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
@@ -3380,13 +3658,13 @@ Especialização de `usuario` para os jovens atendidos pela ONG. Além do víncu
 ### Domínio de Educação
 
 #### `programa`
-É o curso principal oferecido pela ONG. Armazena o `titulo`, as datas de `inicio` e `fim`, além de referências diretas ao seu `id_indicador` e `id_atividade` padrão. Um programa é a estrutura-mãe que organiza atividades, eventos e mentorias.
+É o curso principal oferecido pela ONG. Armazena o `titulo` e as datas de `inicio` e `fim`. O vínculo com indicadores e atividades é 1:N e fica registrado nas tabelas filhas (`indicador.id_programa` e `atividade.id_programa`), não em FKs de volta no próprio `programa`. Um programa é a estrutura-mãe que organiza atividades, eventos e mentorias.
 
 #### `atividade`
 Representa as tarefas que compõem um programa. Cada atividade tem um `status` (ex: aberta, encerrada) e pertence a um programa via `id_programa` (FK). As atividades são o elemento mais granular de avaliação do esforço do aluno no dia a dia.
 
 #### `indicador`
-Define os critérios de avaliação de qualidade de um programa. O campo `nome_criterio` descreve o que está sendo medido (ex: taxa de presença, nota média) e `id_programa` vincula o indicador ao seu programa. Os indicadores são a base sobre a qual as avaliações são construídas.
+Define os critérios de avaliação de qualidade de um programa. O campo `nome` descreve o que está sendo medido (ex: taxa de presença, nota média), `descricao` detalha o critério e `id_programa` vincula o indicador ao seu programa. Os indicadores são a base sobre a qual as avaliações são construídas.
 
 #### `mentoria`
 Representa uma sessão de mentoria. Armazena o `formato` (ex: online, presencial), o `tema` abordado, a `duracao` em minutos, a `data` da sessão e o `id_mentoria` como chave primária. Uma mesma mentoria pode ter múltiplos alunos participando.
@@ -3413,7 +3691,7 @@ Tabela fundamental para medir o impacto real da ONG. Vinculada ao aluno via `id_
 ### Domínio de Controle
 
 #### `avaliacao`
-Registra a avaliação de um aluno em um determinado indicador, aplicada por um coordenador. O campo `escala` guarda a nota ou pontuação. A tabela cruza três entidades — `indicador`, `aluno` e `coordenador` — permitindo relatórios detalhados de desempenho e qualidade pedagógica.
+Registra a avaliação de um aluno em um determinado indicador. O campo `nota` guarda a pontuação (validada na escala de 1 a 5 pela constraint `chk_avaliacao_nota`) e `data_avaliacao` registra o momento da avaliação. A tabela cruza duas entidades — `indicador` e `aluno` — via `id_indicador` e `id_aluno`, permitindo relatórios detalhados de desempenho e qualidade pedagógica.
 
 ---
 
@@ -3884,7 +4162,7 @@ Esta subseção reúne as 14 consultas SQL compostas que sustentam o back-end, g
 | **Expressão lógica proposicional**                         | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                         | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 10 — Registrar Empregabilidade (validação de vínculo e cronologia) | — RF010, RN03                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 10 — Registrar Empregabilidade (validação de vínculo e cronologia) | — RF010                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Expressão SQL**                                                  | SELECT a.id_usuario FROM aluno a WHERE a.id_usuario = $1 AND a.ativo = true AND NOT EXISTS (SELECT 1 FROM historico_profissional hp WHERE hp.id_aluno = $1 AND hp.data_fim IS NULL) AND $2 <= CURRENT_DATE;                                                                                                                                                                                                                                                                                                                                                                                   |
 | **Proposições lógicas**                                            | $A$: Aluno está cadastrado e ativo (a.id_usuario = $1 AND a.ativo = true) <br> $B$: Aluno não possui registro de emprego vigente em aberto (NOT EXISTS sobre historico_profissional) <br> $C$: Data de início do emprego é igual ou anterior à data atual ($2 <= CURRENT_DATE)                                                                                                                                                                                                                                                                                                              |
@@ -3905,7 +4183,7 @@ Esta subseção reúne as 14 consultas SQL compostas que sustentam o back-end, g
 | **Expressão lógica proposicional**                          | $A \land B \land C$                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tabela Verdade**                                          | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \land B \land C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-| 13 — Cadastrar / Editar Mentor (detecção de e-mail ou CPF em conflito) | — RF011, RN12                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 13 — Cadastrar / Editar Mentor (detecção de e-mail ou CPF em conflito) | — RF011                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Expressão SQL**                                                      | SELECT u.id_usuario, u.email, u.cpf FROM usuario u LEFT JOIN mentor m ON m.id_usuario = u.id_usuario WHERE (u.email = $1 OR u.cpf = $2) AND ($3 IS NULL OR u.id_usuario <> $3);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | **Proposições lógicas**                                                | $A$: E-mail informado já está cadastrado no sistema (u.email = $1) <br> $B$: CPF informado já está cadastrado no sistema (u.cpf = $2) <br> $C$: O registro encontrado é diferente do mentor atualmente em edição ($3 IS NULL OR u.id_usuario <> $3)                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -3968,7 +4246,7 @@ A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os d
 | `/mentores/:id`                           | DELETE | Inativa o mentor (exclusão lógica)                                   | RF011, RN12          |
 | `/mentorias`                              | GET    | Lista todas as mentorias                                             | RF012                |
 | `/mentorias/:id`                          | GET    | Busca mentoria por ID                                                | RF012                |
-| `/mentorias`                              | POST   | Cria nova mentoria vinculando mentor e aluno                         | RF012, RN12          |
+| `/mentorias`                              | POST   | Cria nova mentoria vinculando mentor e aluno                         | RF012, RN11          |
 | `/mentorias/:id`                          | PUT    | Atualiza mentoria                                                    | RF012                |
 | `/mentorias/:id`                          | DELETE | Remove a mentoria                                                    | RF012                |
 | `/programas`                              | GET    | Lista todos os programas                                             | —                    |
@@ -3998,7 +4276,7 @@ A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os d
 | `/atividades/:id`                         | DELETE | Remove atividade                                                     | RF003                |
 | `/importacao/alunos`                      | POST   | Importa alunos a partir de CSV/XLSX (multipart)                      | RF006, RN06, RN08    |
 | `/dashboard`                              | GET    | Indicadores agregados de impacto institucional                       | RF008                |
-| `/acompanha`                              | POST   | Cria vínculo de acompanhamento mentor↔aluno↔programa                 | RF013                |
+| `/acompanha`                              | POST   | Cria vínculo de acompanhamento mentor↔aluno↔programa                 | RF013, RN14          |
 | `/participacoes-evento`                   | GET    | Lista todas as participações em eventos                               | RF002                |
 | `/participacoes-evento`                   | POST   | Registra participação de aluno em evento                              | RF002, RN03          |
 | `/participacoes-evento/evento/:id_evento` | GET    | Lista participações de um evento específico                           | RF002                |

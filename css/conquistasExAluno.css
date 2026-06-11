@@ -2,39 +2,119 @@
    CONQUISTAS E CERTIFICADOS — EX-ALUNO
    ============================================== */
 
-/* KPIs de conquistas */
-.conquistas-kpi {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+/* Foto (avatar) da sidebar com bordas arredondadas — seção do Ex-Aluno */
+.sidebar__avatar {
+  border-radius: var(--radius-lg);
+}
+
+/* ---- Histórico na Pulse Mais (linha do tempo horizontal) ---- */
+.jornada-card {
   margin-top: 24px;
   margin-bottom: 24px;
 }
 
-.conquista-kpi-card {
-  background: var(--color-white);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: 20px 24px;
+.jornada-card__header {
+  margin-bottom: 32px;
+}
+
+.jornada-card__header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.jornada-card__sub {
+  font-size: 12px;
+  color: var(--color-text-support);
+  margin-top: 2px;
+}
+
+.jornada {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.jornada__step {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  border-top: 3px solid var(--color-accent);
+  align-items: center;
+  text-align: center;
+  position: relative;
 }
 
-.conquista-kpi__valor {
-  font-size: 28px;
+/* Conector horizontal entre as etapas */
+.jornada__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.jornada__step--conecta:not(:last-child)::after {
+  background: var(--color-accent);
+}
+
+/* Marcador (bolinha) de cada etapa */
+.jornada__dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  flex-shrink: 0;
+  background: var(--color-white);
+  border: 3px solid var(--color-border);
+  color: var(--color-white);
+}
+
+.jornada__step--done .jornada__dot {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.jornada__step--pendente .jornada__dot {
+  border-style: dashed;
+}
+
+.jornada__label {
+  font-size: 14px;
   font-weight: 700;
-  color: var(--color-accent);
-  line-height: 1;
+  color: var(--color-text);
+  margin-top: 10px;
 }
 
-.conquista-kpi__label {
-  font-size: 12px;
+.jornada__step--pendente .jornada__label {
   color: var(--color-text-support);
 }
 
-/* Card da lista */
+.jornada__desc {
+  font-size: 11px;
+  color: var(--color-text-support);
+  margin-top: 2px;
+}
+
+.jornada__data {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-top: 6px;
+}
+
+.jornada__step--pendente .jornada__data {
+  color: var(--color-text-support);
+  font-weight: 500;
+}
+
+/* ---- Lista de conquistas e certificados ---- */
 .conquistas-lista-card {
   margin-bottom: 16px;
 }
@@ -55,126 +135,115 @@
   margin-top: 2px;
 }
 
-/* Linha do tempo */
-.conquista-item {
+.cert-item {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  margin-bottom: 24px;
-}
-
-.conquista-item__data {
-  font-size: 12px;
-  color: var(--color-text-support);
-  min-width: 90px;
-  text-align: right;
-  padding-top: 18px;
-  flex-shrink: 0;
-}
-
-.conquista-item__linha {
-  width: 2px;
-  background: var(--color-accent);
-  min-height: 60px;
-  flex-shrink: 0;
-  position: relative;
-  margin-top: 10px;
-}
-
-.conquista-item__linha::before {
-  content: '';
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  position: absolute;
-  top: 0;
-  left: -5px;
-}
-
-.conquista-item__conteudo {
-  flex: 1;
-  padding: 16px 20px;
-}
-
-.conquista-item__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
-  flex-wrap: wrap;
-}
-
-.conquista-item__titulo {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.conquista-item__desc {
-  font-size: 13px;
-  color: var(--color-text-support);
-  line-height: 1.5;
-}
-
-/* Histórico do programa */
-.historico-conquistas {
-  margin-bottom: 24px;
-}
-
-.historico-conquistas__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-.historico-conquistas__header h2 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-/* Reutiliza .historico-item do perfilAlunoPortal.css */
-.historico-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--color-border);
 }
 
-.historico-item:last-child { border-bottom: none; }
+.cert-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
 
-.historico-item__nome {
+.cert-item__icone {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: rgba(37, 176, 87, 0.1);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cert-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cert-item__titulo {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-text);
 }
 
-.historico-item__periodo {
+.cert-item__meta {
   font-size: 12px;
   color: var(--color-text-support);
   margin-top: 2px;
 }
 
-.form-section__badge--readonly {
-  background: rgba(107, 114, 128, 0.15);
+.cert-item__desc {
+  font-size: 13px;
   color: var(--color-text-support);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 20px;
+  line-height: 1.5;
+  margin-top: 6px;
 }
 
+.cert-item__acao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cert-item__pdf {
+  font-size: 13px;
+  padding: 7px 14px;
+  white-space: nowrap;
+}
+
+.estado-carregando {
+  padding: 16px;
+  color: var(--color-text-support);
+  font-size: 14px;
+}
+
+/* ---- Responsividade ---- */
 @media (max-width: 768px) {
-  .conquistas-kpi {
-    grid-template-columns: 1fr 1fr;
+  .jornada {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    padding-left: 19px;
   }
 
-  .conquista-item__data {
-    display: none;
+  /* conector passa a ser vertical no mobile */
+  .jornada__step {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    width: 100%;
+  }
+
+  .jornada__step:not(:last-child)::after {
+    top: 38px;
+    left: 18px;
+    width: 3px;
+    height: 100%;
+  }
+
+  .jornada__label,
+  .jornada__data,
+  .jornada__desc {
+    margin-top: 0;
+  }
+
+  .cert-item {
+    flex-wrap: wrap;
+  }
+
+  .cert-item__acao {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 4px;
   }
 }
