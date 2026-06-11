@@ -2839,11 +2839,7 @@ A identidade visual foi construída a partir das diretrizes visuais da Pulse Mai
 
 A paleta da plataforma é dividida em três grupos: cores primárias (identidade institucional), cores de superfície (estrutura e layout) e cores semânticas (feedback e estados). Nenhuma cor foi escolhida de forma ornamental aleatória, cada uma tem função, aplicação e semântica definidas.
 
-- **Células de calendário com evento:** fundo `rgba(37,176,87,0.15)` (padrão dos badges `color-success`), número do dia e label em `#25B057`. Dias sem evento: fundo `#FFFFFF`, número em `#1E293B`.
-- **Header de tabela e de calendário:** fundo `#003870`, texto `#FFFFFF`. Nunca usar fundo claro com texto escuro nesse contexto, a inversão é intencional e comunica hierarquia estrutural.
-- **Modal com cabeçalho colorido:** quando o modal apresenta cabeçalho destacado (ex: "Novo Relatório de Mentoria", "Agendar Nova Mentoria"), o fundo do cabeçalho é `#003870` com título em `#FFFFFF` 16px / 700. O corpo do modal permanece `#FFFFFF`.
-- **Linha de destaque sob título de página:** `#25B057`, altura 3px, largura 100%, border-radius 2px. Usada em títulos de seção de alto nível como "Dados do Aluno" e "Agenda de Mentorias".
-- **Linha selecionada em lista de busca:** fundo `rgba(37,176,87,0.12)` sobre a linha ativa em resultados de search dentro de modal.
+
 
 ### Cores Primárias
 
@@ -2889,15 +2885,21 @@ Usadas exclusivamente para comunicar estados do sistema, feedback ao usuário e 
 - As cores semânticas (`#25B057`, `#DC2626` e `#F59E0B`) podem ser usadas em versão com 15% de opacidade como fundo de badge, com o texto na cor sólida correspondente, padrão observado nos componentes de frequência e status.
 - Nunca usar `color-danger` como cor decorativa sem intenção de comunicar erro ou perigo.
 
+- **Células de calendário com evento:** fundo `rgba(37,176,87,0.15)` (padrão dos badges `color-success`), número do dia e label em `#25B057`. Dias sem evento: fundo `#FFFFFF`, número em `#1E293B`.
+- **Header de tabela e de calendário:** fundo `#003870`, texto `#FFFFFF`. Nunca usar fundo claro com texto escuro nesse contexto, a inversão é intencional e comunica hierarquia estrutural.
+- **Modal com cabeçalho colorido:** quando o modal apresenta cabeçalho destacado (ex: "Novo Relatório de Mentoria", "Agendar Nova Mentoria"), o fundo do cabeçalho é `#003870` com título em `#FFFFFF` 16px / 700. O corpo do modal permanece `#FFFFFF`.
+- **Linha de destaque sob título de página:** `#25B057`, altura 3px, largura 100%, border-radius 2px. Usada em títulos de seção de alto nível como "Dados do Aluno" e "Agenda de Mentorias".
+- **Linha selecionada em lista de busca:** fundo `rgba(37,176,87,0.12)` sobre a linha ativa em resultados de search dentro de modal.
+
 ### 3.4.2. Tipografia
 
 A plataforma utiliza exclusivamente a família tipográfica Inter em toda a interface, com `system-ui` e `sans-serif` como fallbacks para garantir renderização em qualquer ambiente.
 
 ```css
-font-family: "Inter", system-ui, sans-serif;
+font-family: "Poppins", system-ui, sans-serif;
 ```
 
-Inter foi escolhida por sua excelente legibilidade em telas de baixa e alta resolução, ampla variedade de pesos disponíveis e presença consolidada em interfaces de produtos digitais. Seu design neutro e geométrico é compatível com a seriedade institucional da Pulse Mais e com a clareza necessária em uma plataforma de gestão de dados.
+Poppins foi escolhida por sua excelente legibilidade em telas de baixa e alta resolução, ampla variedade de pesos disponíveis e presença consolidada em interfaces de produtos digitais. Seu design neutro e geométrico é compatível com a seriedade institucional da Pulse Mais e com a clareza necessária em uma plataforma de gestão de dados.
 
 ### Escala tipográfica
 
@@ -2909,7 +2911,7 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 | **H1**      | 28px    | 700 (Bold) | `#003870`  | Saudações personalizadas de homepage (ex: "Olá, Carlos."). Um por tela.                                                                       |
 | **H2**      | 22–24px | 700 (Bold) | `#003870`  | Títulos de seção dentro de uma tela (ex: "Perfil do Aluno", "Dashboard"). Orienta a navegação visual.                                         |
 | **H3**      | 18–20px | 700 (Bold) | `#003870`  | Subtítulos de card, rótulos de categoria, cabeçalhos de grupo (ex: "O que é possível fazer?").                                                |
-| **Body**    | 13–14px | 400–600    | `#1E293B`  | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 500 para conteúdo. |
+| **Body**    | 13–14px | 500–600    | `#1E293B`  | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 500 para conteúdo. |
 | **Caption** | 11–12px | 500–600    | `#6B7280`  | Metadados, legendas, texto de suporte, badges de status. Nunca abaixo de 11px para manter legibilidade.                                       |
 
 ### Pesos utilizados
@@ -2940,29 +2942,10 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
   **Telas de gestão (dashboard, lista de alunos, frequência):**
 - Título da tela → 22px / 700 / `#003870`
 - Métricas numéricas de destaque → 24px / 700 / `#25B057` ou `#003870`
-- Cabeçalho de coluna de tabela → 12px / 600 / `#6B7280`
+- - Cabeçalho de coluna de tabela (estilo claro) → 12px / 600 / `#6B7280`, sem fundo especial, tabelas da Coordenadora (dashboard, frequência)
+- Cabeçalho de coluna de tabela (estilo escuro) → 12px / 600 / `#FFFFFF` sobre fundo `#003870` tabelas do Mentor (alunos, histórico de mentorias)
 - Conteúdo de célula de tabela → 13–14px / 500 / `#1E293B`
 - Badge de status → 11px / 600 / cor semântica correspondente
-
-**Cabeçalhos de tabela:**
-- Texto das colunas → 12px / 600 / `#FFFFFF` (sobre fundo `#003870`)
-- Letras maiúsculas com `letter-spacing: 0.05em`
-
-**Cabeçalhos de calendário (dias da semana):**
-- Dom, Seg, Ter… → 13px / 700 / `#FFFFFF` (sobre fundo `#003870`)
-
-**Número de dia no calendário:**
-- Dia sem evento → 14px / 500 / `#1E293B`
-- Dia com evento → 14px / 700 / `#25B057`
-
-**Label de evento no calendário:**
-- "Mentoria" → 11px / 600 / `#25B057`
-- Nome do aluno → 11px / 500 / `#25B057`
-
-**Métricas de destaque na homepage do mentor:**
-- Label (ex: "ALUNOS ENVOLVIDOS") → 10–11px / 600 / `#6B7280`, uppercase, letter-spacing: 0.08em
-- Valor (ex: 5, 12) → 24px / 700 / `#003870`
-- Valor do tipo data (ex: "15/06") → 20px / 700 / `#003870`
 
 ### Hierarquia visual em prática
 
@@ -3064,12 +3047,6 @@ Usados dentro de modais para alternar o critério de busca (ex: Nome / CPF / E-m
 
 A plataforma utiliza exclusivamente ícones da biblioteca **Lucide Icons** (versão open-source, estilo _outline_), garantindo uniformidade visual em todos os componentes. A escolha foi motivada pela consistência do traçado fino e geométrico, compatível com a seriedade institucional da Pulse Mais, e pela cobertura completa das necessidades funcionais da interface.
 
-| `FileText`        | Botão de ação "Ver Relatório" em tabela de histórico     | Documento / relatório escrito       |
-| `Calendar`        | Sidebar — item "Agendas"; cabeçalho da tela de calendário | Agenda, datas, sessões agendadas   |
-| `X`               | Botão de fechar modal com cabeçalho colorido              | Fechar / descartar                  |
-| `ChevronLeft`     | Navegação de mês anterior no calendário                   | Voltar                              |
-| `ChevronRight`    | Navegação de próximo mês no calendário                    | Avançar                             |
-| `UserCircle`      | Avatar placeholder quando não há foto de perfil           | Identidade / silhueta de pessoa     |
 
 #### Regras gerais de uso
 
@@ -3096,8 +3073,13 @@ A plataforma utiliza exclusivamente ícones da biblioteca **Lucide Icons** (vers
 | `Trash2`          | Botão "Excluir" / modal de confirmação de exclusão                | Ação destrutiva — requer sempre `color-danger` |
 | `Pencil`          | Botão "Editar" em perfis e formulários                            | Edição de dado existente                       |
 | `LogOut`          | Botão de encerramento de sessão                                   | Saída do sistema                               |
-| `ChevronRight`    | Indicador de navegação em cards e listas com link interno         | Avanço / ver mais detalhes                     |
+| `ChevronRight`    | Indicador de navegação em cards e listas com link interno         | Avanço / ver mais                     |
 | `Bell`            | Notificações e alertas do sistema                                 | Notificação / atenção                          |
+| `FileText`        | Botão de ação "Ver Relatório" em tabela de histórico     | Documento / relatório escrito       |
+| `Calendar`        | Sidebar — item "Agendas"; cabeçalho da tela de calendário | Agenda, datas, sessões agendadas   |
+| `X`               | Botão de fechar modal com cabeçalho colorido              | Fechar / descartar                  |
+| `ChevronLeft`     | Navegação de mês anterior no calendário                   | Voltar                              |
+| `UserCircle`      | Avatar placeholder quando não há foto de perfil           | Identidade / silhueta de pessoa     |
 
 #### Imagens e fotografias
 
@@ -3109,7 +3091,7 @@ A plataforma não utiliza ilustrações decorativas. As únicas imagens presente
 
 ## 3.5. Protótipo de alta fidelidade (sprint 3)
 
-O protótipo de alta fidelidade foi desenvolvido no Figma e cobre os três perfis de usuário da plataforma: Coordenadora (Camila), Aluno Ativo (Luana) e Ex-Aluno (Pedro). As telas seguem o Guia de Estilos definido na seção 3.4, com aplicação consistente do sistema de grid, paleta de cores, tipografia e iconografia da plataforma.
+O protótipo de alta fidelidade foi desenvolvido no Figma e cobre os quatro perfis de usuário da plataforma: Coordenadora (Camila), Aluno Ativo (Luana), Ex-Aluno (Pedro) e Mentor (Fabrício). As telas seguem o Guia de Estilos definido na seção 3.4, com aplicação consistente do sistema de grid, paleta de cores, tipografia e iconografia da plataforma.
 
 ### Mapa de Navegação por Perfil
 
@@ -3148,6 +3130,19 @@ Login
  └── Homepage (Aluno Ativo)
       ├── [Sidebar] Meu Perfil → Perfil do Aluno Ativo
       └── [Sidebar] Meu Desempenho → Dashboard de Desempenho Individual
+```
+**Mentor (Rafael)**
+
+```
+
+Login
+ └── Homepage (Mentor)
+      ├── [Sidebar] Alunos Associados → Lista de Alunos Mentorados
+      │     └── Dados do Aluno
+      │           ├── Ver Relatório → conteúdo da sessão registrada
+      │           └── [Modal] Novo Relatório de Mentoria
+      └── [Sidebar] Agendas → Agenda de Mentorias
+            └── [Modal] Agendar Nova Mentoria
 ```
 
 ---
