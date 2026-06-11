@@ -4264,6 +4264,161 @@ _Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com 
 
 *Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown).*
 
+### 5.1.4. Evidências de execução, cobertura e mapeamento CT → RN → RF
+
+Esta subseção consolida as evidências geradas pela suíte de testes determinísticos do projeto (`*.test.ts` em `src/tests/`), executada com Jest + Supertest + ts-jest. Cobre quatro itens: (1) saída do `npm test` com todos os casos passando; (2) relatório de cobertura por camada; (3) mapeamento CT → RN → RF coerente com a Matriz 3.1.4 e a RTM 3.9; e (4) explicação de AAA, determinismo, RN coberta e caminho de falha para os cinco casos de teste prioritários. O foco aqui é a suíte de testes determinísticos (convenção `*.test.ts`); os arquivos `*.spec.ts` legados — testes de integração contra Supabase real — não são incluídos no `npm test` padrão por demandarem `.env` configurado, mas continuam executáveis manualmente.
+
+#### A. Saída do `npm test` — todos os casos passando
+
+A saída a seguir foi obtida em execução local rodando apenas a suíte determinística (`npx jest --testMatch='**/tests/**/*.test.ts'`). Os 136 testes cobrem os arquivos `cenarios-400.test.ts`, `cenarios-404.test.ts`, `cenarios-409.test.ts`, `cenarios-sucesso.controller.test.ts`, `services-rn.service.test.ts`, `services-extras.service.test.ts` e `example.service.test.ts`:
+
+```
+PASS src/tests/cenarios-sucesso.controller.test.ts
+PASS src/tests/services-extras.service.test.ts
+PASS src/tests/cenarios-400.test.ts
+PASS src/tests/services-rn.service.test.ts
+PASS src/tests/cenarios-409.test.ts
+PASS src/tests/cenarios-404.test.ts
+PASS src/tests/example.service.test.ts
+
+Test Suites: 7 passed, 7 total
+Tests:       136 passed, 136 total
+Snapshots:   0 total
+Time:        1.056 s
+Ran all test suites.
+```
+
+Distribuição por arquivo:
+
+| Arquivo                                        | Tests | Foco                                                      |
+| ---------------------------------------------- | ----- | --------------------------------------------------------- |
+| `cenarios-sucesso.controller.test.ts`          | 36    | Caminho feliz HTTP 200/201 por endpoint (Supertest)        |
+| `cenarios-400.test.ts`                         | 23    | Falha de validação / regra de negócio (BadRequestError)   |
+| `cenarios-404.test.ts`                         | 37    | Recurso não encontrado (NotFoundError)                    |
+| `cenarios-409.test.ts`                         | 8     | Conflito de unicidade / 207 equivalente (ConflictError)   |
+| `services-rn.service.test.ts`                  | 13    | Happy paths de Service vinculados explicitamente a RNs    |
+| `services-extras.service.test.ts`              | 15    | Cobertura complementar de Service (listar/buscar/criar)   |
+| `example.service.test.ts`                      |  4    | Esqueleto/sanity check da infra Jest                      |
+
+#### B. Relatório de cobertura por camada
+
+Saída do `npm test -- --coverage` (mesma seleção de arquivos):
+
+```
+File                                 | % Stmts | % Branch | % Funcs | % Lines
+-------------------------------------|---------|----------|---------|---------
+All files                            |   62.49 |    35.20 |   55.78 |    66.85
+ src                                 |      76 |        0 |   33.33 |    77.55
+  app.ts                             |   90.47 |        0 |      50 |    92.68
+ src/controllers                     |   67.93 |    33.33 |      60 |    71.20
+ src/services                        |   85.84 |    80.28 |   93.05 |    86.81
+ src/repositories                    |   19.04 |        0 |       0 |    23.88
+ src/routes                          |     100 |      100 |     100 |     100
+ src/docs                            |     100 |    94.44 |     100 |     100
+ src/helpers                         |     100 |      100 |     100 |     100
+ src/errors                          |    92.3 |        0 |      80 |    92.30
+ src/middlewares                     |    37.5 |        0 |       0 |    28.57
+```
+
+Camada Service em detalhe (cumpre o requisito ≥ 80%):
+
+| Arquivo                  | % Stmts | % Branch | % Funcs | % Lines |
+| ------------------------ | ------- | -------- | ------- | ------- |
+| `acompanhaService.ts`    |   95.00 |   100.00 |  100.00 |   95.00 |
+| `alunoService.ts`        |   88.52 |    87.17 |   85.71 |   89.79 |
+| `atividadeService.ts`    |   80.00 |    66.66 |  100.00 |   80.76 |
+| `avaliacaoService.ts`    |   85.71 |    88.88 |  100.00 |   85.71 |
+| `dashboardService.ts`    |  100.00 |   100.00 |  100.00 |  100.00 |
+| `emailService.ts`        |   52.94 |    53.84 |    0.00 |   52.94 |
+| `entregaService.ts`      |   90.62 |    80.00 |  100.00 |   90.32 |
+| `eventoService.ts`       |   73.52 |    25.00 |   71.42 |   80.64 |
+| `importacaoService.ts`   |   88.88 |    66.66 |   85.71 |   90.90 |
+| `indicadorService.ts`    |   87.09 |    85.71 |  100.00 |   87.09 |
+| `mentorService.ts`       |   81.25 |    66.66 |  100.00 |   81.48 |
+| `mentoriaService.ts`     |   90.00 |   100.00 |  100.00 |   90.00 |
+| `programaService.ts`     |   82.75 |    66.66 |  100.00 |   84.00 |
+| `usuarioService.ts`      |   97.67 |   100.00 |  100.00 |   97.43 |
+| **Service (agregado)**   | **85.84** | **80.28** | **93.05** | **86.81** |
+
+O agregado de **85,84%** ultrapassa em ~6 pontos percentuais o limite mínimo de 80% definido para a camada Service.
+
+Camadas com cobertura baixa têm justificativa estrutural: `repositories` (19%) é intencionalmente baixo porque os testes mockam o cliente Supabase para preservar determinismo (rede e banco não são exercidos); `middlewares/errorHandler.ts` é exercitado apenas pelos arquivos legados `*.spec.ts`; `emailService.ts` (52%) tem dependência direta de SMTP externo, fora do escopo da suíte determinística.
+
+#### C. Mapeamento CT → RN → RF (coerente com Matriz 3.1.4 e RTM 3.9)
+
+A tabela a seguir consolida cada caso de teste implementado nos arquivos `*.test.ts` e o associa às RNs e RFs já mapeados nas seções 3.1.4 e 3.9. CT01 a CT22 seguem a numeração da RTM; CTs introduzidos no `cenarios-400.test.ts` para validações finas (ex.: `data fim < inicio` em programa) ficam fora da numeração principal e são marcados com sufixo "x" (ex.: CT-Px). A coluna "Onde testado" aponta o arquivo `.test.ts` correspondente.
+
+| CT     | RN     | RF     | Endpoint / Service                              | Cenário verificado                                                    | Onde testado                              |
+| ------ | ------ | ------ | ----------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------- |
+| CT01   | RN01   | RF001  | `POST /usuarios` / `usuarioService.criarUsuario`| Cadastro impede CPF e e-mail duplicados                                | `cenarios-409.test.ts`, `services-rn.service.test.ts` |
+| CT02   | RN02   | RF001  | `DELETE /alunos/:id` / `alunoService.deletarAluno`| Exclusão lógica (soft delete) via `inactivate`, preservando registro  | `services-rn.service.test.ts`             |
+| CT03   | RN03   | RF002  | `POST /indicadores` / `indicadorService`        | Indicador vinculado a programa existente                              | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
+| CT04   | RN10   | RF002  | `POST /avaliacoes` / `avaliacaoService`         | Nota dentro da escala 1-5; rejeita 0, 6, -1, 100                      | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
+| CT05   | RN04   | RF003  | `POST /alunos/:id/entregas` / `entregaService`  | Data de realização ≤ hoje; rejeita data futura                        | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
+| CT06   | —      | RF004  | `GET /alunos/:id/perfil` / `alunoService`       | Perfil consolidado entregue ou 404 quando aluno não existe            | `cenarios-sucesso.controller.test.ts`, `cenarios-404.test.ts` |
+| CT10   | RN09   | RF005  | `PUT /alunos/:id/portal` / `alunoService`       | Portal aceita dados do próprio aluno; bloqueia CPF/e-mail de terceiros | `cenarios-409.test.ts`, `cenarios-400.test.ts` |
+| CT11   | RN08   | RF006  | `POST /importacao/alunos`                        | Arquivo `.json` rejeitado com 400 e mensagem descritiva                | `cenarios-400.test.ts`                    |
+| CT12   | RN06   | RF006  | `POST /importacao/alunos`                        | CSV válido sem conflitos retorna `importados = n`                      | `services-rn.service.test.ts`             |
+| CT13   | RN06   | RF006  | `POST /importacao/alunos`                        | CSV com CPF duplicado retorna 207 com `conflitos[]` populado          | `cenarios-409.test.ts`                    |
+| CT14   | —      | RF004  | `GET /alunos/:id/perfil`                         | 404 quando aluno inexistente                                          | `cenarios-404.test.ts`                    |
+| CT15   | RN12   | RF011  | `DELETE /mentores/:id` / `mentorService`        | Inativação lógica do mentor (RN12 — soft delete)                       | `services-rn.service.test.ts`             |
+| CT16   | —      | RF008  | `GET /dashboard`                                 | Agregados retornados com cálculo determinístico                       | `cenarios-sucesso.controller.test.ts`, `services-extras.service.test.ts` |
+| CT17   | —      | RF001  | `GET /alunos`                                    | Default retorna somente alunos ativos                                 | `cenarios-sucesso.controller.test.ts`     |
+| CT18   | RN11   | RF012  | `POST /mentorias` / `mentoriaService`           | Mentoria criada quando mentor e aluno estão ativos                     | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
+| CT19   | —      | RF012  | `GET/PUT/DELETE /mentorias/:id`                 | 404 para id inexistente; 200 para id existente                        | `cenarios-404.test.ts`, `cenarios-sucesso.controller.test.ts` |
+| CT20   | —      | —      | `GET /health`                                    | 200 quando supabase responde; mockado para determinismo               | `cenarios-sucesso.controller.test.ts`     |
+| CT21   | RN01   | RF001  | `PUT /alunos/:id`                                | 404 para id inexistente; happy path 200                                | `cenarios-404.test.ts`, `cenarios-sucesso.controller.test.ts` |
+| CT22   | —      | RF013  | `POST /acompanha`                                | Vínculo criado; 400/404 conforme mentor/aluno/programa inválido       | `cenarios-400.test.ts`, `cenarios-404.test.ts`, `cenarios-sucesso.controller.test.ts` |
+
+#### D. Explicação dos cinco CTs prioritários
+
+Os CTs abaixo foram selecionados por concentrarem as RNs centrais do projeto (RN01, RN02, RN04, RN06 e RN10) e por validarem tanto caminhos de sucesso quanto de falha de regras de negócio. Para cada um documentam-se: (i) Arrange / Act / Assert; (ii) garantias de determinismo; (iii) RN coberta; (iv) caminho de falha exercitado.
+
+##### CT01 — `POST /usuarios` (RN01, RF001) — unicidade de CPF e e-mail
+
+- **Arrange.** O teste mocka `usuarioRepository.findByCpf` e `usuarioRepository.findByEmail` para retornar `null` (CPF/e-mail livres) no caminho feliz, e para retornar um usuário existente no caminho de falha. `usuarioRepository.create` é mockado para devolver o registro persistido. Nenhuma chamada real ao Supabase ocorre.
+- **Act.** Invoca `usuarioService.criarUsuario({ nome, email, senha, cpf })` diretamente (white-box, em `services-rn.service.test.ts`) e também `POST /usuarios` via Supertest (black-box, em `cenarios-sucesso.controller.test.ts`).
+- **Assert.** No happy path: o resultado retornado é igual ao objeto criado e `findByCpf`/`findByEmail` foram chamados antes de `create` (provando a verificação de unicidade exigida pela RN01). No caminho de falha: o serviço lança `ConflictError` e o endpoint responde HTTP 409.
+- **Determinismo.** Todas as dependências de I/O (cliente Supabase) estão mockadas. O teste roda em milissegundos e não depende de estado pré-existente nem da ordem dos demais blocos (`clearMocks: true` no `jest.config.cjs`).
+- **RN coberta.** RN01 — "O sistema deve impedir o cadastro de dois alunos com o mesmo CPF".
+- **Caminho de falha.** CPF previamente existente → `ConflictError` → HTTP 409 (validado em `cenarios-409.test.ts`).
+
+##### CT02 — `DELETE /alunos/:id` (RN02, RF001) — exclusão lógica
+
+- **Arrange.** Mocka `alunoRepository.inactivate` para retornar `true` (registro encontrado e marcado como inativo). Nenhum método `remove` é exportado em `alunoRepository`, garantindo estruturalmente que não há caminho de hard delete.
+- **Act.** Chama `alunoService.deletarAluno(id)`.
+- **Assert.** Verifica que `inactivate` foi chamado exatamente uma vez com o id correto. A ausência da função `remove` no módulo é citada explicitamente nos comentários do teste como prova adicional do soft delete.
+- **Determinismo.** Apenas um mock síncrono de retorno booleano; sem rede, sem relógio, sem ordem.
+- **RN coberta.** RN02 — "A exclusão de um aluno não deve remover seus dados do banco; o registro deve ser marcado como inativo".
+- **Caminho de falha.** `inactivate` retornando `false` (id inexistente) → `NotFoundError` → HTTP 404 (validado em `cenarios-404.test.ts`).
+
+##### CT04 — `POST /avaliacoes` (RN10, RF002) — escala 1-5
+
+- **Arrange.** Mocka `avaliacaoRepository.create` para devolver a avaliação persistida. O happy path roda com `nota` em `[1, 3, 5]` via `it.each`; o caminho de falha cobre `nota` em `[0, 6, -1, 100]`.
+- **Act.** Chama `avaliacaoService.criarAvaliacao({ nota, ... })`.
+- **Assert.** Happy path: o objeto retornado bate com o mock. Caminho de falha: a função lança `BadRequestError` com mensagem "A nota deve estar entre 1 e 5".
+- **Determinismo.** A função de validação é síncrona e pura; o mock não tem timing nem dependência externa.
+- **RN coberta.** RN10 — "Os indicadores devem ser registrados em escala numérica de 1 a 5; valores fora desse intervalo devem ser rejeitados".
+- **Caminho de falha.** `nota` fora de `[1, 5]` → `BadRequestError` → HTTP 400 (4 valores fora do intervalo testados via `it.each`).
+
+##### CT05 — `POST /alunos/:id/entregas` (RN04, RF003) — data de realização não futura
+
+- **Arrange.** Mocka `alunoRepository.findById` para retornar um aluno ativo (passando na validação de existência) e `entregaRepository.create` para devolver a entrega persistida. Caminho de falha usa data `'2099-12-31'` (futuro distante, dispensa congelamento de relógio).
+- **Act.** Chama `entregaService.registrarEntrega({ id_aluno, id_atividade, data_realizacao })`.
+- **Assert.** Happy path com data passada `'2025-01-01'`: o objeto retornado bate com o mock. Caminho de falha: a função lança `BadRequestError` com mensagem "A data de realização não pode ser futura (RN04)".
+- **Determinismo.** Usa data futura distante para evitar dependência do relógio do sistema. O `jest.setup.ts` força `TZ=UTC` para que a comparação `dataEntrega > hoje` produza o mesmo resultado em qualquer fuso.
+- **RN coberta.** RN04 — "Uma atividade só pode ser registrada como entregue se a data informada for igual ou anterior à data atual".
+- **Caminho de falha.** `data_realizacao` futura → `BadRequestError` → HTTP 400.
+
+##### CT13 — `POST /importacao/alunos` (RN06, RF006) — importação parcial com conflitos
+
+- **Arrange.** Constrói um buffer CSV de 2 linhas em memória (sem I/O real). Mocka `usuarioRepository.findByCpf` para retornar usuário existente apenas na primeira linha (`mockResolvedValueOnce`) e `null` na segunda — simulando conflito de CPF na linha 1 e sucesso na linha 2. `usuarioRepository.create` e `alunoRepository.create` são mockados para a linha que passa.
+- **Act.** Chama `importacaoService.importarAlunos(buffer, 'text/csv', 'alunos.csv')`.
+- **Assert.** O resultado tem `importados === 1`, `conflitos.length === 1`, com `conflitos[0].linha === 2`, `conflitos[0].cpf === '11122233344'`, e `motivo` contendo a string `"CPF"`. Confirma que a importação prosseguiu apesar do conflito (RN06).
+- **Determinismo.** CSV é construído inline como `Buffer.from(string)` — sem leitura de disco, sem rede. A ordem dos mocks (`mockResolvedValueOnce`) é estável.
+- **RN coberta.** RN06 — "Durante a importação, registros com CPF já existente devem ser ignorados, registrados em relatório de conflitos, e os demais registros devem prosseguir normalmente".
+- **Caminho de falha.** Este CT especificamente exercita o "caminho de falha parcial" da importação — uma linha conflita, mas a operação como um todo retorna HTTP 207, não 4xx. A semântica de "regra de negócio violada equivalente a 409" é coberta pelo formato de resposta partial-success.
+
 ## 5.2. Testes de usabilidade (sprint 5)
 
 ### 5.2.1. Relatório de testes de guerrilha
