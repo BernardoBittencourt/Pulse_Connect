@@ -35,36 +35,24 @@
     <form id="loginForm">
 
       <div class="input-group">
-        <label for="email">E-mail ou usuário</label>
+        <label for="email">E-mail</label>
         <input
           type="text"
           id="email"
           name="email"
-          placeholder="seunome@gmail.com"
+          placeholder="seuemail@pulsemais.org"
           required
         >
       </div>
 
-      <div class="lembrar-grupo">
-        <label class="lembrar-label">
-          <input type="checkbox" id="lembrarNome"> Lembrar minha senha
-        </label>
-      </div>
-
-      <!-- Erro exibido pelo JS em caso de credenciais inválidas -->
+      <!-- Mensagem de erro (fica oculta até ser ativada pelo JS) -->
       <p class="mensagem-erro" id="mensagemErro">
-        E-mail inválido. Tente novamente.
+        E-mail não encontrado. Verifique e tente novamente.
       </p>
 
       <button type="submit" class="btn-entrar" id="btnEntrar">
         Entrar
       </button>
-
-      <button type="button" class="btn-cadastrar">
-        Cadastre-se
-      </button>
-
-      <p class="link-acesso">Esqueceu a senha?</p>
 
     </form>
   </div>

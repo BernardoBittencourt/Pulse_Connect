@@ -15,6 +15,16 @@ export async function countAlunosAtivos(): Promise<number> {
   return count ?? 0;
 }
 
+export async function countByCategoria(keyword: string): Promise<number> {
+  const { count, error } = await supabase
+    .from('aluno')
+    .select('*', { count: 'exact', head: true })
+    .eq('ativo', true)
+    .ilike('programa_ingresso', `%${keyword}%`);
+  if (error) throw error;
+  return count ?? 0;
+}
+
 export async function countAlunosComHistorico(): Promise<number> {
   const { data, error: histError } = await supabase
     .from('historico_profissional')

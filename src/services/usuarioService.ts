@@ -28,25 +28,42 @@ export async function criarUsuario(data: CreateUsuarioData) {
 
 export async function atualizarUsuario(
   id: number,
-  data: Parameters<typeof repo.update>[1]
+  data: Parameters<typeof repo.update>[1] & {
+    area?: string;
+    telefone?: string;
+    cargo?: string;
+    data_admissao?: string;
+    cidade_nascimento?: string;
+    estado_nascimento?: string;
+  }
 ) {
-  // Verificar CPF único (se estiver sendo alterado)
-  if (data.cpf !== undefined && data.cpf !== '') {
-    const cpfExistente = await repo.findByCpf(data.cpf);
+  const { area, telefone, cargo, data_admissao, cidade_nascimento, estado_nascimento, ...usuarioData } = data as any;
+
+  if (usuarioData.cpf !== undefined && usuarioData.cpf !== '') {
+    const cpfExistente = await repo.findByCpf(usuarioData.cpf);
     if (cpfExistente && cpfExistente.id_usuario !== id) {
       throw new BadRequestError('CPF já cadastrado no sistema');
     }
   }
-  // Verificar email único (se estiver sendo alterado)
-  if (data.email !== undefined && data.email !== '') {
-    const emailExistente = await repo.findByEmail(data.email);
+  if (usuarioData.email !== undefined && usuarioData.email !== '') {
+    const emailExistente = await repo.findByEmail(usuarioData.email);
     if (emailExistente && emailExistente.id_usuario !== id) {
       throw new BadRequestError('E-mail já cadastrado no sistema');
     }
   }
-  const usuario = await repo.update(id, data);
-  if (!usuario) throw new NotFoundError(`Usuário com id ${id} não encontrado`);
-  return usuario;
+
+  if (Object.keys(usuarioData).length > 0) {
+    const usuario = await repo.update(id, usuarioData);
+    if (!usuario) throw new NotFoundError(`Usuário com id ${id} não encontrado`);
+  }
+
+  const coordFields = { area, telefone, cargo, data_admissao, cidade_nascimento, estado_nascimento };
+  const coordUpdates = Object.fromEntries(Object.entries(coordFields).filter(([, v]) => v !== undefined));
+  if (Object.keys(coordUpdates).length > 0) {
+    await repo.updateCoord(id, coordUpdates);
+  }
+
+  return repo.findById(id);
 }
 
 export async function deletarUsuario(id: number) {
@@ -56,6 +73,11 @@ export async function deletarUsuario(id: number) {
 
 export async function buscarPorEmail(email: string) {
   return repo.findByEmail(email);
+}
+
+export async function loginCoordenador(email: string) {
+  const usuario = await repo.findCoordByEmail(email.toLowerCase().trim());
+  return usuario;
 }
 
 export async function buscarPorCpf(cpf: string) {

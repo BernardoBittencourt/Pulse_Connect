@@ -1,7 +1,20 @@
 document.addEventListener('DOMContentLoaded', function() {
 
-  // No sistema real, o ID do coordenador viria do login/sessão
-  const coordId = localStorage.getItem('usuarioId') || 1; 
+  const fotoSalva = localStorage.getItem('fotoCoord');
+  if (fotoSalva) {
+    const perfilFoto = document.getElementById('perfilFoto');
+    if (perfilFoto) perfilFoto.src = fotoSalva;
+    const sidebarAvatar = document.querySelector('.sidebar__avatar');
+    if (sidebarAvatar) sidebarAvatar.src = fotoSalva;
+    const btnRemover = document.getElementById('btnRemoverFoto');
+    if (btnRemover) btnRemover.style.display = '';
+  }
+
+  const coordId = localStorage.getItem('usuarioId');
+  if (!coordId) {
+    window.location.href = '../index.html';
+    return;
+  }
 
   let coordenador = {};
   let modoEdicao = false;
@@ -11,38 +24,26 @@ document.addEventListener('DOMContentLoaded', function() {
   // =============================================
   async function carregarPerfil() {
     try {
-      // Usando rota de usuários já que não há uma específica de coordenador mapeada
-      const response = await fetch(`/usuarios/${coordId}`);
-      if (!response.ok) throw new Error('Erro ao carregar dados do coordenador');
-      
+      const response = await fetch('/usuarios/' + coordId);
+      if (!response.ok) throw new Error('Erro ao carregar dados');
+
       const data = await response.json();
-      
+      const c = data.coordenador || {};
+
       coordenador = {
-        nome: data.nome,
-        email: data.email,
-        telefone: data.telefone || '(11) 99999-9999',
-        cargo: data.cargo || 'Coordenador Pulse Mais',
-        area: data.area_atuacao || 'Educação',
-        admissao: data.data_admissao || '2023-01-01',
-        cidade: data.cidade_nascimento || 'Não informado',
-        estado: data.estado_nascimento || 'UF'
+        nome:     data.nome  || '',
+        email:    data.email || '',
+        telefone: c.telefone          || 'Não informado',
+        cargo:    c.cargo             || 'Não informado',
+        area:     c.area              || 'Não informado',
+        admissao: c.data_admissao     || '',
+        cidade:   c.cidade_nascimento || 'Não informado',
+        estado:   c.estado_nascimento || 'Não informado'
       };
 
       preencherDados();
     } catch (error) {
-      console.warn('Erro ao carregar da API, usando dados locais:', error);
-      // Fallback para dados locais se API falhar
-      coordenador = JSON.parse(localStorage.getItem('perfil_coordenador')) || {
-        nome: 'Carlos Eduardo',
-        email: 'carlos.coord@pulsemais.com.br',
-        telefone: '(11) 91234-5678',
-        cargo: 'Coordenador de Impacto Social',
-        area: 'Educação e Tecnologia',
-        admissao: '2023-03-15',
-        cidade: 'Curitiba',
-        estado: 'PR'
-      };
-      preencherDados();
+      console.error('Erro ao carregar perfil do coordenador:', error);
     }
   }
 
@@ -50,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!dataStr) return 'Não informada';
     const partes = dataStr.split('T')[0].split('-');
     if (partes.length !== 3) return dataStr;
-    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    return partes[2] + '/' + partes[1] + '/' + partes[0];
   }
 
   function preencherDados() {
@@ -62,8 +63,10 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('coordAdmissao').textContent = formatarData(coordenador.admissao);
     document.getElementById('coordCidade').textContent   = coordenador.cidade;
     document.getElementById('coordEstado').textContent   = coordenador.estado;
-    
+
     localStorage.setItem('nomeUsuario', coordenador.nome);
+    const sidebarName = document.getElementById('nomeCoord');
+    if (sidebarName) sidebarName.textContent = coordenador.nome;
   }
 
   // =============================================
@@ -85,61 +88,75 @@ document.addEventListener('DOMContentLoaded', function() {
     btnEditar.classList.remove('btn--outline');
     btnEditar.classList.add('btn--accent');
 
-    document.getElementById('coordNome').innerHTML     = `<input type="text" id="editNome" value="${coordenador.nome}" class="form-input-edit">`;
-    document.getElementById('coordEmail').innerHTML    = `<input type="email" id="editEmail" value="${coordenador.email}" class="form-input-edit">`;
-    document.getElementById('coordTelefone').innerHTML = `<input type="text" id="editTelefone" value="${coordenador.telefone}" class="form-input-edit">`;
-    document.getElementById('coordCargo').innerHTML    = `<input type="text" id="editCargo" value="${coordenador.cargo}" class="form-input-edit">`;
-    document.getElementById('coordArea').innerHTML     = `<input type="text" id="editArea" value="${coordenador.area}" class="form-input-edit">`;
-    document.getElementById('coordAdmissao').innerHTML = `<input type="date" id="editAdmissao" value="${coordenador.admissao.split('T')[0]}" class="form-input-edit">`;
-    document.getElementById('coordCidade').innerHTML   = `<input type="text" id="editCidade" value="${coordenador.cidade}" class="form-input-edit">`;
-    document.getElementById('coordEstado').innerHTML   = `<input type="text" id="editEstado" value="${coordenador.estado}" class="form-input-edit">`;
+    const admissaoVal = coordenador.admissao ? coordenador.admissao.split('T')[0] : '';
+
+    document.getElementById('coordNome').innerHTML     = inp('text',  'editNome',     coordenador.nome);
+    document.getElementById('coordEmail').innerHTML    = inp('email', 'editEmail',    coordenador.email);
+    document.getElementById('coordTelefone').innerHTML = inp('text',  'editTelefone', naoInfo(coordenador.telefone));
+    document.getElementById('coordCargo').innerHTML    = inp('text',  'editCargo',    naoInfo(coordenador.cargo));
+    document.getElementById('coordArea').innerHTML     = inp('text',  'editArea',     naoInfo(coordenador.area));
+    document.getElementById('coordAdmissao').innerHTML = inp('date',  'editAdmissao', admissaoVal);
+    document.getElementById('coordCidade').innerHTML   = inp('text',  'editCidade',   naoInfo(coordenador.cidade));
+    document.getElementById('coordEstado').innerHTML   = inp('text',  'editEstado',   naoInfo(coordenador.estado));
+  }
+
+  function inp(type, id, value) {
+    return '<input type="' + type + '" id="' + id + '" value="' + esc(value) + '" class="form-input-edit">';
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/"/g, '&quot;');
+  }
+
+  function naoInfo(val) {
+    return (val === 'Não informado' || val === 'Não informada') ? '' : val;
   }
 
   async function salvarAlteracoes() {
     const dados = {
-      nome: document.getElementById('editNome').value,
-      email: document.getElementById('editEmail').value,
-      telefone: document.getElementById('editTelefone').value,
-      cargo: document.getElementById('editCargo').value,
-      area_atuacao: document.getElementById('editArea').value,
-      data_admissao: document.getElementById('editAdmissao').value,
+      nome:              document.getElementById('editNome').value,
+      email:             document.getElementById('editEmail').value,
+      telefone:          document.getElementById('editTelefone').value,
+      cargo:             document.getElementById('editCargo').value,
+      area:              document.getElementById('editArea').value,
+      data_admissao:     document.getElementById('editAdmissao').value || null,
       cidade_nascimento: document.getElementById('editCidade').value,
       estado_nascimento: document.getElementById('editEstado').value
     };
 
+    btnEditar.textContent = 'Salvando...';
+    btnEditar.disabled = true;
+
     try {
-      const response = await fetch(`/usuarios/${coordId}`, {
+      const response = await fetch('/usuarios/' + coordId, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(dados)
       });
 
-      if (!response.ok) throw new Error('Erro ao salvar no banco');
+      if (!response.ok) throw new Error('Erro ao salvar');
 
-      // Atualiza localmente
-      Object.assign(coordenador, {
-        nome: dados.nome,
-        email: dados.email,
-        telefone: dados.telefone,
-        cargo: dados.cargo,
-        area: dados.area_atuacao,
-        admissao: dados.data_admissao,
-        cidade: dados.cidade_nascimento,
-        estado: dados.estado_nascimento
-      });
+      coordenador.nome     = dados.nome;
+      coordenador.email    = dados.email;
+      coordenador.telefone = dados.telefone || 'Não informado';
+      coordenador.cargo    = dados.cargo    || 'Não informado';
+      coordenador.area     = dados.area     || 'Não informado';
+      coordenador.admissao = dados.data_admissao || '';
+      coordenador.cidade   = dados.cidade_nascimento || 'Não informado';
+      coordenador.estado   = dados.estado_nascimento || 'Não informado';
 
-      localStorage.setItem('perfil_coordenador', JSON.stringify(coordenador));
-      
       modoEdicao = false;
       btnEditar.disabled = false;
       btnEditar.textContent = 'Editar Perfil';
-      
-      preencherDados();
-      alert('Perfil sincronizado com o banco de dados!');
+      btnEditar.classList.remove('btn--accent');
+      btnEditar.classList.add('btn-verde');
 
+      preencherDados();
     } catch (error) {
       console.error(error);
-      alert('Erro ao salvar alterações no servidor.');
+      alert('Erro ao salvar alterações. Tente novamente.');
+      btnEditar.disabled = false;
+      btnEditar.textContent = 'Salvar Alterações';
     }
   }
 
@@ -147,9 +164,50 @@ document.addEventListener('DOMContentLoaded', function() {
 
 });
 
+function previewFotoCoord(input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const img = new Image();
+    img.onload = function () {
+      const MAX = 300;
+      const ratio = Math.min(MAX / img.width, MAX / img.height, 1);
+      const canvas = document.createElement('canvas');
+      canvas.width  = Math.round(img.width  * ratio);
+      canvas.height = Math.round(img.height * ratio);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL('image/jpeg', 0.85);
+
+      try { localStorage.setItem('fotoCoord', compressed); } catch (_) {}
+
+      const perfilFoto = document.getElementById('perfilFoto');
+      if (perfilFoto) perfilFoto.src = compressed;
+      const sidebarAvatar = document.querySelector('.sidebar__avatar');
+      if (sidebarAvatar) sidebarAvatar.src = compressed;
+      const btnRemover = document.getElementById('btnRemoverFoto');
+      if (btnRemover) btnRemover.style.display = '';
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function limparFotoCoord() {
+  localStorage.removeItem('fotoCoord');
+  const avatar = '../assets/images/avatar.png';
+  const perfilFoto = document.getElementById('perfilFoto');
+  if (perfilFoto) perfilFoto.src = avatar;
+  const sidebarAvatar = document.querySelector('.sidebar__avatar');
+  if (sidebarAvatar) sidebarAvatar.src = avatar;
+  const btnRemover = document.getElementById('btnRemoverFoto');
+  if (btnRemover) btnRemover.style.display = 'none';
+}
+
 function logout() {
   if (confirm('Deseja realmente sair?')) {
+    const foto = localStorage.getItem('fotoCoord');
     localStorage.clear();
+    if (foto) localStorage.setItem('fotoCoord', foto);
     window.location.href = '../index.html';
   }
 }

@@ -55,15 +55,18 @@
     <div class="perfil-layout">
       <section class="perfil-card perfil-card--main">
         <div class="perfil-main-grid">
-          
-          <!-- LINHA 1: IDENTIDADE E INFO TOP -->
+
+          <!-- FOTO -->
           <aside class="perfil-identity">
             <div class="perfil-card__foto-container">
               <img src="../assets/images/avatar.png" class="perfil-card__foto" id="perfilFoto" alt="Avatar do coordenador">
-              <button class="btn-foto">Editar Foto</button>
+              <button type="button" class="btn-foto" onclick="document.getElementById('inputFotoCoord').click()">Editar Foto</button>
+              <button type="button" class="btn-foto" id="btnRemoverFoto" onclick="limparFotoCoord()" style="display:none; background:var(--color-danger,#DC2626); border-color:var(--color-danger,#DC2626);">Remover Foto</button>
+              <input type="file" id="inputFotoCoord" accept="image/*" style="display:none;" onchange="previewFotoCoord(this)">
             </div>
           </aside>
 
+          <!-- IDENTIFICAÇÃO -->
           <div class="perfil-info-top">
             <div class="registration-section-header registration-section-header--blue">
               <span>Identificação</span>
@@ -82,7 +85,7 @@
             </article>
           </div>
 
-          <!-- LINHA 2: CARGO (Cobrindo toda a linha abaixo do avatar) -->
+          <!-- CARGO -->
           <div class="perfil-row-cargo">
             <article class="perfil-section">
               <h3>Cargo</h3>
@@ -90,7 +93,7 @@
             </article>
           </div>
 
-          <!-- LINHA 3: PROFISSIONAL -->
+          <!-- PROFISSIONAL -->
           <div class="perfil-row-pro">
             <article class="perfil-section">
               <h3>Área de Atuação</h3>
@@ -102,7 +105,7 @@
             </article>
           </div>
 
-          <!-- LINHA 4: LOCALIZAÇÃO -->
+          <!-- LOCALIZAÇÃO -->
           <div class="perfil-row-loc">
             <article class="perfil-section">
               <h3>Cidade de Nascimento</h3>

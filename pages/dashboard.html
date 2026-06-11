@@ -82,13 +82,13 @@
         <div class="graficos-container">
           <div class="grafico-card">
             <h3>Distribuição de Alunos</h3>
-            <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+            <div style="position:relative; height:300px;">
               <canvas id="graficoPizza"></canvas>
             </div>
           </div>
           <div class="grafico-card">
             <h3>Concluintes por Programa</h3>
-            <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+            <div id="graficoBarrasWrapper" style="position:relative; height:300px;">
               <canvas id="graficoBarras"></canvas>
             </div>
           </div>
@@ -110,40 +110,7 @@
               </tr>
             </thead>
             <tbody id="tabelaEvasao">
-              <!-- Dados dinâmicos -->
-              <tr>
-                <td>
-                  <div class="aluno-info-cell">
-                    <div class="aluno-avatar-mini">MC</div>
-                    <span>Maria Clara Santos</span>
-                  </div>
-                </td>
-                <td>Conectadas 2024</td>
-                <td><span class="freq-valor freq-valor--baixa">45%</span></td>
-                <td><span class="badge badge--inativo">Alta Prioridade</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="aluno-info-cell">
-                    <div class="aluno-avatar-mini">FL</div>
-                    <span>Fernanda Lima</span>
-                  </div>
-                </td>
-                <td>Conectadas 2025</td>
-                <td><span class="freq-valor freq-valor--media">72%</span></td>
-                <td><span class="badge badge--pendente">Média Prioridade</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="aluno-info-cell">
-                    <div class="aluno-avatar-mini">CS</div>
-                    <span>Carla Souza</span>
-                  </div>
-                </td>
-                <td>Capacitadas 2024</td>
-                <td><span class="freq-valor freq-valor--media">82%</span></td>
-                <td><span class="badge badge--pendente">Baixa Prioridade</span></td>
-              </tr>
+              <!-- Populado dinamicamente por dashboard.js via GET /alunos -->
             </tbody>
           </table>
         </div>

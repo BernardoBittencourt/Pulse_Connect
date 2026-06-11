@@ -3,11 +3,30 @@ document.addEventListener('DOMContentLoaded', function () {
   let todasOportunidades = [];
   let filtroAtivo = '';
 
-  getMockOportunidades().then(function (oport) {
-    todasOportunidades = oport;
-    renderOportunidades(todasOportunidades);
-    atualizarContador(todasOportunidades.length, todasOportunidades.length);
-  });
+  function carregarOportunidades() {
+    const params = new URLSearchParams();
+    if (filtroAtivo) params.set('tipo', filtroAtivo);
+    const campoBusca = document.getElementById('buscaOport');
+    const texto = campoBusca ? campoBusca.value.trim() : '';
+    if (texto) params.set('busca', texto);
+
+    fetch('/oportunidades?' + params.toString())
+      .then(function (res) {
+        if (!res.ok) throw new Error('Erro ao carregar oportunidades');
+        return res.json();
+      })
+      .then(function (oport) {
+        todasOportunidades = oport;
+        renderOportunidades(todasOportunidades);
+        atualizarContador(todasOportunidades.length, todasOportunidades.length);
+      })
+      .catch(function (err) {
+        console.error(err);
+        renderOportunidades([]);
+      });
+  }
+
+  carregarOportunidades();
 
   // Filtros de tipo
   document.querySelectorAll('.oport-filtro').forEach(function (btn) {
@@ -15,25 +34,18 @@ document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('.oport-filtro').forEach(function (b) { b.classList.remove('ativo'); });
       btn.classList.add('ativo');
       filtroAtivo = btn.dataset.tipo;
-      aplicarFiltros();
+      carregarOportunidades();
     });
   });
 
   // Busca por texto
   const campoBusca = document.getElementById('buscaOport');
   if (campoBusca) {
-    campoBusca.addEventListener('input', function () { aplicarFiltros(); });
+    campoBusca.addEventListener('input', function () { carregarOportunidades(); });
   }
 
   function aplicarFiltros() {
-    const texto = (campoBusca ? campoBusca.value.toLowerCase() : '');
-    const filtrado = todasOportunidades.filter(function (o) {
-      const matchTipo = !filtroAtivo || o.tipo === filtroAtivo;
-      const matchTexto = !texto || o.titulo.toLowerCase().includes(texto) || o.empresa.toLowerCase().includes(texto);
-      return matchTipo && matchTexto;
-    });
-    renderOportunidades(filtrado);
-    atualizarContador(filtrado.length, todasOportunidades.length);
+    carregarOportunidades();
   }
 
   function renderOportunidades(lista) {

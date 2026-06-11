@@ -261,3 +261,66 @@ CREATE INDEX idx_avaliacao_id_aluno          ON avaliacao (id_aluno);
 CREATE INDEX idx_historico_id_aluno          ON historico_profissional (id_aluno);
 CREATE INDEX idx_anotacao_id_aluno           ON anotacao_privada (id_aluno);
 
+-- ============================================================
+-- MIGRATIONS INCREMENTAIS
+-- Execute no Supabase Dashboard > SQL Editor
+-- ============================================================
+
+-- MIGRATION 002: colunas de perfil que podem estar ausentes em bancos antigos
+-- (foto_url no usuario, campos de perfil no aluno)
+ALTER TABLE usuario ADD COLUMN IF NOT EXISTS foto_url TEXT;
+
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS telefone            VARCHAR(20);
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS data_nascimento     DATE;
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS cidade_nascimento   VARCHAR(100);
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS estado_nascimento   VARCHAR(2);
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS programa_ingresso   VARCHAR(100);
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS data_ingresso       DATE;
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS escolaridade        VARCHAR(100);
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS status_profissional VARCHAR(100);
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS observacoes         TEXT;
+
+-- MIGRATION 003: campos do Portal do Ex-Aluno (RF005)
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS empresa_atual            VARCHAR(150);
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS cargo_atual              VARCHAR(100);
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS area_interesse           TEXT;
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS disponibilidade_mentoria BOOLEAN;
+ALTER TABLE aluno ADD COLUMN IF NOT EXISTS data_formatura           DATE;
+
+-- Tabela oportunidade: vagas, eventos e bolsas para ex-alunos
+CREATE TABLE oportunidade (
+  id_oportunidade SERIAL       PRIMARY KEY,
+  titulo          VARCHAR(200) NOT NULL,
+  empresa         VARCHAR(150) NOT NULL,
+  tipo            VARCHAR(50)  NOT NULL,
+  modalidade      VARCHAR(50)  NOT NULL,
+  cidade          VARCHAR(100),
+  descricao       TEXT,
+  nivel           VARCHAR(50),
+  prazo           DATE         NOT NULL,
+  ativo           BOOLEAN      NOT NULL DEFAULT TRUE,
+  criado_em       TIMESTAMP             DEFAULT NOW(),
+  CONSTRAINT chk_oportunidade_tipo CHECK (
+    tipo IN ('Vaga', 'Evento', 'Estágio', 'Bolsa de Estudo')
+  )
+);
+
+CREATE INDEX idx_oportunidade_ativo ON oportunidade (ativo);
+CREATE INDEX idx_oportunidade_tipo  ON oportunidade (tipo);
+
+-- Tabela presenca: registro de frequencia de aluno por aula
+-- id_aula refere-se ao identificador da aula (hardcoded no frontend ate existir tabela de aulas)
+CREATE TABLE presenca (
+  id_presenca   SERIAL       PRIMARY KEY,
+  id_aluno      INT          NOT NULL,
+  id_aula       INT          NOT NULL,
+  status        VARCHAR(10)  NOT NULL,
+  registrado_em TIMESTAMP    NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_presenca_aluno_aula  UNIQUE (id_aluno, id_aula),
+  CONSTRAINT chk_presenca_status     CHECK  (status IN ('presente', 'ausente')),
+  CONSTRAINT fk_presenca_aluno       FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+);
+
+CREATE INDEX idx_presenca_id_aluno ON presenca (id_aluno);
+

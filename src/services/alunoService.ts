@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import * as repo from '../repositories/alunoRepository';
-import { CreateAlunoData, AlunoFiltros, PerfilAluno } from '../repositories/alunoRepository';
+import { CreateAlunoData, AlunoFiltros, PerfilAluno, Conquista } from '../repositories/alunoRepository';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
@@ -22,15 +22,59 @@ export async function buscarAluno(id: number) {
 }
 
 export async function criarAluno(data: CreateAlunoData) {
-  // RN01: impede CPF duplicado
-  return repo.create(data);
+  // Normaliza CPF: remove pontuação (ex: "123.456.789-00" → "12345678900")
+  // para respeitar o limite de VARCHAR(11) da tabela usuario.
+  const dadosNormalizados: CreateAlunoData = {
+    ...data,
+    cpf: data.cpf ? data.cpf.replace(/\D/g, '') : data.cpf,
+  };
+
+  // RN: idade mínima de 15 anos (validação no backend — não pode ser contornada pela API)
+  if (dadosNormalizados.data_nascimento) {
+    const nasc = new Date(dadosNormalizados.data_nascimento);
+    const hoje = new Date();
+    let idade = hoje.getFullYear() - nasc.getFullYear();
+    const m = hoje.getMonth() - nasc.getMonth();
+    if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) idade--;
+    if (idade < 15) {
+      throw new BadRequestError('O aluno deve ter no mínimo 15 anos de idade para ser cadastrado.');
+    }
+  }
+
+  // RN: data de ingresso não pode ser futura
+  if (dadosNormalizados.data_ingresso) {
+    const dIng = new Date(dadosNormalizados.data_ingresso + 'T00:00:00');
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    if (dIng > hoje) {
+      throw new BadRequestError('A data de ingresso não pode ser uma data futura.');
+    }
+  }
+
+  try {
+    return await repo.create(dadosNormalizados);
+  } catch (err: any) {
+    // Violação de unique constraint (email ou CPF duplicados)
+    if (err?.code === '23505') {
+      throw new ConflictError('E-mail ou CPF já cadastrado no sistema.');
+    }
+    throw err;
+  }
 }
 
 export async function atualizarAluno(
   id: number,
-  data: Parameters<typeof repo.update>[1],
+  data: Parameters<typeof repo.update>[1] & { nome?: string },
 ) {
-  const aluno = await repo.update(id, data);
+  // `nome` pertence à tabela `usuario`, não à tabela `aluno`.
+  // Extraímos e persistimos separadamente para evitar erro PGRST no Supabase.
+  const { nome, ...alunoData } = data as Record<string, unknown>;
+
+  if (nome !== undefined && nome !== '') {
+    await usuarioSvc.atualizarDadosPessoais(id, { nome: String(nome) });
+  }
+
+  const aluno = await repo.update(id, alunoData as Parameters<typeof repo.update>[1]);
   if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return aluno;
 }
@@ -134,6 +178,22 @@ export async function buscarPerfilAluno(id: number): Promise<PerfilAluno> {
   const perfil = await repo.findPerfilById(id);
   if (!perfil) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return perfil;
+}
+
+// Conquistas do Ex-Aluno: derivadas de eventos, matrículas concluídas e histórico profissional
+export async function buscarConquistas(id: number): Promise<Conquista[]> {
+  const conquistas = await repo.findConquistasById(id);
+  if (conquistas === null) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  return conquistas;
+}
+
+// Login do aluno/ex-aluno: busca por e-mail e retorna id + status ativo
+export async function loginAluno(email: string): Promise<{ id_usuario: number; ativo: boolean; nome: string; email: string } | null> {
+  const usuario = await usuarioSvc.buscarPorEmail(email.toLowerCase().trim());
+  if (!usuario) return null;
+  const aluno = await repo.findByIdIncludeInactive(usuario.id_usuario);
+  if (!aluno) return null;
+  return { id_usuario: usuario.id_usuario, ativo: aluno.ativo, nome: usuario.nome, email: usuario.email };
 }
 
 // RF005 — Portal do Aluno: visualização dos próprios dados cadastrais (RN07, RN09)
