@@ -3,7 +3,13 @@ document.addEventListener('DOMContentLoaded', function () {
   // ID do ex-aluno logado (gravado no login). Sem ID não há como buscar dados reais.
   const idAluno = localStorage.getItem('idAluno');
 
-  let exAluno = {};        // estado atual vindo do banco
+  // Cache local dos campos profissionais. Funciona como fallback enquanto a
+  // migration 002 (colunas do Portal na tabela `aluno`) não estiver aplicada:
+  // assim as edições já aparecem e persistem no navegador. Quando as colunas
+  // existirem, o valor do banco tem precedência (ver normalizar()).
+  const CACHE_KEY = 'perfilExtra_' + idAluno;
+
+  let exAluno = {};        // estado atual exibido
   let modoEdicao = false;
 
   const btnEditar = document.getElementById('btnEditarEx');
@@ -34,18 +40,38 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Achata a resposta { ...aluno, usuario:{...} } em um objeto único de exibição.
+  // Para os campos profissionais, o valor do banco tem precedência; se a coluna
+  // ainda não existir (migration pendente), usa o cache local.
   function normalizar(d) {
     const u = d.usuario || {};
+    const cache = lerCache();
+    const pick = function (dbVal, cacheVal) {
+      return (dbVal !== undefined && dbVal !== null && dbVal !== '') ? dbVal : (cacheVal || '');
+    };
+    let disp;
+    if (d.disponibilidade_mentoria === true) disp = 'Sim';
+    else if (d.disponibilidade_mentoria === false) disp = 'Não';
+    else disp = (cache.disponibilidade_mentoria === 'Sim' ? 'Sim' : 'Não');
+
     return {
       nome: u.nome || '',
       email: u.email || '',
-      telefone: d.telefone || '',
-      empresa_atual: d.empresa_atual || '',
-      cargo_atual: d.cargo_atual || '',
-      area_interesse: d.area_interesse || '',
-      disponibilidade_mentoria: d.disponibilidade_mentoria === true ? 'Sim' : 'Não',
+      telefone: pick(d.telefone, cache.telefone),
+      empresa_atual: pick(d.empresa_atual, cache.empresa_atual),
+      cargo_atual: pick(d.cargo_atual, cache.cargo_atual),
+      area_interesse: pick(d.area_interesse, cache.area_interesse),
+      disponibilidade_mentoria: disp,
       data_formatura: d.data_formatura || ''
     };
+  }
+
+  function lerCache() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY)) || {}; }
+    catch (e) { return {}; }
+  }
+
+  function salvarCache(obj) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(obj)); } catch (e) { /* ignora */ }
   }
 
   function preencherDados() {
@@ -119,7 +145,16 @@ document.addEventListener('DOMContentLoaded', function () {
         modoEdicao = false;
         btnEditar.textContent = 'Editar Perfil';
         if (resp.ok) {
-          carregarPerfil();   // recarrega do banco → a tela reflete exatamente o que foi gravado
+          // guarda os campos profissionais no cache local (fallback enquanto a
+          // migration não está aplicada); o GET seguinte dá precedência ao banco.
+          salvarCache({
+            telefone: dados.telefone,
+            empresa_atual: dados.empresa_atual,
+            cargo_atual: dados.cargo_atual,
+            area_interesse: dados.area_interesse,
+            disponibilidade_mentoria: dados.disponibilidade_mentoria ? 'Sim' : 'Não'
+          });
+          carregarPerfil();   // recarrega → a tela reflete exatamente o que foi gravado
           ok('Perfil atualizado com sucesso!');
         } else {
           preencherDados();
@@ -186,8 +221,14 @@ function previewFoto(input) {
   if (input.files && input.files[0]) {
     const reader = new FileReader();
     reader.onload = function (e) {
-      const foto = document.getElementById('perfilFoto');
-      if (foto) foto.src = e.target.result;
+      // persiste a foto e aplica em todos os pontos (foto do perfil + avatar da sidebar)
+      try { localStorage.setItem('fotoUsuario', e.target.result); } catch (err) { /* ignora */ }
+      if (typeof window.aplicarFotoUsuario === 'function') {
+        window.aplicarFotoUsuario();
+      } else {
+        const foto = document.getElementById('perfilFoto');
+        if (foto) foto.src = e.target.result;
+      }
     };
     reader.readAsDataURL(input.files[0]);
   }

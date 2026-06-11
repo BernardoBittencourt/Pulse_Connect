@@ -6,6 +6,11 @@
    ============================================== */
 @import url('../css/perfil.css');
 
+/* Foto (avatar) da sidebar com bordas arredondadas — seção do Ex-Aluno */
+.sidebar__avatar {
+  border-radius: var(--radius-lg);
+}
+
 /* Alinhamento de margens laterais conforme o padrão */
 .page-header,
 .perfil-layout {
@@ -102,6 +107,17 @@
 .form-input-edit:focus {
   outline: none;
   border-color: var(--color-primary);
+}
+
+/* Foto do perfil sempre quadrada (mesmo recorte usado no avatar da sidebar),
+   independente da proporção da imagem enviada. */
+.perfil-card__foto {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  max-height: none;
+  object-fit: cover;
+  border-radius: var(--radius-md);
 }
 
 /* Mensagem de feedback no rodapé do card */

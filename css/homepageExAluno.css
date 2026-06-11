@@ -9,3 +9,8 @@
   color: var(--color-warning);
   background: rgba(245, 158, 11, 0.1);
 }
+
+/* Foto (avatar) da sidebar com bordas arredondadas — seção do Ex-Aluno */
+.sidebar__avatar {
+  border-radius: var(--radius-lg);
+}
