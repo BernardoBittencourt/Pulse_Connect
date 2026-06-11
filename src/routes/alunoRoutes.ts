@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import { listar, buscar, criar, atualizar, deletar, buscarPerfil, buscarPortal, atualizarPortal } from '../controllers/alunoController';
-import { autenticar, autorizar } from '../middlewares/authMiddleware';
 import {
   listar as listarHistorico,
   criar as criarHistorico,
@@ -19,11 +18,11 @@ const alunoRoutes = Router();
 alunoRoutes.get('/', listar);
 // RF004/RF005: rotas com sub-path ANTES de /:id para evitar conflito de matching
 alunoRoutes.get('/:id/perfil', buscarPerfil);
-// RF005 — Portal: aluno e ex-aluno podem visualizar; só aluno ativo pode atualizar (RN07, RN09)
-alunoRoutes.get('/:id/portal', autenticar, autorizar('aluno', 'exaluno'), buscarPortal);
+// RF005 - Portal do Aluno: visualizacao dos proprios dados cadastrais (RN07, RN09)
+alunoRoutes.get('/:id/portal', buscarPortal);
 alunoRoutes.get('/:id', buscar);
 alunoRoutes.post('/', criar);
-alunoRoutes.put('/:id/portal', autenticar, autorizar('aluno'), atualizarPortal);
+alunoRoutes.put('/:id/portal', atualizarPortal);
 alunoRoutes.put('/:id', atualizar);
 alunoRoutes.delete('/:id', deletar);
 

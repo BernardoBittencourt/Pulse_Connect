@@ -1,43 +1,40 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Redireciona para o login se não autenticado ou perfil divergente
-  if (!Auth.requireAuth('aluno')) return;
-
-  const form      = document.getElementById('perfilPortalForm');
-  const btnSalvar  = document.getElementById('btnSalvar');
+  const form = document.getElementById('perfilPortalForm');
+  const btnSalvar = document.getElementById('btnSalvar');
   const btnCancelar = document.getElementById('btnCancelar');
 
-  let dadosOriginais = {};
+  let dadosOriginais = {}; // Cópia dos dados para restaurar ao cancelar
 
-  getAluno()
-    .then(function (aluno) {
-      dadosOriginais = Object.assign({}, aluno);
-      preencherFormulario(aluno);
-      preencherIdentidade(aluno);
-    })
-    .catch(function (err) {
-      console.error('[perfilAlunoPortal] Erro ao carregar dados:', err);
-      mostrarFeedback('erro', 'Não foi possível carregar seus dados. Tente recarregar a página.');
-    });
+  // Formata o telefone progressivamente conforme o usuário digita
+  document.getElementById('portalInputTelefone').addEventListener('input', function () {
+    var pos = this.selectionStart;
+    var oldLen = this.value.length;
+    this.value = formatarTelefone(this.value);
+    this.selectionStart = this.selectionEnd = pos + (this.value.length - oldLen);
+  });
+
+  getMockAluno().then(function (aluno) {
+    dadosOriginais = { ...aluno };
+    preencherFormulario(aluno);
+    preencherIdentidade(aluno);
+  });
 
   function preencherFormulario(aluno) {
-    setValue('portalInputNome',    aluno.nome);
-    setValue('portalInputEmail',   aluno.email);
-    setValue('portalInputTelefone', aluno.telefone);
+    setValue('portalInputNome', aluno.nome);
+    setValue('portalInputEmail', aluno.email);
+    setValue('portalInputTelefone', formatarTelefone(aluno.telefone || ''));
     setValue('portalInputEndereco', aluno.endereco);
     setSelectValue('portalInputStatus', aluno.statusProfissional);
 
-    const programaLabel = aluno.turma
-      ? aluno.programa + ' — ' + aluno.turma
-      : aluno.programa;
-    setValue('portalRoPrograma', programaLabel);
-    setValue('portalRoIngresso', formatarData(aluno.dataIngresso));
+    setValue('portalRoPrograma', aluno.programa + ' — ' + aluno.turma);
+    setValue('portalRoIngresso', formatarDataLonga(aluno.dataIngresso));
   }
 
   function preencherIdentidade(aluno) {
-    setText('portalNome',      aluno.nome);
+    setText('portalNome', aluno.nome);
     setText('portalEmailInfo', aluno.email);
-    setText('portalTelInfo',   aluno.telefone || '—');
+    setText('portalTelInfo', aluno.telefone || '—');
   }
 
   form.addEventListener('submit', function (e) {
@@ -45,36 +42,32 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!validarFormulario()) return;
 
     const dadosAtualizados = {
-      nome:               document.getElementById('portalInputNome').value.trim(),
-      email:              document.getElementById('portalInputEmail').value.trim(),
-      telefone:           document.getElementById('portalInputTelefone').value.trim(),
-      endereco:           document.getElementById('portalInputEndereco').value.trim(),
-      statusProfissional: document.getElementById('portalInputStatus').value,
+      nome:              document.getElementById('portalInputNome').value.trim(),
+      email:             document.getElementById('portalInputEmail').value.trim(),
+      telefone:          document.getElementById('portalInputTelefone').value.trim(),
+      endereco:          document.getElementById('portalInputEndereco').value.trim(),
+      statusProfissional: document.getElementById('portalInputStatus').value
     };
 
     btnSalvar.textContent = 'Salvando...';
     btnSalvar.disabled = true;
 
-    updateAluno(dadosAtualizados)
+    putMockAluno(dadosAtualizados)
       .then(function (resp) {
         if (resp.ok) {
-          // Mescla campos atualizados preservando campos não retornados pelo PUT (ex: telefone)
-          Object.assign(dadosOriginais, resp.data);
-          preencherIdentidade(dadosOriginais);
-          Auth.updateUsuario({ nome: resp.data.nome, email: resp.data.email });
+          dadosOriginais = { ...resp.data };
+          preencherIdentidade(resp.data);
+          localStorage.setItem('nomeUsuario', dadosAtualizados.nome.split(' ')[0]); // Sincroniza o nome exibido na sidebar
           mostrarFeedback('sucesso');
         } else {
-          mostrarFeedback('erro', resp.error || 'Erro ao salvar. Tente novamente.');
+          mostrarFeedback('erro', 'Erro ao salvar. Tente novamente.');
         }
       })
       .catch(function () {
         mostrarFeedback('erro', 'Erro de conexão. Tente novamente.');
       })
       .finally(function () {
-        btnSalvar.innerHTML =
-          '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">' +
-            '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>' +
-          '</svg> Salvar Alterações';
+        btnSalvar.innerHTML = '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Salvar Alterações';
         btnSalvar.disabled = false;
       });
   });
@@ -86,12 +79,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function validarFormulario() {
     let valido = true;
-    const erroNome  = document.getElementById('erroNome');
+    const erroNome = document.getElementById('erroNome');
     const erroEmail = document.getElementById('erroEmail');
-    if (erroNome)  erroNome.textContent  = '';
+    if (erroNome) erroNome.textContent = '';
     if (erroEmail) erroEmail.textContent = '';
 
-    const nome  = document.getElementById('portalInputNome').value.trim();
+    const nome = document.getElementById('portalInputNome').value.trim();
     const email = document.getElementById('portalInputEmail').value.trim();
 
     if (!nome) {
@@ -109,17 +102,11 @@ document.addEventListener('DOMContentLoaded', function () {
     ocultarFeedbacks();
     if (tipo === 'sucesso') {
       const el = document.getElementById('feedbackSucesso');
-      if (el) {
-        el.style.display = 'flex';
-        setTimeout(function () { el.style.display = 'none'; }, 4000);
-      }
+      if (el) { el.style.display = 'flex'; setTimeout(function () { el.style.display = 'none'; }, 4000); }
     } else {
-      const el    = document.getElementById('feedbackErro');
+      const el = document.getElementById('feedbackErro');
       const elMsg = document.getElementById('feedbackErroMsg');
-      if (el) {
-        if (elMsg) elMsg.textContent = msg;
-        el.style.display = 'flex';
-      }
+      if (el) { if (elMsg) elMsg.textContent = msg; el.style.display = 'flex'; }
     }
   }
 
@@ -138,9 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function setSelectValue(id, val) {
     const el = document.getElementById(id);
     if (!el) return;
-    Array.from(el.options).forEach(function (opt) {
-      opt.selected = opt.value === val;
-    });
+    Array.from(el.options).forEach(function (opt) { opt.selected = opt.value === val; });
   }
 
   function setText(id, val) {
@@ -148,13 +133,17 @@ document.addEventListener('DOMContentLoaded', function () {
     if (el) el.textContent = val || '—';
   }
 
-  function formatarData(isoDate) {
-    if (!isoDate) return '';
-    const d = new Date(isoDate + 'T00:00:00');
-    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-  }
-
 });
+
+// Aplica máscara brasileira progressiva: (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
+function formatarTelefone(valor) {
+  var d = valor.replace(/\D/g, '').substring(0, 11);
+  if (d.length === 0) return '';
+  if (d.length <= 2) return '(' + d;
+  if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+  if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+  return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+}
 
 function previewFoto(input) {
   if (input.files && input.files[0]) {
@@ -165,8 +154,4 @@ function previewFoto(input) {
     };
     reader.readAsDataURL(input.files[0]);
   }
-}
-
-function logout() {
-  Auth.logout();
 }

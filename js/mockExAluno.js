@@ -1,80 +1,97 @@
-/**
- * mockExAluno.js — Serviço de dados do Portal do Ex-Aluno
+/*
+ * MOCK — Dados do Portal do Ex-Aluno (Fluxo Principal 3)
  *
- * Integração com o backend Express / Supabase.
- * Endpoints consumidos:
- *  GET /alunos/:id/portal   → dados cadastrais do ex-aluno (RF005)
- *  GET /alunos/:id/historico → histórico profissional pós-formação
- *
- * Dependência: auth.js deve ser carregado antes deste arquivo.
+ * Endpoints reais:
+ *   GET/PUT /alunos/:id/portal   → dados editáveis do perfil
+ *   GET     /alunos/:id/historico → histórico pós-formação
  */
 
-async function getMockExAluno() {
-  const usuario = Auth.getUsuario();
-  if (!usuario) throw new Error('Usuário não autenticado');
+const MOCK_EX_ALUNO = {
+  id: '17',
+  nome: 'Rafael Souza',
+  email: 'rafael.souza@email.com',
+  telefone: '(11) 97766-5544',
+  cidade: 'São Paulo',
+  estado: 'SP',
+  endereco: 'Av. Itaquera, 890 — Zona Leste',
+  escolaridade: 'Ensino Médio Completo',
+  statusProfissional: 'CLT',
+  empresaAtual: 'LogiStart Tecnologia',
+  cargoAtual: 'Desenvolvedor Júnior',
+  salarioFaixa: 'R$ 2.000 – R$ 3.500',
+  areaInteresse: 'Desenvolvimento Web',
+  disponibilidadeMentoria: 'Não',
 
-  const id = usuario.id_usuario;
+  // Campos somente leitura
+  programa: 'Capacitados',
+  turma: 'Turma 2024.2',
+  dataIngresso: '2024-02-01',
+  dataConclusao: '2024-11-30',
+  dataFormatura: '2024-11-30',
+  statusAluno: 'Concluído',
 
-  const [portalRes, historicoRes] = await Promise.all([
-    Auth.apiFetch('/alunos/' + id + '/portal'),
-    Auth.apiFetch('/alunos/' + id + '/historico'),
-  ]);
+  // Jornada na Pulse Mais (linha do tempo horizontal)
+  // mentor: null → ex-aluno ainda não é mentor (não há alunos mentores)
+  jornada: {
+    conectado:    '2024-02-01',
+    capacitado:   '2024-11-30',
+    transformado: '2025-01-15',
+    mentor:       null
+  },
 
-  if (!portalRes.ok) {
-    const err = await portalRes.json().catch(() => ({}));
-    throw new Error(err.error || 'Erro ao buscar dados do portal');
-  }
+  // Indicadores históricos
+  frequencia: 94,
+  totalAulas: 28,
+  aulasPresentes: 26,
+  eventos: 9,
+  mentorias: 5,
 
-  const portal = await portalRes.json();
-  const historico = historicoRes.ok ? await historicoRes.json() : [];
-
-  const historicoProfissional = historico.map(function (h) {
-    return {
-      cargo:   h.cargo,
-      empresa: h.empresa,
-      inicio:  h.data_inicio,
-      fim:     h.data_fim,
-      atual:   !h.data_fim,
-    };
-  });
-
-  // Deriva conquistas a partir do histórico profissional
-  const conquistas = historico.map(function (h) {
-    return {
-      titulo:    [h.cargo, h.empresa].filter(Boolean).join(' — ') || 'Experiência profissional',
-      data:      h.data_inicio,
+  // Conquistas e certificados
+  conquistas: [
+    {
+      titulo: 'Certificado de Conclusão — Capacitados 2024.2',
+      data: '2024-11-30',
+      categoria: 'Certificado',
+      descricao: 'Concluiu com sucesso o programa Capacitados da Pulse Mais, com 94% de frequência.'
+    },
+    {
+      titulo: 'Primeiro Emprego em Tecnologia',
+      data: '2025-01-15',
       categoria: 'Conquista Profissional',
-      descricao: h.descricao || '',
-    };
-  });
+      descricao: 'Iniciou como Desenvolvedor Júnior na LogiStart Tecnologia após indicação da rede Pulse Mais.'
+    },
+    {
+      titulo: 'Participação no Demo Day 2024',
+      data: '2024-11-15',
+      categoria: 'Evento',
+      descricao: 'Apresentou projeto final para recrutadores e líderes de tecnologia no Demo Day da Pulse Mais.'
+    },
+    {
+      titulo: 'Hackathon Pulse — 2º Lugar',
+      data: '2024-09-20',
+      categoria: 'Premiação',
+      descricao: 'Conquistou o 2º lugar no Hackathon Pulse com um projeto de logística sustentável.'
+    }
+  ],
 
-  return {
-    id:                 portal.id_usuario,
-    nome:               (portal.usuario && portal.usuario.nome)  || '',
-    email:              (portal.usuario && portal.usuario.email) || '',
-    cpf:                (portal.usuario && portal.usuario.cpf)   || '',
-    telefone:           portal.telefone            || '',
-    cidade:             portal.cidade_nascimento   || '',
-    estado:             portal.estado_nascimento   || '',
-    escolaridade:       portal.escolaridade        || '',
-    statusProfissional: portal.status_profissional || '',
+  // Histórico profissional
+  historicoProfissional: [
+    {
+      cargo: 'Desenvolvedor Júnior',
+      empresa: 'LogiStart Tecnologia',
+      inicio: '2025-01-15',
+      fim: null,
+      atual: true
+    }
+  ],
 
-    programa:     portal.programa_ingresso || '—',
-    turma:        '',
-    dataIngresso: portal.data_ingresso     || '',
-    statusAluno:  portal.ativo ? 'Em andamento' : 'Concluído',
-
-    conquistas,
-    historicoProfissional,
-    historicoPrograma: [],
-  };
-}
-
-function putMockExAluno(dadosAtualizados) {
-  // Ex-alunos não possuem endpoint de atualização dedicado ainda
-  // (PUT /alunos/:id/portal requer perfil 'aluno')
-  return Promise.resolve({ ok: true, status: 200, data: dadosAtualizados });
-}
+  // Histórico no programa (somente leitura)
+  historicoPrograma: [
+    { nome: 'Capacitados — Turma 2024.2', periodo: 'Fev 2024 — Nov 2024', status: 'Concluído' },
+    { nome: 'Demo Day 2024',              periodo: 'Nov 2024',            status: 'Participou' },
+    { nome: 'Hackathon Pulse 2024',        periodo: 'Set 2024',           status: '2º Lugar' }
+  ]
+};
 
 const MOCK_OPORTUNIDADES = [
   {
@@ -122,6 +139,22 @@ const MOCK_OPORTUNIDADES = [
     nivel: null
   }
 ];
+
+function getMockExAluno() {
+  return Promise.resolve({ ...MOCK_EX_ALUNO });
+}
+
+function putMockExAluno(dadosAtualizados) {
+  const CAMPOS_PERMITIDOS = ['nome', 'email', 'telefone', 'cidade', 'estado', 'endereco',
+                              'escolaridade', 'statusProfissional', 'empresaAtual', 'cargoAtual', 'salarioFaixa',
+                              'areaInteresse', 'disponibilidadeMentoria'];
+  CAMPOS_PERMITIDOS.forEach(function (campo) {
+    if (dadosAtualizados[campo] !== undefined) {
+      MOCK_EX_ALUNO[campo] = dadosAtualizados[campo];
+    }
+  });
+  return Promise.resolve({ ok: true, status: 200, data: { ...MOCK_EX_ALUNO } });
+}
 
 function getMockOportunidades() {
   return Promise.resolve([...MOCK_OPORTUNIDADES]);
