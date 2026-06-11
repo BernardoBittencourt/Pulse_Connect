@@ -2,6 +2,11 @@
    OPORTUNIDADES — EX-ALUNO
    ============================================== */
 
+/* Foto (avatar) da sidebar com bordas arredondadas — seção do Ex-Aluno */
+.sidebar__avatar {
+  border-radius: var(--radius-lg);
+}
+
 /* Toolbar */
 .oport-toolbar {
   display: flex;

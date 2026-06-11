@@ -1,76 +1,97 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  getMockExAluno().then(function (exAluno) {
-    renderKPIs(exAluno);
-    renderConquistas(exAluno.conquistas);
-    renderHistorico(exAluno.historicoPrograma);
-  });
+  const idAluno = localStorage.getItem('idAluno');
+  let nomeExAluno = localStorage.getItem('nomeUsuario') || '';
 
-  function renderKPIs(exAluno) {
-    const kpi = document.getElementById('conquistasKpi');
-    if (!kpi) return;
-    kpi.innerHTML = `
-      <div class="conquista-kpi-card">
-        <span class="conquista-kpi__valor">${exAluno.conquistas.length}</span>
-        <span class="conquista-kpi__label">Conquistas registradas</span>
-      </div>
-      <div class="conquista-kpi-card">
-        <span class="conquista-kpi__valor">${exAluno.frequencia}%</span>
-        <span class="conquista-kpi__label">Frequência no programa</span>
-      </div>
-      <div class="conquista-kpi-card">
-        <span class="conquista-kpi__valor">${exAluno.mentorias}</span>
-        <span class="conquista-kpi__label">Mentorias realizadas</span>
-      </div>
-      <div class="conquista-kpi-card">
-        <span class="conquista-kpi__valor">${exAluno.eventos}</span>
-        <span class="conquista-kpi__label">Eventos participados</span>
-      </div>
-    `;
-  }
+  renderJornada({});
 
-  function renderConquistas(conquistas) {
-    const lista = document.getElementById('conquistasLista');
-    if (!lista) return;
-    if (!conquistas || conquistas.length === 0) {
-      lista.innerHTML = '<p style="padding:16px;color:var(--color-text-support);">Nenhuma conquista registrada.</p>';
-      return;
-    }
-    const ordenadas = [...conquistas].sort(function(a,b){ return b.data.localeCompare(a.data); });
-    lista.innerHTML = ordenadas.map(function (c) {
+  fetch('/alunos/' + idAluno + '/conquistas')
+    .then(function (r) {
+      if (!r.ok) throw new Error('Erro ' + r.status + ' ao carregar conquistas');
+      return r.json();
+    })
+    .then(function (conquistas) {
+      renderConquistas(conquistas);
+    })
+    .catch(function (err) {
+      const lista = document.getElementById('conquistasLista');
+      if (lista) lista.innerHTML = '<p class="estado-carregando">Não foi possível carregar as conquistas.</p>';
+      console.error(err);
+    });
+
+  /* ---- Linha do tempo horizontal: Histórico na Pulse Mais ---- */
+  function renderJornada(jornada) {
+    const el = document.getElementById('jornadaTimeline');
+    if (!el) return;
+    jornada = jornada || {};
+
+    const etapas = [
+      { chave: 'conectado',    label: 'Conectado',    desc: 'Entrou na rede' },
+      { chave: 'capacitado',   label: 'Capacitado',   desc: 'Concluiu o programa' },
+      { chave: 'transformado', label: 'Transformado', desc: 'Inserido no mercado' },
+      { chave: 'mentor',       label: 'Mentor',       desc: 'Retribui à rede' }
+    ];
+
+    el.innerHTML = etapas.map(function (etapa, i) {
+      const data = jornada[etapa.chave];
+      const concluida = !!data;
+      const proximaConcluida = (i < etapas.length - 1) && !!jornada[etapas[i + 1].chave];
+
+      const classes = ['jornada__step'];
+      classes.push(concluida ? 'jornada__step--done' : 'jornada__step--pendente');
+      if (proximaConcluida) classes.push('jornada__step--conecta');
+
+      const marcador = concluida
+        ? '<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+        : '';
+
+      const dataFmt = concluida ? formatarData(data) : 'Em breve';
+
       return `
-        <div class="conquista-item">
-          <div class="conquista-item__data">${formatarData(c.data)}</div>
-          <div class="conquista-item__linha"></div>
-          <div class="conquista-item__conteudo card">
-            <div class="conquista-item__header">
-              <h3 class="conquista-item__titulo">${c.titulo}</h3>
-              <span class="badge badge--ativo">${c.categoria}</span>
-            </div>
-            <p class="conquista-item__desc">${c.descricao}</p>
-          </div>
+        <div class="${classes.join(' ')}">
+          <div class="jornada__dot">${marcador}</div>
+          <div class="jornada__label">${etapa.label}</div>
+          <div class="jornada__desc">${etapa.desc}</div>
+          <div class="jornada__data">${dataFmt}</div>
         </div>
       `;
     }).join('');
   }
 
-  function renderHistorico(historico) {
-    const lista = document.getElementById('historicoLista');
+  /* ---- Lista de conquistas e certificados ---- */
+  function renderConquistas(conquistas) {
+    const lista = document.getElementById('conquistasLista');
     if (!lista) return;
-    if (!historico || historico.length === 0) {
-      lista.innerHTML = '<p style="padding:16px;color:var(--color-text-support);">Nenhum histórico disponível.</p>';
+    if (!conquistas || conquistas.length === 0) {
+      lista.innerHTML = '<p class="estado-carregando">Nenhuma conquista registrada.</p>';
       return;
     }
-    const STATUS = { 'Concluído': 'badge--ativo', 'Participou': 'badge--ativo', '2º Lugar': 'badge--ativo' };
-    lista.innerHTML = historico.map(function (h) {
-      const cls = STATUS[h.status] || 'badge--pendente';
+
+    const ordenadas = [...conquistas].sort(function (a, b) { return b.data.localeCompare(a.data); });
+
+    lista.innerHTML = ordenadas.map(function (c) {
+      const ehCertificado = c.categoria === 'Certificado';
+      const botaoPdf = ehCertificado
+        ? `<button type="button" class="btn btn--outline cert-item__pdf" onclick="baixarCertificado('${c.titulo.replace(/'/g, "\\'")}')">
+             <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+             Baixar PDF
+           </button>`
+        : '';
+
       return `
-        <div class="historico-item">
-          <div>
-            <p class="historico-item__nome">${h.nome}</p>
-            <p class="historico-item__periodo">${h.periodo}</p>
+        <div class="cert-item">
+          <div class="cert-item__icone">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
           </div>
-          <span class="badge ${cls}">${h.status}</span>
+          <div class="cert-item__info">
+            <p class="cert-item__titulo">${c.titulo}</p>
+            <p class="cert-item__meta">${c.categoria} &bull; ${formatarData(c.data)}</p>
+            <p class="cert-item__desc">${c.descricao}</p>
+          </div>
+          <div class="cert-item__acao">
+            <span class="badge badge--ativo">${c.categoria}</span>
+            ${botaoPdf}
+          </div>
         </div>
       `;
     }).join('');
@@ -81,7 +102,56 @@ document.addEventListener('DOMContentLoaded', function () {
     const d = new Date(isoDate + 'T00:00:00');
     return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
   }
+
+  /* Expõe o nome para o gerador de PDF (escopo global) */
+  window.__nomeExAluno = function () { return nomeExAluno; };
 });
+
+/*
+ * Gera e baixa um certificado em PDF (mock client-side).
+ * Monta um PDF mínimo e válido calculando os offsets reais da xref.
+ * Substituir por download do arquivo real quando a API estiver disponível.
+ */
+function baixarCertificado(titulo) {
+  const nome = (typeof window.__nomeExAluno === 'function' && window.__nomeExAluno()) || 'Ex-Aluno(a)';
+
+  function esc(s) { return String(s).replace(/([\\()])/g, '\\$1'); }
+
+  const conteudo =
+    'BT /F1 22 Tf 70 760 Td (' + esc('Certificado Pulse Mais') + ') Tj ET\n' +
+    'BT /F1 15 Tf 70 715 Td (' + esc(titulo) + ') Tj ET\n' +
+    'BT /F1 12 Tf 70 685 Td (' + esc('Emitido para: ' + nome) + ') Tj ET';
+
+  const objs = [];
+  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[2] = '<< /Type /Pages /Kids [3 0 R] /Count 1 >>';
+  objs[3] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>';
+  objs[4] = '<< /Length ' + conteudo.length + ' >>\nstream\n' + conteudo + '\nendstream';
+  objs[5] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [];
+  for (let i = 1; i < objs.length; i++) {
+    offsets[i] = pdf.length;
+    pdf += i + ' 0 obj\n' + objs[i] + '\nendobj\n';
+  }
+  const xrefPos = pdf.length;
+  pdf += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+  for (let i = 1; i < objs.length; i++) {
+    pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdf += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF';
+
+  const blob = new Blob([pdf], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = titulo.replace(/[^\w]+/g, '_') + '.pdf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 
 function logout() {
   if (confirm('Deseja realmente sair?')) {

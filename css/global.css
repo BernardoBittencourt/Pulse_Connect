@@ -110,6 +110,8 @@ body {
   padding-bottom: clamp(16px, 5vh, 80px);
   padding-top: 8px;
   width: 100%;
+  /* fundo transparente para não cobrir a onda inferior (wave-bottom) da sidebar */
+  background: transparent;
 }
 
 .sidebar__logo {
@@ -166,7 +168,7 @@ body {
 .sidebar__avatar {
   width: 160px;
   height: 160px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   object-fit: cover;
   border: none;
   transition: opacity 0.15s;
@@ -379,7 +381,22 @@ body {
 .badge--inativo  { background: rgba(220,38,38,0.15); color: var(--color-danger); }
 .badge--pendente { background: rgba(245,158,11,0.15); color: var(--color-warning); }
 
-/* Modal */
+/* Chip de contexto exibido na topbar das telas de portal (aluno/ex-aluno) */
+.portal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(0, 56, 112, 0.08);
+  color: var(--color-primary);
+}
+
+/* =============================================
+   MODAIS (Corrigidos para aparecerem acima de tudo)
+   ============================================= */
 .modal {
   position: fixed;
   inset: 0;

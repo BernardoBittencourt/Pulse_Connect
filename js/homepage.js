@@ -1,5 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
 
+  const fotoCoord = localStorage.getItem('fotoCoord');
+  if (fotoCoord) {
+    const av = document.querySelector('.sidebar__avatar');
+    if (av) av.src = fotoCoord;
+  }
+
   // Pega o nome do usuário que foi salvo no login
   const nome = localStorage.getItem('nomeUsuario') || 'Coordenador(a)';
 

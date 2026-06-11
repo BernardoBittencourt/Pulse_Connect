@@ -109,7 +109,7 @@ describe('Cenarios 409 — regra de negocio violada / conflito', () => {
   // --------------------------------------------------------------------------
   describe('PUT /alunos/:id/portal (alunoService.atualizarPortalAluno) — RN09', () => {
     it('lanca ConflictError quando CPF informado pertence a outro usuario', async () => {
-      mocked(alunoRepo.findById).mockResolvedValue(ALUNO_ATIVO as any);
+      mocked(alunoRepo.findByIdIncludeInactive).mockResolvedValue(ALUNO_ATIVO as any);
       mocked(usuarioRepo.findByCpf).mockResolvedValue(USUARIO_EXISTENTE as any);
 
       await expect(
@@ -118,7 +118,7 @@ describe('Cenarios 409 — regra de negocio violada / conflito', () => {
     });
 
     it('lanca ConflictError quando e-mail informado pertence a outro usuario', async () => {
-      mocked(alunoRepo.findById).mockResolvedValue(ALUNO_ATIVO as any);
+      mocked(alunoRepo.findByIdIncludeInactive).mockResolvedValue(ALUNO_ATIVO as any);
       mocked(usuarioRepo.findByEmail).mockResolvedValue(USUARIO_EXISTENTE as any);
 
       await expect(
@@ -128,7 +128,7 @@ describe('Cenarios 409 — regra de negocio violada / conflito', () => {
 
     it('NAO lanca ConflictError quando o CPF informado pertence ao proprio aluno', async () => {
       // mesmo id_usuario do aluno -> nao e conflito
-      mocked(alunoRepo.findById).mockResolvedValue(ALUNO_ATIVO as any);
+      mocked(alunoRepo.findByIdIncludeInactive).mockResolvedValue(ALUNO_ATIVO as any);
       mocked(usuarioRepo.findByCpf).mockResolvedValue({
         ...USUARIO_EXISTENTE,
         id_usuario: 1, // <- mesmo id do aluno
@@ -145,7 +145,7 @@ describe('Cenarios 409 — regra de negocio violada / conflito', () => {
     });
 
     it('NAO lanca ConflictError quando o e-mail informado pertence ao proprio aluno', async () => {
-      mocked(alunoRepo.findById).mockResolvedValue(ALUNO_ATIVO as any);
+      mocked(alunoRepo.findByIdIncludeInactive).mockResolvedValue(ALUNO_ATIVO as any);
       mocked(usuarioRepo.findByEmail).mockResolvedValue({
         ...USUARIO_EXISTENTE,
         id_usuario: 1,

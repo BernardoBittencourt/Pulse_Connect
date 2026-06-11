@@ -4,31 +4,49 @@ document.addEventListener('DOMContentLoaded', function () {
   const btnSalvar = document.getElementById('btnSalvar');
   const btnCancelar = document.getElementById('btnCancelar');
 
-  let dadosOriginais = {}; // Cópia dos dados para restaurar ao cancelar
+  const idAluno = localStorage.getItem('idAluno');
+  let dadosOriginais = {};
 
-  // Formata o telefone progressivamente conforme o usuário digita
-  document.getElementById('portalInputTelefone').addEventListener('input', function () {
-    var pos = this.selectionStart;
-    var oldLen = this.value.length;
-    this.value = formatarTelefone(this.value);
-    this.selectionStart = this.selectionEnd = pos + (this.value.length - oldLen);
-  });
+  if (!idAluno) {
+    window.location.href = '../index.html';
+    return;
+  }
 
-  getMockAluno().then(function (aluno) {
-    dadosOriginais = { ...aluno };
-    preencherFormulario(aluno);
-    preencherIdentidade(aluno);
-  });
+  // =============================================
+  // CARREGAR DADOS REAIS DO BANCO (GET /alunos/:id/portal)
+  // =============================================
+  fetch('/alunos/' + idAluno + '/portal')
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function (dados) {
+      const u = dados.usuario || {};
+      const aluno = {
+        nome:              u.nome             || '',
+        email:             u.email            || '',
+        telefone:          dados.telefone     || '',
+        status_profissional: dados.status_profissional || '',
+        programa_ingresso: dados.programa_ingresso || '',
+        data_ingresso:     dados.data_ingresso || ''
+      };
+      dadosOriginais = { ...aluno };
+      preencherFormulario(aluno);
+      preencherIdentidade(aluno);
+    })
+    .catch(function (err) {
+      console.error('Erro ao carregar perfil do portal:', err);
+      mostrarFeedback('erro', 'Não foi possível carregar seus dados do servidor.');
+    });
 
   function preencherFormulario(aluno) {
     setValue('portalInputNome', aluno.nome);
     setValue('portalInputEmail', aluno.email);
-    setValue('portalInputTelefone', formatarTelefone(aluno.telefone || ''));
-    setValue('portalInputEndereco', aluno.endereco);
-    setSelectValue('portalInputStatus', aluno.statusProfissional);
-
-    setValue('portalRoPrograma', aluno.programa + ' — ' + aluno.turma);
-    setValue('portalRoIngresso', formatarDataLonga(aluno.dataIngresso));
+    setValue('portalInputTelefone', aluno.telefone);
+    setSelectValue('portalInputStatus', aluno.status_profissional);
+    // somente-leitura
+    setValue('portalRoPrograma', aluno.programa_ingresso);
+    setValue('portalRoIngresso', formatarData(aluno.data_ingresso));
   }
 
   function preencherIdentidade(aluno) {
@@ -37,30 +55,49 @@ document.addEventListener('DOMContentLoaded', function () {
     setText('portalTelInfo', aluno.telefone || '—');
   }
 
+  // =============================================
+  // SALVAR DADOS REAIS NO BANCO (PUT /alunos/:id/portal)
+  // =============================================
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validarFormulario()) return;
 
     const dadosAtualizados = {
-      nome:              document.getElementById('portalInputNome').value.trim(),
-      email:             document.getElementById('portalInputEmail').value.trim(),
-      telefone:          document.getElementById('portalInputTelefone').value.trim(),
-      endereco:          document.getElementById('portalInputEndereco').value.trim(),
-      statusProfissional: document.getElementById('portalInputStatus').value
+      nome:     document.getElementById('portalInputNome').value.trim(),
+      email:    document.getElementById('portalInputEmail').value.trim(),
+      telefone: document.getElementById('portalInputTelefone').value.trim()
     };
 
     btnSalvar.textContent = 'Salvando...';
     btnSalvar.disabled = true;
 
-    putMockAluno(dadosAtualizados)
+    fetch('/alunos/' + idAluno + '/portal', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dadosAtualizados)
+    })
+      .then(function (r) {
+        return r.json().then(function (body) { return { ok: r.ok, body: body }; });
+      })
       .then(function (resp) {
         if (resp.ok) {
-          dadosOriginais = { ...resp.data };
-          preencherIdentidade(resp.data);
-          localStorage.setItem('nomeUsuario', dadosAtualizados.nome.split(' ')[0]); // Sincroniza o nome exibido na sidebar
+          // Recarrega dados do banco para garantir sincronia
+          const u = resp.body.usuario || resp.body;
+          const atualizado = {
+            nome:              resp.body.nome   || (u.nome  || dadosAtualizados.nome),
+            email:             resp.body.email  || (u.email || dadosAtualizados.email),
+            telefone:          dadosAtualizados.telefone,
+            status_profissional: dadosOriginais.status_profissional,
+            programa_ingresso: dadosOriginais.programa_ingresso,
+            data_ingresso:     dadosOriginais.data_ingresso
+          };
+          dadosOriginais = { ...atualizado };
+          preencherIdentidade(atualizado);
+          localStorage.setItem('nomeUsuario', dadosAtualizados.nome.split(' ')[0]);
           mostrarFeedback('sucesso');
         } else {
-          mostrarFeedback('erro', 'Erro ao salvar. Tente novamente.');
+          const msg = resp.body && resp.body.error ? resp.body.error : 'Erro ao salvar. Tente novamente.';
+          mostrarFeedback('erro', msg);
         }
       })
       .catch(function () {
@@ -79,12 +116,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function validarFormulario() {
     let valido = true;
-    const erroNome = document.getElementById('erroNome');
+    const erroNome  = document.getElementById('erroNome');
     const erroEmail = document.getElementById('erroEmail');
-    if (erroNome) erroNome.textContent = '';
+    if (erroNome)  erroNome.textContent  = '';
     if (erroEmail) erroEmail.textContent = '';
 
-    const nome = document.getElementById('portalInputNome').value.trim();
+    const nome  = document.getElementById('portalInputNome').value.trim();
     const email = document.getElementById('portalInputEmail').value.trim();
 
     if (!nome) {
@@ -104,9 +141,9 @@ document.addEventListener('DOMContentLoaded', function () {
       const el = document.getElementById('feedbackSucesso');
       if (el) { el.style.display = 'flex'; setTimeout(function () { el.style.display = 'none'; }, 4000); }
     } else {
-      const el = document.getElementById('feedbackErro');
+      const el    = document.getElementById('feedbackErro');
       const elMsg = document.getElementById('feedbackErroMsg');
-      if (el) { if (elMsg) elMsg.textContent = msg; el.style.display = 'flex'; }
+      if (el) { if (elMsg) elMsg.textContent = msg || 'Erro ao salvar.'; el.style.display = 'flex'; }
     }
   }
 

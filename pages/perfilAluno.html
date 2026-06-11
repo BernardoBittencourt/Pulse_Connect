@@ -139,51 +139,31 @@
           <h3>Indicadores</h3>
           <div class="indicadores-grid">
             <article class="indicador-card indicador-card--blue">
-              <span class="indicador-card__valor">96%</span>
+              <span class="indicador-card__valor" id="indFrequencia">—</span>
               <span class="indicador-card__label">Frequência</span>
             </article>
             <article class="indicador-card indicador-card--green">
-              <span class="indicador-card__valor">3</span>
+              <span class="indicador-card__valor" id="indProgramas">—</span>
               <span class="indicador-card__label">Programas</span>
             </article>
             <article class="indicador-card indicador-card--blue">
-              <span class="indicador-card__valor">12</span>
+              <span class="indicador-card__valor" id="indEventos">—</span>
               <span class="indicador-card__label">Eventos</span>
             </article>
             <article class="indicador-card indicador-card--green">
-              <span class="indicador-card__valor">4</span>
+              <span class="indicador-card__valor" id="indMentorias">—</span>
               <span class="indicador-card__label">Mentorias</span>
             </article>
             <article class="indicador-card indicador-card--button">
-              <a id="btnFrequencia" href="frequencia.html?id=1" class="btn btn--primary">Registrar Frequência</a>
+              <a id="btnFrequencia" href="frequencia.html" class="btn btn--primary">Registrar Frequência</a>
             </article>
           </div>
         </div>
 
         <div class="perfil-historico">
-          <h3>Histórico de Programas</h3>
-          <div class="card">
-            <div class="historico-item">
-              <div>
-                <p class="historico-item__nome">Conectadas 2024</p>
-                <p class="historico-item__data">Jan 2024 — Dez 2024</p>
-              </div>
-              <span class="badge badge--ativo">Concluído</span>
-            </div>
-            <div class="historico-item">
-              <div>
-                <p class="historico-item__nome">Conectadas 2025</p>
-                <p class="historico-item__data">Jan 2025 — Em andamento</p>
-              </div>
-              <span class="badge badge--pendente">Em andamento</span>
-            </div>
-            <div class="historico-item">
-              <div>
-                <p class="historico-item__nome">Evento Demo Day</p>
-                <p class="historico-item__data">Jun 2024</p>
-              </div>
-              <span class="badge badge--ativo">Participou</span>
-            </div>
+          <h3>Histórico de Programas e Eventos</h3>
+          <div class="card" id="historicoLista">
+            <!-- Populado dinamicamente por perfilAluno.js via GET /alunos/:id/perfil -->
           </div>
         </div>
 
@@ -197,8 +177,8 @@
 </div>
 
 <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO -->
-<div class="modal-overlay" id="modalExclusao">
-  <div class="modal">
+<div class="modal" id="modalExclusao">
+  <div class="modal__content">
 
     <div class="modal__icon">
       <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#DC2626" stroke-width="2">
@@ -207,13 +187,25 @@
     </div>
 
     <h2>Excluir perfil?</h2>
-    <p>Tem certeza que deseja excluir o perfil de <strong id="nomeExcluir">Ana Beatriz</strong>? Esta ação desativará o registro da aluna na plataforma.</p>
+    <p>Tem certeza que deseja excluir o perfil de <strong id="nomeExcluir"></strong>? Esta ação desativará o registro da aluna na plataforma.</p>
 
     <div class="modal__actions">
       <button class="btn btn--outline" id="btnCancelarExclusao">Cancelar</button>
       <button class="btn btn--danger" id="btnConfirmarExclusao">Sim, excluir</button>
     </div>
 
+  </div>
+</div>
+
+<!-- MODAL DE FEEDBACK PÓS-EXCLUSÃO (Sucesso ou Erro) -->
+<div class="modal" id="modalFeedbackExclusao">
+  <div class="modal__content" style="text-align: center; padding: 40px; max-width: 450px;">
+    <div id="excFeedbackIcon" style="width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+      <!-- Ícone inserido via JS -->
+    </div>
+    <h2 id="excFeedbackTitle" style="color: var(--color-primary); margin-bottom: 12px;"></h2>
+    <p id="excFeedbackMessage" style="color: var(--color-text-support); margin-bottom: 32px; line-height: 1.6;"></p>
+    <button class="btn" id="btnFeedbackExclusao" style="width: 100%; justify-content: center;">Continuar</button>
   </div>
 </div>
 

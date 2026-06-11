@@ -2,18 +2,24 @@ import * as repo from '../repositories/dashboardRepository';
 
 export interface DashboardData {
   total_alunos_ativos: number;
+  total_conectados: number;
+  total_capacitados: number;
+  total_transformados: number;
   taxa_empregabilidade: number;
   concluintes_por_programa: repo.ConcluintePorPrograma[];
 }
 
 export async function getDashboard(): Promise<DashboardData> {
-  const [totalAtivos, comHistorico, concluintes] = await Promise.all([
-    repo.countAlunosAtivos(),
-    repo.countAlunosComHistorico(),
-    repo.concluintesPorPrograma(),
-  ]);
+  const [totalAtivos, comHistorico, concluintes, conectados, capacitados, transformados] =
+    await Promise.all([
+      repo.countAlunosAtivos(),
+      repo.countAlunosComHistorico(),
+      repo.concluintesPorPrograma(),
+      repo.countByCategoria('conectado'),
+      repo.countByCategoria('capacitado'),
+      repo.countByCategoria('transformado'),
+    ]);
 
-  // (alunos com >= 1 registro em historico_profissional / total_alunos_ativos) * 100
   const taxa =
     totalAtivos > 0
       ? parseFloat(((comHistorico / totalAtivos) * 100).toFixed(2))
@@ -21,6 +27,9 @@ export async function getDashboard(): Promise<DashboardData> {
 
   return {
     total_alunos_ativos: totalAtivos,
+    total_conectados: conectados,
+    total_capacitados: capacitados,
+    total_transformados: transformados,
     taxa_empregabilidade: taxa,
     concluintes_por_programa: concluintes,
   };
