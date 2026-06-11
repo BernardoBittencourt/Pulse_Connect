@@ -1,11 +1,35 @@
+function normalizar(str) {
+  return String(str || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+
+  let todasAtividades = [];
 
   getMockAluno().then(function (aluno) {
     renderProgramaBars(aluno.softSkills);
-    renderTabelaAtividades(aluno.proximasAtividades);
+    todasAtividades = aluno.proximasAtividades || [];
+    renderTabelaAtividades(todasAtividades);
   });
 
-  /* ---- Barras de programas (usa softSkills, escala 1-5 → %) ---- */
+  // Filtra a tabela em tempo real
+  const searchInput = document.getElementById('dashSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      const q = normalizar(this.value.trim());
+      if (!q) {
+        renderTabelaAtividades(todasAtividades);
+        return;
+      }
+      renderTabelaAtividades(
+        todasAtividades.filter(function (a) {
+          return normalizar(a.nome).includes(q) || normalizar(a.tipo).includes(q);
+        })
+      );
+    });
+  }
+
+  // Barras de evolução (usa softSkills, escala 1-5 → %)
   function renderProgramaBars(skills) {
     const container = document.getElementById('programaBars');
     if (!container) return;
@@ -14,8 +38,8 @@ document.addEventListener('DOMContentLoaded', function () {
       const pct = Math.round((s.valor / 5) * 100);
       return `
         <div class="prog-row">
-          <span class="prog-row__label">${s.nome}</span>
-          <div class="prog-row__track">
+          <span class="prog-row__label">${esc(s.nome)}</span>
+          <div class="prog-row__track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(s.nome)}">
             <div class="prog-row__fill" style="width:${pct}%;"></div>
           </div>
           <span class="prog-row__pct">${pct}%</span>
@@ -24,13 +48,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
   }
 
-  /* ---- Tabela de próximas atividades ---- */
+  // Tabela de próximas atividades
   function renderTabelaAtividades(atividades) {
     const tabela = document.getElementById('tabelaAtividades');
     if (!tabela) return;
 
     if (!atividades || atividades.length === 0) {
-      tabela.innerHTML = '<p class="estado-vazio">Nenhuma atividade programada.</p>';
+      tabela.innerHTML = '<p class="estado-vazio">Nenhuma atividade encontrada.</p>';
       return;
     }
 
@@ -47,33 +71,17 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     tabela.innerHTML = atividades.map(function (a) {
-      const dataFmt = formatarData(a.data);
       const badgeClass = STATUS_BADGE[a.status] || 'badge--pendente';
-      const badgeLabel = STATUS_LABEL[a.status] || a.status;
+      const badgeLabel = STATUS_LABEL[a.status] || esc(a.status);
       return `
         <div class="tabela-row">
-          <span class="tabela-row__nome">${a.nome}</span>
-          <span class="tabela-row__data">${dataFmt}</span>
-          <span class="tabela-row__tipo">${a.tipo}</span>
+          <span class="tabela-row__nome">${esc(a.nome)}</span>
+          <span class="tabela-row__data">${formatarDataCurta(a.data)}</span>
+          <span class="tabela-row__tipo">${esc(a.tipo)}</span>
           <span class="tabela-row__status"><span class="badge ${badgeClass}">${badgeLabel}</span></span>
         </div>
       `;
     }).join('');
   }
 
-  function formatarData(isoDate) {
-    if (!isoDate) return '';
-    const d = new Date(isoDate + 'T00:00:00');
-    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-  }
-
 });
-
-function logout() {
-  if (confirm('Deseja realmente sair?')) {
-    localStorage.removeItem('nomeUsuario');
-    localStorage.removeItem('perfilUsuario');
-    localStorage.removeItem('idAluno');
-    window.location.href = '../index.html';
-  }
-}

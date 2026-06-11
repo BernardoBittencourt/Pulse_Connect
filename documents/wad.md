@@ -2827,9 +2827,15 @@ Algumas orientações gerais antes de usar o guia:
 
 O guia de estilos da plataforma Pulse Mais estabelece as diretrizes visuais que garantem consistência, acessibilidade e coerência em todas as telas da aplicação. Todos os componentes: botões, campos de formulário, cards, tabelas, badges de status e elementos de navegação seguem as definições de cor, tipografia e espaçamento descritas nesta seção. O objetivo é que qualquer membro da equipe consiga criar ou ajustar uma tela nova sem divergir do padrão visual já estabelecido.
 
-A identidade visual foi construída a partir da marca da Pulse Mais, preservando suas cores institucionais como base e expandindo-as com um conjunto de cores funcionais para feedback de interface, estados e semântica de informação.
+A identidade visual foi construída a partir das diretrizes visuais da Pulse Mais, preservando suas cores institucionais como base e expandindo-as com um conjunto de cores funcionais para feedback de interface, estados e semântica de informação. Cabe distinguir que a **identidade visual** compreende o sistema de cores, tipografia e elementos gráficos que comunicam a personalidade da instituição, diferenciando-se da **marca** em sentido estrito, que se refere ao registro nominativo (nome e logotipo protegidos). O guia aqui documentado é derivado da identidade visual, não do registro de marca.
 
 A paleta da plataforma é dividida em três grupos: cores primárias (identidade institucional), cores de superfície (estrutura e layout) e cores semânticas (feedback e estados). Nenhuma cor foi escolhida de forma ornamental aleatória, cada uma tem função, aplicação e semântica definidas.
+
+- **Células de calendário com evento:** fundo `rgba(37,176,87,0.15)` (padrão dos badges `color-success`), número do dia e label em `#25B057`. Dias sem evento: fundo `#FFFFFF`, número em `#1E293B`.
+- **Header de tabela e de calendário:** fundo `#003870`, texto `#FFFFFF`. Nunca usar fundo claro com texto escuro nesse contexto, a inversão é intencional e comunica hierarquia estrutural.
+- **Modal com cabeçalho colorido:** quando o modal apresenta cabeçalho destacado (ex: "Novo Relatório de Mentoria", "Agendar Nova Mentoria"), o fundo do cabeçalho é `#003870` com título em `#FFFFFF` 16px / 700. O corpo do modal permanece `#FFFFFF`.
+- **Linha de destaque sob título de página:** `#25B057`, altura 3px, largura 100%, border-radius 2px. Usada em títulos de seção de alto nível como "Dados do Aluno" e "Agenda de Mentorias".
+- **Linha selecionada em lista de busca:** fundo `rgba(37,176,87,0.12)` sobre a linha ativa em resultados de search dentro de modal.
 
 ### Cores Primárias
 
@@ -2861,17 +2867,18 @@ Definem o fundo e a estrutura visual das telas, criando as camadas de profundida
 
 Usadas exclusivamente para comunicar estados do sistema, feedback ao usuário e níveis de alerta. Não devem ser reutilizadas para fins decorativos.
 
-| Token           | Hex       | Aplicação                                                                                                                                                                                  |
-| --------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `color-danger`  | `#DC2626` | Ações destrutivas (botão "Remover", "Excluir"), badges de ausência na frequência, alertas críticos, estado de erro em formulários. Sempre acompanhada de texto explicativo, nunca sozinha. |
-| `color-warning` | `#F59E0B` | Badge de status "Pendente", alertas moderados, indicadores de atenção que não chegam a ser críticos.                                                                                       |
+| Token             | Hex       | Aplicação                                                                                                                                                                                  |
+| ----------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `color-success`   | `#25B057` | Confirmação de ação concluída, badge de status "Presente" na frequência, mensagens de sucesso em formulários, indicadores de meta atingida. Reutiliza o verde institucional com semântica de confirmação explícita. |
+| `color-danger`    | `#DC2626` | Ações destrutivas (botão "Remover", "Excluir"), badges de ausência na frequência, alertas críticos, estado de erro em formulários. Sempre acompanhada de texto explicativo, nunca sozinha. |
+| `color-warning`   | `#F59E0B` | Badge de status "Pendente", alertas moderados, indicadores de atenção que não chegam a ser críticos.                                                                                       |
 
 ### Regras de aplicação de cor
 
 - **Sobre fundo `#003870`:** usar texto branco (`#FFFFFF`) para garantir contraste adequado.
 - **Sobre fundo `#25B057`:** usar texto branco (`#FFFFFF`) para garantir legibilidade.
 - **Sobre fundo `#F5F5F5` ou `#FFFFFF`:** usar `#1E293B` para texto principal e `#6B7280` para texto de suporte.
-- As cores semânticas (`#DC2626` e `#F59E0B`) podem ser usadas em versão com 15% de opacidade como fundo de badge, com o texto na cor sólida correspondente, padrão observado nos componentes de frequência e status.
+- As cores semânticas (`#25B057`, `#DC2626` e `#F59E0B`) podem ser usadas em versão com 15% de opacidade como fundo de badge, com o texto na cor sólida correspondente, padrão observado nos componentes de frequência e status.
 - Nunca usar `color-danger` como cor decorativa sem intenção de comunicar erro ou perigo.
 
 ### 3.4.2. Tipografia
@@ -2929,6 +2936,26 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 - Conteúdo de célula de tabela → 13–14px / 500 / `#1E293B`
 - Badge de status → 11px / 600 / cor semântica correspondente
 
+**Cabeçalhos de tabela:**
+- Texto das colunas → 12px / 600 / `#FFFFFF` (sobre fundo `#003870`)
+- Letras maiúsculas com `letter-spacing: 0.05em`
+
+**Cabeçalhos de calendário (dias da semana):**
+- Dom, Seg, Ter… → 13px / 700 / `#FFFFFF` (sobre fundo `#003870`)
+
+**Número de dia no calendário:**
+- Dia sem evento → 14px / 500 / `#1E293B`
+- Dia com evento → 14px / 700 / `#25B057`
+
+**Label de evento no calendário:**
+- "Mentoria" → 11px / 600 / `#25B057`
+- Nome do aluno → 11px / 500 / `#25B057`
+
+**Métricas de destaque na homepage do mentor:**
+- Label (ex: "ALUNOS ENVOLVIDOS") → 10–11px / 600 / `#6B7280`, uppercase, letter-spacing: 0.08em
+- Valor (ex: 5, 12) → 24px / 700 / `#003870`
+- Valor do tipo data (ex: "15/06") → 20px / 700 / `#003870`
+
 ### Hierarquia visual em prática
 
 ```
@@ -2943,13 +2970,179 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 
 A progressão de tamanhos cria uma hierarquia visual onde o olho do usuário percorre a tela do maior para o menor, encontrando naturalmente o ponto de entrada certo em cada contexto.
 
+### Aplicações práticas dos tokens em componentes
+
+Esta subseção materializa as regras acima em componentes concretos, funcionando como referência rápida para implementação.
+
+#### Botões
+
+| Variante         | Background     | Texto        | Tamanho/Peso     | Caso de uso                                      |
+| ---------------- | -------------- | ------------ | ---------------- | ------------------------------------------------ |
+| Primário         | `#003870`      | `#FFFFFF`    | 14px / 600       | Ação principal da tela (ex: "Salvar", "Entrar")  |
+| Sucesso          | `#25B057`      | `#FFFFFF`    | 14px / 600       | Confirmação positiva (ex: "Confirmar Presença")  |
+| Perigo           | `#DC2626`      | `#FFFFFF`    | 14px / 600       | Ação destrutiva (ex: "Excluir Aluno")            |
+| Secundário       | `#FFFFFF`      | `#003870`    | 14px / 600       | Ação alternativa com borda `#003870` 1px         |
+| Desabilitado     | `#DDDDDD`      | `#6B7280`    | 14px / 500       | Ação indisponível no contexto atual              |
+
+#### Badges de status
+
+| Status        | Background (15% opacidade) | Texto (sólido) | Exemplo de uso                        |
+| ------------- | -------------------------- | -------------- | ------------------------------------- |
+| Presente      | `#25B057` @ 15%            | `#25B057`      | Frequência — aula com presença        |
+| Ausente       | `#DC2626` @ 15%            | `#DC2626`      | Frequência — aula sem presença        |
+| Pendente      | `#F59E0B` @ 15%            | `#F59E0B`      | Tarefa ou status aguardando resolução |
+| Ativo         | `#25B057` @ 15%            | `#25B057`      | Status do aluno no programa           |
+
+#### Campos de formulário
+
+- **Label:** 12px / 500 / `#1E293B`
+- **Input (estado padrão):** fundo `#FFFFFF`, borda `#DDDDDD` 1px, texto `#1E293B` 14px / 500, placeholder `#6B7280`
+- **Input (foco):** borda `#003870` 2px
+- **Input (erro):** borda `#DC2626` 1px, mensagem de erro em `#DC2626` 12px / 500 abaixo do campo
+
+#### Cards de métrica (Dashboard)
+
+- **Número de destaque:** 24px / 700 / `#25B057` (métricas positivas) ou `#003870` (totais)
+- **Label da métrica:** 12px / 600 / `#6B7280` (uppercase, letter-spacing: 0.05em)
+- **Fundo do card:** `#FFFFFF`, sombra `box-shadow: 0 1px 3px rgba(0,0,0,0.08)`, borda-radius: 8px
+
+#### Tabelas de dados
+
+| Elemento              | Estilo                                                               |
+| --------------------- | -------------------------------------------------------------------- |
+| Header row            | Background `#003870`, texto `#FFFFFF`, 12px / 600, uppercase         |
+| Linha padrão          | Background `#FFFFFF`, border-bottom `1px solid #DDDDDD`              |
+| Linha hover           | Background `#F5F5F5`                                                 |
+| Nome clicável na linha | 14px / 500 / `#003870`, sublinhado no hover                         |
+| Botão de ação inline  | `.btn--outline` compacto: padding 6px 14px, font-size 12px           |
+| Ícone de ação inline  | 18×18px, `#003870`, cursor pointer, margem-left 8px do botão         |
+
+#### Campos somente leitura (exibição de dados)
+
+Usados quando a tela exibe dados cadastrais sem edição imediata (ex: "Dados do Aluno" na visão do mentor):
+
+- **Label:** 12px / 600 / `#003870`, uppercase, letter-spacing: 0.04em
+- **Valor:** caixa com fundo `#FFFFFF`, borda `1px solid #DDDDDD`, border-radius 6px, padding 10px 14px, 14px / 500 / `#1E293B`
+- Diferença em relação ao campo de formulário editável: sem `outline` no foco, cursor padrão (não texto), sem `:focus` border-color
+
+#### Calendário de mentorias
+
+| Elemento                      | Estilo                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| Header de navegação (mês/ano) | Título 18px / 700 / `#003870`; botões `<` e `>` outline `#003870`, 32×32px |
+| Header de dias da semana      | Background `#003870`, texto `#FFFFFF`, 13px / 700, altura 40px              |
+| Célula vazia (sem evento)     | Background `#FFFFFF`, borda `1px solid #DDDDDD`, altura mínima 80px        |
+| Célula com evento             | Background `rgba(37,176,87,0.15)`, borda `1px solid #25B057`               |
+| Número do dia com evento      | 14px / 700 / `#25B057`                                                      |
+| Label "Mentoria"              | 11px / 600 / `#25B057`                                                      |
+| Nome do aluno na célula       | 11px / 500 / `#25B057`, truncado com `text-overflow: ellipsis`              |
+| Legenda (rodapé do calendário)| Quadrado 12×12px `rgba(37,176,87,0.15)` com borda `#25B057` + texto 12px / 500 / `#6B7280` |
+
+#### Pills de filtro (segmented control)
+
+Usados dentro de modais para alternar o critério de busca (ex: Nome / CPF / E-mail):
+
+| Estado    | Background   | Borda          | Texto                        |
+| --------- | ------------ | -------------- | ---------------------------- |
+| Ativo     | `#003870`    | `#003870` 1px  | `#FFFFFF`, 12px / 600        |
+| Inativo   | `#FFFFFF`    | `#003870` 1px  | `#003870`, 12px / 500        |
+| Hover     | `#F5F5F5`    | `#003870` 1px  | `#003870`, 12px / 500        |
+
+- border-radius: 20px (pill completo)
+- padding: 5px 14px
+- Grupo de pills: `display: flex; gap: 8px`
+
 ### 3.4.3. Iconografia e imagens
 
-_(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)_
+A plataforma utiliza exclusivamente ícones da biblioteca **Lucide Icons** (versão open-source, estilo _outline_), garantindo uniformidade visual em todos os componentes. A escolha foi motivada pela consistência do traçado fino e geométrico, compatível com a seriedade institucional da Pulse Mais, e pela cobertura completa das necessidades funcionais da interface.
 
-_posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução_
+| `FileText`        | Botão de ação "Ver Relatório" em tabela de histórico     | Documento / relatório escrito       |
+| `Calendar`        | Sidebar — item "Agendas"; cabeçalho da tela de calendário | Agenda, datas, sessões agendadas   |
+| `X`               | Botão de fechar modal com cabeçalho colorido              | Fechar / descartar                  |
+| `ChevronLeft`     | Navegação de mês anterior no calendário                   | Voltar                              |
+| `ChevronRight`    | Navegação de próximo mês no calendário                    | Avançar                             |
+| `UserCircle`      | Avatar placeholder quando não há foto de perfil           | Identidade / silhueta de pessoa     |
+
+#### Regras gerais de uso
+
+- **Estilo único:** todos os ícones devem ser do tipo _outline_ (linha, sem preenchimento sólido), com espessura de traço de 1,5px a 2px. Nunca misturar ícones _filled_ e _outline_ na mesma tela.
+- **Tamanho:** 16×16px em elementos de lista e tabela; 20×20px em botões e labels de navegação; 24×24px em cabeçalhos de seção e sidebar.
+- **Cor:** ícones seguem a cor do texto ao qual estão associados. Em fundo escuro (`#003870`), usar branco (`#FFFFFF`). Em fundo claro, usar `#6B7280` para ícones de suporte e `#1E293B` para ícones de ação primária.
+- **Acessibilidade:** todo ícone interativo deve possuir `aria-label` descritivo. Ícones puramente decorativos devem receber `aria-hidden="true"`.
+
+#### Mapeamento funcional dos ícones
+
+| Ícone (Lucide)    | Contexto de uso                                                    | Semântica                                      |
+| ----------------- | ------------------------------------------------------------------ | ---------------------------------------------- |
+| `Home`            | Sidebar — item "Homepage"                                          | Ponto de entrada / início da navegação         |
+| `Users`           | Sidebar — item "Gerenciar Alunos"; cabeçalho de lista de alunos   | Pessoas, grupo, gestão de usuários             |
+| `LayoutDashboard` | Sidebar — item "Dashboard"; cabeçalho de painéis de indicadores   | Visão geral / painel de controle               |
+| `ClipboardList`   | Sidebar — item "Registro de Frequência"                           | Registro, lista de controle                    |
+| `UserCheck`       | Badge / indicador de aluno ativo ou presente                      | Confirmação de presença / status positivo      |
+| `UserX`           | Badge / indicador de ausência ou aluno inativo                    | Ausência / status negativo                     |
+| `Award`           | Tela Conquistas e Certificados do ex-aluno                        | Conquista, certificação, reconhecimento        |
+| `Briefcase`       | Tela Oportunidades; campo de emprego no perfil                    | Mercado de trabalho, emprego                   |
+| `Download`        | Botão de download de certificado PDF                              | Download — seta para baixo com bandeja         |
+| `Search`          | Campo de busca em listas de alunos e oportunidades                | Busca / pesquisa                               |
+| `Plus`            | Botão "Adicionar novo aluno"                                      | Criação / adição de item                       |
+| `Trash2`          | Botão "Excluir" / modal de confirmação de exclusão                | Ação destrutiva — requer sempre `color-danger` |
+| `Pencil`          | Botão "Editar" em perfis e formulários                            | Edição de dado existente                       |
+| `LogOut`          | Botão de encerramento de sessão                                   | Saída do sistema                               |
+| `ChevronRight`    | Indicador de navegação em cards e listas com link interno         | Avanço / ver mais detalhes                     |
+| `Bell`            | Notificações e alertas do sistema                                 | Notificação / atenção                          |
+
+#### Imagens e fotografias
+
+A plataforma não utiliza ilustrações decorativas. As únicas imagens presentes são:
+
+- **Foto de perfil** do coordenador, aluno e ex-aluno: formato circular (border-radius: 50%), dimensão de exibição 64×64px em perfis compactos e 96×96px em páginas de perfil completas. Placeholder padrão: inicial do nome sobre fundo `#003870`.
+- **Logotipo Pulse Mais ("P+")**: exibido na sidebar e no cabeçalho da tela de login. Fonte ExtraBold (800), cor branca sobre fundo `#003870`.
+- **Gráficos e visualizações de dados**: gerados dinamicamente pela interface (barras, linhas), não são imagens estáticas. Seguem a paleta de cores da plataforma — barras primárias em `#003870`, barras de destaque em `#25B057`.
 
 ## 3.5. Protótipo de alta fidelidade (sprint 3)
+
+O protótipo de alta fidelidade foi desenvolvido no Figma e cobre os três perfis de usuário da plataforma: Coordenadora (Camila), Aluno Ativo (Luana) e Ex-Aluno (Pedro). As telas seguem o Guia de Estilos definido na seção 3.4, com aplicação consistente do sistema de grid, paleta de cores, tipografia e iconografia da plataforma.
+
+### Mapa de Navegação por Perfil
+
+O mapa abaixo explicita os caminhos de navegação entre as telas de cada perfil, permitindo rastrear a cobertura do protótipo em relação às User Stories priorizadas.
+
+**Coordenadora (Camila)**
+
+```
+Login
+ └── Homepage (Coordenadora)
+      ├── [Sidebar] Gerenciar Alunos → Lista de Alunos
+      │     ├── Cadastro de Novo Aluno
+      │     └── Perfil do Aluno
+      │           ├── Editar dados do aluno
+      │           ├── Ver Frequência → Registro de Frequência  ←── também acessível pela sidebar
+      │           └── [Modal] Confirmar Exclusão de Perfil
+      ├── [Sidebar] Dashboard → Dashboard Geral dos Alunos
+      ├── [Sidebar] Registro de Frequência → Registro de Frequência (acesso direto)
+      └── [Sidebar] Meu Perfil → Perfil do Coordenador
+```
+
+**Ex-Aluno (Pedro)**
+
+```
+Login
+ └── Homepage (Ex-Aluno)
+      ├── [Sidebar] Meu Perfil → Perfil do Ex-Aluno
+      ├── [Sidebar] Oportunidades → Lista de Vagas e Programas
+      └── [Sidebar] Conquistas → Conquistas e Certificados (download de PDF)
+```
+
+**Aluno Ativo (Luana)**
+
+```
+Login
+ └── Homepage (Aluno Ativo)
+      ├── [Sidebar] Meu Perfil → Perfil do Aluno Ativo
+      └── [Sidebar] Meu Desempenho → Dashboard de Desempenho Individual
+```
+
+---
 
 ## 3.5.1 Protótipo de Alta Fidelidade Coordenador
 
@@ -2991,6 +3184,8 @@ Página individual do aluno consolidando histórico completo: dados pessoais, in
 
 **8. Tela: Registro de Frequência**
 Tela dedicada ao acompanhamento de frequência de um aluno específico, exibindo a listagem de aulas com data e status de presença ou ausência em cada uma, além da frequência média. Permite monitorar o engajamento individual e identificar precocemente alunos com risco de evasão.
+
+> **Caminho de navegação:** Sidebar → "Registro de Frequência" (acesso direto) **ou** Lista de Alunos → Perfil do Aluno → botão "Ver Frequência". A tela recebe o `id` do aluno como parâmetro e exibe o histórico filtrado por aquele registro. Este fluxo está implementado no protótipo de alta fidelidade do Figma e acessível pela sidebar da coordenadora como item independente do menu principal.
 
 **9. Tela: Modal de Exclusão de Perfil**
 Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com mensagem de alerta e botões de cancelar e deletar. Garante que a ação seja intencional e evita exclusões acidentais de registros.
@@ -3056,6 +3251,86 @@ Exibe os dados cadastrais do aluno — nome completo, e-mail, telefone, endereç
 **4. Tela: Dashboard de Desempenho**
 Painel individual do aluno exibindo seu progresso ao longo da jornada na Pulse Mais. Apresenta barras de evolução para soft skills (Comunicação, Liderança, Trabalho em equipe, Resolução de problemas, Adaptabilidade) e hard skills com gráfico de barras por evento. Exibe também uma tabela de próximas atividades com nome, data, tipo e status de cada uma. Permite que o aluno acompanhe sua evolução de forma visual e se organize para as próximas etapas do programa
 
+## 3.5.4 Funcionalidades Não Prototipadas — Backlog de Design
+
+Durante o desenvolvimento do protótipo de alta fidelidade, duas funcionalidades previstas no escopo da coordenadora não foram incluídas no fluxo navegável do Figma. Ambas estão documentadas abaixo como backlog de design, com escopo funcional definido para orientar a implementação visual em iterações futuras.
+
+### Gestão de Mentores
+
+A Gestão de Mentores é uma funcionalidade voltada exclusivamente para o perfil da Coordenadora (Camila), responsável por cadastrar, editar e acompanhar os mentores vinculados à plataforma. Sua ausência no protótipo atual foi reconhecida pelo grupo e representa uma lacuna na jornada completa da coordenadora.
+
+**Telas previstas:**
+
+**1. Tela: Lista de Mentores**
+Listagem paginada dos mentores cadastrados, exibindo nome, especialidade, número de mentorias realizadas e status de disponibilidade. Conta com campo de busca e filtro por área de atuação. Ponto de entrada para o gerenciamento individual de cada mentor.
+
+> **Caminho de navegação previsto:** Sidebar → "Mentores"
+
+**2. Tela: Cadastro / Edição de Mentor**
+Formulário de registro de novo mentor ou edição de mentor existente, com campos de dados pessoais (nome, e-mail, telefone), dados profissionais (empresa, cargo, área de atuação) e configuração de disponibilidade para mentorias. Permite também a inserção de observações privadas visíveis apenas à coordenação.
+
+**3. Tela: Perfil do Mentor**
+## 3.5.4 Protótipo de Alta Fidelidade Mentor
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+  <figcaption>
+    Wireframe Desktop Alta Fidelidade (Mentor)
+  </figcaption>
+  <img src="../documents/others/assets/primeira-versao/paMentor.png" alt="Wireframe Mentor" width="620">
+  <figcaption>
+    Fonte: Produção dos Autores (2026)
+  </figcaption>
+  <figcaption>
+    <a href="https://www.figma.com/design/tbywXDgyQnEVAlPvYls3Vw/telas_mentor?node-id=0-1&p=f&t=rgnrJDEf5Vt9xezi-0" target="_blank">
+      Link de Acesso ao protótipo
+    </a>
+  </figcaption>
+</figure>
+
+**1. Tela: Homepage — Mentor**
+Tela de boas-vindas exibida após o login do mentor, com saudação personalizada e
+descrição das funcionalidades disponíveis para esse perfil. Apresenta três cards de
+métricas: total de alunos envolvidos, número de mentorias realizadas e data da próxima
+mentoria agendada. Abaixo dos cards, exibe a tabela "Alunos Mentorados" com as colunas
+Nome, E-mail, Programa e Status, permitindo acesso rápido aos alunos vinculados. Serve
+como painel de controle centralizado para o mentor acompanhar sua atuação na plataforma.
+
+**2. Tela: Alunos Associados**
+Listagem completa dos alunos vinculados ao mentor em formato de tabela com as colunas
+Nome, E-mail, Programa e Status. Inclui campo de busca por nome, CPF ou e-mail. Clicar
+no nome de um aluno navega para seus dados individuais. Centraliza a visão do mentor
+sobre os jovens que acompanha, sem dependência de consultas externas ao sistema.
+
+**3. Tela: Dados do Aluno**
+Página individual do aluno na perspectiva do mentor, exibindo os dados cadastrais
+relevantes — nome completo, e-mail, programa e telefone — em campos de visualização
+somente leitura. Abaixo, a seção "Histórico de Mentorias" lista as sessões registradas
+em tabela com as colunas Data, Tema da Mentoria e Ações, onde cada linha oferece o botão
+"Ver Relatório" e um ícone de documento para acesso ao conteúdo registrado. Inclui botão
+"+ Novo Relatório" e botão "Voltar" para retorno à lista de alunos.
+
+**4. Tela: Modal — Novo Relatório de Mentoria**
+Modal sobreposto à tela de Dados do Aluno, acionado pelo botão "+ Novo Relatório".
+Apresenta cabeçalho em azul institucional com o título em branco. Contém os campos:
+Aluno (preenchido automaticamente), Data da Mentoria, Relatório (textarea para registro
+do conteúdo abordado e observações) e Encaminhamentos (textarea para ações acordadas).
+Botões "Cancelar" e "Salvar" finalizam o fluxo. Garante o registro estruturado de cada
+sessão sem abandonar o contexto do aluno.
+
+**5. Tela: Agenda de Mentorias**
+Painel de calendário mensal com todas as sessões agendadas pelo mentor no mês
+selecionado. O cabeçalho contém navegação entre meses, mês e ano em destaque e o botão
+"+ Agendar Mentoria". Dias com sessões marcadas recebem fundo verde claro com o nome
+abreviado do aluno e o rótulo "Mentoria". Uma legenda ao rodapé identifica o padrão de
+marcação. Apoia o planejamento de sessões e a gestão do tempo do mentor.
+
+**6. Tela: Modal — Agendar Nova Mentoria**
+Modal sobreposto à Agenda, acionado pelo botão "+ Agendar Mentoria". Apresenta cabeçalho
+azul com título e botão de fechar (ícone X). Contém campo de busca de aluno com pills de
+filtro selecionáveis (Nome, CPF, E-mail) e lista de resultados com destaque na linha
+selecionada. Abaixo, campos Data e Horário lado a lado, seguidos de textarea opcional de
+Observações. Botões "Cancelar" e "Agendar" encerram o fluxo. Permite registrar uma nova
+sessão sem sair da tela de agenda.
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
