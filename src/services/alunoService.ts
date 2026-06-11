@@ -51,7 +51,6 @@ export interface UpdatePortalData {
 }
 
 export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
-  // TODO(auth): verificar que o solicitante é o próprio aluno antes de prosseguir
 
   const { nome, email, cpf, senha } = data;
 
@@ -101,11 +100,11 @@ export async function buscarPerfilAluno(id: number): Promise<PerfilAluno> {
 }
 
 // RF005 — Portal do Aluno: visualização dos próprios dados cadastrais (RN07, RN09)
-// Retorna apenas os dados cadastrais básicos do aluno (sem histórico institucional)
+// Inclui ex-alunos (ativo=false) para que possam consultar seu histórico
 export async function buscarDadosPortal(id: number) {
-  const aluno = await repo.findById(id);
-  if (!aluno || !aluno.ativo) {
-    throw new NotFoundError(`Aluno com id ${id} não encontrado ou inativo`);
+  const aluno = await repo.findByIdIncludeInactive(id);
+  if (!aluno) {
+    throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   }
   // RN09: expõe apenas os dados do próprio aluno — sem senha
   const usuario = await usuarioSvc.buscarUsuario(id);

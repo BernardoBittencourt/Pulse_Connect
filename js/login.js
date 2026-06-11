@@ -1,68 +1,76 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
 
-  const form = document.getElementById('loginForm');
+  const form         = document.getElementById('loginForm');
   const mensagemErro = document.getElementById('mensagemErro');
-  const btnEntrar = document.getElementById('btnEntrar');
+  const btnEntrar    = document.getElementById('btnEntrar');
 
-  /*
-   * MOCKS de credenciais para demonstração dos três fluxos.
-   * Substituir por chamada real à API de autenticação quando disponível.
-   *
-   * Fluxo 1 — Coordenador:  qualquer email que não seja aluno/exaluno + senha ≥ 6 chars
-   * Fluxo 2 — Aluno Ativo:  aluno@pulsemais.org  (senha qualquer ≥ 6)
-   * Fluxo 3 — Ex-Aluno:     exaluno@pulsemais.org (senha qualquer ≥ 6)
-   */
-  const MOCK_USUARIOS = [
-    {
-      email: 'aluno@pulsemais.org',
-      perfil: 'aluno',
-      nome: 'Luana Santos',
-      idAluno: '42',
-      destino: 'pages/homepageAluno.html'
-    },
-    {
-      email: 'exaluno@pulsemais.org',
-      perfil: 'exaluno',
-      nome: 'Pedro Alves',
-      idAluno: '17',
-      destino: 'pages/homepageExAluno.html'
-    }
-  ];
+  // Se já estiver autenticado, redireciona direto para a área correta
+  if (Auth.isAuthenticated()) {
+    const usuario = Auth.getUsuario();
+    redirecionarPorPerfil(usuario.perfil);
+    return;
+  }
 
-  form.addEventListener('submit', function(e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
 
     const email = document.getElementById('email').value.trim().toLowerCase();
     const senha = document.getElementById('senha').value;
 
+    if (!email || senha.length < 6) {
+      exibirErro('Informe um e-mail válido e senha com no mínimo 6 caracteres.');
+      return;
+    }
+
     btnEntrar.textContent = 'Entrando...';
     btnEntrar.disabled = true;
+    ocultarErro();
 
-    setTimeout(function() {
+    try {
+      const response = await fetch('/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, senha }),
+      });
 
-      if (!email || senha.length < 6) {
-        mensagemErro.style.display = 'block';
-        btnEntrar.textContent = 'Entrar';
-        btnEntrar.disabled = false;
-        return;
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Credenciais inválidas. Verifique e tente novamente.');
       }
 
-      const usuarioMock = MOCK_USUARIOS.find(u => u.email === email);
+      Auth.setSession(data.token, data.usuario);
+      redirecionarPorPerfil(data.usuario.perfil);
 
-      if (usuarioMock) {
-        localStorage.setItem('nomeUsuario', usuarioMock.nome);
-        localStorage.setItem('perfilUsuario', usuarioMock.perfil);
-        localStorage.setItem('idAluno', usuarioMock.idAluno);
-        window.location.href = usuarioMock.destino;
-      } else {
-        // Credencial padrão: qualquer outro e-mail válido → Coordenador
-        localStorage.setItem('nomeUsuario', 'Carlos');
-        localStorage.setItem('perfilUsuario', 'coordenador');
-        localStorage.removeItem('idAluno');
-        window.location.href = 'pages/homepage.html';
-      }
-
-    }, 800);
+    } catch (err) {
+      exibirErro(err.message || 'Erro ao conectar. Tente novamente.');
+    } finally {
+      btnEntrar.textContent = 'Entrar';
+      btnEntrar.disabled = false;
+    }
   });
+
+  function redirecionarPorPerfil(perfil) {
+    const destinos = {
+      'aluno':       'pages/homepageAluno.html',
+      'exaluno':     'pages/homepageExAluno.html',
+      'mentor':      'pages/homepage.html',
+      'coordenador': 'pages/homepage.html',
+    };
+    window.location.href = destinos[perfil] || 'pages/homepage.html';
+  }
+
+  function exibirErro(msg) {
+    if (mensagemErro) {
+      mensagemErro.textContent = msg;
+      mensagemErro.style.display = 'block';
+    }
+  }
+
+  function ocultarErro() {
+    if (mensagemErro) {
+      mensagemErro.style.display = 'none';
+    }
+  }
 
 });
