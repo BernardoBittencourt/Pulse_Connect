@@ -79,9 +79,7 @@ export async function login(
     throw new UnauthorizedError('Credenciais inválidas');
   }
 
-  // Tenta bcrypt primeiro (usuários com senha hasheada); fallback para texto puro
-  const senhaValida =
-    (await bcrypt.compare(senha, usuario.senha)) || senha === usuario.senha;
+  const senhaValida = await bcrypt.compare(senha, usuario.senha);
   if (!senhaValida) {
     throw new UnauthorizedError('Credenciais inválidas');
   }
