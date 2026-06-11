@@ -22,7 +22,7 @@ const usuarioCompleto = {
   cpf: '111.222.333-44',
 };
 
-const alunoAtivo = { id_usuario: 1, id_mentor: null, ativo: true };
+const alunoAtivo = { id_usuario: 1, ativo: true };
 const usuarioAtualizado = {
   id_usuario: 1,
   nome: 'Novo Nome',
@@ -267,7 +267,7 @@ describe('alunoService.atualizarPortalAluno — service (RF005)', () => {
   });
 
   it('404 — aluno inativo lança NotFoundError', async () => {
-    mockedRepo.findById.mockResolvedValue({ id_usuario: 5, id_mentor: null, ativo: false });
+    mockedRepo.findById.mockResolvedValue({ id_usuario: 5, ativo: false });
     await expect(alunoSvc.atualizarPortalAluno(5, { nome: 'Nome' })).rejects.toThrow(
       NotFoundError,
     );

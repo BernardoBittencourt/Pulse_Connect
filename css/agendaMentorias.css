@@ -1,0 +1,409 @@
+@import url('../css/global.css');
+
+/* ===== CABEÇALHO DA PÁGINA ===== */
+.page-header {
+  margin-left: 48px;
+  margin-right: 48px;
+}
+
+/* ===== WRAPPER DO CALENDÁRIO ===== */
+.calendario-wrapper {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 28px 32px;
+  margin-left: 48px;
+  margin-right: 48px;
+  margin-bottom: 16px;
+}
+
+/* ===== NAVEGAÇÃO DO CALENDÁRIO ===== */
+.calendario-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.calendario-nav__esquerda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calendario-nav__btn {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  font-family: 'Poppins', sans-serif;
+}
+
+.calendario-nav__btn:hover {
+  background: rgba(0, 56, 112, 0.06);
+}
+
+.calendario-nav__btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.calendario-nav__titulo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+  min-width: 160px;
+  text-align: center;
+}
+
+/* ===== GRID DO CALENDÁRIO ===== */
+.calendario-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.calendario-dia-semana {
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  padding: 12px 0;
+  letter-spacing: 0.03em;
+}
+
+.calendario-celula {
+  min-height: 84px;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 8px 10px;
+  background: var(--color-white);
+  vertical-align: top;
+  cursor: default;
+  transition: background 0.12s;
+}
+
+/* Remove borda direita das últimas células de cada linha */
+.calendario-celula:nth-child(7n) {
+  border-right: none;
+}
+
+/* Remove borda inferior das células da última linha — feito via JS */
+.calendario-celula--ultima-linha {
+  border-bottom: none;
+}
+
+.calendario-celula--outro-mes {
+  background: #FAFAFA;
+}
+
+.calendario-celula--outro-mes .calendario-celula__dia {
+  color: #BBBBBB;
+}
+
+.calendario-celula--evento {
+  background: rgba(37, 176, 87, 0.12);
+  border-color: rgba(37, 176, 87, 0.3);
+  cursor: pointer;
+}
+
+.calendario-celula--evento:hover {
+  background: rgba(37, 176, 87, 0.2);
+}
+
+.calendario-celula__dia {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.calendario-celula--evento .calendario-celula__dia {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.evento-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 1px;
+}
+
+.evento-aluno {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* ===== LEGENDA ===== */
+.calendario-legenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.legenda-cor {
+  width: 14px;
+  height: 14px;
+  background: rgba(37, 176, 87, 0.18);
+  border: 1.5px solid var(--color-accent);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legenda-texto {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-support);
+}
+
+/* ===== MODAL COM HEADER AZUL ===== */
+.modal-azul {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-azul.aberto {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-azul__content {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  max-width: 540px;
+  width: 92%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+  overflow: hidden;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-azul.aberto .modal-azul__content {
+  transform: translateY(0);
+}
+
+.modal-azul__header {
+  background: var(--color-primary);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+}
+
+.modal-azul__header h3 {
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.modal-azul__fechar {
+  background: rgba(255, 255, 255, 0.18);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.modal-azul__fechar:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.modal-azul__fechar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.modal-azul__body {
+  padding: 24px 24px 28px;
+}
+
+.modal-azul__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ===== BUSCA DE ALUNOS NO MODAL ===== */
+.modal-section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.pills-grupo {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 5px 16px;
+  border-radius: 20px;
+  border: 1.5px solid var(--color-primary);
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pill:hover {
+  background: rgba(0, 56, 112, 0.06);
+}
+
+.pill.ativo {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.resultados-busca {
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 20px;
+  max-height: 160px;
+  overflow-y: auto;
+  display: none;
+}
+
+.resultados-busca.visivel {
+  display: block;
+}
+
+.resultado-item {
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.resultado-item:last-child {
+  border-bottom: none;
+}
+
+.resultado-item:hover {
+  background: var(--color-gray);
+}
+
+.resultado-item.selecionado {
+  background: rgba(37, 176, 87, 0.12);
+}
+
+.resultado-item__nome {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.resultado-item__detalhe {
+  font-size: 12px;
+  color: var(--color-text-support);
+}
+
+.aluno-selecionado-info {
+  background: rgba(37, 176, 87, 0.1);
+  border: 1.5px solid rgba(37, 176, 87, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+  display: none;
+}
+
+.aluno-selecionado-info.visivel {
+  display: block;
+}
+
+/* ===== GRID 2 COLUNAS (data + horário) ===== */
+.form-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+  .calendario-wrapper,
+  .page-header {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 16px;
+  }
+
+  .calendario-nav__titulo {
+    font-size: 15px;
+    min-width: 120px;
+  }
+
+  .calendario-celula {
+    min-height: 56px;
+    padding: 4px 6px;
+  }
+
+  .calendario-celula__dia {
+    font-size: 11px;
+  }
+
+  .evento-aluno {
+    display: none;
+  }
+
+  .form-2col {
+    grid-template-columns: 1fr;
+  }
+}

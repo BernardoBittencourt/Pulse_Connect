@@ -241,7 +241,6 @@ describe('Cenarios 400 — falha de validacao / regra de negocio violada', () =>
     it('rejeita quando data_realizacao e futura', async () => {
       mocked(alunoRepo.findById).mockResolvedValue({
         id_usuario: 1,
-        id_mentor: null,
         ativo: true,
       } as any);
       const futuroLongo = '2099-12-31';

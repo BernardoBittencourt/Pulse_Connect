@@ -96,12 +96,21 @@ describe('mentoriaService — caminhos de sucesso e rollback', () => {
   it('criarMentoria — rollback quando createRealiza falha', async () => {
     mentorRepo.findByIdIncludeInactive.mockResolvedValue(mentor);
     alunoRepo.findByIdIncludeInactive.mockResolvedValue(aluno);
+    acompanhaRepo.existsVinculo.mockResolvedValue(true);
     mentoriaRepo.create.mockResolvedValue(mentoria);
     mentoriaRepo.createRealiza.mockRejectedValue(new Error('FK'));
     mentoriaRepo.remove.mockResolvedValue(true);
 
     await expect(mentoriaSvc.criarMentoria({ formato: 'online', tema: 'T', duracao: 60, data: '2026-01-01T09:00:00Z', id_mentor: 1, id_aluno: 2 })).rejects.toThrow('FK');
     expect(mentoriaRepo.remove).toHaveBeenCalledWith(mentoria.id_mentoria);
+  });
+
+  it('criarMentoria — rejeita quando nao existe vinculo acompanha', async () => {
+    mentorRepo.findByIdIncludeInactive.mockResolvedValue(mentor);
+    alunoRepo.findByIdIncludeInactive.mockResolvedValue(aluno);
+    acompanhaRepo.existsVinculo.mockResolvedValue(false);
+
+    await expect(mentoriaSvc.criarMentoria({ formato: 'online', tema: 'T', duracao: 60, data: '2026-01-01T09:00:00Z', id_mentor: 1, id_aluno: 2 })).rejects.toThrow(BadRequestError);
   });
 });
 

@@ -34,6 +34,13 @@ document.addEventListener('DOMContentLoaded', function() {
       nome: 'Pedro Alves',
       idAluno: '17',
       destino: 'pages/homepageExAluno.html'
+    },
+    {
+      email: 'mentor@pulsemais.org.br',
+      perfil: 'mentor',
+      nome: 'Ana Oliveira',
+      idUsuario: '1',
+      destino: 'pages/homepageMentor.html'
     }
   ];
 
@@ -64,16 +71,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
       const usuarioMock = MOCK_USUARIOS.find(u => u.email === email);
 
+      // Preserva email salvo antes de limpar
+      const emailParaSalvar = (lembrarCheckbox && lembrarCheckbox.checked) ? email : null;
+
       if (usuarioMock) {
-        // Limpa sessão anterior para evitar conflito de perfil
         localStorage.clear();
+        if (emailParaSalvar) localStorage.setItem('savedEmail', emailParaSalvar);
         localStorage.setItem('nomeUsuario', usuarioMock.nome);
         localStorage.setItem('perfilUsuario', usuarioMock.perfil);
-        localStorage.setItem('idAluno', usuarioMock.idAluno);
+        // Seta IDs conforme o perfil
+        if (usuarioMock.idAluno) localStorage.setItem('idAluno', usuarioMock.idAluno);
+        if (usuarioMock.idUsuario) localStorage.setItem('idUsuario', usuarioMock.idUsuario);
         window.location.href = usuarioMock.destino;
       } else {
-        // Limpa sessão anterior para evitar conflito de perfil
         localStorage.clear();
+        if (emailParaSalvar) localStorage.setItem('savedEmail', emailParaSalvar);
         localStorage.setItem('nomeUsuario', 'Carlos');
         localStorage.setItem('perfilUsuario', 'coordenador');
         window.location.href = 'pages/homepage.html';

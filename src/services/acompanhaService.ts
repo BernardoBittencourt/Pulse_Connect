@@ -1,6 +1,6 @@
 import * as repo from "../repositories/acompanhaRepository";
 import { CreateAcompanhaData } from "../repositories/acompanhaRepository";
-import { NotFoundError, BadRequestError } from "../errors/AppError";
+import { NotFoundError, BadRequestError, ConflictError } from "../errors/AppError";
 import { findByIdIncludeInactive as findMentorById } from "../repositories/mentorRepository";
 import { findById as findAlunoById } from "../repositories/alunoRepository";
 import { findById as findProgramaById } from "../repositories/programaRepository";
@@ -29,5 +29,36 @@ export async function criarAcompanha(data: CreateAcompanhaData) {
     );
   }
 
+  // Verifica duplicata antes de inserir
+  const existente = await repo.findExact(
+    data.id_mentor,
+    data.id_aluno,
+    data.id_programa,
+  );
+  if (existente) {
+    throw new ConflictError(
+      "Vinculo entre este mentor, aluno e programa ja existe",
+    );
+  }
+
   return repo.create(data);
+}
+
+export async function removerAcompanha(
+  idMentor: number,
+  idAluno: number,
+  idPrograma: number,
+) {
+  const removido = await repo.remove(idMentor, idAluno, idPrograma);
+  if (!removido) {
+    throw new NotFoundError("Vinculo nao encontrado");
+  }
+}
+
+export async function listarPorAluno(idAluno: number) {
+  return repo.findByAlunoId(idAluno);
+}
+
+export async function listarMentorandos(idMentor: number) {
+  return repo.findMentorandosByMentorId(idMentor);
 }

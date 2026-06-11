@@ -84,7 +84,6 @@ async function createMentorRow(payload: {
 
 async function createAlunoRow(payload: {
   id_usuario: number;
-  id_mentor?: number | null;
   ativo?: boolean;
 }): Promise<AlunoRow> {
   const { data, error } = await supabase

@@ -45,7 +45,6 @@ const USUARIO_EXISTENTE = {
 
 const ALUNO_ATIVO = {
   id_usuario: 1,
-  id_mentor: null,
   ativo: true,
 };
 
@@ -182,7 +181,6 @@ describe('Cenarios 409 — regra de negocio violada / conflito', () => {
       } as any);
       mocked(alunoRepo.create).mockResolvedValue({
         id_usuario: 10,
-        id_mentor: null,
         ativo: true,
       } as any);
 
