@@ -5,25 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pulse Mais — Login</title>
   <meta name="description" content="Plataforma de gestão de alunos da Pulse Mais. Faça login para acessar.">
+  <link rel="icon" type="image/png" href="assets/images/logoAzul.png">
   <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
 
 <div class="container">
 
-  <!-- LADO ESQUERDO: Azul com logo e frase -->
+  <!-- Painel esquerdo: identidade visual -->
   <div class="left">
+    <span class="left-deco left-deco--tl" aria-hidden="true"></span>
+    <span class="left-deco left-deco--bl" aria-hidden="true"></span>
+
     <div class="left__logo">
       <img src="assets/images/logo.png" alt="Logo Pulse Mais" onerror="this.style.display='none'">
       <span class="left__logo-text">PULSE MAIS</span>
     </div>
-    <span class="left__connect">PULSE CONNECT</span>
+    <span class="left__connect">PULSE <em class="left__connect-em">CONNECT</em></span>
     <p class="left__subtitle">
       Conectando talentos, construindo futuros.
     </p>
   </div>
 
-  <!-- LADO DIREITO: Formulário de login -->
+  <!-- Painel direito: formulário de login -->
   <div class="right">
     <h2>BEM-VINDO(A)!</h2>
     <p class="subtitulo">Faça login para acessar sua conta</p>
@@ -33,10 +37,10 @@
       <div class="input-group">
         <label for="email">E-mail ou usuário</label>
         <input
-          type="email"
+          type="text"
           id="email"
           name="email"
-          placeholder="seuemail@pulsemais.org"
+          placeholder="seunome@gmail.com"
           required
         >
       </div>
@@ -54,11 +58,11 @@
 
       <div class="lembrar-grupo">
         <label class="lembrar-label">
-          <input type="checkbox" id="lembrarNome"> Lembrar meu nome
+          <input type="checkbox" id="lembrarNome"> Lembrar minha senha
         </label>
       </div>
 
-      <!-- Mensagem de erro (fica oculta até ser ativada pelo JS) -->
+      <!-- Erro exibido pelo JS em caso de credenciais inválidas -->
       <p class="mensagem-erro" id="mensagemErro">
         E-mail ou senha inválidos. Tente novamente.
       </p>
@@ -71,7 +75,7 @@
         Cadastre-se
       </button>
 
-      <p class="link-acesso">Aqui está seu acesso?</p>
+      <p class="link-acesso">Esqueceu a senha?</p>
 
     </form>
   </div>

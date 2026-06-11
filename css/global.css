@@ -1,53 +1,58 @@
-/* =============================================
-  GOOGLE FONTS — Importa a fonte Poppins
-  ============================================= */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* =============================================
-   VARIÁVEIS DE DESIGN (tokens do guia de estilos)
-   ============================================= */
+/* Variáveis globais */
 :root {
-  /* Cores primárias */
   --color-primary: #003870;
   --color-accent:  #25B057;
 
-  /* Superfícies */
   --color-white:  #FFFFFF;
   --color-gray:   #F5F5F5;
   --color-border: #DDDDDD;
 
-  /* Textos */
   --color-text:         #1E293B;
   --color-text-support: #6B7280;
 
-  /* Semânticas */
   --color-danger:  #DC2626;
   --color-warning: #F59E0B;
 
-  /* Sidebar */
   --sidebar-width: 240px;
 
-  /* Arredondamentos */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
 
-  /* Sombras */
   --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+
+  --color-success-text: #15803d;
 }
 
-/* =============================================
-   RESET BÁSICO — Remove margens e paddings padrão
-   ============================================= */
+/* Skip navigation — acessibilidade de teclado */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 99999;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-sm) 0;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Reset */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* =============================================
-   CORPO DA PÁGINA
-   ============================================= */
 body {
   font-family: 'Poppins', system-ui, sans-serif;
   background-color: var(--color-gray);
@@ -55,17 +60,13 @@ body {
   line-height: 1.5;
 }
 
-/* =============================================
-   LAYOUT PRINCIPAL (sidebar + conteúdo)
-   ============================================= */
+/* Layout principal */
 .layout {
   display: flex;
   min-height: 100vh;
 }
 
-/* =============================================
-   SIDEBAR — Barra lateral de navegação
-   ============================================= */
+/* Sidebar */
 .sidebar {
   width: var(--sidebar-width);
   background-color: #FDFCFF;
@@ -87,7 +88,6 @@ body {
   background-size: 100% auto;
 }
 
-/* Seção superior com avatar e navegação */
 .sidebar__top {
   display: flex;
   flex-direction: column;
@@ -97,17 +97,11 @@ body {
   width: 100%;
 }
 
-.sidebar__nav {
-  margin-top: 20px;
-}
-
-/* Espaçador flexível — min-height: 0 permite comprimir em janelas pequenas */
 .sidebar__spacer {
   flex: 1 1 auto;
   min-height: 0;
 }
 
-/* Seção inferior com logo e logout */
 .sidebar__bottom {
   display: flex;
   flex-direction: column;
@@ -116,12 +110,8 @@ body {
   padding-bottom: clamp(16px, 5vh, 80px);
   padding-top: 8px;
   width: 100%;
-  background: #FDFCFF;
-  position: sticky;
-  bottom: 0;
 }
 
-/* Logo da Pulse Mais na sidebar (parte inferior, acima da onda) */
 .sidebar__logo {
   width: 120px;
 }
@@ -131,7 +121,7 @@ body {
   height: auto;
 }
 
-/* Wrapper clicável do avatar (link para Meu Perfil) */
+/* Avatar com link para o perfil */
 .sidebar__avatar-link {
   display: flex;
   flex-direction: column;
@@ -147,7 +137,6 @@ body {
   outline: 2px solid var(--color-accent);
 }
 
-/* Hint "Meu Perfil" abaixo do avatar */
 .sidebar__avatar-hint {
   font-size: 11px;
   font-weight: 600;
@@ -167,7 +156,13 @@ body {
   opacity: 0.85;
 }
 
-/* Foto/avatar do coordenador */
+/* Na página de perfil, o hint fica sempre visível */
+.sidebar__avatar-link--ativo .sidebar__avatar-hint {
+  opacity: 1;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
 .sidebar__avatar {
   width: 160px;
   height: 160px;
@@ -178,7 +173,6 @@ body {
   cursor: pointer;
 }
 
-/* Nome do coordenador na sidebar */
 .sidebar__name {
   color: var(--color-primary);
   font-size: 14px;
@@ -186,13 +180,14 @@ body {
   text-align: center;
 }
 
-/* Links de navegação */
+/* Navegação */
 .sidebar__nav {
   display: flex;
   flex-direction: column;
   width: 100%;
   gap: 12px;
   align-items: center;
+  margin-top: 20px;
 }
 
 .sidebar__link {
@@ -227,7 +222,6 @@ body {
   border: none;
 }
 
-/* Barra verde vertical no botão ativo */
 .sidebar__link.ativo::before {
   content: '';
   position: absolute;
@@ -240,14 +234,13 @@ body {
   border-radius: 2px;
 }
 
-/* Ícones SVG dos links */
 .sidebar__link svg {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
 }
 
-/* Botão de sair (logout) */
+/* Botão de logout */
 .sidebar__logout {
   width: 100%;
   display: flex;
@@ -264,9 +257,7 @@ body {
   background-color: rgba(220, 38, 38, 0.1);
 }
 
-/* =============================================
-   ÁREA DE CONTEÚDO (ao lado da sidebar)
-   ============================================= */
+/* Área de conteúdo */
 .main-content {
   margin-left: var(--sidebar-width);
   flex: 1;
@@ -274,6 +265,32 @@ body {
   min-height: 100vh;
 }
 
+/* Sem topbar no portal do aluno */
+.aluno-portal {
+  padding-top: 32px;
+}
+
+/* Grid de página — 16 colunas */
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .page-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Topbar fixa */
 .page-topbar {
   position: fixed;
   top: 0;
@@ -297,9 +314,7 @@ body {
   color: var(--color-primary);
 }
 
-/* =============================================
-   CABEÇALHO DAS PÁGINAS INTERNAS
-   ============================================= */
+/* Cabeçalho de página */
 .page-header {
   margin-bottom: 28px;
 }
@@ -316,9 +331,7 @@ body {
   margin-top: 4px;
 }
 
-/* =============================================
-   CARDS GENÉRICOS
-   ============================================= */
+/* Cards */
 .card {
   background: var(--color-white);
   border-radius: var(--radius-md);
@@ -326,9 +339,7 @@ body {
   padding: 24px;
 }
 
-/* =============================================
-   BOTÕES
-   ============================================= */
+/* Botões */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -355,9 +366,7 @@ body {
   color: var(--color-primary);
 }
 
-/* =============================================
-   BADGES DE STATUS
-   ============================================= */
+/* Badges de status */
 .badge {
   display: inline-block;
   padding: 3px 10px;
@@ -370,9 +379,7 @@ body {
 .badge--inativo  { background: rgba(220,38,38,0.15); color: var(--color-danger); }
 .badge--pendente { background: rgba(245,158,11,0.15); color: var(--color-warning); }
 
-/* =============================================
-   MODAIS (Corrigidos para aparecerem acima de tudo)
-   ============================================= */
+/* Modal */
 .modal {
   position: fixed;
   inset: 0;
@@ -383,7 +390,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999; /* Acima da sidebar (100) e topbar (10) */
+  z-index: 9999;
   opacity: 0;
   pointer-events: none;
   transition: all 0.3s ease;
@@ -442,9 +449,7 @@ body {
   justify-content: center;
 }
 
-/* =============================================
-   CAMPOS DE FORMULÁRIO
-   ============================================= */
+/* Campos de formulário */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -483,10 +488,7 @@ body {
   color: var(--color-text-support);
 }
 
-/* =============================================
-   RESPONSIVIDADE (Mobile) — Sem afetar Desktop
-   ============================================= */
-
+/* Responsividade mobile */
 @media (max-width: 768px) {
   .sidebar {
     transform: translateX(-100%);
@@ -499,7 +501,6 @@ body {
     transform: translateX(0);
   }
 
-  /* Overlay para fechar sidebar ao clicar fora */
   .sidebar-overlay {
     position: fixed;
     inset: 0;
@@ -528,7 +529,7 @@ body {
   }
 
   .btn {
-    width: 100%; /* Botões ocupam largura total no mobile */
+    width: 100%;
     justify-content: center;
   }
 }
