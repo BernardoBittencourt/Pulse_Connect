@@ -6,6 +6,8 @@ import request from 'supertest';
 import { app } from '../app';
 import { supabase } from '../db/supabaseClient';
 
+jest.setTimeout(30000);
+
 const usuarioBase = {
   nome: 'Teste Aluno',
   email: `aluno.teste.${Date.now()}@email.com`,

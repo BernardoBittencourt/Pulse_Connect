@@ -11,7 +11,7 @@
     "test": "cross-env NODE_ENV=test jest --runInBand",
     "test:connection": "cross-env NODE_ENV=test jest --runTestsByPath src/tests/pg.connection.spec.ts",
     "test:watch": "cross-env NODE_ENV=test jest --watch",
-    "test:coverage": "cross-env NODE_ENV=test jest --coverage",
+    "test:coverage": "cross-env NODE_ENV=test jest --coverage --runInBand",
     "migrate": "tsx src/db/migrations/migrate.ts"
   },
   "dependencies": {

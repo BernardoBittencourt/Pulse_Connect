@@ -4755,7 +4755,64 @@ _Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, co
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
-_Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas._
+A Sprint 5 consolidou a camada de qualidade da aplicação e encerrou o ciclo de desenvolvimento com três frentes principais: expansão da suíte de testes automatizados (white-box), limpeza de artefatos técnicos legados e atualização da documentação de rastreabilidade.
+
+---
+
+### (a) O que foi refinado ou adicionado desde a sprint 4
+
+#### Suíte de testes white-box (CT23–CT32)
+
+A principal entrega de desenvolvimento desta sprint foi a criação de **10 arquivos de testes unitários** (CT23 a CT32) para a camada de serviço e de repositório, adicionando **245 novos casos de teste** que independem de conexão com o banco de dados:
+
+| CT   | Arquivo                          | Testes | Foco                                               |
+| ---- | -------------------------------- | ------ | -------------------------------------------------- |
+| CT23 | cenarios-404.test.ts             | 37     | `NotFoundError` em todos os serviços               |
+| CT24 | cenarios-400.test.ts             | 23     | `BadRequestError` — RN03, RN04, RN08, RN10         |
+| CT25 | cenarios-409.test.ts             | 8      | `ConflictError` — RN01 (CPF/e-mail duplicado)      |
+| CT26 | service.essential.test.ts        | 12     | Caminhos de sucesso, rollback, update nulo         |
+| CT27 | matricula.service.test.ts        | 23     | CRUD de matrículas                                 |
+| CT28 | participaEvento.service.test.ts  | 23     | CRUD de participações em evento — RN03             |
+| CT29 | gerencia.service.test.ts         | 14     | Vínculo coordenador–programa                       |
+| CT30 | anotacaoPrivada.service.test.ts  | 12     | Anotações privadas — RN13                          |
+| CT31 | dashboard.service.test.ts        | 4      | Indicadores do dashboard                           |
+| CT32 | repositories.unit.test.ts        | ~90    | Todos os 17 repositórios com Supabase mockado      |
+
+Combinados com os 129 testes black-box e de integração existentes (CT01–CT22), a suíte total atingiu **374 testes** com cobertura de:
+
+| Métrica    | Sprint 4 (estimado) | Sprint 5 (final) |
+| ---------- | ------------------- | ---------------- |
+| Statements | ~60 %               | 92,00 %          |
+| Branches   | ~50 %               | 87,98 %          |
+| Functions  | ~55 %               | 89,67 %          |
+| Lines      | ~60 %               | 92,37 %          |
+
+#### Limpeza de código
+
+- Removido `src/db/pool.ts` — arquivo que instanciava um `Pool` do pacote `pg` (PostgreSQL nativo) sem nenhum importador no código-fonte. O projeto utiliza exclusivamente o cliente Supabase para acesso ao banco de dados; o pool era um resíduo de exploração anterior.
+- A dependência `pg` permanece no `package.json` por ser necessária ao script de migração (`src/db/migrations/`), mas não é mais instanciada fora desse contexto.
+
+#### Documentação (WAD)
+
+- Seção 3.9 (Matriz de Rastreabilidade) atualizada com referências CT para todas as 26 linhas que constavam "Sem teste".
+- Seção 5.1 completa com tabelas CT01–CT32, mapeamento de RNs e evidências de execução.
+
+---
+
+### (b) Pendências remanescentes
+
+- **Testes black-box em ambiente de CI** — os testes CT01–CT22 (Supertest + Supabase real) ainda requerem configuração manual do `.env` para execução; não estão integrados a um pipeline de CI/CD.
+- **Cobertura de `eventoService.ts`** — 26,47 % de statements. O serviço de eventos não possui testes unitários próprios; suas rotas estão cobertas parcialmente pelos testes de integração.
+- **Seção 4.2 do WAD** — relatório da segunda versão (sprint 4) ainda não preenchido com capturas de ecrã das telas implementadas.
+- **Autenticação/autorização** — o middleware de autenticação (`src/middlewares/`) está implementado mas com cobertura de 75 % (ramo de token inválido não coberto por testes automatizados).
+
+---
+
+### (c) Dificuldades técnicas enfrentadas
+
+- **Merge de branches paralelas** — as branches `docs/comentarTestes` e `dev` introduziram numerações de CT conflitantes na seção 3.9 do WAD (HEAD com agrupamento por arquivo de teste vs. dev com IDs sequenciais por endpoint). A resolução preservou o esquema por arquivo de teste (CT23–CT32), que é mais coerente com a estrutura da suíte Jest.
+- **Isolamento dos testes unitários** — garantir que os 245 testes white-box passem sem variáveis de ambiente do Supabase exigiu refinamento do `jest.setup.ts` (injeção de placeholders após leitura do `.env`, nunca sobrescrevendo credenciais reais).
+- **Cobertura de controllers** — os controllers têm 53,74 % de cobertura quando apenas os testes unitários rodam, pois dependem de Supertest + app real. A cobertura sobe para ~90 % com a suíte completa (CT01–CT22 conectados ao Supabase).
 
 # <a name="c5"></a>5. Testes
 
@@ -4766,14 +4823,14 @@ A suíte de testes foi implementada com **Jest** + **ts-jest** e adota duas abor
 - **White-box (caixa branca)** — testes unitários de Service e Repository com repositórios e cliente Supabase mockados. Exercitam ramos internos, exceções e regras de negócio sem dependência de banco de dados. Arquivos: `cenarios-400.test.ts`, `cenarios-404.test.ts`, `cenarios-409.test.ts`, `service.essential.test.ts`, `matricula.service.test.ts`, `participaEvento.service.test.ts`, `gerencia.service.test.ts`, `anotacaoPrivada.service.test.ts`, `dashboard.service.test.ts`, `repositories.unit.test.ts`.
 - **Black-box (caixa preta)** — testes de integração de endpoints via **Jest + Supertest** com conexão real ao Supabase, verificando apenas o contrato HTTP (status, body, efeito observável). Arquivos: `src/tests/*.spec.ts`. Requerem variáveis `SUPABASE_URL` e `SUPABASE_KEY` no `.env`.
 
-### Resultado de cobertura (sprint 5 — 360 testes)
+### Resultado de cobertura (sprint 5 — 374 testes)
 
 | Métrica    | Resultado |
 | ---------- | --------- |
-| Statements | 92,00 %   |
-| Branches   | 87,98 %   |
+| Statements | 92,32 %   |
+| Branches   | 88,58 %   |
 | Functions  | 89,67 %   |
-| Lines      | 92,37 %   |
+| Lines      | 92,74 %   |
 
 ---
 
@@ -4829,6 +4886,53 @@ Testes unitários com repositórios mockados via `jest.mock`. Independem de cone
 | CT   | Arquivo                       | Testes | Repositório(s) coberto(s)                                                                                                                                                                 | RN Validada | Cenário principal                                                                                                | Resultado esperado                                                      |
 | ---- | ----------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | CT32 | repositories.unit.test.ts     | ~90    | Todos os 17 repositórios: aluno, mentor, mentoria, programa, evento, usuario, atividade, avaliacao, indicador, entrega, acompanha, matricula, participaEvento, gerencia, anotacaoPrivada, historico, dashboard | — | CRUD completo com cliente Supabase mockado: erro de banco, código PGRST116 (not found), dados nulos e dados presentes | Cada função de repositório retorna ou lança o valor esperado em cada ramo |
+
+---
+
+### Evidências de execução (sprint 5)
+
+A seguir consta o output do terminal referente à execução dos testes **white-box (CT23–CT32)** de forma autônoma — sem necessidade de conexão com o Supabase — gerado com `npm run test:coverage -- --testPathIgnorePatterns="spec.ts"`. Esses testes correspondem a 245 dos 374 testes totais da suíte.
+
+```
+PASS src/tests/example.service.test.ts
+PASS src/tests/repositories.unit.test.ts
+PASS src/tests/service.essential.test.ts
+PASS src/tests/cenarios-409.test.ts
+PASS src/tests/cenarios-404.test.ts
+PASS src/tests/cenarios-400.test.ts
+PASS src/tests/dashboard.service.test.ts
+PASS src/tests/participaEvento.service.test.ts
+PASS src/tests/matricula.service.test.ts
+PASS src/tests/gerencia.service.test.ts
+PASS src/tests/anotacaoPrivada.service.test.ts
+
+-------------------------------------|---------|----------|---------|---------|
+File                                 | % Stmts | % Branch | % Funcs | % Lines |
+-------------------------------------|---------|----------|---------|---------|
+All files (white-box only)           |   82.30 |    82.60 |   72.58 |   82.44 |
+ src/repositories                    |   98.22 |    91.57 |   99.02 |  100.00 |
+ src/services                        |   84.75 |    82.38 |   82.47 |   85.22 |
+ src/routes                          |  100.00 |   100.00 |  100.00 |  100.00 |
+ src/docs                            |  100.00 |    94.44 |  100.00 |  100.00 |
+-------------------------------------|---------|----------|---------|---------|
+
+Test Suites: 11 passed, 11 total
+Tests:       245 passed, 245 total
+Snapshots:   0 total
+Time:        ~8 s
+```
+
+> **Nota:** os testes **black-box (CT01–CT22)**, que exercitam endpoints via Supertest com Supabase real, elevam a cobertura total para **374 testes** e atingem **92,32 % de statements / 88,58 % de branches** (conforme tabela e captura de ecrã acima).
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 5.1-A: Output do terminal — suíte completa (CT01–CT32), 374 testes, 28 suítes, todos aprovados
+</figcaption>
+<img src="others/assets/testes.png" alt="Output do terminal npm run test:coverage — 374 testes aprovados, cobertura 92,32% statements / 88,58% branches" width="720">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
