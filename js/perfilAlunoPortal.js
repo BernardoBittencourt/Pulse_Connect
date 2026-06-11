@@ -170,13 +170,17 @@ document.addEventListener('DOMContentLoaded', function () {
     if (el) el.textContent = val || '—';
   }
 
-  function formatarData(isoDate) {
-    if (!isoDate) return '';
-    const d = new Date(isoDate + 'T00:00:00');
-    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-  }
-
 });
+
+// Aplica máscara brasileira progressiva: (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
+function formatarTelefone(valor) {
+  var d = valor.replace(/\D/g, '').substring(0, 11);
+  if (d.length === 0) return '';
+  if (d.length <= 2) return '(' + d;
+  if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+  if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+  return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+}
 
 function previewFoto(input) {
   if (input.files && input.files[0]) {
@@ -186,14 +190,5 @@ function previewFoto(input) {
       if (foto) foto.src = e.target.result;
     };
     reader.readAsDataURL(input.files[0]);
-  }
-}
-
-function logout() {
-  if (confirm('Deseja realmente sair?')) {
-    localStorage.removeItem('nomeUsuario');
-    localStorage.removeItem('perfilUsuario');
-    localStorage.removeItem('idAluno');
-    window.location.href = '../index.html';
   }
 }

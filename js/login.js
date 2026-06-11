@@ -41,7 +41,6 @@ document.addEventListener('DOMContentLoaded', function() {
         localStorage.setItem('nomeUsuario',  usuario.nome);
         localStorage.setItem('emailUsuario', usuario.email);
         localStorage.setItem('perfilUsuario', 'coordenador');
-        localStorage.removeItem('idAluno');
         window.location.href = 'pages/homepage.html';
         return;
       }

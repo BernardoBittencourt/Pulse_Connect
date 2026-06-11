@@ -32,9 +32,7 @@ export interface UpdateAlunoPortalData {
 }
 
 export interface CreateAlunoData {
-  nome: string;
-  email: string;
-  cpf: string;
+  id_usuario: number;
   telefone?: string;
   data_nascimento?: string;
   cidade_nascimento?: string;
