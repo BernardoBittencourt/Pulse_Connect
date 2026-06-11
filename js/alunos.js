@@ -1,5 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
 
+  const fotoCoord = localStorage.getItem('fotoCoord');
+  if (fotoCoord) {
+    const av = document.querySelector('.sidebar__avatar');
+    if (av) av.src = fotoCoord;
+  }
+
   const campoBusca   = document.getElementById('campoBusca');
   const filterToggle = document.getElementById('filterToggle');
   const filterMenu   = document.getElementById('filterMenu');
@@ -155,7 +161,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function logout() {
   if (confirm('Deseja realmente sair?')) {
+    const foto = localStorage.getItem('fotoCoord');
     localStorage.clear();
+    if (foto) localStorage.setItem('fotoCoord', foto);
     window.location.href = '../index.html';
   }
 }

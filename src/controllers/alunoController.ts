@@ -1,8 +1,16 @@
 import { Request, Response } from 'express';
 import { asyncHandler } from '../helpers/asyncHandler';
-import { BadRequestError } from '../errors/AppError';
+import { BadRequestError, NotFoundError } from '../errors/AppError';
 import * as svc from '../services/alunoService';
 import { AlunoFiltros } from '../repositories/alunoRepository';
+
+export const loginPorEmail = asyncHandler(async (req: Request, res: Response) => {
+  const email = (req.query.email as string || '').trim();
+  if (!email) throw new BadRequestError('E-mail é obrigatório');
+  const aluno = await svc.loginAluno(email);
+  if (!aluno) throw new NotFoundError('E-mail não encontrado ou sem acesso de aluno');
+  res.json(aluno);
+});
 
 export const listar = asyncHandler(async (req: Request, res: Response) => {
   const { nome, cpf, email, ativo } = req.query;
@@ -48,6 +56,11 @@ export const deletar = asyncHandler(async (req: Request, res: Response) => {
 export const buscarPerfil = asyncHandler(async (req: Request, res: Response) => {
   const perfil = await svc.buscarPerfilAluno(Number(req.params.id));
   res.json(perfil);
+});
+
+export const buscarConquistas = asyncHandler(async (req: Request, res: Response) => {
+  const conquistas = await svc.buscarConquistas(Number(req.params.id));
+  res.json(conquistas);
 });
 
 // RF005 — Portal do Aluno: visualização dos próprios dados cadastrais (RN07, RN09)

@@ -1,12 +1,23 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  let nomeExAluno = '';
+  const idAluno = localStorage.getItem('idAluno');
+  let nomeExAluno = localStorage.getItem('nomeUsuario') || '';
 
-  getMockExAluno().then(function (exAluno) {
-    nomeExAluno = exAluno.nome;
-    renderJornada(exAluno.jornada);
-    renderConquistas(exAluno.conquistas);
-  });
+  renderJornada({});
+
+  fetch('/alunos/' + idAluno + '/conquistas')
+    .then(function (r) {
+      if (!r.ok) throw new Error('Erro ' + r.status + ' ao carregar conquistas');
+      return r.json();
+    })
+    .then(function (conquistas) {
+      renderConquistas(conquistas);
+    })
+    .catch(function (err) {
+      const lista = document.getElementById('conquistasLista');
+      if (lista) lista.innerHTML = '<p class="estado-carregando">Não foi possível carregar as conquistas.</p>';
+      console.error(err);
+    });
 
   /* ---- Linha do tempo horizontal: Histórico na Pulse Mais ---- */
   function renderJornada(jornada) {
