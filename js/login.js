@@ -17,8 +17,8 @@ document.addEventListener('DOMContentLoaded', function() {
    * Substituir por chamada real à API de autenticação quando disponível.
    *
    * Fluxo 1 — Coordenador:  qualquer email que não seja aluno/exaluno + senha ≥ 6 chars
-   * Fluxo 2 — Aluno Ativo:  aluno@pulsemais.org.br  (senha qualquer ≥ 6)
-   * Fluxo 3 — Ex-Aluno:     exaluno@pulsemais.org.br (senha qualquer ≥ 6)
+   * Fluxo 2 — Aluno Ativo:  aluno@pulsemais.org  (senha qualquer ≥ 6)
+   * Fluxo 3 — Ex-Aluno:     n (senha qualquer ≥ 6)
    */
   const MOCK_USUARIOS = [
     {
@@ -31,8 +31,8 @@ document.addEventListener('DOMContentLoaded', function() {
     {
       email: 'exaluno@pulsemais.org.br',
       perfil: 'exaluno',
-      nome: 'Pedro Alves',
-      idAluno: '17',
+      nome: 'Rafael Souza',
+      idAluno: '2494',
       destino: 'pages/homepageExAluno.html'
     }
   ];
@@ -40,15 +40,16 @@ document.addEventListener('DOMContentLoaded', function() {
   form.addEventListener('submit', function(e) {
     e.preventDefault();
 
-    const email = emailInput.value.trim().toLowerCase();
-    const senha = document.getElementById('senha').value;
+    const email = document.getElementById('email').value.trim().toLowerCase();
 
     btnEntrar.textContent = 'Entrando...';
     btnEntrar.disabled = true;
 
     setTimeout(function() {
 
-      if (!email || senha.length < 6) {
+      // Login agora é apenas por e-mail (sem senha)
+      const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailValido) {
         mensagemErro.style.display = 'block';
         btnEntrar.textContent = 'Entrar';
         btnEntrar.disabled = false;
