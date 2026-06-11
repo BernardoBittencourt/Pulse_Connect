@@ -217,6 +217,21 @@ const MODULES: ApiModule[] = [
         rf: 'RF001',
       },
       {
+        method: 'GET',
+        path: '/alunos/:id/portal',
+        summary: 'Retorna os dados cadastrais do próprio aluno via Portal do Aluno (somente-leitura).',
+        pathParams: [{ name: 'id', type: 'integer' }],
+        responses: [
+          {
+            code: '200',
+            description: 'Dados do aluno (sem o campo senha — RN09).',
+            body: '{ id_usuario, id_mentor, ativo, usuario: { nome, email, cpf } }',
+          },
+          { code: '404', description: 'Aluno não encontrado ou inativo.' },
+        ],
+        rf: 'RF005, RN07, RN09',
+      },
+      {
         method: 'PUT',
         path: '/alunos/:id/portal',
         summary: 'Atualiza dados do próprio aluno via Portal do Aluno.',
@@ -262,6 +277,36 @@ const MODULES: ApiModule[] = [
           { code: '400', description: 'Data futura (RN04) ou aluno não encontrado.' },
         ],
         rf: 'RF003, RN04',
+      },
+      {
+        method: 'PUT',
+        path: '/alunos/:id/entregas/:id_atividade',
+        summary: 'Atualiza uma entrega de atividade do aluno (ex.: data de realização ou nota).',
+        pathParams: [
+          { name: 'id', type: 'integer', description: 'ID do aluno' },
+          { name: 'id_atividade', type: 'integer', description: 'ID da atividade' },
+        ],
+        body: 'Qualquer subconjunto de { data_realizacao: "YYYY-MM-DD", nota: number }',
+        responses: [
+          { code: '200', description: 'Entrega atualizada.', body: 'objeto entrega atualizado' },
+          { code: '400', description: 'Data futura (RN04).' },
+          { code: '404', description: 'Aluno ou entrega não encontrada.' },
+        ],
+        rf: 'RF003, RN04',
+      },
+      {
+        method: 'DELETE',
+        path: '/alunos/:id/entregas/:id_atividade',
+        summary: 'Remove uma entrega de atividade do aluno.',
+        pathParams: [
+          { name: 'id', type: 'integer', description: 'ID do aluno' },
+          { name: 'id_atividade', type: 'integer', description: 'ID da atividade' },
+        ],
+        responses: [
+          { code: '204', description: 'Removida (sem corpo).' },
+          { code: '404', description: 'Aluno ou entrega não encontrada.' },
+        ],
+        rf: 'RF003',
       },
       {
         method: 'GET',
