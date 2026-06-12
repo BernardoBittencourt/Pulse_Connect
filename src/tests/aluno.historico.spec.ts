@@ -10,8 +10,8 @@ import * as historicoRepo from '../repositories/historicoProfissionalRepository'
 const mockedAlunoRepo = alunoRepo as jest.Mocked<typeof alunoRepo>;
 const mockedHistoricoRepo = historicoRepo as jest.Mocked<typeof historicoRepo>;
 
-const alunoAtivo = { id_usuario: 1, id_mentor: null, ativo: true };
-const alunoInativo = { id_usuario: 2, id_mentor: null, ativo: false };
+const alunoAtivo = { id_usuario: 1, ativo: true };
+const alunoInativo = { id_usuario: 2, ativo: false };
 
 const historicoPadrao = {
   id_historico: 10,

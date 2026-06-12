@@ -162,7 +162,7 @@ const MODULES: ApiModule[] = [
           {
             code: '200',
             description: 'Lista filtrada de alunos com dados do usuário embebidos.',
-            body: 'Array<{ id_usuario, id_mentor, ativo, usuario: { nome, email, cpf } }>',
+            body: 'Array<{ id_usuario, ativo, usuario: { nome, email, cpf } }>',
           },
         ],
         rf: 'RF001, RF009, RN02',
@@ -173,7 +173,7 @@ const MODULES: ApiModule[] = [
         summary: 'Busca aluno por ID.',
         pathParams: [{ name: 'id', type: 'integer' }],
         responses: [
-          { code: '200', description: 'Aluno encontrado.', body: '{ id_usuario, id_mentor, ativo, usuario: { nome, email, cpf } }' },
+          { code: '200', description: 'Aluno encontrado.', body: '{ id_usuario, ativo, usuario: { nome, email, cpf } }' },
           { code: '404', description: 'Aluno não encontrado ou inativo.' },
         ],
         rf: 'RF001',
@@ -197,9 +197,9 @@ const MODULES: ApiModule[] = [
         method: 'POST',
         path: '/alunos',
         summary: 'Cria vínculo de aluno para um usuário já existente.',
-        body: '{ "id_usuario": integer, "id_mentor": integer (opcional) }',
+        body: '{ "id_usuario": integer }',
         responses: [
-          { code: '201', description: 'Vínculo criado.', body: '{ id_usuario, id_mentor, ativo }' },
+          { code: '201', description: 'Vínculo criado.', body: '{ id_usuario, ativo }' },
           { code: '404', description: 'Usuário não encontrado.' },
         ],
         rf: 'RF001',
@@ -209,7 +209,7 @@ const MODULES: ApiModule[] = [
         path: '/alunos/:id',
         summary: 'Atualiza dados do aluno (campos da tabela aluno).',
         pathParams: [{ name: 'id', type: 'integer' }],
-        body: '{ "id_mentor": integer }',
+        body: '{ campos opcionais do aluno }',
         responses: [
           { code: '200', description: 'Aluno atualizado.', body: 'objeto aluno atualizado' },
           { code: '404', description: 'Aluno não encontrado.' },
@@ -863,6 +863,7 @@ const MODULES: ApiModule[] = [
         body: '{ "id_mentor": integer, "id_aluno": integer, "id_programa": integer }',
         responses: [
           { code: '201', description: 'Vínculo criado.', body: '{ id_mentor, id_aluno, id_programa }' },
+          { code: '409', description: 'Vínculo já existe para este mentor, aluno e programa.' },
         ],
         rf: 'RF013',
       },

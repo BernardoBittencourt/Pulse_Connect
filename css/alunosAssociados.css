@@ -1,0 +1,166 @@
+@import url('../css/global.css');
+
+/* ===== CABEÇALHO DA PÁGINA ===== */
+.page-header {
+  margin-left: 48px;
+  margin-right: 48px;
+}
+
+/* ===== BARRA DE FERRAMENTAS ===== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  margin-left: 48px;
+  margin-right: 48px;
+  flex-wrap: nowrap;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  flex: 1;
+}
+
+.search-box svg {
+  color: var(--color-text-support);
+  flex-shrink: 0;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  color: var(--color-text);
+  width: 100%;
+  background: transparent;
+}
+
+.search-box input::placeholder {
+  color: var(--color-text-support);
+}
+
+/* ===== CONTADOR ===== */
+.contador {
+  font-size: 13px;
+  color: var(--color-text-support);
+  margin-bottom: 16px;
+  margin-left: 48px;
+  margin-right: 48px;
+}
+
+/* ===== TABELA DE ALUNOS ASSOCIADOS ===== */
+.tabela-wrapper {
+  margin-left: 48px;
+  margin-right: 48px;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.tabela-mentor {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-mentor thead tr {
+  background: var(--color-primary);
+}
+
+.tabela-mentor th {
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 14px 20px;
+  text-align: left;
+}
+
+.tabela-mentor td {
+  padding: 14px 20px;
+  font-size: 14px;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabela-mentor tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela-mentor tbody tr:hover td {
+  background: var(--color-gray);
+  cursor: pointer;
+}
+
+.tabela-mentor .nome-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tabela-mentor .nome-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== ESTADO VAZIO ===== */
+.estado-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--color-text-support);
+  gap: 12px;
+  margin-left: 48px;
+  margin-right: 48px;
+}
+
+.estado-vazio svg { opacity: 0.4; }
+.estado-vazio p   { font-size: 15px; }
+
+/* ===== DICA ABAIXO DA TABELA ===== */
+.tabela-dica {
+  font-size: 12px;
+  color: var(--color-text-support);
+  margin-top: 10px;
+  margin-left: 48px;
+  margin-right: 48px;
+  padding-bottom: 8px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+  .page-header,
+  .toolbar,
+  .contador,
+  .tabela-wrapper,
+  .estado-vazio,
+  .tabela-dica {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .tabela-mentor th,
+  .tabela-mentor td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}

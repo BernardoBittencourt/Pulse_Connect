@@ -34,6 +34,38 @@ interface MentorandoRow {
   aluno: AlunoJoin | AlunoJoin[] | null;
 }
 
+// Verifica se já existe um vínculo idêntico (mentor, aluno, programa)
+export async function findExact(
+  idMentor: number,
+  idAluno: number,
+  idPrograma: number,
+): Promise<Acompanha | null> {
+  const { data, error } = await supabase
+    .from("acompanha")
+    .select("*")
+    .eq("id_mentor", idMentor)
+    .eq("id_aluno", idAluno)
+    .eq("id_programa", idPrograma)
+    .maybeSingle();
+  if (error) throw error;
+  return data ?? null;
+}
+
+// Verifica se existe qualquer vínculo entre mentor e aluno (independente do programa)
+export async function existsVinculo(
+  idMentor: number,
+  idAluno: number,
+): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("acompanha")
+    .select("id_mentor")
+    .eq("id_mentor", idMentor)
+    .eq("id_aluno", idAluno)
+    .limit(1);
+  if (error) throw error;
+  return (data ?? []).length > 0;
+}
+
 export async function create(data: CreateAcompanhaData): Promise<Acompanha> {
   const { data: result, error } = await supabase
     .from("acompanha")
@@ -42,6 +74,31 @@ export async function create(data: CreateAcompanhaData): Promise<Acompanha> {
     .single();
   if (error) throw error;
   return result as Acompanha;
+}
+
+export async function remove(
+  idMentor: number,
+  idAluno: number,
+  idPrograma: number,
+): Promise<boolean> {
+  const { error, count } = await supabase
+    .from("acompanha")
+    .delete({ count: "exact" })
+    .eq("id_mentor", idMentor)
+    .eq("id_aluno", idAluno)
+    .eq("id_programa", idPrograma);
+  if (error) throw error;
+  return (count ?? 0) > 0;
+}
+
+export async function findByAlunoId(idAluno: number): Promise<Acompanha[]> {
+  const { data, error } = await supabase
+    .from("acompanha")
+    .select("*")
+    .eq("id_aluno", idAluno)
+    .order("id_programa");
+  if (error) throw error;
+  return (data ?? []) as Acompanha[];
 }
 
 export async function findMentorandosByMentorId(

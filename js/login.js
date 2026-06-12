@@ -50,24 +50,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
       const data = await res.json();
 
-      if (!res.ok) {
-        throw new Error(data.error || 'E-mail não encontrado. Verifique e tente novamente.');
-      }
-
-      Auth.setSession(data.token, data.usuario);
-
-      // Chaves legadas usadas pelas páginas do coordenador/mentor
-      localStorage.setItem('nomeUsuario',   data.usuario.nome   || '');
-      localStorage.setItem('perfilUsuario', data.usuario.perfil || '');
-      localStorage.setItem('usuarioId',     String(data.usuario.id_usuario || ''));
-
-      redirecionarPorPerfil(data.usuario.perfil);
-
-    } catch (err) {
-      exibirErro(err.message || 'Erro ao conectar. Tente novamente.');
-      btnEntrar.textContent = 'Entrar';
-      btnEntrar.disabled = false;
+    // 3. Mentor mock (sem endpoint de auth ainda)
+    if (email === 'mentor@pulsemais.org.br') {
+      localStorage.setItem('nomeUsuario',  'Ana Oliveira');
+      localStorage.setItem('perfilUsuario', 'mentor');
+      localStorage.setItem('idUsuario',     '1');
+      window.location.href = 'pages/homepageMentor.html';
+      return;
     }
+
+    mensagemErro.style.display = 'block';
+    btnEntrar.textContent = 'Entrar';
+    btnEntrar.disabled = false;
   });
 
   function redirecionarPorPerfil(perfil) {

@@ -69,11 +69,10 @@ async function criarMentor(
 async function criarAluno(
   idUsuario: number,
   ativo = true,
-  idMentor: number | null = null,
 ): Promise<AlunoRow> {
   const { data, error } = await supabase
     .from("aluno")
-    .insert({ id_usuario: idUsuario, ativo, id_mentor: idMentor })
+    .insert({ id_usuario: idUsuario, ativo })
     .select("id_usuario, ativo")
     .single();
   if (error) throw error;
@@ -110,11 +109,29 @@ async function criarMentoria(): Promise<MentoriaRow> {
   return data as MentoriaRow;
 }
 
+async function criarPrograma(): Promise<{ id_programa: number }> {
+  const suffix = `${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+  const { data, error } = await supabase
+    .from("programa")
+    .insert({ titulo: `Programa ${suffix}`, inicio: "2024-01-01", fim: "2024-12-31" })
+    .select("id_programa")
+    .single();
+  if (error) throw error;
+  return data as { id_programa: number };
+}
+
+async function criarAcompanha(idMentor: number, idAluno: number, idPrograma: number) {
+  const { error } = await supabase
+    .from("acompanha")
+    .insert({ id_mentor: idMentor, id_aluno: idAluno, id_programa: idPrograma });
+  if (error) throw error;
+}
 
 async function limpar(ids: {
   historicos?: number[];
   participa_evento?: { id_evento: number; id_aluno: number }[];
   participa_mentoria?: { id_mentoria: number; id_aluno: number }[];
+  programas?: number[];
   mentorias?: number[];
   eventos?: number[];
   alunos?: number[];
@@ -156,6 +173,10 @@ async function limpar(ids: {
 
   if (ids.eventos?.length) {
     await supabase.from("evento").delete().in("id_evento", ids.eventos);
+  }
+
+  if (ids.programas?.length) {
+    await supabase.from("programa").delete().in("id_programa", ids.programas);
   }
 
   if (ids.alunos?.length) {
@@ -488,6 +509,10 @@ describe("N:N participa_mentoria — integridade referencial", () => {
     const coordRow = await criarCoordenador(coordUserRow.id_usuario);
     const mentorRow = await criarMentor(mentorUserRow.id_usuario, coordRow.id_usuario);
     const alunoRow = await criarAluno(alunoUserRow.id_usuario, true);
+
+    // Criar programa e vínculo acompanha (pré-requisito para mentoria)
+    const programa = await criarPrograma();
+    await criarAcompanha(mentorRow.id_usuario, alunoRow.id_usuario, programa.id_programa);
 
     const mentoriaIds: number[] = [];
 

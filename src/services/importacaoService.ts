@@ -2,7 +2,7 @@ import { Readable } from 'stream';
 import csvParser from 'csv-parser';
 import * as XLSX from 'xlsx';
 import * as usuarioSvc from './usuarioService';
-import * as alunoSvc from './alunoService';
+import * as alunoRepo from '../repositories/alunoRepository';
 import { BadRequestError } from '../errors/AppError';
 
 export interface ConflitoCsvRow {
@@ -65,7 +65,7 @@ export async function importarAlunos(
 
     try {
       const usuario = await usuarioSvc.criarUsuario({ nome, email, senha, cpf });
-      await alunoSvc.criarAluno({ id_usuario: usuario.id_usuario });
+      await alunoRepo.createForExistingUser(usuario.id_usuario);
       importados.push(usuario.id_usuario);
     } catch (err: any) {
       conflitos.push({
