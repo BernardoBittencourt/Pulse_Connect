@@ -167,64 +167,26 @@ export async function createForExistingUser(idUsuario: number): Promise<Aluno> {
 }
 
 export async function create(data: CreateAlunoData): Promise<Aluno> {
-  // 1. Criar o usuário primeiro (usando o repo de usuário ou direto via supabase)
-  // Nota: Como não temos o service de usuário aqui de forma limpa sem circular, 
-  // vamos assumir que o service chamador cuida disso ou fazemos via transação manual.
-  // Para manter a simplicidade e seguir o padrão do projeto:
-  
-  // foto_url só é inserida quando não-vazia: se a coluna ainda não existir no banco
-  // (migration 002 não aplicada), evita erro de coluna desconhecida.
-  const usuarioInsert: Record<string, unknown> = {
-    nome: data.nome,
-    email: data.email,
-    cpf: data.cpf,
-    senha: "pulse-mais-default",
+  const insert: Record<string, unknown> = {
+    id_usuario: data.id_usuario,
+    ativo: true,
   };
-  if (data.foto_url) usuarioInsert.foto_url = data.foto_url;
-
-  const { data: usuario, error: userError } = await supabase
-    .from("usuario")
-    .insert(usuarioInsert)
-    .select()
-    .single();
-
-  if (userError) throw userError;
-
-  // 2. Criar o registro do aluno vinculado.
-  // Payload completo — só envia campos não-vazios para evitar PGRST204 se a
-  // migration 002 ainda não foi aplicada ao banco (colunas de perfil ausentes).
-  const alunoInsert: Record<string, unknown> = { id_usuario: usuario.id_usuario, ativo: true };
-  if (data.telefone)            alunoInsert.telefone            = data.telefone;
-  if (data.data_nascimento)     alunoInsert.data_nascimento     = data.data_nascimento;
-  if (data.cidade_nascimento)   alunoInsert.cidade_nascimento   = data.cidade_nascimento;
-  if (data.estado_nascimento)   alunoInsert.estado_nascimento   = data.estado_nascimento;
-  if (data.programa_ingresso)   alunoInsert.programa_ingresso   = data.programa_ingresso;
-  if (data.data_ingresso)       alunoInsert.data_ingresso       = data.data_ingresso;
-  if (data.escolaridade)        alunoInsert.escolaridade        = data.escolaridade;
-  if (data.status_profissional) alunoInsert.status_profissional = data.status_profissional;
-  if (data.observacoes)         alunoInsert.observacoes         = data.observacoes;
+  if (data.telefone)            insert.telefone            = data.telefone;
+  if (data.data_nascimento)     insert.data_nascimento     = data.data_nascimento;
+  if (data.cidade_nascimento)   insert.cidade_nascimento   = data.cidade_nascimento;
+  if (data.estado_nascimento)   insert.estado_nascimento   = data.estado_nascimento;
+  if (data.programa_ingresso)   insert.programa_ingresso   = data.programa_ingresso;
+  if (data.data_ingresso)       insert.data_ingresso       = data.data_ingresso;
+  if (data.escolaridade)        insert.escolaridade        = data.escolaridade;
+  if (data.status_profissional) insert.status_profissional = data.status_profissional;
+  if (data.observacoes)         insert.observacoes         = data.observacoes;
 
   const { data: result, error } = await supabase
     .from("aluno")
-    .insert(alunoInsert)
+    .insert(insert)
     .select()
     .single();
-
-  if (error) {
-    if (error.code === "PGRST204") {
-      // Colunas de perfil não existem ainda (migration 002 pendente).
-      // Insere apenas com os campos base; dados de perfil serão preenchidos
-      // via edição após a migration ser aplicada.
-      const { data: r2, error: e2 } = await supabase
-        .from("aluno")
-        .insert({ id_usuario: usuario.id_usuario, ativo: true })
-        .select()
-        .single();
-      if (e2) throw e2;
-      return r2;
-    }
-    throw error;
-  }
+  if (error) throw error;
   return result;
 }
 

@@ -2,6 +2,12 @@ jest.mock('../db/supabaseClient', () => ({ supabase: {} }));
 jest.mock('../repositories/alunoRepository');
 jest.mock('../services/usuarioService');
 jest.mock('bcryptjs', () => ({ hash: jest.fn() }));
+jest.mock('../middlewares/authMiddleware', () => ({
+  autenticar: (req: any, _res: any, next: any) => {
+    req.usuario = { id_usuario: Number(req.params.id) };
+    next();
+  },
+}));
 
 import request from 'supertest';
 import { app } from '../app';
