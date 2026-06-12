@@ -5494,13 +5494,13 @@ Os CTs abaixo foram selecionados por concentrarem as RNs centrais do projeto (RN
 
 ## 6.1 Resumo Executivo
 
-Converter impacto social em evidência auditável é o desafio central das organizações do terceiro setor no Brasil. Para a Pulse Mais, ONG que já formou mais de 130 jovens, empregou mais de 75 em tecnologia e impactou mais de 1.000 pessoas até 2025, esse desafio era agravado por dados fragmentados em planilhas isoladas e mensagens instantâneas, o que impedia visão consolidada da jornada do jovem, gerava dependência da memória individual da equipe e comprometia a gestão interna e a captação de recursos.
+Converter impacto social em evidência auditável é o desafio central das organizações do terceiro setor no Brasil. Para a Pulse Mais, ONG que já formou mais de 130 jovens, empregou mais de 75 em tecnologia e impactou mais de 1.000 pessoas até 2025, esse desafio era agravado por dados fragmentados em planilhas isoladas e conversas de WhatsApp, o que impedia visão consolidada da jornada do jovem, gerava dependência da memória individual da equipe e comprometia a captação de recursos junto a financiadores.
 
-A solução centraliza, em repositório único e auditável, perfis de alunos, registros de frequência, mentorias, eventos e indicadores de empregabilidade, além de um portal de acesso direto do jovem ao seu histórico. Com isso, a equipe reduz o tempo de consulta de horas para menos de dois minutos e passa a tomar decisões com base em dados reais, não em memória.
+Com mais de 815 mil organizações da sociedade civil ativas no Brasil e R$5,8 bilhões em Investimento Social Privado em 2025, a pressão por evidências mensuráveis de retorno social nunca foi tão alta. A solução responde a essa demanda centralizando, em repositório único e auditável, cadastros de alunos e ex-alunos, indicadores de empregabilidade e um portal de acesso direto do jovem ao seu histórico. Com isso, a equipe reduz o tempo de consulta de horas para menos de 2 minutos e passa a tomar decisões com base em dados reais, não em memória.
 
-Três diferenciais posicionam a solução acima de sistemas genéricos e plataformas de cursos avulsos. O acompanhamento longitudinal da jornada, do ingresso à empregabilidade e além da formação, garante continuidade que bootcamps e cursos online não oferecem. A preservação digital da memória institucional elimina a dependência de quem esteve presente. O portal do aluno cria vínculo contínuo pós-formação, mantendo o jovem ativo na rede da instituição. Painéis gerenciais de impacto reforçam a credibilidade junto a financiadores corporativos.
+Três diferenciais posicionam a solução acima de planilhas e sistemas de gestão não especializados em impacto social. O acompanhamento longitudinal da jornada, do ingresso à empregabilidade, garante continuidade que bootcamps e cursos avulsos não oferecem. A preservação digital da memória institucional elimina a dependência de colaboradores específicos. Painéis gerenciais de impacto reforçam a credibilidade junto a financiadores corporativos, convertendo resultados em argumento de captação.
 
-Estrategicamente, a plataforma transforma a Pulse Mais em organização orientada por dados, capaz de escalar impacto sem ampliar custos proporcionalmente. Num contexto ESG, isso se traduz em vantagem direta na captação de recursos. A equipe ganha agilidade decisória e prevenção de evasão; os jovens, pertencimento ativo à rede; e os financiadores, transparência comprovável. Mais do que um problema operacional, a solução posiciona a Pulse Mais para demonstrar, a cada ciclo, que investir em jovens de baixa renda gera resultado mensurável.
+Estrategicamente, a plataforma transforma a Pulse Mais em organização orientada por dados, capaz de escalar impacto sem ampliar custos proporcionalmente. A equipe ganha agilidade decisória e capacidade de prevenção de evasão; os jovens, autonomia sobre seu próprio histórico; e os financiadores, transparência comprovável. A solução posiciona a Pulse Mais para demonstrar, a cada ciclo, que investir em jovens de baixa renda gera resultado mensurável.
 
 ## 6.2 Análise de Mercado
 
@@ -5521,17 +5521,17 @@ O setor de capacitação profissional em tecnologia no Brasil é atravessado por
 
 ### Segmentação de Mercado:
 
-O Brasil conta com mais de 815 mil organizações da sociedade civil ativas, segundo o Mapa das Organizações da Sociedade Civil (IPEA, 2021). A solução desenvolvida para a Pulse Mais atende, primariamente, ao subconjunto dessas organizações com foco em educação e empregabilidade juvenil, segmento que compartilha o problema estrutural do projeto, registros de beneficiários dispersos em planilhas desconexas e canais informais de comunicação, inviabilizando o acompanhamento longitudinal de trajetórias e a geração de evidências de impacto auditáveis. Para esse segmento, a aplicação centraliza perfis de alunos e ex-alunos, registros de frequência e indicadores em uma única base, respondendo à necessidade de prestação de contas a financiadores sem retrabalho manual.
+O Brasil conta com mais de 815 mil organizações da sociedade civil ativas, segundo o Mapa das Organizações da Sociedade Civil (IPEA, 2021). Segmentados pelo modelo de atuação, dois grupos de organizações concentram a demanda pela solução. O primeiro reúne organizações sem fins lucrativos com foco em educação e empregabilidade juvenil, cujo problema estrutural reside na dispersão de registros de beneficiários em planilhas desconexas e canais informais de comunicação, inviabilizando o acompanhamento longitudinal de trajetórias e a geração de evidências de impacto auditáveis. Para esse segmento, a aplicação centraliza cadastros e indicadores em uma única base, respondendo à necessidade de prestação de contas a financiadores sem retrabalho manual.
 
-Um segundo segmento compreende programas de responsabilidade social corporativa voltados à formação tecnológica de jovens de baixa renda. O Censo GIFE (GIFE, 2025) aponta que o Investimento Social Privado no Brasil atingiu R$5,8 bilhões, segundo maior valor da série histórica, refletindo a expansão das iniciativas ESG corporativas e a crescente exigência por evidências mensuráveis de retorno social. Essas iniciativas carecem de sistemas para registrar a progressão dos participantes e correlacionar dados de frequência, formação e inserção no mercado de trabalho, lacuna que a solução preenche por meio de cadastro centralizado, dashboards de indicadores e filtros avançados de busca.
+O segundo segmento compreende programas de responsabilidade social corporativa voltados à formação tecnológica de jovens de baixa renda. O Censo GIFE (GIFE, 2025) aponta que o Investimento Social Privado no Brasil atingiu R$5,8 bilhões, segundo maior valor da série histórica, refletindo a crescente exigência por evidências mensuráveis de retorno social. Essas iniciativas carecem de sistemas para registrar a progressão dos participantes e correlacionar dados de formação e inserção no mercado de trabalho, lacuna que a solução preenche por meio de cadastro centralizado, dashboards de indicadores e filtros avançados de busca.
 
-Em ambos os segmentos, a necessidade converge, com 14,3% dos jovens de 14 a 24 anos desempregados no Brasil (IBGE, 2024), organizações que atuam nesse público enfrentam pressão crescente para demonstrar impacto longitudinal com dados auditáveis.
+Embora distintos em modelo de atuação e origem de financiamento, os dois segmentos compartilham a mesma lacuna estrutural. Segundo a PNAD Contínua (IBGE, 2024a), 14,3% dos jovens de 14 a 24 anos estão desempregados no Brasil, o que reforça a pressão sobre essas organizações para demonstrar impacto longitudinal com dados auditáveis.
 
 ### Perfil do Público-Alvo: 
 
-O público-alvo da aplicação é composto por dois grupos de usuários com perfis distintos e necessidades complementares. O primeiro grupo reúne profissionais da equipe gestora da Pulse Mais, residentes em São Paulo, com familiaridade básica com ferramentas digitais. Esses usuários atuam no acompanhamento de alunos, na geração de relatórios de impacto e na comunicação com parceiros institucionais. Seu cotidiano é marcado pelo retrabalho decorrente da fragmentação de dados em planilhas isoladas e registros dispersos em aplicativos de mensagens, comprometendo a visão longitudinal da trajetória de cada estudante e dificultando decisões estratégicas. A dependência da memória individual dos colaboradores e a perda de histórico institucional comprometem ainda a identificação precoce de situações de evasão. Esses usuários esperam uma plataforma que unifique registros, automatize indicadores de impacto e permita consultas ágeis ao perfil completo de cada jovem.
+O público-alvo da aplicação é composto por dois grupos com perfis distintos e necessidades complementares. O grupo de usuários primários reúne profissionais da equipe gestora da Pulse Mais, como coordenadores de projetos, residentes em São Paulo, com familiaridade básica com sistemas digitais e rotina centrada em planilhas e conversas de WhatsApp. Sem sistema centralizado, o registro de alunos se fragmenta entre fontes desconexas, gerando retrabalho constante, perda de rastreabilidade das trajetórias e dificuldade na identificação precoce de evasão. Esses usuários esperam uma plataforma que centralize cadastros, consolide indicadores de impacto e disponibilize filtros avançados de busca por perfil.
 
-O segundo grupo abrange os estudantes e ex-alunos atendidos pela organização, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, em busca da primeira inserção profissional em tecnologia. Esses usuários sofrem com a dispersão das informações sobre seu próprio progresso e com a dificuldade de identificar oportunidades compatíveis com sua trajetória. Esperam acesso a um portal próprio para acompanhar sua evolução, visualizar seu histórico e manter conexão com a rede da instituição após a conclusão do programa. A convergência dessas demandas justifica o desenvolvimento de uma solução centralizada que atenda à gestão institucional e ao acompanhamento individual dos estudantes.
+O grupo de usuários secundários compreende estudantes e ex-alunos, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, contexto em que, segundo a Síntese de Indicadores Sociais (IBGE, 2024b), 21,2% dos jovens de 15 a 29 anos não estudavam nem estavam ocupados, índice mais elevado entre os de menor renda. Sem acesso direto às próprias informações, esses usuários dependem de terceiros para acompanhar sua trajetória, desconhecem seu histórico de atividades e carecem de visibilidade sobre sua evolução no programa. Esperam um portal próprio para consultar seu histórico, acompanhar seu progresso e manter registro autônomo de sua trajetória. A combinação desses perfis torna imperativo que o sistema opere como única fonte de verdade institucional, respondendo à demanda operacional da gestão e restituindo ao participante controle sobre seu próprio desenvolvimento.
 
 ## 6.4 Posicionamento
 
@@ -5566,25 +5566,25 @@ A diferenciação apoia-se ainda em três ativos intangíveis que concorrentes g
 
 ### 1 - Segmentos de Clientes
 
-Os segmentos vão além dos usuários internos porque o modelo de sustentabilidade da Pulse Mais depende de múltiplos atores. Os coordenadores são os usuários primários do sistema, mas alumni e investidores ESG são igualmente críticos: os primeiros fornecem dados longitudinais de carreira que comprovam o impacto real do programa, enquanto os segundos são a principal fonte de financiamento da ONG. Ignorar esses segmentos seria tratar a plataforma como ferramenta operacional, quando ela é, na essência, um instrumento de comprovação de impacto social.
+Os segmentos vão além dos usuários internos porque o modelo de sustentabilidade da Pulse Mais depende de múltiplos atores. Os coordenadores são os usuários primários do sistema. Os estudantes ativos são os beneficiários diretos, cujos dados alimentam a SSOT em tempo real. Os alumni fornecem dados longitudinais de carreira que comprovam o impacto real do programa após a formação. Os investidores e empresas com agenda ESG são a principal fonte de financiamento da ONG e exigem evidências mensuráveis de retorno social. Ignorar esses segmentos seria tratar a plataforma como ferramenta operacional, quando ela é, na essência, um instrumento de comprovação de impacto social.
 
 ---
 
 ### 2 - Proposta de Valor
 
-A proposta de valor opera em duas camadas simultâneas: operacional e estratégica. Operacionalmente, resolve o problema de fragmentação de dados que força coordenadores a cruzar informações manualmente entre planilhas e mensagens de WhatsApp. Estrategicamente, transforma dados dispersos em evidência auditável de impacto social — o que permite à Pulse Mais não apenas gerir melhor seus alunos, mas atrair e reter financiadores ESG com exigências crescentes de transparência e rastreabilidade. A métrica de 2 minutos ancora a proposta na realidade do coordenador, evitando abstração.
+A plataforma SSOT substitui planilhas e WhatsApp como sistema central de gestão, reduzindo o tempo de consulta ao histórico de um aluno para menos de 2 minutos. Alertas preventivos de evasão permitem intervenção antes que o jovem abandone o programa. O portal do aluno entrega ao jovem autogestão sobre sua própria trajetória. Relatórios de impacto auditáveis sustentam a captação junto a investidores ESG. Em conjunto, a solução contribui para a redução de evasão entre as 400 famílias atendidas anualmente pela Pulse Mais, alinhando-se aos ODS 4 (Educação de Qualidade) e ODS 10 (Redução das Desigualdades).
 
 ---
 
 ### 3 - Canais
 
-Cada canal serve um segmento específico, eliminando a armadilha de tratar todos os usuários da mesma forma. Coordenadores acessam a plataforma no dia a dia via web. Investidores não usam o sistema diretamente — consomem relatórios exportados e um portal público de indicadores. Alumni são alcançados por um canal próprio de engajamento. A capacitação presencial não é um canal recorrente, mas está aqui como ponto de entrada crítico para a adoção inicial da plataforma pela equipe da ONG.
+Cada canal serve um segmento específico, eliminando a armadilha de tratar todos os usuários da mesma forma. Coordenadores acessam a plataforma no dia a dia via aplicação web responsiva. Financiadores recebem relatórios exportáveis gerados a partir dos dashboards de indicadores. Estudantes e alumni acessam seus dados pelo portal do aluno. Alertas de evasão são sinalizados diretamente no dashboard da plataforma, visíveis no acesso diário dos coordenadores. A documentação técnica e a capacitação presencial no onboarding garantem a adoção inicial pela equipe da ONG.
 
 ---
 
 ### 4 - Relacionamento com Clientes
 
-O relacionamento é diferenciado por segmento porque cada um tem uma expectativa distinta da plataforma. Coordenadores precisam de proximidade e granularidade — acompanhar cada aluno individualmente. Investidores precisam de distância e síntese — ver o impacto agregado com credibilidade auditável. Alumni precisam de pertencimento — um canal que mantenha vínculo com o programa e incentive o retorno de dados de carreira.
+O relacionamento é diferenciado por segmento porque cada um tem uma expectativa distinta da plataforma. Coordenadores recebem acompanhamento individualizado via plataforma digital, com acesso granular a cada aluno. Investidores obtêm transparência por meio de relatórios auditáveis que comprovam impacto longitudinal. O suporte presencial ao onboarding e o acompanhamento de dados de evasão garantem a adoção e o uso contínuo pela equipe. Alumni são integrados a uma comunidade digital de engajamento que viabiliza a coleta de dados de carreira e preserva a memória institucional do programa. Estudantes acompanham sua própria trajetória de forma autônoma pelo portal do aluno, sem necessidade de intermediação da equipe gestora.
 
 ---
 
@@ -5596,13 +5596,13 @@ A lógica de receita é indireta e coerente com o modelo de uma ONG. A plataform
 
 ### 6 - Recursos Principais
 
-Os recursos refletem o que é genuinamente necessário para entregar a proposta de valor. A equipe Inteli é o recurso humano central do desenvolvimento. O Planilhão de Jovens e os CSVs exportados são o ativo de dados sem o qual o sistema não tem conteúdo para operar — e representam anos de coleta que precisam ser migrados com rigor. A stack open-source é uma escolha estratégica que elimina custos de licenciamento e mantém a solução sustentável para uma ONG com orçamento restrito.
+Os recursos refletem o que é genuinamente necessário para entregar a proposta de valor. A equipe Inteli é o recurso humano central do desenvolvimento. O Planilhão de Jovens e os CSVs exportados são o ativo de dados sem o qual o sistema não tem conteúdo para operar — e representam anos de coleta que precisam ser migrados com rigor. Os dados longitudinais por turma são o insumo que viabiliza a visão histórica da trajetória de cada jovem, diferencial central da plataforma. A stack open-source é uma escolha estratégica que elimina custos de licenciamento e mantém a solução sustentável para uma ONG com orçamento restrito.
 
 ---
 
 ### 7 - Atividades-Chave
 
-A migração e higienização dos dados históricos é a atividade mais crítica e frequentemente subestimada em projetos desse tipo. Sem ela, a SSOT nasce vazia e perde seu principal diferencial — a visão longitudinal do aluno. As demais atividades garantem a operação contínua: ingestão mantém os dados atualizados, dashboards traduzem dados em decisões, e os ciclos de validação de usabilidade garantem que o sistema evolua junto com as necessidades reais dos coordenadores e alunos.
+O desenvolvimento e a manutenção contínua da plataforma SSOT são a base sobre a qual todas as demais atividades operam. A migração e higienização dos dados históricos é a atividade mais crítica e frequentemente subestimada em projetos desse tipo: sem ela, a SSOT nasce vazia e perde seu principal diferencial — a visão longitudinal do aluno. A geração de relatórios e alertas de evasão traduz dados brutos em decisões de intervenção em tempo real. Os ciclos de validação de usabilidade com coordenadores e alunos garantem que o sistema evolua junto com as necessidades reais dos usuários.
 
 ---
 
@@ -5614,7 +5614,7 @@ As parcerias são atores externos dos quais a Pulse Mais depende para entregar o
 
 ### 9 - Estrutura de Custo
 
-A estrutura de custo é enxuta e compatível com a realidade de uma ONG de pequeno porte. O maior custo não-recorrente é a migração de dados históricos, que exige tempo significativo da equipe da ONG para validação e limpeza. O custo recorrente mais relevante é a hospedagem em nuvem, que deve ser planejada com escalabilidade controlada para não onerar o orçamento futuro. A ausência de licenças de software — viabilizada pela stack open-source — é um alívio estrutural que diferencia este modelo de soluções proprietárias pagas.
+A estrutura de custo é enxuta e compatível com a realidade de uma ONG de pequeno porte. Os custos não-recorrentes incluem a migração e higienização dos dados históricos — que exige tempo significativo da equipe da ONG para validação e limpeza — e o onboarding e capacitação dos coordenadores na fase de implantação. Os custos recorrentes compreendem a hospedagem em nuvem, planejada com escalabilidade controlada para não onerar o orçamento futuro, e as horas de suporte técnico pós-entrega para manutenção e evolução da plataforma. A ausência de licenças de software — viabilizada pela stack open-source — é um alívio estrutural que diferencia este modelo de soluções proprietárias pagas.
 
 ## 6.6 Estratégia de Marketing
 
@@ -5670,9 +5670,17 @@ DISTRITO. **Distrito EdTech Report 2025**. São Paulo: Distrito, 2025. Disponív
 
 FUTURE MARKET INSIGHTS. **EduTech Industry Analysis in Latin America**. 2024. Disponível em: https://www.futuremarketinsights.com/reports/edutech-industry-analysis-in-latin-america. Acesso em: 2 jun. 2026.
 
+GIFE. **Censo GIFE 2025**. São Paulo: GIFE, 2025. Disponível em: https://gife.org.br/censo-gife/. Acesso em: 2 jun. 2026.
+
 HOLONIQ. **2025 Latin America EdTech 100**. 2025. Disponível em: https://www.holoniq.com/notes/2025-latin-america-edtech-100. Acesso em: 2 jun. 2026.
 
+IBGE. **Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua): desocupação**. Rio de Janeiro: IBGE, 2024a. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html. Acesso em: 2 jun. 2026.
+
+IBGE. **Um em cada cinco brasileiros com 15 a 29 anos não estudava e nem estava ocupado em 2023**. Rio de Janeiro: Agência IBGE de Notícias, 2024b. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/38570-um-em-cada-cinco-brasileiros-com-15-a-29-anos-nao-estudava-e-nem-estava-ocupado-em-2023. Acesso em: 2 jun. 2026.
+
 IMARC GROUP. **Brazil EdTech Market Size, Share, Trends and Forecast by Segment and Region, 2026-2034**. 2025. Disponível em: https://www.imarcgroup.com/brazil-edtech-market. Acesso em: 2 jun. 2026.
+
+IPEA. **Mapa das Organizações da Sociedade Civil**. Brasília: IPEA, 2021. Disponível em: https://mapaosc.ipea.gov.br/. Acesso em: 2 jun. 2026.
 
 STARTUPS.COM.BR. **Brasil lidera mercado LatAm de EdTechs e movimenta US$ 475M em 10 anos**. 2024. Disponível em: https://startups.com.br/pesquisas/brasil-lidera-mercado-latam-de-edtechs-e-movimenta-us-475m-em-10-anos/. Acesso em: 2 jun. 2026.
 # <a name="c9"></a>Anexos
