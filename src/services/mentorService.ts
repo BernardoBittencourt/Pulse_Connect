@@ -39,7 +39,7 @@ export async function inativarMentor(id: number) {
 
 export async function listarMentorandos(id: number) {
   const mentor = await repo.findById(id);
-  if (!mentor) return [];
+  if (!mentor) throw new NotFoundError(`Mentor com id ${id} não encontrado`);
   return acompanhaRepo.findMentorandosByMentorId(id);
 }
 

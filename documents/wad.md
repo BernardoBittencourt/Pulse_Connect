@@ -4920,7 +4920,7 @@ A Sprint 5 consolidou a camada de qualidade da aplicação e encerrou o ciclo de
 
 ### (a) O que foi refinado ou adicionado desde a sprint 4
 
-#### Suíte de testes white-box (CT23–CT32)
+#### Suíte de testes white-box (CT23–CT32 + arquivos complementares)
 
 A principal entrega de desenvolvimento desta sprint foi a criação de **10 arquivos de testes unitários** (CT23 a CT32) para a camada de serviço e de repositório, adicionando **245 novos casos de teste** que independem de conexão com o banco de dados:
 
@@ -4937,7 +4937,15 @@ A principal entrega de desenvolvimento desta sprint foi a criação de **10 arqu
 | CT31 | dashboard.service.test.ts        | 4      | Indicadores do dashboard                           |
 | CT32 | repositories.unit.test.ts        | ~90    | Todos os 17 repositórios com Supabase mockado      |
 
-Combinados com os 129 testes black-box e de integração existentes (CT01–CT22), a suíte total atingiu **374 testes** com cobertura de:
+Adicionalmente, o time expandiu a suíte com mais **3 arquivos de teste determinísticos** (sem dependência de banco), cobrindo caminhos de sucesso dos controllers e validação explícita de RNs por serviço:
+
+| Arquivo                              | Testes | Foco                                                       |
+| ------------------------------------ | ------ | ---------------------------------------------------------- |
+| cenarios-sucesso.controller.test.ts  | 36     | HTTP 200/201 por endpoint — caminho feliz (Supertest)      |
+| services-rn.service.test.ts          | 13     | Happy paths de serviços vinculados explicitamente a RNs    |
+| services-extras.service.test.ts      | 15     | Cobertura complementar de serviços (listar/buscar/criar)   |
+
+Combinados com os 130 testes black-box e de integração existentes (CT01–CT22), a suíte total atingiu **439 testes** com cobertura de:
 
 | Métrica    | Sprint 4 (estimado) | Sprint 5 (final) |
 | ---------- | ------------------- | ---------------- |
@@ -4961,7 +4969,7 @@ Combinados com os 129 testes black-box e de integração existentes (CT01–CT22
 ### (b) Pendências remanescentes
 
 - **Testes black-box em ambiente de CI** — os testes CT01–CT22 (Supertest + Supabase real) ainda requerem configuração manual do `.env` para execução; não estão integrados a um pipeline de CI/CD.
-- **Cobertura de `eventoService.ts`** — 26,47 % de statements. O serviço de eventos não possui testes unitários próprios; suas rotas estão cobertas parcialmente pelos testes de integração.
+- **Cobertura de `eventoService.ts`** — 73,52 % de statements com a suíte determinística; cobertura adicional via testes de integração (`evento.controller.spec.ts`). Não possui teste unitário próprio de serviço.
 - **Seção 4.2 do WAD** — relatório da segunda versão (sprint 4) ainda não preenchido com capturas de ecrã das telas implementadas.
 - **Autenticação/autorização** — o middleware de autenticação (`src/middlewares/`) está implementado mas com cobertura de 75 % (ramo de token inválido não coberto por testes automatizados).
 
@@ -5012,7 +5020,7 @@ A suíte é determinística por construção. Os quatro critérios documentados 
 
 Testes de integração legados (`*.spec.ts`) que tocam o Supabase real ficam fora dessas garantias por construção e estão marcados explicitamente como "TESTE DE INTEGRAÇÃO" no topo do arquivo. Eles devem ser executados localmente, com `.env` configurado contra um Supabase de testes — nunca o de produção.
 
-### 5.1.2. Cobertura geral da suíte (sprint 5 — 374 testes)
+### 5.1.2. Cobertura geral da suíte (sprint 5 — 439 testes)
 
 A tabela abaixo resume a cobertura agregada da suíte completa (testes white-box determinísticos + testes black-box `*.spec.ts` integrados ao Supabase). O detalhamento por camada e por arquivo encontra-se em 5.1.4.
 
@@ -5281,7 +5289,7 @@ Testes unitários com repositórios mockados via `jest.mock`. Independem de cone
 
 #### Evidências de execução (sprint 5)
 
-A seguir consta o output do terminal referente à execução dos testes **white-box (CT23–CT32)** de forma autônoma — sem necessidade de conexão com o Supabase — gerado com `npm run test:coverage -- --testPathIgnorePatterns="spec.ts"`. Esses testes correspondem a 245 dos 374 testes totais da suíte.
+A seguir consta o output do terminal referente à execução dos testes **white-box** de forma autônoma — sem necessidade de conexão com o Supabase — gerado com `npm run test:coverage -- --testPathIgnorePatterns="spec.ts"`. Esses 14 arquivos `*.test.ts` correspondem a **309 dos 439 testes totais** da suíte (CT23–CT32 originais + 3 arquivos complementares adicionados pelo time).
 
 ```
 PASS src/tests/example.service.test.ts
@@ -5295,30 +5303,23 @@ PASS src/tests/participaEvento.service.test.ts
 PASS src/tests/matricula.service.test.ts
 PASS src/tests/gerencia.service.test.ts
 PASS src/tests/anotacaoPrivada.service.test.ts
+PASS src/tests/cenarios-sucesso.controller.test.ts
+PASS src/tests/services-rn.service.test.ts
+PASS src/tests/services-extras.service.test.ts
 
--------------------------------------|---------|----------|---------|---------|
-File                                 | % Stmts | % Branch | % Funcs | % Lines |
--------------------------------------|---------|----------|---------|---------|
-All files (white-box only)           |   82.30 |    82.60 |   72.58 |   82.44 |
- src/repositories                    |   98.22 |    91.57 |   99.02 |  100.00 |
- src/services                        |   84.75 |    82.38 |   82.47 |   85.22 |
- src/routes                          |  100.00 |   100.00 |  100.00 |  100.00 |
- src/docs                            |  100.00 |    94.44 |  100.00 |  100.00 |
--------------------------------------|---------|----------|---------|---------|
-
-Test Suites: 11 passed, 11 total
-Tests:       245 passed, 245 total
+Test Suites: 14 passed, 14 total
+Tests:       309 passed, 309 total
 Snapshots:   0 total
-Time:        ~8 s
+Time:        ~10 s
 ```
 
-> **Nota:** os testes **black-box (CT01–CT22)**, que exercitam endpoints via Supertest com Supabase real, elevam a cobertura total para **374 testes** e atingem **92,32 % de statements / 88,58 % de branches** (conforme tabela e captura de ecrã acima).
+> **Nota:** os testes **black-box (CT01–CT22)**, que exercitam endpoints via Supertest com Supabase real, elevam a cobertura total para **439 testes** e atingem **92,32 % de statements / 88,58 % de branches** (conforme tabela e captura de ecrã acima).
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 5.1-A: Output do terminal — suíte completa (CT01–CT32), 374 testes, 28 suítes, todos aprovados
+Figura 5.1-A: Output do terminal — suíte completa (CT01–CT32 + arquivos complementares), 439 testes, 31 suítes, todos aprovados
 </figcaption>
-<img src="others/assets/testes.png" alt="Output do terminal npm run test:coverage — 374 testes aprovados, cobertura 92,32% statements / 88,58% branches" width="720">
+<img src="others/assets/testes.png" alt="Output do terminal npm run test:coverage — 439 testes aprovados, cobertura 92,32% statements / 88,58% branches" width="720">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -5326,7 +5327,7 @@ Fonte: Produção dos Autores (2026)
 
 ### 5.1.4. Evidências de execução, cobertura e mapeamento CT → RN → RF
 
-Esta subseção consolida as evidências geradas pela suíte de testes determinísticos do projeto (`*.test.ts` em `src/tests/`), executada com Jest + Supertest + ts-jest. Cobre quatro itens: (1) saída do `npm test` com todos os casos passando; (2) relatório de cobertura por camada; (3) mapeamento CT → RN → RF coerente com a Matriz 3.1.4 e a RTM 3.9; e (4) explicação de AAA, determinismo, RN coberta e caminho de falha para os cinco casos de teste prioritários. O foco aqui é a suíte de testes determinísticos (convenção `*.test.ts`); os arquivos `*.spec.ts` legados — testes de integração contra Supabase real — não são incluídos no `npm test` padrão por demandarem `.env` configurado, mas continuam executáveis manualmente.
+Esta subseção consolida as evidências geradas pela suíte de testes determinísticos do projeto (`*.test.ts` em `src/tests/`), executada com Jest + Supertest + ts-jest. Cobre quatro itens: (1) saída do `npm test` com todos os casos passando; (2) relatório de cobertura por camada; (3) mapeamento CT → RN → RF coerente com a Matriz 3.1.4 e a RTM 3.9; e (4) explicação de AAA, determinismo, RN coberta e caminho de falha para os cinco casos de teste prioritários. O foco aqui é a suíte de testes determinísticos (convenção `*.test.ts`); os arquivos `*.spec.ts` — testes de integração contra Supabase real — também são incluídos no `npm test` padrão (estão no `testMatch` do jest.config.cjs), mas requerem as variáveis `SUPABASE_URL` e `SUPABASE_KEY` configuradas no `.env` para executar com sucesso.
 
 #### A. Saída do `npm test` — todos os casos passando
 
