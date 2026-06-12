@@ -21,6 +21,7 @@ jest.mock('../repositories/avaliacaoRepository');
 jest.mock('../repositories/indicadorRepository');
 jest.mock('../repositories/atividadeRepository');
 jest.mock('../repositories/entregaRepository');
+jest.mock('../repositories/acompanhaRepository');
 
 import * as usuarioSvc from '../services/usuarioService';
 import * as alunoSvc from '../services/alunoService';
@@ -41,6 +42,7 @@ import * as avaliacaoRepo from '../repositories/avaliacaoRepository';
 import * as indicadorRepo from '../repositories/indicadorRepository';
 import * as atividadeRepo from '../repositories/atividadeRepository';
 import * as entregaRepo from '../repositories/entregaRepository';
+import * as acompanhaRepo from '../repositories/acompanhaRepository';
 
 const mocked = <T extends (...args: any[]) => any>(fn: T) =>
   fn as jest.MockedFunction<T>;
@@ -284,7 +286,7 @@ describe('Testes unitarios de Service vinculados a RNs', () => {
       // Arrange — aluno ativo + CPF "existente" pertence ao mesmo id
       const bcrypt = require('bcryptjs');
       jest.spyOn(bcrypt, 'hash').mockResolvedValue('hash' as never);
-      mocked(alunoRepo.findById).mockResolvedValue({
+      mocked(alunoRepo.findByIdIncludeInactive).mockResolvedValue({
         id_usuario: 1,
         id_mentor: null,
         ativo: true,
@@ -355,6 +357,7 @@ describe('Testes unitarios de Service vinculados a RNs', () => {
         id_usuario: 2,
         ativo: true,
       } as any);
+      mocked(acompanhaRepo.existsVinculo).mockResolvedValue(true);
       const criada = {
         id_mentoria: 5,
         formato: 'online',

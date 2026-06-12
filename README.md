@@ -188,6 +188,20 @@ npm run test:connection
 | `npm run test:watch` | Roda os testes observando mudanças |
 | `npm run test:coverage` | Roda os testes e mostra a cobertura de código |
 
+## 🧪 Testes
+
+A suíte é executada com **Jest + ts-jest + Supertest** e cobre as três camadas (services, controllers e integração end-to-end). A execução completa de `npm test` (com o `.env` apontando para o Supabase de testes) resulta em:
+
+```
+Test Suites: 31 passed, 31 total
+Tests:       439 passed, 439 total
+```
+
+- **Testes determinísticos** (`*.test.ts`) — 14 arquivos / 309 testes, com repositórios e cliente Supabase mockados; rodam sem rede nem banco. Para executá-los isoladamente: `npx jest --testMatch='**/tests/**/*.test.ts'`.
+- **Testes black-box / integração** (`*.spec.ts`, `integration/*.spec.ts`) — exercitam os endpoints via Supertest contra um Supabase de testes real; exigem o `.env` configurado.
+
+A cobertura da camada Service fica em ~85 % de statements. O detalhamento por caso de teste (CT01–CT32), o mapeamento CT → RN → RF e o relatório de cobertura estão na seção **5.1 do [WAD](documents/wad.md)** e na **Matriz de Rastreabilidade (seção 3.9)**.
+
 ## 🔑 Variáveis de ambiente
 
 Todas as variáveis ficam no arquivo `.env` na raiz do projeto. Use o `.env.example` como modelo. **Os exemplos abaixo são fictícios — nunca exponha valores reais de produção.**
@@ -259,6 +273,7 @@ g01/
 
 ## 🗃 Histórico de lançamentos
 
+- **0.3.0** — Consolidação da qualidade: suíte de testes automatizados ampliada (31 suítes / 439 testes, todos aprovados), Matriz de Rastreabilidade (RTM) validada contra os testes e documentação do WAD finalizada para entrega.
 - **0.2.0** — Segunda versão funcional do back-end: fluxos principais operando (alunos, eventos, mentorias, dashboards, importação) e documentação da API em `/docs`.
 - **0.1.0** — Estrutura inicial do projeto, modelagem do banco de dados e wireframes.
 

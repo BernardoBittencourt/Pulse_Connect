@@ -261,7 +261,7 @@ describe('Cenarios de sucesso 200/201 — black-box via Supertest', () => {
       const lista = [
         { id_historico: 1, cargo: 'Dev', empresa: 'X', data_inicio: '2025-01-01', data_fim: null, id_usuario: 1 },
       ];
-      mocked(historicoRepo.findAllByUsuario).mockResolvedValue(lista as any);
+      mocked(historicoRepo.findAllByAluno).mockResolvedValue(lista as any);
 
       // Act
       const res = await request(app).get('/alunos/1/historico');

@@ -824,7 +824,7 @@ A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo 
 | RF006 | Upload de planilhas CSV/Excel para importação de dados históricos de alunos              | RN06, RN08       | `/importacao/alunos`                            | POST        | Implementado             |
 | RF007 | Envio de e-mails informativos e convites pela plataforma                                 | —                | `/eventos` (efeito colateral ao criar evento)   | POST        | Implementado (parcial)   |
 | RF008 | Dashboard de impacto com indicadores agregados calculados dinamicamente                  | —                | `/dashboard`                                    | GET         | Implementado             |
-| RF009 | Busca e filtragem de alunos por critérios (programa, status, período, risco)            | —                | `/alunos?nome=&cpf=&email=&ativo=`              | GET         | Implementado (parcial)   |
+| RF009 | Busca e filtragem de alunos por critérios (programa, status, período, risco)            | —                | `/alunos?nome=&cpf=&email=&ativo=`              | GET         | Implementado             |
 | RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico`                         | POST        | Implementado             |
 | RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico`                         | GET         | Implementado             |
 | RF010 | Registrar e acompanhar indicadores de empregabilidade do aluno                           | —                | `/alunos/:id/historico/:id_hist`                | PUT         | Implementado             |
@@ -834,8 +834,8 @@ A coluna "RN Associadas" registra apenas as regras diretamente verificadas pelo 
 | RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores/:id`                                 | GET         | Implementado             |
 | RF011 | Cadastrar, editar e inativar mentores da rede                                            | —                | `/mentores/:id`                                 | PUT         | Implementado             |
 | RF011 | Cadastrar, editar e inativar mentores da rede                                            | RN12             | `/mentores/:id`                                 | DELETE      | Implementado             |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN11, RN13       | `/mentorias`                                    | POST        | Implementado (parcial)   |
-| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias`                                    | GET         | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN11             | `/mentorias`                                    | POST        | Implementado (parcial)   |
+| RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | RN13             | `/mentorias`                                    | GET         | Implementado (parcial)   |
 | RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias/:id`                                | GET         | Implementado (parcial)   |
 | RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias/:id`                                | PUT         | Implementado (parcial)   |
 | RF012 | Registrar mentorias vinculadas a aluno e mentor cadastrados e ativos                     | —                | `/mentorias/:id`                                | DELETE      | Implementado (parcial)   |
@@ -4222,7 +4222,7 @@ A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os d
 | `/usuarios`                               | POST   | Cria novo usuário                                                    | RF001, RN01          |
 | `/usuarios/:id`                           | PUT    | Atualiza dados do usuário                                            | RF001                |
 | `/usuarios/:id`                           | DELETE | Remove usuário fisicamente                                           | —                    |
-| `/alunos`                                 | GET    | Lista alunos com filtros (nome, cpf, email, ativo)                   | RF001, RF009, RN02   |
+| `/alunos`                                 | GET    | Lista alunos com filtros (nome, cpf, email, ativo)                   | RF001, RF009         |
 | `/alunos/:id`                             | GET    | Busca aluno por ID                                                   | RF001                |
 | `/alunos/:id/perfil`                      | GET    | Perfil consolidado do aluno (somente-leitura)                        | RF004, RN05          |
 | `/alunos`                                 | POST   | Cria vínculo de aluno                                                | RF001                |
@@ -4266,7 +4266,7 @@ A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os d
 | `/indicadores/:id`                        | DELETE | Remove indicador                                                     | RF002                |
 | `/avaliacoes`                             | GET    | Lista todas as avaliações                                            | RF002                |
 | `/avaliacoes/:id`                         | GET    | Busca avaliação por ID                                               | RF002                |
-| `/avaliacoes`                             | POST   | Registra avaliação de indicador para um aluno                        | RF002, RN03, RN10    |
+| `/avaliacoes`                             | POST   | Registra avaliação de indicador para um aluno                        | RF002, RN10          |
 | `/avaliacoes/:id`                         | PUT    | Atualiza avaliação                                                   | RF002                |
 | `/avaliacoes/:id`                         | DELETE | Remove avaliação                                                     | RF002                |
 | `/atividades`                             | GET    | Lista atividades                                                     | RF003                |
@@ -4341,20 +4341,20 @@ A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausê
 | Camila (Coordenadora) | RF003 | —            | `/alunos/:id/entregas`             | GET    | Tela Perfil do Aluno                                        | CT05        | HTTP 200 com lista de entregas do aluno                                                                                  | Implementado             |
 | Camila (Coordenadora) | RF004 | RN05         | `/alunos/:id/perfil`               | GET    | Tela Perfil do Aluno                                        | CT06, CT14  | HTTP 200 com histórico consolidado; HTTP 404 para ID inexistente ou aluno inativo                                       | Implementado             |
 | Luana (Aluna Ativa)   | RF005 | RN07, RN09   | `/alunos/:id/portal`               | PUT    | Tela Portal do Aluno                                        | CT10        | HTTP 200 atualizando somente campos permitidos; campos restritos ignorados silenciosamente                               | Implementado             |
-| Pedro (Ex-Aluno)      | RF005 | RN09         | `/alunos/:id/portal`               | GET    | Tela Portal do Aluno                                        | Sem teste   | HTTP 200 com dados cadastrais do próprio ex-aluno; campos restritos não expostos                                         | Implementado             |
+| Pedro (Ex-Aluno)      | RF005 | RN07, RN09   | `/alunos/:id/portal`               | GET    | Tela Portal do Aluno                                        | Sem teste   | HTTP 200 com dados cadastrais do próprio ex-aluno; campos restritos não expostos                                         | Implementado             |
 | Pedro (Ex-Aluno)      | RF005 | RN09         | `/alunos/:id/portal`               | PUT    | Tela Portal do Aluno                                        | CT10        | HTTP 200 isolando dados do próprio aluno                                                                                 | Implementado             |
 | Camila (Coordenadora) | RF006 | RN08         | `/importacao/alunos`               | POST   | Tela Importação de Dados (a definir — sem protótipo)       | CT11        | HTTP 400 para arquivo `.txt` com mensagem de erro descritiva                                                             | Implementado             |
 | Camila (Coordenadora) | RF006 | RN06         | `/importacao/alunos`               | POST   | Tela Importação de Dados (a definir — sem protótipo)       | CT12        | HTTP 200 para CSV válido sem conflitos (`importados = 1`)                                                                | Implementado             |
 | Camila (Coordenadora) | RF006 | RN06         | `/importacao/alunos`               | POST   | Tela Importação de Dados (a definir — sem protótipo)       | CT13        | HTTP 207 para CSV com CPF duplicado; `conflitos[0].cpf` presente no body                                                | Implementado             |
 | Camila (Coordenadora) | RF007 | —            | `POST /eventos` (efeito colateral) | POST   | Tela Envio de Convites (a definir — sem protótipo)          | Sem teste   | `emailService.ts` existe e é acionado por `POST /eventos`; sem rota dedicada de e-mail exposta                         | Implementado (parcial)   |
 | Camila (Coordenadora) | RF008 | —            | `/dashboard`                       | GET    | Tela Dashboard Institucional                                | CT16        | HTTP 200 com indicadores de impacto calculados dinamicamente sem cache permanente                                        | Implementado             |
-| Camila (Coordenadora) | RF009 | —            | `/alunos?nome=&cpf=&email=&ativo=` | GET    | Tela Lista de Alunos                                        | CT17        | HTTP 200 filtrando por nome parcial; `ativo=false` retorna somente inativos                                              | Implementado (parcial)   |
+| Camila (Coordenadora) | RF009 | —            | `/alunos?nome=&cpf=&email=&ativo=` | GET    | Tela Lista de Alunos                                        | CT17        | HTTP 200 filtrando por nome parcial; `ativo=false` retorna somente inativos                                              | Implementado             |
 | Camila (Coordenadora) | RF010 | —            | `/alunos/:id/historico`            | POST   | Tela Perfil do Aluno                                        | CT19        | HTTP 201 com novo registro de empregabilidade criado                                                                     | Implementado             |
 | Camila (Coordenadora) | RF010 | —            | `/alunos/:id/historico`            | GET    | Tela Perfil do Aluno                                        | CT18        | HTTP 200 com histórico profissional completo do aluno                                                                   | Implementado             |
 | Pedro (Ex-Aluno)      | RF010 | —            | `/alunos/:id/historico`            | GET    | Tela Perfil Ex-Aluno                                        | CT18        | HTTP 200 com histórico de empregabilidade pós-formação                                                                  | Implementado             |
-| Camila (Coordenadora) | RF011 | RN12         | `/mentores`                        | POST   | Tela Gestão de Mentores (a definir — sem protótipo)        | CT07        | HTTP 201 no cadastro com especialidade; dados salvos corretamente no banco                                               | Implementado             |
+| Camila (Coordenadora) | RF011 | —            | `/mentores`                        | POST   | Tela Gestão de Mentores (a definir — sem protótipo)        | CT07        | HTTP 201 no cadastro com especialidade; dados salvos corretamente no banco                                               | Implementado             |
 | Camila (Coordenadora) | RF011 | —            | `/mentores`                        | GET    | Tela Gestão de Mentores (a definir — sem protótipo)        | CT07        | HTTP 200 listando apenas mentores ativos                                                                                 | Implementado             |
-| Camila (Coordenadora) | RF011 | RN12         | `/mentores/:id`                    | PUT    | Tela Gestão de Mentores (a definir — sem protótipo)        | CT22        | HTTP 200 com dados atualizados; mentor permanece ativo; HTTP 404 para ID inexistente                                                                   | Implementado             |
+| Camila (Coordenadora) | RF011 | —            | `/mentores/:id`                    | PUT    | Tela Gestão de Mentores (a definir — sem protótipo)        | CT22        | HTTP 200 com dados atualizados; mentor permanece ativo; HTTP 404 para ID inexistente                                                                   | Implementado             |
 | Camila (Coordenadora) | RF011 | RN12         | `/mentores/:id`                    | DELETE | Tela Gestão de Mentores (a definir — sem protótipo)        | CT07        | HTTP 204 com inativação lógica (`ativo = false`); histórico preservado no banco                                         | Implementado             |
 | Camila (Coordenadora) | RF012 | RN11         | `/mentorias`                       | POST   | Tela Registro de Mentorias (a definir — sem protótipo)     | CT08        | HTTP 400 com mentor inativo; HTTP 201 com aluno e mentor ativos e vinculados                                             | Implementado (parcial)   |
 | Camila (Coordenadora) | RF012 | RN11         | `/mentorias`                       | POST   | Tela Registro de Mentorias (a definir — sem protótipo)     | CT20        | HTTP 400 com aluno inativo; vínculo bloqueado pelo sistema                                                              | Implementado (parcial)   |
@@ -4382,7 +4382,7 @@ A RTM também serve como instrumento de auditoria: uma linha sem CT indica ausê
 | Camila (Coordenadora) | RF003 | RN03         | `/atividades`                      | POST   | Tela Perfil do Aluno                                        | CT24        | HTTP 201 criando atividade; HTTP 400 sem programa ou evento válido                                                       | Implementado             |
 | Camila (Coordenadora) | RF003 | —            | `/atividades`                      | GET    | Tela Perfil do Aluno                                        | CT26        | HTTP 200 com lista de atividades                                                                                         | Implementado             |
 | Camila (Coordenadora) | RF003 | —            | `/atividades/:id`                  | GET    | Tela Perfil do Aluno                                        | CT23, CT26  | HTTP 200 com atividade específica; HTTP 404 para ID inexistente                                                          | Implementado             |
-| Camila (Coordenadora) | RF003 | —            | `/atividades/:id`                  | PUT    | Tela Perfil do Aluno                                        | CT23, CT26  | HTTP 200 com atividade atualizada; HTTP 404 para ID inexistente                                                          | Implementado             |
+| Camila (Coordenadora) | RF003 | RN03         | `/atividades/:id`                  | PUT    | Tela Perfil do Aluno                                        | CT23, CT26  | HTTP 200 com atividade atualizada; HTTP 404 para ID inexistente                                                          | Implementado             |
 | Camila (Coordenadora) | RF003 | —            | `/atividades/:id`                  | DELETE | Tela Perfil do Aluno                                        | CT23        | HTTP 204 com atividade removida; HTTP 404 para ID inexistente                                                            | Implementado             |
 | Luana (Aluna Ativa)   | RF005 | RN07, RN09   | `/alunos/:id/portal`               | GET    | Tela Portal do Aluno                                        | Sem teste   | HTTP 200 com dados cadastrais do próprio aluno; campos restritos não expostos                                            | Implementado             |
 | Camila (Coordenadora) | RF010 | —            | `/alunos/:id/historico/:id_hist`   | PUT    | Tela Perfil do Aluno                                        | CT32        | HTTP 200 com registro de empregabilidade atualizado; HTTP 404 para ID inexistente                                        | Implementado             |
@@ -4920,7 +4920,7 @@ A Sprint 5 consolidou a camada de qualidade da aplicação e encerrou o ciclo de
 
 ### (a) O que foi refinado ou adicionado desde a sprint 4
 
-#### Suíte de testes white-box (CT23–CT32)
+#### Suíte de testes white-box (CT23–CT32 + arquivos complementares)
 
 A principal entrega de desenvolvimento desta sprint foi a criação de **10 arquivos de testes unitários** (CT23 a CT32) para a camada de serviço e de repositório, adicionando **245 novos casos de teste** que independem de conexão com o banco de dados:
 
@@ -4937,7 +4937,15 @@ A principal entrega de desenvolvimento desta sprint foi a criação de **10 arqu
 | CT31 | dashboard.service.test.ts        | 4      | Indicadores do dashboard                           |
 | CT32 | repositories.unit.test.ts        | ~90    | Todos os 17 repositórios com Supabase mockado      |
 
-Combinados com os 129 testes black-box e de integração existentes (CT01–CT22), a suíte total atingiu **374 testes** com cobertura de:
+Adicionalmente, o time expandiu a suíte com mais **3 arquivos de teste determinísticos** (sem dependência de banco), cobrindo caminhos de sucesso dos controllers e validação explícita de RNs por serviço:
+
+| Arquivo                              | Testes | Foco                                                       |
+| ------------------------------------ | ------ | ---------------------------------------------------------- |
+| cenarios-sucesso.controller.test.ts  | 36     | HTTP 200/201 por endpoint — caminho feliz (Supertest)      |
+| services-rn.service.test.ts          | 13     | Happy paths de serviços vinculados explicitamente a RNs    |
+| services-extras.service.test.ts      | 15     | Cobertura complementar de serviços (listar/buscar/criar)   |
+
+Combinados com os 130 testes black-box e de integração existentes (CT01–CT22), a suíte total atingiu **439 testes** com cobertura de:
 
 | Métrica    | Sprint 4 (estimado) | Sprint 5 (final) |
 | ---------- | ------------------- | ---------------- |
@@ -4953,15 +4961,16 @@ Combinados com os 129 testes black-box e de integração existentes (CT01–CT22
 
 #### Documentação (WAD)
 
-- Seção 3.9 (Matriz de Rastreabilidade) atualizada com referências CT para todas as 26 linhas que constavam "Sem teste".
+- Seção 3.9 (Matriz de Rastreabilidade) atualizada com referências CT para as linhas que tinham comportamento coberto pela suíte: das 26 linhas que constavam "Sem teste", 21 receberam um CT associado e **5 permanecem "Sem teste"** por gap de cobertura ainda em aberto — duas de leitura de portal (`GET /alunos/:id/portal`, para aluno ativo e ex-aluno, cujo `PUT` correspondente já é coberto pelo CT10), uma de efeito colateral de e-mail (RF007 — `POST /eventos`, sem rota dedicada de e-mail exposta) e duas de controle de acesso por perfil dependentes de autenticação (`GET /mentorias` RN13 e observações privadas RN16). Essas cinco linhas estão registradas como débito técnico na seção de pendências (b).
 - Seção 5.1 completa com tabelas CT01–CT32, mapeamento de RNs e evidências de execução.
 
 ---
 
 ### (b) Pendências remanescentes
 
+- **Linhas "Sem teste" na RTM (seção 3.9)** — 5 das 66 linhas permanecem sem CT associado e ficam registradas aqui como débito de cobertura: (i) `GET /alunos/:id/portal` para Aluno ativo e para Ex-aluno (2 linhas) — a leitura do portal não tem teste próprio, embora o `PUT` correspondente seja coberto pelo CT10 e a rota aplique os mesmos middlewares `autenticar` + `verificarProprioAluno`; (ii) `POST /eventos` (RF007) — o envio de e-mail é efeito colateral exercitado por `evento.controller.spec.ts`, mas não há rota dedicada nem CT formal; (iii) `GET /mentorias` (RN13) e observações privadas por perfil (RN16) — ambas dependem de **autorização por perfil**, ainda não implementada, e por isso não há cenário de 403 a testar. As linhas (ii) e (iii) seguem como "Implementado (parcial)" na RTM.
 - **Testes black-box em ambiente de CI** — os testes CT01–CT22 (Supertest + Supabase real) ainda requerem configuração manual do `.env` para execução; não estão integrados a um pipeline de CI/CD.
-- **Cobertura de `eventoService.ts`** — 26,47 % de statements. O serviço de eventos não possui testes unitários próprios; suas rotas estão cobertas parcialmente pelos testes de integração.
+- **Cobertura de `eventoService.ts`** — 73,52 % de statements com a suíte determinística; cobertura adicional via testes de integração (`evento.controller.spec.ts`). Não possui teste unitário próprio de serviço.
 - **Seção 4.2 do WAD** — relatório da segunda versão (sprint 4) ainda não preenchido com capturas de ecrã das telas implementadas.
 - **Autenticação/autorização** — o middleware de autenticação (`src/middlewares/`) está implementado mas com cobertura de 75 % (ramo de token inválido não coberto por testes automatizados).
 
@@ -4977,12 +4986,44 @@ Combinados com os 129 testes black-box e de integração existentes (CT01–CT22
 
 ## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
 
-A suíte de testes foi implementada com **Jest** + **ts-jest** e adota duas abordagens complementares:
+Esta seção consolida a estratégia de testes, os cenários planejados por endpoint, as evidências de execução e as explicações detalhadas dos casos de teste prioritários da WebAPI da Pulse Mais. A suíte é implementada com **Jest + Supertest + ts-jest** e segue as convenções e a infraestrutura determinística descritas em [`src/tests/README.md`](../src/tests/README.md).
 
-- **White-box (caixa branca)** — testes unitários de Service e Repository com repositórios e cliente Supabase mockados. Exercitam ramos internos, exceções e regras de negócio sem dependência de banco de dados. Arquivos: `cenarios-400.test.ts`, `cenarios-404.test.ts`, `cenarios-409.test.ts`, `service.essential.test.ts`, `matricula.service.test.ts`, `participaEvento.service.test.ts`, `gerencia.service.test.ts`, `anotacaoPrivada.service.test.ts`, `dashboard.service.test.ts`, `repositories.unit.test.ts`.
-- **Black-box (caixa preta)** — testes de integração de endpoints via **Jest + Supertest** com conexão real ao Supabase, verificando apenas o contrato HTTP (status, body, efeito observável). Arquivos: `src/tests/*.spec.ts`. Requerem variáveis `SUPABASE_URL` e `SUPABASE_KEY` no `.env`.
+### 5.1.1. Estratégia de Testes
 
-### Resultado de cobertura (sprint 5 — 374 testes)
+A estratégia de testes da Pulse Mais combina duas abordagens complementares, separadas por camada da arquitetura:
+
+| Camada         | Tipo de teste          | Abordagem  | Convenção de arquivo       | O que mocka                                                                       |
+| -------------- | ---------------------- | ---------- | -------------------------- | --------------------------------------------------------------------------------- |
+| **Service**    | Unitário               | White-box  | `*.service.test.ts`        | Repositórios. Exercita ramos internos, validações e exceções (RNs).               |
+| **Controller** | Integração via HTTP    | Black-box  | `*.controller.test.ts`     | Services. Faz request real ao Express via Supertest, valida apenas o contrato HTTP. |
+| **Repository** | Integração com banco   | (opcional) | `*.integration.test.ts`    | Nada. Roda contra banco de teste isolado, sem dependência de produção/desenvolvimento. |
+
+Os arquivos `*.spec.ts` legados são mantidos por compatibilidade enquanto a migração para a nova convenção é concluída.
+
+**Padrão AAA — Arrange, Act, Assert**
+
+Cada teste segue explicitamente as três fases, sinalizadas por comentários `// Arrange`, `// Act` e `// Assert`:
+
+- **Arrange** — Configura mocks, dados de entrada e expectativas iniciais. Nenhum side-effect observável até este ponto.
+- **Act** — Executa exatamente uma operação sob teste (chamada ao service ou request HTTP via Supertest).
+- **Assert** — Verifica o resultado: status HTTP, body, chamadas a colaboradores mockados, exceções lançadas.
+
+Essa estrutura garante que cada teste tenha uma única responsabilidade observável e seja fácil de ler em revisões.
+
+**Critérios de determinismo**
+
+A suíte é determinística por construção. Os quatro critérios documentados são:
+
+1. **Independência da ordem de execução** — `clearMocks: true` no `jest.config.cjs` zera o estado dos mocks entre cada teste. Nenhum teste depende do estado deixado por outro. A ordem em que Jest decide rodar os arquivos não altera o resultado.
+2. **Independência do relógio do sistema** — `jest.setup.ts` força `process.env.TZ = 'UTC'`, eliminando variação entre máquinas em fusos diferentes. Datas em testes usam valores fixos (ex.: `'2026-01-01'`) ou intervalos absolutos (`'2099-12-31'` para futuro garantido); `new Date()` e `Date.now()` são proibidos no escopo dos testes unitários.
+3. **Independência de rede externa** — `jest.mock('../db/supabaseClient', ...)` e mocks por repositório/serviço isolam a suíte de qualquer chamada HTTP ao Supabase. A suíte unitária roda sem `.env`, sem internet e sem instância de banco rodando.
+4. **Independência de dados residuais** — Testes não compartilham state global mutável. Cada `describe`/`it` configura seus próprios mocks via `mockResolvedValue` ou `mockResolvedValueOnce`. Não há `beforeAll` que escreva em banco real, nem `afterAll` que faça cleanup — porque nada foi escrito.
+
+Testes de integração legados (`*.spec.ts`) que tocam o Supabase real ficam fora dessas garantias por construção e estão marcados explicitamente como "TESTE DE INTEGRAÇÃO" no topo do arquivo. Eles devem ser executados localmente, com `.env` configurado contra um Supabase de testes — nunca o de produção.
+
+### 5.1.2. Cobertura geral da suíte (sprint 5 — 439 testes)
+
+A tabela abaixo resume a cobertura agregada da suíte completa (testes white-box determinísticos + testes black-box `*.spec.ts` integrados ao Supabase). O detalhamento por camada e por arquivo encontra-se em 5.1.4.
 
 | Métrica    | Resultado |
 | ---------- | --------- |
@@ -4991,9 +5032,208 @@ A suíte de testes foi implementada com **Jest** + **ts-jest** e adota duas abor
 | Functions  | 89,67 %   |
 | Lines      | 92,74 %   |
 
----
+### 5.1.3. Cenários de teste por endpoint
 
-### CT01 a CT22 — Testes Black-box (integração de endpoints via Supertest)
+Cada endpoint principal da WebAPI é exercitado em até quatro cenários-chave, conforme a operação realizada:
+
+- **Sucesso (200/201/204)** — caminho feliz com input válido.
+- **Falha de validação (400/422)** — input mal formado ou regra estrutural violada (ex.: dados faltando, tipo errado, valor fora de intervalo).
+- **Regra de negócio violada (409 ou equivalente)** — conflito de unicidade, restrição de existência ou outro invariante de domínio (ex.: CPF duplicado, mentor inativo).
+- **Recurso não encontrado (404)** — operação sobre identificador inexistente ou referência a FK inválida.
+
+Nem todos os endpoints contemplam os quatro cenários: `GET /usuarios` (listagem) não tem 404, e `POST /usuarios` (criação independente) não tem 404 — esses casos são marcados com **—** nas tabelas a seguir.
+
+As tabelas estão organizadas por recurso. A coluna **CT** identifica o caso de teste vinculado ao cenário (referenciando a RTM em 3.9); quando um CT cobre múltiplos cenários (ex.: CT01 cobre sucesso e 409 em `POST /alunos`), ele aparece em ambas as linhas. Cenários previstos mas ainda sem CT formal na RTM aparecem com **—** na coluna CT, sinalizando lacuna a fechar nas próximas iterações.
+
+#### Recurso: Alunos (RF001, RF004, RF005, RF009, RF010)
+
+| Cenário             | Endpoint                          | Método | Status   | CT       | RN         |
+| ------------------- | --------------------------------- | ------ | -------- | -------- | ---------- |
+| Sucesso             | `/alunos`                         | POST   | 201      | CT01     | —          |
+| Validação           | `/alunos`                         | POST   | 400      | —        | —          |
+| Regra de Negócio    | `/alunos`                         | POST   | 409      | CT01     | RN01       |
+| Não Encontrado      | `/alunos/:id` (referência)        | POST   | 404      | —        | —          |
+| Sucesso             | `/alunos`                         | GET    | 200      | CT17     | —          |
+| Sucesso             | `/alunos/:id`                     | GET    | 200      | CT06     | —          |
+| Não Encontrado      | `/alunos/:id`                     | GET    | 404      | CT14     | —          |
+| Sucesso             | `/alunos/:id`                     | PUT    | 200      | CT21     | —          |
+| Validação           | `/alunos/:id`                     | PUT    | 400      | —        | —          |
+| Regra de Negócio    | `/alunos/:id`                     | PUT    | 409      | —        | RN01       |
+| Não Encontrado      | `/alunos/:id`                     | PUT    | 404      | CT21     | —          |
+| Sucesso             | `/alunos/:id`                     | DELETE | 204      | CT02     | RN02       |
+| Não Encontrado      | `/alunos/:id`                     | DELETE | 404      | —        | —          |
+| Sucesso             | `/alunos/:id/perfil`              | GET    | 200      | CT06     | —          |
+| Não Encontrado      | `/alunos/:id/perfil`              | GET    | 404      | CT14     | —          |
+| Sucesso             | `/alunos/:id/portal`              | PUT    | 200      | CT10     | RN09       |
+| Validação           | `/alunos/:id/portal`              | PUT    | 400      | —        | RN09       |
+| Regra de Negócio    | `/alunos/:id/portal`              | PUT    | 409      | —        | RN09       |
+| Não Encontrado      | `/alunos/:id/portal`              | PUT    | 404      | —        | —          |
+| Sucesso             | `/alunos/:id/entregas`            | GET    | 200      | CT05     | —          |
+| Não Encontrado      | `/alunos/:id/entregas`            | GET    | 404      | —        | —          |
+| Sucesso             | `/alunos/:id/entregas`            | POST   | 201      | CT05     | —          |
+| Validação           | `/alunos/:id/entregas`            | POST   | 400      | CT05     | RN04       |
+| Não Encontrado      | `/alunos/:id/entregas`            | POST   | 404      | —        | —          |
+| Sucesso             | `/alunos/:id/historico`           | GET    | 200      | CT18     | —          |
+| Sucesso             | `/alunos/:id/historico`           | POST   | 201      | CT19     | —          |
+| Não Encontrado      | `/alunos/:id/historico/:id_hist`  | PUT    | 404      | —        | —          |
+| Não Encontrado      | `/alunos/:id/historico/:id_hist`  | DELETE | 404      | —        | —          |
+
+#### Recurso: Mentores (RF011, RF013)
+
+| Cenário             | Endpoint                          | Método | Status | CT       | RN         |
+| ------------------- | --------------------------------- | ------ | ------ | -------- | ---------- |
+| Sucesso             | `/mentores`                       | POST   | 201    | CT07     | —          |
+| Validação           | `/mentores`                       | POST   | 400    | —        | —          |
+| Regra de Negócio    | `/mentores`                       | POST   | 409    | —        | RN01       |
+| Sucesso             | `/mentores`                       | GET    | 200    | CT07     | —          |
+| Sucesso             | `/mentores/:id`                   | GET    | 200    | —        | —          |
+| Não Encontrado      | `/mentores/:id`                   | GET    | 404    | —        | —          |
+| Sucesso             | `/mentores/:id`                   | PUT    | 200    | CT22     | —          |
+| Não Encontrado      | `/mentores/:id`                   | PUT    | 404    | CT22     | —          |
+| Sucesso             | `/mentores/:id`                   | DELETE | 204    | CT07     | RN12       |
+| Não Encontrado      | `/mentores/:id`                   | DELETE | 404    | —        | —          |
+| Sucesso             | `/mentores/:id/mentorandos`       | GET    | 200    | CT15     | RN14       |
+| Não Encontrado      | `/mentores/:id/mentorandos`       | GET    | 404    | CT15     | —          |
+
+#### Recurso: Mentorias (RF012)
+
+| Cenário             | Endpoint           | Método | Status | CT       | RN         |
+| ------------------- | ------------------ | ------ | ------ | -------- | ---------- |
+| Sucesso             | `/mentorias`       | POST   | 201    | CT08     | RN11       |
+| Validação           | `/mentorias`       | POST   | 400    | CT08     | RN11       |
+| Regra de Negócio    | `/mentorias`       | POST   | 400    | CT20     | RN11       |
+| Não Encontrado      | `/mentorias`       | POST   | 404    | —        | —          |
+| Sucesso             | `/mentorias`       | GET    | 200    | —        | —          |
+| Sucesso             | `/mentorias/:id`   | GET    | 200    | —        | —          |
+| Não Encontrado      | `/mentorias/:id`   | GET    | 404    | —        | —          |
+| Sucesso             | `/mentorias/:id`   | PUT    | 200    | —        | —          |
+| Não Encontrado      | `/mentorias/:id`   | PUT    | 404    | —        | —          |
+| Sucesso             | `/mentorias/:id`   | DELETE | 204    | —        | —          |
+| Não Encontrado      | `/mentorias/:id`   | DELETE | 404    | —        | —          |
+
+*Observação: o erro de "mentor/aluno inativo" em `POST /mentorias` é retornado como HTTP 400 (BadRequestError, e não 409) pela escolha de design atual.*
+
+#### Recurso: Indicadores e Avaliações (RF002)
+
+| Cenário             | Endpoint            | Método | Status | CT       | RN         |
+| ------------------- | ------------------- | ------ | ------ | -------- | ---------- |
+| Sucesso             | `/indicadores`      | POST   | 201    | CT03     | RN03       |
+| Validação           | `/indicadores`      | POST   | 400    | CT03     | RN03       |
+| Sucesso             | `/indicadores`      | GET    | 200    | —        | —          |
+| Sucesso             | `/indicadores/:id`  | GET    | 200    | —        | —          |
+| Não Encontrado      | `/indicadores/:id`  | GET    | 404    | —        | —          |
+| Sucesso             | `/indicadores/:id`  | PUT    | 200    | —        | —          |
+| Validação           | `/indicadores/:id`  | PUT    | 400    | —        | RN03       |
+| Não Encontrado      | `/indicadores/:id`  | PUT    | 404    | —        | —          |
+| Sucesso             | `/indicadores/:id`  | DELETE | 204    | —        | —          |
+| Não Encontrado      | `/indicadores/:id`  | DELETE | 404    | —        | —          |
+| Sucesso             | `/avaliacoes`       | POST   | 201    | CT04     | RN10       |
+| Validação           | `/avaliacoes`       | POST   | 400    | CT04     | RN10       |
+| Sucesso             | `/avaliacoes`       | GET    | 200    | CT04     | —          |
+| Sucesso             | `/avaliacoes/:id`   | GET    | 200    | —        | —          |
+| Não Encontrado      | `/avaliacoes/:id`   | GET    | 404    | —        | —          |
+| Validação           | `/avaliacoes/:id`   | PUT    | 400    | —        | RN10       |
+| Não Encontrado      | `/avaliacoes/:id`   | PUT    | 404    | —        | —          |
+| Não Encontrado      | `/avaliacoes/:id`   | DELETE | 404    | —        | —          |
+
+#### Recurso: Atividades (RF003)
+
+| Cenário             | Endpoint            | Método | Status | CT       | RN         |
+| ------------------- | ------------------- | ------ | ------ | -------- | ---------- |
+| Sucesso             | `/atividades`       | POST   | 201    | —        | RN03       |
+| Validação           | `/atividades`       | POST   | 400    | —        | RN03       |
+| Sucesso             | `/atividades`       | GET    | 200    | —        | —          |
+| Sucesso             | `/atividades/:id`   | GET    | 200    | —        | —          |
+| Não Encontrado      | `/atividades/:id`   | GET    | 404    | —        | —          |
+| Não Encontrado      | `/atividades/:id`   | PUT    | 404    | —        | —          |
+| Não Encontrado      | `/atividades/:id`   | DELETE | 404    | —        | —          |
+
+#### Recurso: Programas
+
+| Cenário             | Endpoint            | Método | Status | CT       | RN         |
+| ------------------- | ------------------- | ------ | ------ | -------- | ---------- |
+| Sucesso             | `/programas`        | POST   | 201    | —        | —          |
+| Validação           | `/programas`        | POST   | 400    | —        | —          |
+| Sucesso             | `/programas`        | GET    | 200    | —        | —          |
+| Sucesso             | `/programas/:id`    | GET    | 200    | —        | —          |
+| Não Encontrado      | `/programas/:id`    | GET    | 404    | —        | —          |
+| Validação           | `/programas/:id`    | PUT    | 400    | —        | —          |
+| Não Encontrado      | `/programas/:id`    | PUT    | 404    | —        | —          |
+| Não Encontrado      | `/programas/:id`    | DELETE | 404    | —        | —          |
+
+#### Recurso: Eventos (RF007)
+
+| Cenário             | Endpoint            | Método | Status | CT       | RN         |
+| ------------------- | ------------------- | ------ | ------ | -------- | ---------- |
+| Sucesso             | `/eventos`          | POST   | 201    | —        | —          |
+| Sucesso             | `/eventos`          | GET    | 200    | —        | —          |
+| Sucesso             | `/eventos/:id`      | GET    | 200    | —        | —          |
+| Não Encontrado      | `/eventos/:id`      | GET    | 404    | —        | —          |
+| Não Encontrado      | `/eventos/:id`      | PUT    | 404    | —        | —          |
+| Não Encontrado      | `/eventos/:id`      | DELETE | 404    | —        | —          |
+
+#### Recurso: Usuários (suporte transversal a RF001)
+
+| Cenário             | Endpoint            | Método | Status | CT       | RN         |
+| ------------------- | ------------------- | ------ | ------ | -------- | ---------- |
+| Sucesso             | `/usuarios`         | POST   | 201    | —        | RN01       |
+| Regra de Negócio    | `/usuarios`         | POST   | 409    | —        | RN01       |
+| Sucesso             | `/usuarios`         | GET    | 200    | —        | —          |
+| Sucesso             | `/usuarios/:id`     | GET    | 200    | —        | —          |
+| Não Encontrado      | `/usuarios/:id`     | GET    | 404    | —        | —          |
+| Validação           | `/usuarios/:id`     | PUT    | 400    | —        | RN01       |
+| Não Encontrado      | `/usuarios/:id`     | PUT    | 404    | —        | —          |
+| Não Encontrado      | `/usuarios/:id`     | DELETE | 404    | —        | —          |
+
+#### Recurso: Outros (RF006, RF008, RF013)
+
+| Cenário             | Endpoint                      | Método | Status | CT       | RN         |
+| ------------------- | ----------------------------- | ------ | ------ | -------- | ---------- |
+| Sucesso             | `/importacao/alunos`          | POST   | 200    | CT12     | RN06       |
+| Regra de Negócio    | `/importacao/alunos`          | POST   | 207    | CT13     | RN06       |
+| Validação           | `/importacao/alunos`          | POST   | 400    | CT11     | RN08       |
+| Sucesso             | `/dashboard`                  | GET    | 200    | CT16     | —          |
+| Sucesso             | `/acompanha`                  | POST   | 201    | CT15     | RN14       |
+| Validação           | `/acompanha`                  | POST   | 400    | —        | RN14       |
+| Não Encontrado      | `/acompanha`                  | POST   | 404    | —        | —          |
+
+### 5.1.3.1. Mapeamento CT → RN → RF (resumo)
+
+A tabela a seguir consolida o vínculo entre os Casos de Teste enumerados na RTM (3.9), as Regras de Negócio que cada CT exercita diretamente e os Requisitos Funcionais cobertos. Esta visão é o resumo executivo dos detalhes apresentados por cenário acima, e foi validada contra a Matriz 3.1.4 e a RTM 3.9 para garantir coerência — nenhuma linha desta tabela contradiz aquelas.
+
+| CT    | RNs exercitadas | RF coberto | Endpoint principal                 | Cenários cobertos pelo CT                                                            |
+| ----- | --------------- | ---------- | ---------------------------------- | ------------------------------------------------------------------------------------ |
+| CT01  | RN01            | RF001      | `POST /alunos`                     | Sucesso (201) + Regra de Negócio (409 CPF duplicado)                                |
+| CT02  | RN02            | RF001      | `DELETE /alunos/:id`               | Sucesso (204 soft delete preservando histórico)                                     |
+| CT03  | RN03            | RF002      | `POST /indicadores`                | Sucesso (201) + Validação (400 sem programa válido)                                 |
+| CT04  | RN10            | RF002      | `POST /avaliacoes` e `GET /avaliacoes` | Sucesso (201/200) + Validação (400 nota fora de 1-5)                            |
+| CT05  | RN04            | RF003      | `POST /alunos/:id/entregas`        | Sucesso (201) + Validação (400 data futura)                                          |
+| CT06  | —               | RF004      | `GET /alunos/:id/perfil`           | Sucesso (200 histórico consolidado)                                                  |
+| CT07  | RN12            | RF011      | `/mentores` (POST/GET/DELETE)      | Sucesso (200/201/204) + soft delete na inativação                                   |
+| CT08  | RN11            | RF012      | `POST /mentorias`                  | Sucesso (201) + Regra de Negócio (400 mentor inativo)                               |
+| CT10  | RN07, RN09      | RF005      | `PUT /alunos/:id/portal`           | Sucesso (200 escopo de dados próprios; campos restritos ignorados)                  |
+| CT11  | RN08            | RF006      | `POST /importacao/alunos`          | Validação (400 arquivo inválido)                                                     |
+| CT12  | RN06            | RF006      | `POST /importacao/alunos`          | Sucesso (200 CSV válido sem conflitos)                                              |
+| CT13  | RN06            | RF006      | `POST /importacao/alunos`          | Regra de Negócio (207 CSV com CPF duplicado, conflitos capturados)                  |
+| CT14  | —               | RF004      | `GET /alunos/:id/perfil`           | Não Encontrado (404 id inexistente ou aluno inativo)                                |
+| CT15  | RN14            | RF013      | `/mentores/:id/mentorandos` e `POST /acompanha` | Sucesso (200/201) + Não Encontrado (404 mentor inexistente)            |
+| CT16  | —               | RF008      | `GET /dashboard`                   | Sucesso (200 indicadores agregados dinâmicos)                                       |
+| CT17  | —               | RF009      | `GET /alunos` (com filtros)        | Sucesso (200 com `nome`, `cpf`, `email`, `ativo`)                                    |
+| CT18  | —               | RF010      | `GET /alunos/:id/historico`        | Sucesso (200 lista do histórico profissional)                                        |
+| CT19  | —               | RF010      | `POST /alunos/:id/historico`       | Sucesso (201 novo registro de empregabilidade)                                       |
+| CT20  | RN11            | RF012      | `POST /mentorias`                  | Regra de Negócio (400 aluno inativo)                                                 |
+| CT21  | RN01            | RF001      | `PUT /alunos/:id`                  | Sucesso (200) + Não Encontrado (404 id inexistente)                                  |
+| CT22  | —               | RF011      | `PUT /mentores/:id`                | Sucesso (200) + Não Encontrado (404 id inexistente)                                  |
+
+**Coerência com 3.1.4 e 3.9:** todas as combinações `RF + RN + Endpoint` desta tabela aparecem como linha ativa na Matriz 3.1.4 e na RTM 3.9. Quando um endpoint da 3.1.4 tem `RN Associadas` igual a `—`, a coluna RN aqui também usa `—`, preservando que o cenário exercita apenas comportamento CRUD padrão sem RN específica. CTs que cobrem múltiplos cenários (ex.: CT01 cobre sucesso e 409) estão listados em ambas as linhas de cenário na seção 5.1.3, mas constam uma única vez nesta tabela-resumo.
+
+**Lacunas conhecidas:** os cenários marcados com `—` na coluna CT (em 5.1.3) representam comportamentos exercitados pela suíte determinística (`cenarios-400.test.ts`, `cenarios-404.test.ts`, `cenarios-409.test.ts`, `cenarios-sucesso.controller.test.ts`, `services-rn.service.test.ts`), mas que ainda não receberam identificador CT formal na RTM. Eles serão promovidos a CTs nomeados na próxima iteração do Artefato 11, sem alterar a cobertura — apenas formalizando a rastreabilidade.
+
+### 5.1.3.2. Catálogo detalhado de testes por arquivo (CT01 – CT32)
+
+As tabelas a seguir relacionam cada CT a um arquivo de teste concreto no repositório, ao endpoint/serviço exercitado, à RN validada e ao resultado esperado. Esta visão complementa o mapeamento sintético de 5.1.3.1, vinculando cada CT ao código que o materializa.
+
+#### CT01 a CT22 — Testes Black-box (integração de endpoints via Supertest)
 
 | CT   | Arquivo de teste                          | Endpoint                                     | Método      | RN Validada  | Cenário                                                                   | Resultado esperado                                                    |
 | ---- | ----------------------------------------- | -------------------------------------------- | ----------- | ------------ | ------------------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -5018,11 +5258,11 @@ A suíte de testes foi implementada com **Jest** + **ts-jest** e adota duas abor
 | CT19 | aluno.historico.spec.ts                   | `/alunos/:id/historico`                      | POST        | —            | Criação de registro de empregabilidade                                    | HTTP 201 com novo registro                                            |
 | CT20 | mentoria.controller.spec.ts               | `/mentorias`                                 | POST        | RN11         | Aluno inativo na criação de mentoria                                      | HTTP 400 — BadRequestError                                            |
 | CT21 | aluno.controller.spec.ts                  | `/alunos/:id`                                | PUT         | RN01         | Atualização de aluno existente; ID inexistente                            | HTTP 200 com dados atualizados; HTTP 404 para ID inexistente          |
-| CT22 | mentor.controller.spec.ts                 | `/mentores/:id`                              | PUT         | RN12         | Atualização de mentor existente; ID inexistente                           | HTTP 200 com dados atualizados; HTTP 404 para ID inexistente          |
+| CT22 | mentor.controller.spec.ts                 | `/mentores/:id`                              | PUT         | —            | Atualização de mentor existente; ID inexistente                           | HTTP 200 com dados atualizados; HTTP 404 para ID inexistente          |
 
 ---
 
-### CT23 a CT31 — Testes White-box: camada de serviço
+#### CT23 a CT31 — Testes White-box: camada de serviço
 
 Testes unitários com repositórios mockados via `jest.mock`. Independem de conexão com banco de dados. Cada CT valida um ou mais ramos lógicos internos dos serviços.
 
@@ -5040,7 +5280,7 @@ Testes unitários com repositórios mockados via `jest.mock`. Independem de cone
 
 ---
 
-### CT32 — Testes White-box: camada de repositório
+#### CT32 — Testes White-box: camada de repositório
 
 | CT   | Arquivo                       | Testes | Repositório(s) coberto(s)                                                                                                                                                                 | RN Validada | Cenário principal                                                                                                | Resultado esperado                                                      |
 | ---- | ----------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -5048,9 +5288,9 @@ Testes unitários com repositórios mockados via `jest.mock`. Independem de cone
 
 ---
 
-### Evidências de execução (sprint 5)
+#### Evidências de execução (sprint 5)
 
-A seguir consta o output do terminal referente à execução dos testes **white-box (CT23–CT32)** de forma autônoma — sem necessidade de conexão com o Supabase — gerado com `npm run test:coverage -- --testPathIgnorePatterns="spec.ts"`. Esses testes correspondem a 245 dos 374 testes totais da suíte.
+A seguir consta o output do terminal referente à execução dos testes **white-box** de forma autônoma — sem necessidade de conexão com o Supabase — gerado com `npm run test:coverage -- --testPathIgnorePatterns="spec.ts"`. Esses 14 arquivos `*.test.ts` correspondem a **309 dos 439 testes totais** da suíte (CT23–CT32 originais + 3 arquivos complementares adicionados pelo time).
 
 ```
 PASS src/tests/example.service.test.ts
@@ -5064,30 +5304,23 @@ PASS src/tests/participaEvento.service.test.ts
 PASS src/tests/matricula.service.test.ts
 PASS src/tests/gerencia.service.test.ts
 PASS src/tests/anotacaoPrivada.service.test.ts
+PASS src/tests/cenarios-sucesso.controller.test.ts
+PASS src/tests/services-rn.service.test.ts
+PASS src/tests/services-extras.service.test.ts
 
--------------------------------------|---------|----------|---------|---------|
-File                                 | % Stmts | % Branch | % Funcs | % Lines |
--------------------------------------|---------|----------|---------|---------|
-All files (white-box only)           |   82.30 |    82.60 |   72.58 |   82.44 |
- src/repositories                    |   98.22 |    91.57 |   99.02 |  100.00 |
- src/services                        |   84.75 |    82.38 |   82.47 |   85.22 |
- src/routes                          |  100.00 |   100.00 |  100.00 |  100.00 |
- src/docs                            |  100.00 |    94.44 |  100.00 |  100.00 |
--------------------------------------|---------|----------|---------|---------|
-
-Test Suites: 11 passed, 11 total
-Tests:       245 passed, 245 total
+Test Suites: 14 passed, 14 total
+Tests:       309 passed, 309 total
 Snapshots:   0 total
-Time:        ~8 s
+Time:        ~10 s
 ```
 
-> **Nota:** os testes **black-box (CT01–CT22)**, que exercitam endpoints via Supertest com Supabase real, elevam a cobertura total para **374 testes** e atingem **92,32 % de statements / 88,58 % de branches** (conforme tabela e captura de ecrã acima).
+> **Nota:** os testes **black-box (CT01–CT22)**, que exercitam endpoints via Supertest com Supabase real, elevam a cobertura total para **439 testes** e atingem **92,32 % de statements / 88,58 % de branches** (conforme tabela e captura de ecrã acima).
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 5.1-A: Output do terminal — suíte completa (CT01–CT32), 374 testes, 28 suítes, todos aprovados
+Figura 5.1-A: Output do terminal — suíte completa (CT01–CT32 + arquivos complementares), 439 testes, 31 suítes, todos aprovados
 </figcaption>
-<img src="others/assets/testes.png" alt="Output do terminal npm run test:coverage — 374 testes aprovados, cobertura 92,32% statements / 88,58% branches" width="720">
+<img src="others/assets/testes_coverage.png" alt="Output do terminal npm run test:coverage — 439 testes aprovados, cobertura 92,32% statements / 88,58% branches" width="720">
 <figcaption>
 Fonte: Produção dos Autores (2026)
 </figcaption>
@@ -5095,29 +5328,60 @@ Fonte: Produção dos Autores (2026)
 
 ### 5.1.4. Evidências de execução, cobertura e mapeamento CT → RN → RF
 
-Esta subseção consolida as evidências geradas pela suíte de testes determinísticos do projeto (`*.test.ts` em `src/tests/`), executada com Jest + Supertest + ts-jest. Cobre quatro itens: (1) saída do `npm test` com todos os casos passando; (2) relatório de cobertura por camada; (3) mapeamento CT → RN → RF coerente com a Matriz 3.1.4 e a RTM 3.9; e (4) explicação de AAA, determinismo, RN coberta e caminho de falha para os cinco casos de teste prioritários. O foco aqui é a suíte de testes determinísticos (convenção `*.test.ts`); os arquivos `*.spec.ts` legados — testes de integração contra Supabase real — não são incluídos no `npm test` padrão por demandarem `.env` configurado, mas continuam executáveis manualmente.
+Esta subseção consolida as evidências geradas pela suíte de testes determinísticos do projeto (`*.test.ts` em `src/tests/`), executada com Jest + Supertest + ts-jest. Cobre quatro itens: (1) saída do `npm test` com todos os casos passando; (2) relatório de cobertura por camada; (3) mapeamento CT → RN → RF coerente com a Matriz 3.1.4 e a RTM 3.9; e (4) explicação de AAA, determinismo, RN coberta e caminho de falha para os cinco casos de teste prioritários. O foco aqui é a suíte de testes determinísticos (convenção `*.test.ts`); os arquivos `*.spec.ts` — testes de integração contra Supabase real — também são incluídos no `npm test` padrão (estão no `testMatch` do jest.config.cjs), mas requerem as variáveis `SUPABASE_URL` e `SUPABASE_KEY` configuradas no `.env` para executar com sucesso.
 
 #### A. Saída do `npm test` — todos os casos passando
 
-A saída a seguir foi obtida em execução local rodando apenas a suíte determinística (`npx jest --testMatch='**/tests/**/*.test.ts'`). Os 136 testes cobrem os arquivos `cenarios-400.test.ts`, `cenarios-404.test.ts`, `cenarios-409.test.ts`, `cenarios-sucesso.controller.test.ts`, `services-rn.service.test.ts`, `services-extras.service.test.ts` e `example.service.test.ts`:
+A saída a seguir é a execução completa de `npm test` (`cross-env NODE_ENV=test jest --runInBand`) com o `.env` de teste configurado (Supabase de testes em `.env.test`). A suíte completa engloba **as duas convenções** — testes determinísticos white-box (`*.test.ts`) e testes black-box/integração contra Supabase real (`*.spec.ts` e `integration/*.spec.ts`) — totalizando **31 suítes e 439 testes, todos aprovados**:
 
 ```
+> pulse-mais-g01@1.0.0 test
+> cross-env NODE_ENV=test jest --runInBand
+
+PASS src/tests/integration/exAluno.integration.spec.ts
+PASS src/tests/mentoria.controller.spec.ts
+PASS src/tests/mentor.controller.spec.ts
+PASS src/tests/usuario.controller.spec.ts
+PASS src/tests/evento.controller.spec.ts
+PASS src/tests/aluno.perfil.spec.ts
+PASS src/tests/programa.controller.spec.ts
+PASS src/tests/aluno.controller.spec.ts
+PASS src/tests/integration/evolucao.integration.spec.ts
+PASS src/tests/importacao.controller.spec.ts
+PASS src/tests/integration/aluno.integration.spec.ts
+PASS src/tests/participaEvento.service.test.ts
+PASS src/tests/pg.connection.spec.ts
+PASS src/tests/indicador-avaliacao.controller.spec.ts
 PASS src/tests/cenarios-sucesso.controller.test.ts
-PASS src/tests/services-extras.service.test.ts
+PASS src/tests/gerencia.service.test.ts
+PASS src/tests/matricula.service.test.ts
+PASS src/tests/aluno.historico.spec.ts
+PASS src/tests/dashboard.controller.spec.ts
+PASS src/tests/aluno.portal.spec.ts
+PASS src/tests/anotacaoPrivada.service.test.ts
 PASS src/tests/cenarios-400.test.ts
+PASS src/tests/atividade.controller.spec.ts
 PASS src/tests/services-rn.service.test.ts
+PASS src/tests/dashboard.service.test.ts
 PASS src/tests/cenarios-409.test.ts
+PASS src/tests/repositories.unit.test.ts
+PASS src/tests/service.essential.test.ts
+PASS src/tests/services-extras.service.test.ts
 PASS src/tests/cenarios-404.test.ts
 PASS src/tests/example.service.test.ts
 
-Test Suites: 7 passed, 7 total
-Tests:       136 passed, 136 total
+Test Suites: 31 passed, 31 total
+Tests:       439 passed, 439 total
 Snapshots:   0 total
-Time:        1.056 s
+Time:        88.013 s
 Ran all test suites.
 ```
 
-Distribuição por arquivo:
+> **Resultado documentado (DoD):** 439 testes passando / 0 falhando, em 31 suítes. Nenhuma falha a corrigir ou registrar como débito de execução.
+
+**Subconjunto determinístico (sem rede/banco).** Para validação rápida e independente do Supabase, os 14 arquivos `*.test.ts` podem ser executados isoladamente com `npx jest --testMatch='**/tests/**/*.test.ts'`, produzindo **14 suítes / 309 testes** aprovados (ver evidência em 5.1.3.2). Os 130 testes restantes que completam os 439 são os black-box/integração (`*.spec.ts`), que exigem o `.env` apontando para o Supabase de testes.
+
+Distribuição dos principais arquivos determinísticos:
 
 | Arquivo                                        | Tests | Foco                                                      |
 | ---------------------------------------------- | ----- | --------------------------------------------------------- |
@@ -5175,29 +5439,29 @@ Camadas com cobertura baixa têm justificativa estrutural: `repositories` (19%) 
 
 #### C. Mapeamento CT → RN → RF (coerente com Matriz 3.1.4 e RTM 3.9)
 
-A tabela a seguir consolida cada caso de teste implementado nos arquivos `*.test.ts` e o associa às RNs e RFs já mapeados nas seções 3.1.4 e 3.9. CT01 a CT22 seguem a numeração da RTM; CTs introduzidos no `cenarios-400.test.ts` para validações finas (ex.: `data fim < inicio` em programa) ficam fora da numeração principal e são marcados com sufixo "x" (ex.: CT-Px). A coluna "Onde testado" aponta o arquivo `.test.ts` correspondente.
+A tabela a seguir consolida a cobertura da **suíte determinística white-box** (arquivos `*.test.ts`) e a associa às RNs e RFs mapeados nas seções 3.1.4 e 3.9. Para evitar ambiguidade com a numeração CT01–CT32 da RTM (que identifica os casos black-box/integração via Supertest), esta visão usa um **identificador próprio com prefixo `W` (CT-W01 … CT-W19)**. Cada `CT-W` exercita o mesmo comportamento de regra de negócio descrito na RTM pela camada de serviço/validação (sem rede nem banco); a coluna "RTM relacionado" indica o CT da RTM que cobre o mesmo comportamento, ou "—" quando se trata de uma verificação determinística adicional (ex.: `GET /health`) sem CT correspondente na RTM. A coluna "Onde testado" aponta o arquivo `.test.ts`.
 
-| CT     | RN     | RF     | Endpoint / Service                              | Cenário verificado                                                    | Onde testado                              |
-| ------ | ------ | ------ | ----------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------- |
-| CT01   | RN01   | RF001  | `POST /usuarios` / `usuarioService.criarUsuario`| Cadastro impede CPF e e-mail duplicados                                | `cenarios-409.test.ts`, `services-rn.service.test.ts` |
-| CT02   | RN02   | RF001  | `DELETE /alunos/:id` / `alunoService.deletarAluno`| Exclusão lógica (soft delete) via `inactivate`, preservando registro  | `services-rn.service.test.ts`             |
-| CT03   | RN03   | RF002  | `POST /indicadores` / `indicadorService`        | Indicador vinculado a programa existente                              | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
-| CT04   | RN10   | RF002  | `POST /avaliacoes` / `avaliacaoService`         | Nota dentro da escala 1-5; rejeita 0, 6, -1, 100                      | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
-| CT05   | RN04   | RF003  | `POST /alunos/:id/entregas` / `entregaService`  | Data de realização ≤ hoje; rejeita data futura                        | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
-| CT06   | —      | RF004  | `GET /alunos/:id/perfil` / `alunoService`       | Perfil consolidado entregue ou 404 quando aluno não existe            | `cenarios-sucesso.controller.test.ts`, `cenarios-404.test.ts` |
-| CT10   | RN09   | RF005  | `PUT /alunos/:id/portal` / `alunoService`       | Portal aceita dados do próprio aluno; bloqueia CPF/e-mail de terceiros | `cenarios-409.test.ts`, `cenarios-400.test.ts` |
-| CT11   | RN08   | RF006  | `POST /importacao/alunos`                        | Arquivo `.json` rejeitado com 400 e mensagem descritiva                | `cenarios-400.test.ts`                    |
-| CT12   | RN06   | RF006  | `POST /importacao/alunos`                        | CSV válido sem conflitos retorna `importados = n`                      | `services-rn.service.test.ts`             |
-| CT13   | RN06   | RF006  | `POST /importacao/alunos`                        | CSV com CPF duplicado retorna 207 com `conflitos[]` populado          | `cenarios-409.test.ts`                    |
-| CT14   | —      | RF004  | `GET /alunos/:id/perfil`                         | 404 quando aluno inexistente                                          | `cenarios-404.test.ts`                    |
-| CT15   | RN12   | RF011  | `DELETE /mentores/:id` / `mentorService`        | Inativação lógica do mentor (RN12 — soft delete)                       | `services-rn.service.test.ts`             |
-| CT16   | —      | RF008  | `GET /dashboard`                                 | Agregados retornados com cálculo determinístico                       | `cenarios-sucesso.controller.test.ts`, `services-extras.service.test.ts` |
-| CT17   | —      | RF001  | `GET /alunos`                                    | Default retorna somente alunos ativos                                 | `cenarios-sucesso.controller.test.ts`     |
-| CT18   | RN11   | RF012  | `POST /mentorias` / `mentoriaService`           | Mentoria criada quando mentor e aluno estão ativos                     | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
-| CT19   | —      | RF012  | `GET/PUT/DELETE /mentorias/:id`                 | 404 para id inexistente; 200 para id existente                        | `cenarios-404.test.ts`, `cenarios-sucesso.controller.test.ts` |
-| CT20   | —      | —      | `GET /health`                                    | 200 quando supabase responde; mockado para determinismo               | `cenarios-sucesso.controller.test.ts`     |
-| CT21   | RN01   | RF001  | `PUT /alunos/:id`                                | 404 para id inexistente; happy path 200                                | `cenarios-404.test.ts`, `cenarios-sucesso.controller.test.ts` |
-| CT22   | —      | RF013  | `POST /acompanha`                                | Vínculo criado; 400/404 conforme mentor/aluno/programa inválido       | `cenarios-400.test.ts`, `cenarios-404.test.ts`, `cenarios-sucesso.controller.test.ts` |
+| ID (white-box) | RN     | RF     | Endpoint / Service                              | Cenário verificado                                                    | RTM relacionado | Onde testado                              |
+| -------------- | ------ | ------ | ----------------------------------------------- | --------------------------------------------------------------------- | --------------- | ----------------------------------------- |
+| CT-W01 | RN01   | RF001  | `POST /usuarios` / `usuarioService.criarUsuario`| Cadastro impede CPF e e-mail duplicados                                | CT01 | `cenarios-409.test.ts`, `services-rn.service.test.ts` |
+| CT-W02 | RN02   | RF001  | `DELETE /alunos/:id` / `alunoService.deletarAluno`| Exclusão lógica (soft delete) via `inactivate`, preservando registro  | CT02 | `services-rn.service.test.ts`             |
+| CT-W03 | RN03   | RF002  | `POST /indicadores` / `indicadorService`        | Indicador vinculado a programa existente                              | CT03 | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
+| CT-W04 | RN10   | RF002  | `POST /avaliacoes` / `avaliacaoService`         | Nota dentro da escala 1-5; rejeita 0, 6, -1, 100                      | CT04 | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
+| CT-W05 | RN04   | RF003  | `POST /alunos/:id/entregas` / `entregaService`  | Data de realização ≤ hoje; rejeita data futura                        | CT05 | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
+| CT-W06 | —      | RF004  | `GET /alunos/:id/perfil` / `alunoService`       | Perfil consolidado entregue ou 404 quando aluno não existe            | CT06, CT14 | `cenarios-sucesso.controller.test.ts`, `cenarios-404.test.ts` |
+| CT-W07 | RN09   | RF005  | `PUT /alunos/:id/portal` / `alunoService`       | Portal aceita dados do próprio aluno; bloqueia CPF/e-mail de terceiros | CT10 | `cenarios-409.test.ts`, `cenarios-400.test.ts` |
+| CT-W08 | RN08   | RF006  | `POST /importacao/alunos`                        | Arquivo `.json` rejeitado com 400 e mensagem descritiva                | CT11 | `cenarios-400.test.ts`                    |
+| CT-W09 | RN06   | RF006  | `POST /importacao/alunos`                        | CSV válido sem conflitos retorna `importados = n`                      | CT12 | `services-rn.service.test.ts`             |
+| CT-W10 | RN06   | RF006  | `POST /importacao/alunos`                        | CSV com CPF duplicado retorna 207 com `conflitos[]` populado          | CT13 | `cenarios-409.test.ts`                    |
+| CT-W11 | —      | RF004  | `GET /alunos/:id/perfil`                         | 404 quando aluno inexistente                                          | CT14 | `cenarios-404.test.ts`                    |
+| CT-W12 | RN12   | RF011  | `DELETE /mentores/:id` / `mentorService`        | Inativação lógica do mentor (RN12 — soft delete)                       | CT07 | `services-rn.service.test.ts`             |
+| CT-W13 | —      | RF008  | `GET /dashboard`                                 | Agregados retornados com cálculo determinístico                       | CT16 | `cenarios-sucesso.controller.test.ts`, `services-extras.service.test.ts` |
+| CT-W14 | —      | RF001  | `GET /alunos`                                    | Default retorna somente alunos ativos                                 | CT17 | `cenarios-sucesso.controller.test.ts`     |
+| CT-W15 | RN11   | RF012  | `POST /mentorias` / `mentoriaService`           | Mentoria criada quando mentor e aluno estão ativos                     | CT08, CT20 | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
+| CT-W16 | —      | RF012  | `GET/PUT/DELETE /mentorias/:id`                 | 404 para id inexistente; 200 para id existente                        | CT23 | `cenarios-404.test.ts`, `cenarios-sucesso.controller.test.ts` |
+| CT-W17 | —      | —      | `GET /health`                                    | 200 quando supabase responde; mockado para determinismo               | — | `cenarios-sucesso.controller.test.ts`     |
+| CT-W18 | RN01   | RF001  | `PUT /alunos/:id`                                | 404 para id inexistente; happy path 200                                | CT21 | `cenarios-404.test.ts`, `cenarios-sucesso.controller.test.ts` |
+| CT-W19 | —      | RF013  | `POST /acompanha`                                | Vínculo criado; 400/404 conforme mentor/aluno/programa inválido       | CT15 | `cenarios-400.test.ts`, `cenarios-404.test.ts`, `cenarios-sucesso.controller.test.ts` |
 
 #### D. Explicação dos cinco CTs prioritários
 
