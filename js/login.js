@@ -11,10 +11,16 @@
  */
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Redireciona se já houver sessão válida
+  // Redireciona se já houver sessão válida e restaura chaves legadas
   if (Auth.isAuthenticated()) {
     const sessao = Auth.getUsuario();
-    if (sessao) { redirecionarPorPerfil(sessao.perfil); return; }
+    if (sessao) {
+      localStorage.setItem('nomeUsuario',   sessao.nome   || '');
+      localStorage.setItem('perfilUsuario', sessao.perfil || '');
+      localStorage.setItem('usuarioId',     String(sessao.id_usuario || ''));
+      redirecionarPorPerfil(sessao.perfil);
+      return;
+    }
   }
 
   const form         = document.getElementById('loginForm');
