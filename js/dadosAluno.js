@@ -1,6 +1,14 @@
 document.addEventListener('DOMContentLoaded', function () {
 
   // =============================================
+  // SIDEBAR — nome do mentor
+  // =============================================
+  const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
+  const nomeMentor = sessao ? sessao.nome : (localStorage.getItem('nomeUsuario') || 'Mentor');
+  const sidebarNome = document.getElementById('sidebarNome');
+  if (sidebarNome) sidebarNome.textContent = nomeMentor;
+
+  // =============================================
   // PARÂMETROS DA URL
   // =============================================
   const params   = new URLSearchParams(window.location.search);
@@ -36,32 +44,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   let nomeAlunoAtual = '';
 
-  // Dados fictícios para demonstração (usados quando o banco está vazio)
-  const MOCK_ALUNOS = {
-    '42': { nome: 'Luana Santos',    email: 'luana.santos@email.com',    programa: 'Engenharia de Software', telefone: '(11) 99123-4567' },
-    '17': { nome: 'Pedro Alves',     email: 'pedro.alves@email.com',     programa: 'Engenharia de Software', telefone: '(11) 98765-4321' },
-    '8':  { nome: 'Maria Fernandes', email: 'maria.fernandes@email.com', programa: 'Ciência da Computação',  telefone: '(21) 97654-3210' },
-  };
-
-  const MOCK_HISTORICO = [
-    { id_mentoria: 901, data: '2026-05-15T10:00:00', tema: 'Orientação de carreira' },
-    { id_mentoria: 902, data: '2026-05-28T14:00:00', tema: 'Revisão de projeto' },
-  ];
-
-  const MOCK_RELATORIOS = {
-    901: {
-      data: '2026-05-15T10:00:00',
-      tema: 'Orientação de carreira',
-      relatorio: 'Aluno demonstrou interesse em atuar na área de dados. Discutimos possíveis trilhas de especialização e certificações relevantes. Recomendei participar do workshop de Python aplicado a dados na próxima semana.',
-      encaminhamentos: 'Pesquisar sobre certificação AWS Cloud Practitioner. Trazer currículo atualizado na próxima sessão.',
-    },
-    902: {
-      data: '2026-05-28T14:00:00',
-      tema: 'Revisão de projeto',
-      relatorio: 'Revisamos o projeto integrador do módulo 5. A arquitetura está bem definida, mas a documentação técnica precisa de mais detalhes nos diagramas de sequência. O aluno mostrou boa evolução na escrita de testes unitários.',
-      encaminhamentos: 'Completar diagramas de sequência até sexta-feira. Adicionar testes de integração para os endpoints principais.',
-    },
-  };
 
   // =============================================
   // CARREGAR DADOS DO ALUNO
@@ -87,19 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     } catch (err) {
       console.error('Erro ao carregar dados do aluno:', err);
-      // Fallback para dados fictícios
-      const mock = MOCK_ALUNOS[idAluno];
-      if (mock) {
-        nomeAlunoAtual = mock.nome;
-        if (tituloPagina)  tituloPagina.textContent  = mock.nome;
-        if (campoNome)     campoNome.textContent     = mock.nome;
-        if (campoEmail)    campoEmail.textContent     = mock.email;
-        if (campoPrograma) campoPrograma.textContent  = mock.programa;
-        if (campoTelefone) campoTelefone.textContent  = mock.telefone;
-        if (campoAlunoModal) campoAlunoModal.value    = mock.nome;
-      } else {
-        if (campoNome) campoNome.textContent = 'Não encontrado';
-      }
+      if (campoNome) campoNome.textContent = 'Não foi possível carregar os dados.';
     }
   }
 
@@ -115,12 +85,11 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!res.ok) throw new Error(`Erro ${res.status}`);
 
       const mentorias = await res.json();
-      renderizarHistorico(mentorias.length > 0 ? mentorias : MOCK_HISTORICO);
+      renderizarHistorico(mentorias);
 
     } catch (err) {
       console.error('Erro ao carregar histórico:', err);
-      // Fallback para mentorias fictícias
-      renderizarHistorico(MOCK_HISTORICO);
+      renderizarHistorico([]);
     }
   }
 
@@ -179,17 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     } catch (err) {
       console.error('Erro ao buscar relatório:', err);
-      // Fallback para relatório fictício
-      const mock = MOCK_RELATORIOS[idMentoria];
-      if (mock) {
-        document.getElementById('verData').textContent            = mock.data ? new Date(mock.data).toLocaleDateString('pt-BR') : '—';
-        document.getElementById('verTema').textContent            = mock.tema || '—';
-        document.getElementById('verRelatorio').textContent       = mock.relatorio;
-        document.getElementById('verEncaminhamentos').textContent = mock.encaminhamentos;
-        abrirModal(modalVer);
-      } else {
-        alert('Não foi possível carregar o relatório.');
-      }
+      alert('Não foi possível carregar o relatório.');
     }
   };
 

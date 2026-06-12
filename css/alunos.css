@@ -267,6 +267,22 @@
   opacity: 1;
 }
 
+.filter-dropdown__divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 4px 0;
+}
+
+.filter-dropdown__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-support);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 16px 4px;
+  margin: 0;
+}
+
 @media (max-width: 1024px) {
   .alunos-grid {
     grid-template-columns: repeat(2, 1fr);

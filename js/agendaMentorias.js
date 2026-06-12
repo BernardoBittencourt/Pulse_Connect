@@ -17,20 +17,13 @@ document.addEventListener('DOMContentLoaded', function () {
   let idAlunoSelecionado = null;
   let tipoBuscaAtivo = 'nome';
 
-  const idMentor = localStorage.getItem('idUsuario') || null;
+  const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
+  const idMentor = sessao ? String(sessao.id_usuario) : (localStorage.getItem('idUsuario') || null);
+  const nomeMentor = sessao ? sessao.nome : (localStorage.getItem('nomeUsuario') || 'Mentor');
 
-  // Dados fictícios para demonstração (usados quando o banco está vazio)
-  const MOCK_MENTORANDOS = [
-    { id_usuario: 42, nome: 'Luana Santos',    email: 'luana.santos@email.com' },
-    { id_usuario: 17, nome: 'Pedro Alves',     email: 'pedro.alves@email.com' },
-    { id_usuario: 8,  nome: 'Maria Fernandes', email: 'maria.fernandes@email.com' },
-  ];
+  const sidebarNome = document.getElementById('sidebarNome');
+  if (sidebarNome) sidebarNome.textContent = nomeMentor;
 
-  const MOCK_MENTORIAS = [
-    { id_mentoria: 901, data: '2026-06-10T10:00:00', tema: 'Orientação de carreira',  nome_aluno: 'Luana Santos' },
-    { id_mentoria: 902, data: '2026-06-18T14:00:00', tema: 'Revisão de projeto',      nome_aluno: 'Pedro Alves' },
-    { id_mentoria: 903, data: '2026-06-25T09:00:00', tema: 'Preparação para estágio', nome_aluno: 'Maria Fernandes' },
-  ];
 
   // =============================================
   // ELEMENTOS
@@ -143,12 +136,11 @@ document.addEventListener('DOMContentLoaded', function () {
       const res = await fetch(endpoint);
       if (!res.ok) throw new Error(`Erro ${res.status}`);
 
-      const dados = await res.json();
-      mentoriasDoMes = dados.length > 0 ? dados : MOCK_MENTORIAS;
+      mentoriasDoMes = await res.json();
 
     } catch (err) {
       console.error('Erro ao buscar mentorias do mês:', err);
-      mentoriasDoMes = MOCK_MENTORIAS;
+      mentoriasDoMes = [];
     }
 
     renderizarCalendario();
@@ -166,11 +158,10 @@ document.addEventListener('DOMContentLoaded', function () {
       const endpoint = `/mentores/${idMentor}/mentorandos`;
       const res = await fetch(endpoint);
       if (!res.ok) throw new Error(`Erro ${res.status}`);
-      const dados = await res.json();
-      mentorandosLista = dados.length > 0 ? dados : MOCK_MENTORANDOS;
+      mentorandosLista = await res.json();
     } catch (err) {
       console.error('Erro ao carregar mentorandos para busca:', err);
-      mentorandosLista = MOCK_MENTORANDOS;
+      mentorandosLista = [];
     }
   }
 

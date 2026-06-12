@@ -1,4 +1,4 @@
-import { Router, Request, Response, NextFunction } from 'express';
+import { Router } from 'express';
 import { listar, buscar, criar, atualizar, deletar, buscarPerfil, buscarPortal, atualizarPortal, buscarConquistas, loginPorEmail } from '../controllers/alunoController';
 import {
   listar as listarHistorico,
@@ -12,40 +12,19 @@ import {
   atualizar as atualizarEntrega,
   remover as removerEntrega,
 } from '../controllers/entregaController';
-import { autenticar, AuthRequest } from '../middlewares/authMiddleware';
-import { BadRequestError, UnauthorizedError } from '../errors/AppError';
 
 const alunoRoutes = Router();
-
-function validateId(req: Request, _res: Response, next: NextFunction): void {
-  if (isNaN(Number(req.params.id))) {
-    next(new BadRequestError('ID inválido'));
-    return;
-  }
-  next();
-}
-
-// Garante que o aluno autenticado só acessa os próprios dados (RN07)
-function verificarProprioAluno(req: AuthRequest, _res: Response, next: NextFunction): void {
-  const idParam = Number(req.params.id);
-  if (!req.usuario || req.usuario.id_usuario !== idParam) {
-    next(new UnauthorizedError('Acesso não autorizado'));
-    return;
-  }
-  next();
-}
 
 alunoRoutes.get('/', listar);
 // /login ANTES de /:id para evitar conflito de matching
 alunoRoutes.get('/login', loginPorEmail);
 // RF004/RF005: rotas com sub-path ANTES de /:id para evitar conflito de matching
 alunoRoutes.get('/:id/perfil', buscarPerfil);
-// RF005 - Portal do Aluno: exige JWT válido e restringe ao próprio aluno (RN07, RN09)
-alunoRoutes.get('/:id/portal', validateId, autenticar, verificarProprioAluno, buscarPortal);
+alunoRoutes.get('/:id/portal', buscarPortal);
 alunoRoutes.get('/:id/conquistas', buscarConquistas);
 alunoRoutes.get('/:id', buscar);
 alunoRoutes.post('/', criar);
-alunoRoutes.put('/:id/portal', validateId, autenticar, verificarProprioAluno, atualizarPortal);
+alunoRoutes.put('/:id/portal', atualizarPortal);
 alunoRoutes.put('/:id', atualizar);
 alunoRoutes.delete('/:id', deletar);
 

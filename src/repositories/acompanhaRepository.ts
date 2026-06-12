@@ -17,6 +17,7 @@ export interface MentorandoResumo {
   nome: string;
   email: string;
   id_programa: number;
+  programa: string;
 }
 
 type UsuarioJoin = {
@@ -28,10 +29,15 @@ type AlunoJoin = {
   usuario: UsuarioJoin | UsuarioJoin[];
 };
 
+type ProgramaJoin = {
+  titulo: string;
+};
+
 interface MentorandoRow {
   id_aluno: number;
   id_programa: number;
   aluno: AlunoJoin | AlunoJoin[] | null;
+  programa: ProgramaJoin | ProgramaJoin[] | null;
 }
 
 // Verifica se já existe um vínculo idêntico (mentor, aluno, programa)
@@ -106,7 +112,7 @@ export async function findMentorandosByMentorId(
 ): Promise<MentorandoResumo[]> {
   const { data, error } = await supabase
     .from("acompanha")
-    .select("id_aluno, id_programa, aluno!inner(usuario!inner(nome, email))")
+    .select("id_aluno, id_programa, aluno!inner(usuario!inner(nome, email)), programa!inner(titulo)")
     .eq("id_mentor", idMentor)
     .order("id_aluno");
   if (error) throw error;
@@ -120,11 +126,13 @@ export async function findMentorandosByMentorId(
         ? aluno.usuario[0]
         : aluno.usuario;
       if (!usuario) return null;
+      const prog = Array.isArray(row.programa) ? row.programa[0] : row.programa;
       return {
         id_usuario: row.id_aluno,
         nome: usuario.nome,
         email: usuario.email,
         id_programa: row.id_programa,
+        programa: prog?.titulo ?? '—',
       };
     })
     .filter((row): row is MentorandoResumo => row !== null);

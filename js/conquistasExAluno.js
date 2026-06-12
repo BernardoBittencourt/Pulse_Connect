@@ -3,27 +3,59 @@ document.addEventListener('DOMContentLoaded', function () {
   const idAluno = localStorage.getItem('idAluno');
   let nomeExAluno = localStorage.getItem('nomeUsuario') || '';
 
-  renderJornada({});
+  // Renderiza placeholder imediatamente (evita FOUC)
+  renderJornada({}, 0);
 
-  fetch('/alunos/' + idAluno + '/conquistas')
-    .then(function (r) {
+  // Busca conquistas e dados do portal em paralelo para montar a linha do tempo
+  Promise.all([
+    fetch('/alunos/' + idAluno + '/conquistas').then(function (r) {
       if (!r.ok) throw new Error('Erro ' + r.status + ' ao carregar conquistas');
       return r.json();
-    })
-    .then(function (conquistas) {
+    }),
+    fetch('/alunos/' + idAluno + '/portal').then(function (r) {
+      return r.ok ? r.json() : null;
+    }).catch(function () { return null; })
+  ])
+    .then(function (resultados) {
+      var conquistas = resultados[0];
+      var portal     = resultados[1];
+
       renderConquistas(conquistas);
+
+      // Datas da jornada derivadas das conquistas e do perfil
+      var certificados = conquistas
+        .filter(function (c) { return c.categoria === 'Certificado'; })
+        .sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
+
+      var dataIngresso = portal && portal.data_ingresso
+        ? portal.data_ingresso.split('T')[0]
+        : null;
+
+      var jornada = {
+        conectado:    dataIngresso || null,
+        capacitado:   certificados.length > 0 ? certificados[0].data : null,
+        transformado: certificados.length > 0 ? certificados[certificados.length - 1].data : null,
+        mentor:       null
+      };
+
+      // Ex-aluno sempre completou pelo menos até "Transformado" (nível 3)
+      renderJornada(jornada, 3);
     })
     .catch(function (err) {
       const lista = document.getElementById('conquistasLista');
       if (lista) lista.innerHTML = '<p class="estado-carregando">Não foi possível carregar as conquistas.</p>';
       console.error(err);
+      // Mesmo em caso de erro, marca a jornada como completa até Transformado
+      renderJornada({}, 3);
     });
 
   /* ---- Linha do tempo horizontal: Histórico na Pulse Mais ---- */
-  function renderJornada(jornada) {
+  // nivelConcluido: 0=nenhum, 1=conectado, 2=capacitado, 3=transformado, 4=mentor
+  function renderJornada(jornada, nivelConcluido) {
     const el = document.getElementById('jornadaTimeline');
     if (!el) return;
     jornada = jornada || {};
+    nivelConcluido = nivelConcluido || 0;
 
     const etapas = [
       { chave: 'conectado',    label: 'Conectado',    desc: 'Entrou na rede' },
@@ -34,8 +66,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     el.innerHTML = etapas.map(function (etapa, i) {
       const data = jornada[etapa.chave];
-      const concluida = !!data;
-      const proximaConcluida = (i < etapas.length - 1) && !!jornada[etapas[i + 1].chave];
+      // Etapa é concluída se o nível garante isso OU se há uma data registrada
+      const concluida = (i < nivelConcluido) || !!data;
+      // Conector verde se a PRÓXIMA etapa também está concluída
+      const proximaConcluida = i < etapas.length - 1 &&
+        ((i + 1 < nivelConcluido) || !!jornada[etapas[i + 1].chave]);
 
       const classes = ['jornada__step'];
       classes.push(concluida ? 'jornada__step--done' : 'jornada__step--pendente');
@@ -45,7 +80,8 @@ document.addEventListener('DOMContentLoaded', function () {
         ? '<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
         : '';
 
-      const dataFmt = concluida ? formatarData(data) : 'Em breve';
+      // Data real se disponível, "Concluído" se etapa done sem data, "Em breve" se pendente
+      const dataFmt = data ? formatarData(data) : (concluida ? 'Concluído' : 'Em breve');
 
       return `
         <div class="${classes.join(' ')}">
@@ -155,9 +191,8 @@ function baixarCertificado(titulo) {
 
 function logout() {
   if (confirm('Deseja realmente sair?')) {
-    localStorage.removeItem('nomeUsuario');
-    localStorage.removeItem('perfilUsuario');
-    localStorage.removeItem('idAluno');
+    ['pulsemais_token', 'pulsemais_usuario', 'nomeUsuario', 'perfilUsuario', 'idAluno', 'usuarioId', 'emailUsuario']
+      .forEach(function (k) { localStorage.removeItem(k); });
     window.location.href = '../index.html';
   }
 }

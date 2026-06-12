@@ -64,7 +64,7 @@ export interface AlunoFiltros {
 export async function findAll(filtros: AlunoFiltros = {}): Promise<Aluno[]> {
   let query = supabase
     .from("aluno")
-    .select("*, usuario(nome, email, cpf)")
+    .select("*, usuario(nome, email, cpf, foto_url)")
     .order("id_usuario");
 
   if (filtros.ativo !== undefined) {
@@ -95,7 +95,7 @@ export async function findAllComUsuario(
   // usuario (nome/cpf/email) eliminem linhas, em vez de virem como null.
   let query = supabase
     .from("aluno")
-    .select("*, usuario!inner(nome, email, cpf)")
+    .select("*, usuario!inner(nome, email, cpf, foto_url)")
     .order("id_usuario");
 
   // 'ativo' mora na própria tabela aluno: filtro direto.
@@ -148,7 +148,7 @@ export async function findByIdComUsuario(
 ): Promise<AlunoComUsuario | null> {
   const { data, error } = await supabase
     .from("aluno")
-    .select("*, usuario(nome, email, cpf)")
+    .select("*, usuario(nome, email, cpf, foto_url)")
     .eq("id_usuario", id)
     .single();
   if (error && error.code !== "PGRST116") throw error;
@@ -351,12 +351,9 @@ export interface PerfilAluno {
 }
 
 export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
-  // Consulta principal — crítica: se falhar, propaga o erro
-  // foto_url omitida aqui: coluna pode não existir em bancos criados antes da migration 002.
-  // Execute: ALTER TABLE usuario ADD COLUMN IF NOT EXISTS foto_url TEXT;
   const alunoRes = await supabase
     .from("aluno")
-    .select("*, usuario(nome, email, cpf)")
+    .select("*, usuario(nome, email, cpf, foto_url)")
     .eq("id_usuario", id)
     .single();
 

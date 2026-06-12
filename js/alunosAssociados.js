@@ -8,14 +8,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const dicaEl      = document.getElementById('dica');
 
   let alunos = [];
-  const idMentor = localStorage.getItem('idUsuario') || null;
+  const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
+  const idMentor = sessao ? String(sessao.id_usuario) : (localStorage.getItem('idUsuario') || null);
+  const nomeMentor = sessao ? sessao.nome : (localStorage.getItem('nomeUsuario') || 'Mentor');
 
-  // Dados fictícios para demonstração (usados quando o banco está vazio)
-  const MOCK_ALUNOS = [
-    { id: 42, nome: 'Luana Santos',      email: 'luana.santos@email.com',      programa: 'Engenharia de Software' },
-    { id: 17, nome: 'Pedro Alves',       email: 'pedro.alves@email.com',       programa: 'Engenharia de Software' },
-    { id: 8,  nome: 'Maria Fernandes',   email: 'maria.fernandes@email.com',   programa: 'Ciência da Computação' },
-  ];
+  const sidebarNome = document.getElementById('sidebarNome');
+  if (sidebarNome) sidebarNome.textContent = nomeMentor;
 
   // =============================================
   // CARREGAR ALUNOS
@@ -47,14 +45,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
       const dados = await res.json();
 
-      alunos = dados.length > 0
-        ? dados.map(item => ({
-            id:       item.id_usuario,
-            nome:     item.nome    || '—',
-            email:    item.email   || '—',
-            programa: item.programa || item.id_programa || '—',
-          }))
-        : MOCK_ALUNOS;
+      alunos = dados.map(item => ({
+        id:       item.id_usuario,
+        nome:     item.nome    || '—',
+        email:    item.email   || '—',
+        programa: item.programa || '—',
+      }));
 
       renderizarAlunos(alunos);
 

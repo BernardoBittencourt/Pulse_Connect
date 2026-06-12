@@ -23,24 +23,48 @@ document.addEventListener('DOMContentLoaded', function() {
   const feedbackTitle = document.getElementById('feedbackTitle');
   const feedbackMessage = document.getElementById('feedbackMessage');
   const btnFeedbackAction = document.getElementById('btnFeedbackAction');
-  
+  const btnRemoverFoto = document.getElementById('btnRemoverFoto');
+
   let base64Foto = '';
   let sucessoNoCadastro = false;
 
-  // Lógica de preview da foto
+  // Lógica de preview da foto — com compressão (máx 400px, JPEG 85%)
   inputFoto.addEventListener('change', function() {
     const file = this.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        imgPreview.src = e.target.result;
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const MAX = 400;
+        const ratio = Math.min(MAX / img.width, MAX / img.height, 1);
+        const canvas = document.createElement('canvas');
+        canvas.width  = Math.round(img.width  * ratio);
+        canvas.height = Math.round(img.height * ratio);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        base64Foto = canvas.toDataURL('image/jpeg', 0.85);
+
+        imgPreview.src = base64Foto;
         imgPreview.style.display = 'block';
         placeholderIcon.style.display = 'none';
-        base64Foto = e.target.result;
+        if (btnRemoverFoto) btnRemoverFoto.style.display = '';
       };
-      reader.readAsDataURL(file);
-    }
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
   });
+
+  // Botão remover foto
+  if (btnRemoverFoto) {
+    btnRemoverFoto.addEventListener('click', function() {
+      base64Foto = '';
+      imgPreview.src = '';
+      imgPreview.style.display = 'none';
+      placeholderIcon.style.display = '';
+      inputFoto.value = '';
+      btnRemoverFoto.style.display = 'none';
+    });
+  }
 
   function mostrarFeedback(tipo, titulo, mensagem) {
     sucessoNoCadastro = (tipo === 'sucesso');
