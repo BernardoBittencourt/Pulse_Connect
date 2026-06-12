@@ -775,7 +775,7 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                            | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante testes funcionais                                                 | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                                                                             |
 | SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                 | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                                                                                     | Aplicação web acessada via navegador; back-end desenvolvido em TypeScript e compilado para JavaScript via `tsc`, sem dependências de instalação local; layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript                            |
 | SEG — Segurança             | O sistema deve proteger dados sensíveis armazenados e separar as áreas administrativa e pública por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma                             | Senhas de usuário armazenadas exclusivamente como hash bcrypt (fator de custo 10), nunca em texto plano; rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados pessoais identificáveis não armazenados no banco de desenvolvimento sem anonimização | Hash de senha via `bcryptjs` (fator de custo 10) aplicado exclusivamente na atualização de senha do Portal do Aluno (`alunoService.atualizarPortalAluno`); criação de usuário via importação CSV não aplica hash — limitação conhecida do escopo acadêmico atual; separação de rotas implementada no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identifica a plataforma como ambiente de aprendizado |
-| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                      | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` no Supabase                                                                                              | Estrutura relacional no PostgreSQL (via Supabase) com índices criados nas colunas de busca mais frequentes (e-mail e CPF em `usuario`, `ativo` e `id_mentor` em `aluno`, além das chaves estrangeiras `id_aluno`/`id_programa`/`id_mentor` das tabelas de relacionamento)                                                                                                        |
+| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                      | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` no Supabase                                                                                              | Estrutura relacional no PostgreSQL (via Supabase) com índices criados nas colunas de busca mais frequentes (e-mail e CPF em `usuario`, `ativo` em `aluno`, além das chaves estrangeiras `id_aluno`/`id_programa`/`id_mentor` das tabelas de relacionamento)                                                                                                        |
 | REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                    | Ausência de qualquer dependência paga ou fora da stack definida (TypeScript/JavaScript, Node.js, PostgreSQL via Supabase free tier). Verificável pelo `package.json` e estrutura de pastas do repositório                                                                                      | Arquitetura de três camadas (cliente, servidor, banco) implementada com TypeScript no back-end, Node.js/Express como servidor, PostgreSQL hospedado via Supabase (plano gratuito), HTML/CSS/JavaScript no front-end, sem dependências externas pagas         |
 | ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal                                                                     | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                                                                                |
 
@@ -1297,6 +1297,11 @@ classDiagram
         +escolaridade : String
         +status_profissional : String
         +observacoes : String
+        +empresa_atual : String
+        +cargo_atual : String
+        +area_interesse : String
+        +disponibilidade_mentoria : Boolean
+        +data_formatura : Date
     }
 
 
@@ -1363,6 +1368,29 @@ classDiagram
     class AnotacaoPrivada {
         +conteudo_texto : String
         +data_registro : Date
+    }
+
+
+    class Oportunidade {
+        +id_oportunidade : UUID
+        +titulo : String
+        +empresa : String
+        +tipo : String
+        +modalidade : String
+        +cidade : String
+        +descricao : String
+        +nivel : String
+        +prazo : Date
+        +ativo : Boolean
+        +criado_em : Date
+    }
+
+
+    class Presenca {
+        +id_presenca : UUID
+        +id_aula : Int
+        +status : String
+        +registrado_em : Date
     }
 
 
@@ -1505,6 +1533,18 @@ classDiagram
 
     Aluno "1" *-- "0..*" Avaliacao : possui
     Avaliacao "0..*" --> "1" Indicador : baseada_em
+
+
+
+
+    %% ============================================
+    %% RELACIONAMENTOS — PRESENÇA E OPORTUNIDADE
+    %% ============================================
+
+
+    Aluno "1" *-- "0..*" Presenca : registra
+    %% Oportunidade é entidade independente (catálogo de vagas/eventos/bolsas),
+    %% sem relacionamento estrutural com as demais classes do domínio.
 ```
 
 
@@ -1533,7 +1573,11 @@ classDiagram
 >
 > As mentorias realizadas são registradas pela classe `Mentoria`, que armazena informações como tema, formato, data e duração. A participação dos alunos nessas mentorias é registrada por meio da classe associativa `ParticipacaoMentoria`, responsável por eliminar o relacionamento muitos-para-muitos entre `Aluno` e `Mentoria` e permitir futuras extensões da modelagem caso seja necessário registrar atributos específicos dessa participação.
 >
-> Por fim, a classe `AnotacaoPrivada` armazena observações qualitativas realizadas pelos mentores sobre alunos específicos, visíveis apenas ao Coordenador e ao Mentor autor do relato. Essas anotações contribuem para a preservação da memória institucional da organização e auxiliam no acompanhamento individual dos participantes ao longo de sua trajetória.
+> A classe `AnotacaoPrivada` armazena observações qualitativas realizadas pelos mentores sobre alunos específicos, visíveis apenas ao Coordenador e ao Mentor autor do relato. Essas anotações contribuem para a preservação da memória institucional da organização e auxiliam no acompanhamento individual dos participantes ao longo de sua trajetória.
+>
+> O suporte ao Portal do Ex-Aluno (RF005) é refletido em dois pontos da modelagem. A classe `Aluno` foi estendida com os atributos `empresa_atual`, `cargo_atual`, `area_interesse`, `disponibilidade_mentoria` e `data_formatura`, que caracterizam a situação profissional do egresso e sua disposição em atuar como mentor. A classe `Oportunidade` representa o catálogo de vagas, eventos, estágios e bolsas de estudo divulgados aos ex-alunos; trata-se de uma entidade independente, sem relacionamento estrutural obrigatório com as demais classes do domínio, cujo atributo `tipo` é restrito aos valores `Vaga`, `Evento`, `Estágio` e `Bolsa de Estudo`.
+>
+> Por fim, a classe `Presenca` registra a frequência do aluno por aula, armazenando `id_aula`, `status` (`presente` ou `ausente`) e `registrado_em`. O relacionamento entre `Aluno` e `Presenca` é modelado como composição (`Aluno *-- Presenca`), pois cada registro de presença pertence exclusivamente ao aluno e não possui significado isoladamente. A combinação de aluno e aula é única, impedindo registros duplicados de frequência.
 
 
 ### 3.2.3.1. Diagrama de Classes Arquitetural (sprint 3)
@@ -3352,6 +3396,8 @@ No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fon
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
 
+> **Nota de atualização (sprint 4):** o modelo foi revisado para refletir as alterações do banco de dados — inclusão das entidades `oportunidade` e `presenca`, dos novos atributos de perfil profissional em `aluno` (Portal do Ex-Aluno, RF005) e da troca do vínculo direto aluno-mentor pela entidade associativa `acompanha`. A imagem `modeloER_chen.png` acima deve ser regerada para incorporar essas mudanças; as tabelas a seguir já estão atualizadas e servem como referência canônica.
+
 #### Legenda do Diagrama
 
 **Notação Visual (Notação Chen)**
@@ -3380,7 +3426,7 @@ No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fon
 | `usuario` | `nome`, `email`, `senha`, `cpf`, `foto_url` | Ponto de entrada de qualquer pessoa no sistema; base para todos os perfis |
 | `coordenador` | `area` | Especialização de `usuario`; gerencia programas e supervisiona mentores |
 | `mentor` | `tipo_vinculo`, `disponibilidade`, `especialidade`, `ativo` | Especialização de `usuario`; orienta alunos dentro de programas |
-| `aluno` | `ativo`, `telefone`, `data_nascimento`, `cidade_nascimento`, `estado_nascimento`, `programa_ingresso`, `data_ingresso`, `escolaridade`, `status_profissional`, `observacoes` | Especialização de `usuario`; jovem atendido pela ONG |
+| `aluno` | `ativo`, `telefone`, `data_nascimento`, `cidade_nascimento`, `estado_nascimento`, `programa_ingresso`, `data_ingresso`, `escolaridade`, `status_profissional`, `observacoes`, `empresa_atual`, `cargo_atual`, `area_interesse`, `disponibilidade_mentoria`, `data_formatura` | Especialização de `usuario`; jovem atendido pela ONG. Os últimos cinco atributos suportam o Portal do Ex-Aluno (RF005) |
 | `programa` | `titulo`, `inicio`, `fim` | Trilha formativa oferecida pela ONG com período definido |
 | `atividade` | `status` | Tarefa pertencente a um programa, com estado de execução |
 | `indicador` | `nome`, `descricao` | Critério de avaliação de qualidade vinculado a um programa |
@@ -3388,6 +3434,8 @@ No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fon
 | `evento` | `nome`, `data`, `local` | Atividade aberta para participação dos alunos |
 | `anotacao_privada` | `conteudo_texto`, `data_registro` | Registro confidencial feito por um mentor sobre um aluno específico |
 | `historico_profissional` | `data_inicio`, `data_fim`, `cargo`, `empresa`, `renda` | Experiências de carreira do aluno para mensuração de impacto da ONG |
+| `presenca` | `id_aula`, `status`, `registrado_em` | Registro de frequência de um aluno em uma aula (`presente`/`ausente`), com par aluno+aula único |
+| `oportunidade` | `titulo`, `empresa`, `tipo`, `modalidade`, `cidade`, `descricao`, `nivel`, `prazo`, `ativo`, `criado_em` | Catálogo de vagas, eventos, estágios e bolsas divulgados aos ex-alunos (RF005); entidade independente |
 
 **Entidades Associativas**
 
@@ -3413,6 +3461,9 @@ No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fon
 | `acompanha` *(ternário)* | `mentor` + `aluno` + `programa` | (0,n) : (0,n) : (0,n) | Um mentor acompanha um aluno dentro de um programa específico |
 | `realiza` | `mentor` → `mentoria` | (0,n) : (1,1) | Um mentor realiza múltiplas sessões de mentoria |
 | `possui` | `aluno` → `historico_profissional` | (1,1) : (0,n) | Um aluno pode ter múltiplos registros de histórico profissional |
+| `registra` | `aluno` → `presenca` | (1,1) : (0,n) | Um aluno acumula múltiplos registros de presença em aulas |
+
+> A entidade `oportunidade` não possui relacionamentos no modelo: funciona como um catálogo independente de vagas, eventos, estágios e bolsas consultado pelos ex-alunos.
 
 #### Explicação das Entidades
 
@@ -3423,7 +3474,9 @@ O modelo utiliza uma estrutura de especialização. Todos partem da entidade "Us
 
 **Programa, Evento e Mentoria:** Representam as frentes de atuação da ONG. O "Programa" é a estrutura maior (cursos), enquanto "Eventos" e "Mentorias" são as interações práticas da formação.
 
-**Histórico Profissional:** Entidade estratégica para o monitoramento de impacto a longo prazo, focada em empregabilidade e retenção no mercado. O conceito de "ex-aluno" não é uma entidade separada: ele é representado pelo atributo `ativo` da entidade `aluno` (que distingue alunos ativos de egressos) somado aos registros de `historico_profissional` acumulados ao longo da trajetória do jovem.
+**Histórico Profissional:** Entidade estratégica para o monitoramento de impacto a longo prazo, focada em empregabilidade e retenção no mercado. O conceito de "ex-aluno" não é uma entidade separada: ele é representado pelo atributo `ativo` da entidade `aluno` (que distingue alunos ativos de egressos), pelos atributos de perfil profissional do egresso (`empresa_atual`, `cargo_atual`, `area_interesse`, `disponibilidade_mentoria`, `data_formatura`) e pelos registros de `historico_profissional` acumulados ao longo da trajetória do jovem.
+
+**Presença e Oportunidade:** A entidade `presenca` registra a frequência do aluno por aula (`presente`/`ausente`), garantindo unicidade por par aluno+aula e alimentando relatórios de assiduidade. A entidade `oportunidade` é um catálogo independente de vagas, eventos, estágios e bolsas voltado aos ex-alunos (RF005), não estabelecendo relacionamentos estruturais com as demais entidades.
 
 #### Significado e Função dos Atributos
 
@@ -3472,14 +3525,13 @@ erDiagram
         int id_usuario PK, FK
         varchar tipo_vinculo
         varchar disponibilidade
-        varchar especialidade
+        text especialidade
         boolean ativo
         int id_coordenador FK
     }
 
     aluno {
         int id_usuario PK, FK
-        int id_mentor FK
         boolean ativo
         varchar telefone
         date data_nascimento
@@ -3490,6 +3542,11 @@ erDiagram
         varchar escolaridade
         varchar status_profissional
         text observacoes
+        varchar empresa_atual
+        varchar cargo_atual
+        text area_interesse
+        boolean disponibilidade_mentoria
+        date data_formatura
     }
 
     programa {
@@ -3592,6 +3649,28 @@ erDiagram
         varchar empresa
     }
 
+    presenca {
+        int id_presenca PK
+        int id_aluno FK
+        int id_aula
+        varchar status
+        timestamp registrado_em
+    }
+
+    oportunidade {
+        int id_oportunidade PK
+        varchar titulo
+        varchar empresa
+        varchar tipo
+        varchar modalidade
+        varchar cidade
+        text descricao
+        varchar nivel
+        date prazo
+        boolean ativo
+        timestamp criado_em
+    }
+
     %% Herança de usuario
     usuario ||--|| coordenador : "é"
     usuario ||--|| mentor : "é"
@@ -3632,9 +3711,12 @@ erDiagram
     aluno ||--o{ participa_evento : "participa"
     aluno ||--o{ historico_profissional : "possui"
     aluno ||--o{ anotacao_privada : "referenciada_em"
+    aluno ||--o{ presenca : "registra"
 
     %% Evento
     evento ||--o{ participa_evento : "contem"
+
+    %% oportunidade é entidade independente (catálogo), sem relacionamentos
 ```
 
 ---
@@ -3651,7 +3733,7 @@ Especialização de `usuario` para quem coordena programas. Além do vínculo co
 Especialização de `usuario` para quem realiza mentorias. O campo `id_usuario` é simultaneamente PK e FK, garantindo que cada mentor tenha exatamente um perfil de usuário. Armazena o `tipo_vinculo` (ex: voluntário, contratado), a `disponibilidade` de horários para facilitar agendamentos e o `id_coordenador` que indica qual coordenador supervisiona esse mentor.
 
 #### `aluno`
-Especialização de `usuario` para os jovens atendidos pela ONG. Além do vínculo com `usuario`, guarda o `id_mentor` que indica qual mentor acompanha esse aluno, criando um elo direto entre o jovem e seu apoio humano.
+Especialização de `usuario` para os jovens atendidos pela ONG. Vincula-se a `usuario` via `id_usuario` (PK e FK simultâneos). O vínculo aluno-mentor não é mais um elo direto na tabela `aluno`: ele é resolvido pela tabela associativa `acompanha` (mentor + aluno + programa), permitindo que o acompanhamento ocorra no contexto de um programa específico. A tabela guarda ainda os atributos de perfil socioeconômico e, para o Portal do Ex-Aluno (RF005), os campos `empresa_atual`, `cargo_atual`, `area_interesse`, `disponibilidade_mentoria` e `data_formatura`.
 
 ---
 
@@ -3685,6 +3767,16 @@ Espaço seguro para que mentores registrem observações sobre seus alunos. Os c
 
 #### `historico_profissional`
 Tabela fundamental para medir o impacto real da ONG. Vinculada ao aluno via `id_aluno` (FK), registra cada experiência profissional com `data_inicio`, `data_fim`, `renda`, `cargo` e `empresa`. É com esses dados que a Pulse Mais prova, com números, que os jovens formados estão entrando no mercado de trabalho e aumentando sua renda.
+
+#### `oportunidade`
+Catálogo de vagas, eventos, estágios e bolsas de estudo divulgados aos ex-alunos no Portal do Ex-Aluno (RF005). Armazena `titulo`, `empresa`, `tipo` (restrito a `Vaga`, `Evento`, `Estágio` ou `Bolsa de Estudo`), `modalidade`, `cidade`, `descricao`, `nivel`, `prazo`, `ativo` e `criado_em`. É uma entidade independente, sem chaves estrangeiras para as demais tabelas: funciona como mural de oportunidades consultado pelos egressos.
+
+---
+
+### Domínio de Acompanhamento Acadêmico
+
+#### `presenca`
+Registra a frequência do aluno por aula. Vinculada ao aluno via `id_aluno` (FK), guarda `id_aula` (identificador da aula), `status` (`presente` ou `ausente`) e `registrado_em`. A restrição de unicidade sobre o par `id_aluno` + `id_aula` impede registros duplicados de frequência para a mesma aula, viabilizando relatórios confiáveis de assiduidade.
 
 ---
 
@@ -3753,10 +3845,10 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 - id_coordenador → coordenador(id_usuario)
 
-**aluno** (<u>id_usuario</u>, id_mentor, ativo, telefone, data_nascimento, cidade_nascimento, estado_nascimento, programa_ingresso, data_ingresso, escolaridade, status_profissional, observacoes)
+**aluno** (<u>id_usuario</u>, ativo, telefone, data_nascimento, cidade_nascimento, estado_nascimento, programa_ingresso, data_ingresso, escolaridade, status_profissional, observacoes, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria, data_formatura)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
-- id_mentor → mentor(id_usuario)
+- O vínculo aluno-mentor é resolvido pela tabela `acompanha` (mentor, aluno, programa)
 
 **programa** (<u>id_programa</u>, titulo, inicio, fim)
 
@@ -3823,6 +3915,17 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_aluno → aluno(id_usuario)
 
 > Decisão do grupo: o autor de `anotacao_privada` é o Mentor. O modelo já refletia essa escolha desde o início. Nenhuma alteração estrutural foi necessária.
+
+**presenca** (<u>id_presenca</u>, id_aluno, id_aula, status, registrado_em)
+
+- id_aluno → aluno(id_usuario)
+- (id_aluno, id_aula) é UNIQUE
+- status ∈ {presente, ausente}
+
+**oportunidade** (<u>id_oportunidade</u>, titulo, empresa, tipo, modalidade, cidade, descricao, nivel, prazo, ativo, criado_em)
+
+- tipo ∈ {Vaga, Evento, Estágio, Bolsa de Estudo}
+- entidade independente, sem chaves estrangeiras
 
 ### Modelo Físico:
 
@@ -3911,7 +4014,7 @@ CREATE TABLE mentor (
   id_usuario      INT           PRIMARY KEY,
   tipo_vinculo    VARCHAR(50)   NOT NULL,
   disponibilidade VARCHAR(100)  NOT NULL,
-  especialidade   VARCHAR(100),
+  especialidade   TEXT,
   ativo           BOOLEAN       NOT NULL DEFAULT TRUE,
   id_coordenador  INT           NOT NULL,
   CONSTRAINT fk_mentor_usuario FOREIGN KEY (id_usuario)
@@ -3921,23 +4024,27 @@ CREATE TABLE mentor (
 );
 
 -- Tabela aluno: perfil de aluno ligado ao usuario
+-- O vinculo aluno-mentor e gerenciado pela tabela acompanha (N:N com programa).
+-- Os campos empresa_atual..data_formatura suportam o Portal do Ex-Aluno (RF005).
 CREATE TABLE aluno (
-  id_usuario          INT      PRIMARY KEY,
-  id_mentor           INT,
-  ativo               BOOLEAN  NOT NULL DEFAULT TRUE,
-  telefone            VARCHAR(20),
-  data_nascimento     DATE,
-  cidade_nascimento   VARCHAR(100),
-  estado_nascimento   VARCHAR(2),
-  programa_ingresso   VARCHAR(100),
-  data_ingresso       DATE,
-  escolaridade        VARCHAR(100),
-  status_profissional VARCHAR(100),
-  observacoes         TEXT,
+  id_usuario               INT      PRIMARY KEY,
+  ativo                    BOOLEAN  NOT NULL DEFAULT TRUE,
+  telefone                 VARCHAR(20),
+  data_nascimento          DATE,
+  cidade_nascimento        VARCHAR(100),
+  estado_nascimento        VARCHAR(2),
+  programa_ingresso        VARCHAR(100),
+  data_ingresso            DATE,
+  escolaridade             VARCHAR(100),
+  status_profissional      VARCHAR(100),
+  observacoes              TEXT,
+  empresa_atual            VARCHAR(150),
+  cargo_atual              VARCHAR(100),
+  area_interesse           TEXT,
+  disponibilidade_mentoria BOOLEAN,
+  data_formatura           DATE,
   CONSTRAINT fk_aluno_usuario FOREIGN KEY (id_usuario)
-    REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
-  CONSTRAINT fk_aluno_mentor FOREIGN KEY (id_mentor)
-    REFERENCES mentor (id_usuario) ON DELETE SET NULL
+    REFERENCES usuario (id_usuario) ON DELETE RESTRICT
 );
 
 
@@ -4073,14 +4180,50 @@ CREATE TABLE avaliacao (
 );
 
 
+-- BLOCO 5: Portal do Ex-Aluno (RF005) e controle de frequencia
+
+
+-- Tabela oportunidade: vagas, eventos, estagios e bolsas para ex-alunos
+-- Entidade independente, sem chaves estrangeiras.
+CREATE TABLE oportunidade (
+  id_oportunidade SERIAL       PRIMARY KEY,
+  titulo          VARCHAR(200) NOT NULL,
+  empresa         VARCHAR(150) NOT NULL,
+  tipo            VARCHAR(50)  NOT NULL,
+  modalidade      VARCHAR(50)  NOT NULL,
+  cidade          VARCHAR(100),
+  descricao       TEXT,
+  nivel           VARCHAR(50),
+  prazo           DATE         NOT NULL,
+  ativo           BOOLEAN      NOT NULL DEFAULT TRUE,
+  criado_em       TIMESTAMP             DEFAULT NOW(),
+  CONSTRAINT chk_oportunidade_tipo CHECK (
+    tipo IN ('Vaga', 'Evento', 'Estágio', 'Bolsa de Estudo')
+  )
+);
+
+-- Tabela presenca: registro de frequencia de aluno por aula
+-- id_aula refere-se ao identificador da aula (hardcoded no frontend ate existir tabela de aulas).
+CREATE TABLE presenca (
+  id_presenca   SERIAL       PRIMARY KEY,
+  id_aluno      INT          NOT NULL,
+  id_aula       INT          NOT NULL,
+  status        VARCHAR(10)  NOT NULL,
+  registrado_em TIMESTAMP    NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_presenca_aluno_aula UNIQUE (id_aluno, id_aula),
+  CONSTRAINT chk_presenca_status    CHECK  (status IN ('presente', 'ausente')),
+  CONSTRAINT fk_presenca_aluno      FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+);
+
+
 -- INDICES: aceleram consultas em campos usados nos filtros
 
 
 CREATE INDEX idx_usuario_email ON usuario (email);
 CREATE INDEX idx_usuario_cpf   ON usuario (cpf);
 
-CREATE INDEX idx_aluno_ativo     ON aluno (ativo);
-CREATE INDEX idx_aluno_id_mentor ON aluno (id_mentor);
+CREATE INDEX idx_aluno_ativo ON aluno (ativo);
 
 CREATE INDEX idx_matricula_id_aluno          ON matricula (id_aluno);
 CREATE INDEX idx_participa_evento_id_aluno   ON participa_evento (id_aluno);
@@ -4092,6 +4235,10 @@ CREATE INDEX idx_realiza_id_mentor           ON realiza (id_mentor);
 CREATE INDEX idx_avaliacao_id_aluno          ON avaliacao (id_aluno);
 CREATE INDEX idx_historico_id_aluno          ON historico_profissional (id_aluno);
 CREATE INDEX idx_anotacao_id_aluno           ON anotacao_privada (id_aluno);
+
+CREATE INDEX idx_oportunidade_ativo ON oportunidade (ativo);
+CREATE INDEX idx_oportunidade_tipo  ON oportunidade (tipo);
+CREATE INDEX idx_presenca_id_aluno  ON presenca (id_aluno);
 
 ```
 
