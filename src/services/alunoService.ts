@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import * as repo from '../repositories/alunoRepository';
-import { CreateAlunoData, AlunoFiltros, PerfilAluno } from '../repositories/alunoRepository';
+import { CreateAlunoData, AlunoFiltros, PerfilAluno, Conquista } from '../repositories/alunoRepository';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
@@ -22,15 +22,59 @@ export async function buscarAluno(id: number) {
 }
 
 export async function criarAluno(data: CreateAlunoData) {
-  // RN01: impede CPF duplicado
-  return repo.create(data);
+  // Normaliza CPF: remove pontuação (ex: "123.456.789-00" → "12345678900")
+  // para respeitar o limite de VARCHAR(11) da tabela usuario.
+  const dadosNormalizados: CreateAlunoData = {
+    ...data,
+    cpf: data.cpf ? data.cpf.replace(/\D/g, '') : data.cpf,
+  };
+
+  // RN: idade mínima de 15 anos (validação no backend — não pode ser contornada pela API)
+  if (dadosNormalizados.data_nascimento) {
+    const nasc = new Date(dadosNormalizados.data_nascimento);
+    const hoje = new Date();
+    let idade = hoje.getFullYear() - nasc.getFullYear();
+    const m = hoje.getMonth() - nasc.getMonth();
+    if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) idade--;
+    if (idade < 15) {
+      throw new BadRequestError('O aluno deve ter no mínimo 15 anos de idade para ser cadastrado.');
+    }
+  }
+
+  // RN: data de ingresso não pode ser futura
+  if (dadosNormalizados.data_ingresso) {
+    const dIng = new Date(dadosNormalizados.data_ingresso + 'T00:00:00');
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    if (dIng > hoje) {
+      throw new BadRequestError('A data de ingresso não pode ser uma data futura.');
+    }
+  }
+
+  try {
+    return await repo.create(dadosNormalizados);
+  } catch (err: any) {
+    // Violação de unique constraint (email ou CPF duplicados)
+    if (err?.code === '23505') {
+      throw new ConflictError('E-mail ou CPF já cadastrado no sistema.');
+    }
+    throw err;
+  }
 }
 
 export async function atualizarAluno(
   id: number,
-  data: Parameters<typeof repo.update>[1],
+  data: Parameters<typeof repo.update>[1] & { nome?: string },
 ) {
-  const aluno = await repo.update(id, data);
+  // `nome` pertence à tabela `usuario`, não à tabela `aluno`.
+  // Extraímos e persistimos separadamente para evitar erro PGRST no Supabase.
+  const { nome, ...alunoData } = data as Record<string, unknown>;
+
+  if (nome !== undefined && nome !== '') {
+    await usuarioSvc.atualizarDadosPessoais(id, { nome: String(nome) });
+  }
+
+  const aluno = await repo.update(id, alunoData as Parameters<typeof repo.update>[1]);
   if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return aluno;
 }
@@ -41,22 +85,39 @@ export async function deletarAluno(id: number) {
   if (!inativado) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
 }
 
-// WAD menciona atualização de "endereço e contato", mas a tabela 'usuario' não possui
-// essas colunas (apenas id_usuario, nome, email, senha, cpf). Esses campos são ignorados.
+// Campos do Portal (RF005): dados do `usuario` (nome/email/senha/cpf) e dados
+// do `aluno` (telefone, empresa/cargo atuais, área de interesse, disponibilidade
+// para mentoria). `data_formatura` é institucional e NÃO é editável aqui (RN09).
 export interface UpdatePortalData {
   nome?: string;
   email?: string;
   senha?: string;
   cpf?: string;
+  telefone?: string;
+  empresa_atual?: string | null;
+  cargo_atual?: string | null;
+  area_interesse?: string | null;
+  disponibilidade_mentoria?: boolean | null;
 }
 
 export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // TODO(auth): verificar que o solicitante é o próprio aluno antes de prosseguir
 
   const { nome, email, cpf, senha } = data;
+  const { telefone, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria } = data;
+
+  const algumCampoAluno =
+    telefone !== undefined ||
+    empresa_atual !== undefined ||
+    cargo_atual !== undefined ||
+    area_interesse !== undefined ||
+    disponibilidade_mentoria !== undefined;
 
   // rejeita requisição sem nenhum campo antes de consultar o banco
-  if (nome === undefined && email === undefined && cpf === undefined && senha === undefined) {
+  if (
+    nome === undefined && email === undefined && cpf === undefined &&
+    senha === undefined && !algumCampoAluno
+  ) {
     throw new BadRequestError('Nenhum campo para atualizar foi informado');
   }
   if (nome !== undefined && nome === '') throw new BadRequestError('Nome não pode ser vazio');
@@ -64,9 +125,11 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   if (cpf !== undefined && cpf === '') throw new BadRequestError('CPF não pode ser vazio');
   if (senha !== undefined && senha === '') throw new BadRequestError('Senha não pode ser vazia');
 
-  const aluno = await repo.findById(id);
-  if (!aluno || !aluno.ativo) {
-    throw new NotFoundError(`Aluno com id ${id} não encontrado ou inativo`);
+  // RF005 / Fluxo Principal 3: o Portal atende alunos ativos E ex-alunos
+  // (ativo = false), por isso busca incluindo inativos. 404 só se não existir.
+  const aluno = await repo.findByIdIncludeInactive(id);
+  if (!aluno) {
+    throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   }
 
   // RN09: verifica unicidade apenas para os campos enviados
@@ -83,14 +146,31 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
     }
   }
 
-  // monta apenas os campos recebidos; senha é criptografada antes de persistir
-  const payload: UpdatePortalData = {};
-  if (nome !== undefined) payload.nome = nome;
-  if (email !== undefined) payload.email = email;
-  if (cpf !== undefined) payload.cpf = cpf;
-  if (senha !== undefined) payload.senha = await bcrypt.hash(senha, 10);
+  // 1) Dados profissionais/contato (tabela `aluno`)
+  if (algumCampoAluno) {
+    const alunoPayload: repo.UpdateAlunoPortalData = {};
+    if (telefone !== undefined) alunoPayload.telefone = telefone;
+    if (empresa_atual !== undefined) alunoPayload.empresa_atual = empresa_atual;
+    if (cargo_atual !== undefined) alunoPayload.cargo_atual = cargo_atual;
+    if (area_interesse !== undefined) alunoPayload.area_interesse = area_interesse;
+    if (disponibilidade_mentoria !== undefined)
+      alunoPayload.disponibilidade_mentoria = disponibilidade_mentoria;
+    await repo.updateDadosPortal(id, alunoPayload);
+  }
 
-  return usuarioSvc.atualizarDadosPessoais(id, payload);
+  // 2) Dados pessoais (tabela `usuario`) — senha criptografada antes de persistir.
+  // Retorna o `usuario` (contrato existente); o front-end recarrega o perfil
+  // completo via GET após salvar, refletindo o estado real do banco.
+  const usuarioPayload: { nome?: string; email?: string; cpf?: string; senha?: string } = {};
+  if (nome !== undefined) usuarioPayload.nome = nome;
+  if (email !== undefined) usuarioPayload.email = email;
+  if (cpf !== undefined) usuarioPayload.cpf = cpf;
+  if (senha !== undefined) usuarioPayload.senha = await bcrypt.hash(senha, 10);
+
+  if (Object.keys(usuarioPayload).length > 0) {
+    return usuarioSvc.atualizarDadosPessoais(id, usuarioPayload);
+  }
+  return usuarioSvc.buscarUsuario(id);
 }
 
 // RF004 — Perfil Consolidado (somente-leitura — RN05)
@@ -98,4 +178,35 @@ export async function buscarPerfilAluno(id: number): Promise<PerfilAluno> {
   const perfil = await repo.findPerfilById(id);
   if (!perfil) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return perfil;
+}
+
+// Conquistas do Ex-Aluno: derivadas de eventos, matrículas concluídas e histórico profissional
+export async function buscarConquistas(id: number): Promise<Conquista[]> {
+  const conquistas = await repo.findConquistasById(id);
+  if (conquistas === null) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  return conquistas;
+}
+
+// Login do aluno/ex-aluno: busca por e-mail e retorna id + status ativo
+export async function loginAluno(email: string): Promise<{ id_usuario: number; ativo: boolean; nome: string; email: string } | null> {
+  const usuario = await usuarioSvc.buscarPorEmail(email.toLowerCase().trim());
+  if (!usuario) return null;
+  const aluno = await repo.findByIdIncludeInactive(usuario.id_usuario);
+  if (!aluno) return null;
+  return { id_usuario: usuario.id_usuario, ativo: aluno.ativo, nome: usuario.nome, email: usuario.email };
+}
+
+// RF005 — Portal do Aluno: visualização dos próprios dados cadastrais (RN07, RN09)
+// Retorna apenas os dados cadastrais básicos do aluno (sem histórico institucional)
+export async function buscarDadosPortal(id: number) {
+  // RF005 / Fluxo Principal 3: inclui inativos para atender também o ex-aluno.
+  const aluno = await repo.findByIdIncludeInactive(id);
+  if (!aluno) {
+    throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  }
+  // RN09: expõe apenas os dados do próprio aluno — sem senha
+  const usuario = await usuarioSvc.buscarUsuario(id);
+  if (!usuario) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  const { senha: _omit, ...dadosPublicos } = usuario as any;
+  return { ...aluno, usuario: dadosPublicos };
 }

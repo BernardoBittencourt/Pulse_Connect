@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Mais — Dashboard</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <!-- Chart.js: biblioteca para criar gráficos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar__top">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+        <a href="perfilCoordenador.html">
+          <img src="../assets/images/avatar.png" class="sidebar__avatar" alt="Meu Perfil">
+        </a>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="homepage.html" class="sidebar__link">Homepage</a>
+        <a href="alunos.html" class="sidebar__link">Alunos</a>
+        <a href="dashboard.html" class="sidebar__link ativo">Dashboard</a>
+      </nav>
+    </div>
+
+    <div class="sidebar__spacer"></div>
+
+    <div class="sidebar__bottom">
+      <div class="sidebar__logo">
+        <img src="../assets/images/logoAzul.png" alt="Pulse Mais">
+      </div>
+      <div class="sidebar__logout">
+        <button class="sidebar__link" onclick="logout()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+          Sair
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content">
+
+    <div class="page-topbar">
+      <h2>Dashboard</h2>
+    </div>
+
+    <div class="page-header">
+      <h1>Dashboard Institucional</h1>
+      <p>Acompanhamento de impacto e engajamento dos alunos Pulse Mais.</p>
+    </div>
+
+    <div class="dashboard-content">
+      
+      <!-- SEÇÃO: INDICADORES DE IMPACTO -->
+      <section class="dashboard-section">
+        <h2>Indicadores de Impacto</h2>
+        
+        <div class="indicadores-grid">
+          <article class="indicador-card indicador-card--blue">
+            <span class="indicador-card__valor" id="valConectados">1.247</span>
+            <span class="indicador-card__label">Conectados</span>
+          </article>
+          <article class="indicador-card indicador-card--green">
+            <span class="indicador-card__valor" id="valCapacitados">892</span>
+            <span class="indicador-card__label">Capacitados</span>
+          </article>
+          <article class="indicador-card indicador-card--blue">
+            <span class="indicador-card__valor" id="valTransformados">534</span>
+            <span class="indicador-card__label">Transformados</span>
+          </article>
+          <article class="indicador-card indicador-card--green">
+            <span class="indicador-card__valor" id="valMentores">78</span>
+            <span class="indicador-card__label">Mentores</span>
+          </article>
+        </div>
+
+        <div class="graficos-container">
+          <div class="grafico-card">
+            <h3>Distribuição de Alunos</h3>
+            <div style="position:relative; height:300px;">
+              <canvas id="graficoPizza"></canvas>
+            </div>
+          </div>
+          <div class="grafico-card">
+            <h3>Concluintes por Programa</h3>
+            <div id="graficoBarrasWrapper" style="position:relative; height:300px;">
+              <canvas id="graficoBarras"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: TAXA DE EVASÃO -->
+      <section class="dashboard-section">
+        <h2>Taxa de Evasão e Atenção</h2>
+        
+        <div class="evasao-card">
+          <table class="evasao-table">
+            <thead>
+              <tr>
+                <th>Aluno(a)</th>
+                <th>Programa</th>
+                <th>Frequência</th>
+                <th>Priorização</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaEvasao">
+              <!-- Populado dinamicamente por dashboard.js via GET /alunos -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

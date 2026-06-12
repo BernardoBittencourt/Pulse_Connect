@@ -1,0 +1,82 @@
+@import url('../css/global.css');
+@import url('../css/perfil.css');
+
+/* Alinhamento de margens laterais conforme o padrão */
+.page-header,
+.perfil-layout {
+  margin-left: 48px;
+  margin-right: 48px;
+}
+
+.perfil-main-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 24px 32px;
+  align-items: start;
+}
+
+/* Row 1 */
+.perfil-identity {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.perfil-info-top {
+  grid-column: span 12;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Rows spanning full width since observation area was removed */
+.perfil-row-cargo,
+.perfil-row-pro,
+.perfil-row-loc {
+  grid-column: 1 / 17;
+  width: 100%;
+}
+
+.perfil-row-pro,
+.perfil-row-loc {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.perfil-card__foto-container {
+  width: 100%;
+}
+
+.btn-foto {
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.btn-foto:hover {
+  background: #1e8e46;
+  border-color: #1e8e46;
+}
+
+/* Ajuste para botões verdes de ação */
+.btn-verde {
+  background-color: var(--color-accent) !important;
+  color: white !important;
+  border-color: var(--color-accent) !important;
+}
+
+.btn-verde:hover {
+  background-color: #1e8e46 !important;
+}

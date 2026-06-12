@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { listar, buscar, criar, atualizar, deletar, buscarPerfil, atualizarPortal } from '../controllers/alunoController';
+import { listar, buscar, criar, atualizar, deletar, buscarPerfil, buscarPortal, atualizarPortal, buscarConquistas, loginPorEmail } from '../controllers/alunoController';
 import {
   listar as listarHistorico,
   criar as criarHistorico,
@@ -9,29 +9,36 @@ import {
 import {
   listar as listarEntregas,
   registrar,
+  atualizar as atualizarEntrega,
+  remover as removerEntrega,
 } from '../controllers/entregaController';
 
 const alunoRoutes = Router();
 
 alunoRoutes.get('/', listar);
-// RF004: rota de perfil ANTES de /:id para evitar conflito de matching
+// /login ANTES de /:id para evitar conflito de matching
+alunoRoutes.get('/login', loginPorEmail);
+// RF004/RF005: rotas com sub-path ANTES de /:id para evitar conflito de matching
 alunoRoutes.get('/:id/perfil', buscarPerfil);
+// RF005 - Portal do Aluno: visualizacao dos proprios dados cadastrais (RN07, RN09)
+alunoRoutes.get('/:id/portal', buscarPortal);
+alunoRoutes.get('/:id/conquistas', buscarConquistas);
 alunoRoutes.get('/:id', buscar);
 alunoRoutes.post('/', criar);
 alunoRoutes.put('/:id/portal', atualizarPortal);
 alunoRoutes.put('/:id', atualizar);
 alunoRoutes.delete('/:id', deletar);
 
-
-// RF003 — sub-recurso entregas
+// RF003 - sub-recurso entregas
 alunoRoutes.get('/:id/entregas', listarEntregas);
 alunoRoutes.post('/:id/entregas', registrar);
+alunoRoutes.put('/:id/entregas/:id_atividade', atualizarEntrega);
+alunoRoutes.delete('/:id/entregas/:id_atividade', removerEntrega);
 
 // historico profissional
 alunoRoutes.get('/:id/historico', listarHistorico);
 alunoRoutes.post('/:id/historico', criarHistorico);
 alunoRoutes.put('/:id/historico/:id_hist', atualizarHistorico);
 alunoRoutes.delete('/:id/historico/:id_hist', deletarHistorico);
-
 
 export { alunoRoutes };

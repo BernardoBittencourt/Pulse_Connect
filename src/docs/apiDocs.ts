@@ -162,7 +162,7 @@ const MODULES: ApiModule[] = [
           {
             code: '200',
             description: 'Lista filtrada de alunos com dados do usuário embebidos.',
-            body: 'Array<{ id_usuario, id_mentor, ativo, usuario: { nome, email, cpf } }>',
+            body: 'Array<{ id_usuario, ativo, usuario: { nome, email, cpf } }>',
           },
         ],
         rf: 'RF001, RF009, RN02',
@@ -173,7 +173,7 @@ const MODULES: ApiModule[] = [
         summary: 'Busca aluno por ID.',
         pathParams: [{ name: 'id', type: 'integer' }],
         responses: [
-          { code: '200', description: 'Aluno encontrado.', body: '{ id_usuario, id_mentor, ativo, usuario: { nome, email, cpf } }' },
+          { code: '200', description: 'Aluno encontrado.', body: '{ id_usuario, ativo, usuario: { nome, email, cpf } }' },
           { code: '404', description: 'Aluno não encontrado ou inativo.' },
         ],
         rf: 'RF001',
@@ -197,9 +197,9 @@ const MODULES: ApiModule[] = [
         method: 'POST',
         path: '/alunos',
         summary: 'Cria vínculo de aluno para um usuário já existente.',
-        body: '{ "id_usuario": integer, "id_mentor": integer (opcional) }',
+        body: '{ "id_usuario": integer }',
         responses: [
-          { code: '201', description: 'Vínculo criado.', body: '{ id_usuario, id_mentor, ativo }' },
+          { code: '201', description: 'Vínculo criado.', body: '{ id_usuario, ativo }' },
           { code: '404', description: 'Usuário não encontrado.' },
         ],
         rf: 'RF001',
@@ -209,12 +209,27 @@ const MODULES: ApiModule[] = [
         path: '/alunos/:id',
         summary: 'Atualiza dados do aluno (campos da tabela aluno).',
         pathParams: [{ name: 'id', type: 'integer' }],
-        body: '{ "id_mentor": integer }',
+        body: '{ campos opcionais do aluno }',
         responses: [
           { code: '200', description: 'Aluno atualizado.', body: 'objeto aluno atualizado' },
           { code: '404', description: 'Aluno não encontrado.' },
         ],
         rf: 'RF001',
+      },
+      {
+        method: 'GET',
+        path: '/alunos/:id/portal',
+        summary: 'Retorna os dados cadastrais do próprio aluno via Portal do Aluno (somente-leitura).',
+        pathParams: [{ name: 'id', type: 'integer' }],
+        responses: [
+          {
+            code: '200',
+            description: 'Dados do aluno (sem o campo senha — RN09).',
+            body: '{ id_usuario, id_mentor, ativo, usuario: { nome, email, cpf } }',
+          },
+          { code: '404', description: 'Aluno não encontrado ou inativo.' },
+        ],
+        rf: 'RF005, RN07, RN09',
       },
       {
         method: 'PUT',
@@ -262,6 +277,36 @@ const MODULES: ApiModule[] = [
           { code: '400', description: 'Data futura (RN04) ou aluno não encontrado.' },
         ],
         rf: 'RF003, RN04',
+      },
+      {
+        method: 'PUT',
+        path: '/alunos/:id/entregas/:id_atividade',
+        summary: 'Atualiza uma entrega de atividade do aluno (ex.: data de realização ou nota).',
+        pathParams: [
+          { name: 'id', type: 'integer', description: 'ID do aluno' },
+          { name: 'id_atividade', type: 'integer', description: 'ID da atividade' },
+        ],
+        body: 'Qualquer subconjunto de { data_realizacao: "YYYY-MM-DD", nota: number }',
+        responses: [
+          { code: '200', description: 'Entrega atualizada.', body: 'objeto entrega atualizado' },
+          { code: '400', description: 'Data futura (RN04).' },
+          { code: '404', description: 'Aluno ou entrega não encontrada.' },
+        ],
+        rf: 'RF003, RN04',
+      },
+      {
+        method: 'DELETE',
+        path: '/alunos/:id/entregas/:id_atividade',
+        summary: 'Remove uma entrega de atividade do aluno.',
+        pathParams: [
+          { name: 'id', type: 'integer', description: 'ID do aluno' },
+          { name: 'id_atividade', type: 'integer', description: 'ID da atividade' },
+        ],
+        responses: [
+          { code: '204', description: 'Removida (sem corpo).' },
+          { code: '404', description: 'Aluno ou entrega não encontrada.' },
+        ],
+        rf: 'RF003',
       },
       {
         method: 'GET',
@@ -818,8 +863,312 @@ const MODULES: ApiModule[] = [
         body: '{ "id_mentor": integer, "id_aluno": integer, "id_programa": integer }',
         responses: [
           { code: '201', description: 'Vínculo criado.', body: '{ id_mentor, id_aluno, id_programa }' },
+          { code: '409', description: 'Vínculo já existe para este mentor, aluno e programa.' },
         ],
         rf: 'RF013',
+      },
+    ],
+  },
+
+  {
+    id: 'matriculas',
+    title: 'Matrículas',
+    prefix: '/matriculas',
+    endpoints: [
+      {
+        method: 'GET',
+        path: '/matriculas',
+        summary: 'Lista todas as matrículas.',
+        responses: [
+          { code: '200', description: 'Lista de matrículas.', body: 'Array<{ id_programa, id_aluno, status_conclusao, data_ingresso }>' },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/matriculas',
+        summary: 'Cria vínculo de matrícula entre aluno e programa.',
+        body: '{ "id_programa": integer, "id_aluno": integer, "status_conclusao"?: integer, "data_ingresso"?: "YYYY-MM-DD" }',
+        responses: [
+          { code: '201', description: 'Matrícula criada.', body: '{ id_programa, id_aluno, status_conclusao, data_ingresso }' },
+          { code: '409', description: 'Matrícula já existente para este par aluno/programa.' },
+        ],
+      },
+      {
+        method: 'GET',
+        path: '/matriculas/aluno/:id_aluno',
+        summary: 'Lista todas as matrículas de um aluno.',
+        pathParams: [{ name: 'id_aluno', type: 'integer' }],
+        responses: [
+          { code: '200', description: 'Matrículas do aluno.', body: 'Array<{ id_programa, id_aluno, status_conclusao, data_ingresso }>' },
+        ],
+      },
+      {
+        method: 'GET',
+        path: '/matriculas/programa/:id_programa',
+        summary: 'Lista todos os alunos matriculados em um programa.',
+        pathParams: [{ name: 'id_programa', type: 'integer' }],
+        responses: [
+          { code: '200', description: 'Matrículas do programa.', body: 'Array<{ id_programa, id_aluno, status_conclusao, data_ingresso }>' },
+        ],
+      },
+      {
+        method: 'GET',
+        path: '/matriculas/:id_programa/:id_aluno',
+        summary: 'Busca matrícula específica por chave composta (programa + aluno).',
+        pathParams: [
+          { name: 'id_programa', type: 'integer' },
+          { name: 'id_aluno', type: 'integer' },
+        ],
+        responses: [
+          { code: '200', description: 'Matrícula encontrada.', body: '{ id_programa, id_aluno, status_conclusao, data_ingresso }' },
+          { code: '404', description: 'Matrícula não encontrada.' },
+        ],
+      },
+      {
+        method: 'PUT',
+        path: '/matriculas/:id_programa/:id_aluno',
+        summary: 'Atualiza dados da matrícula (ex.: status de conclusão).',
+        pathParams: [
+          { name: 'id_programa', type: 'integer' },
+          { name: 'id_aluno', type: 'integer' },
+        ],
+        body: 'Qualquer subconjunto de { status_conclusao, data_ingresso }',
+        responses: [
+          { code: '200', description: 'Matrícula atualizada.', body: '{ id_programa, id_aluno, status_conclusao, data_ingresso }' },
+          { code: '404', description: 'Matrícula não encontrada.' },
+        ],
+      },
+      {
+        method: 'DELETE',
+        path: '/matriculas/:id_programa/:id_aluno',
+        summary: 'Remove vínculo de matrícula.',
+        pathParams: [
+          { name: 'id_programa', type: 'integer' },
+          { name: 'id_aluno', type: 'integer' },
+        ],
+        responses: [
+          { code: '204', description: 'Matrícula removida (sem corpo).' },
+          { code: '404', description: 'Matrícula não encontrada.' },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'participacoes-evento',
+    title: 'Participações em Evento',
+    prefix: '/participacoes-evento',
+    endpoints: [
+      {
+        method: 'GET',
+        path: '/participacoes-evento',
+        summary: 'Lista todas as participações em eventos.',
+        responses: [
+          { code: '200', description: 'Lista de participações.', body: 'Array<{ id_evento, id_aluno, presenca }>' },
+        ],
+        rf: 'RF002',
+      },
+      {
+        method: 'POST',
+        path: '/participacoes-evento',
+        summary: 'Registra participação de um aluno em um evento.',
+        body: '{ "id_evento": integer, "id_aluno": integer, "presenca"?: boolean }',
+        responses: [
+          { code: '201', description: 'Participação registrada.', body: '{ id_evento, id_aluno, presenca }' },
+          { code: '409', description: 'Participação já registrada para este par evento/aluno.' },
+        ],
+        rf: 'RF002',
+      },
+      {
+        method: 'GET',
+        path: '/participacoes-evento/evento/:id_evento',
+        summary: 'Lista todos os alunos participantes de um evento.',
+        pathParams: [{ name: 'id_evento', type: 'integer' }],
+        responses: [
+          { code: '200', description: 'Participações do evento.', body: 'Array<{ id_evento, id_aluno, presenca }>' },
+        ],
+        rf: 'RF002',
+      },
+      {
+        method: 'GET',
+        path: '/participacoes-evento/aluno/:id_aluno',
+        summary: 'Lista todos os eventos em que um aluno participou.',
+        pathParams: [{ name: 'id_aluno', type: 'integer' }],
+        responses: [
+          { code: '200', description: 'Participações do aluno.', body: 'Array<{ id_evento, id_aluno, presenca }>' },
+        ],
+        rf: 'RF002',
+      },
+      {
+        method: 'GET',
+        path: '/participacoes-evento/:id_evento/:id_aluno',
+        summary: 'Busca participação específica por chave composta (evento + aluno).',
+        pathParams: [
+          { name: 'id_evento', type: 'integer' },
+          { name: 'id_aluno', type: 'integer' },
+        ],
+        responses: [
+          { code: '200', description: 'Participação encontrada.', body: '{ id_evento, id_aluno, presenca }' },
+          { code: '404', description: 'Participação não encontrada.' },
+        ],
+        rf: 'RF002',
+      },
+      {
+        method: 'PUT',
+        path: '/participacoes-evento/:id_evento/:id_aluno',
+        summary: 'Atualiza presença do aluno no evento.',
+        pathParams: [
+          { name: 'id_evento', type: 'integer' },
+          { name: 'id_aluno', type: 'integer' },
+        ],
+        body: '{ "presenca": boolean }',
+        responses: [
+          { code: '200', description: 'Presença atualizada.', body: '{ id_evento, id_aluno, presenca }' },
+          { code: '404', description: 'Participação não encontrada.' },
+        ],
+        rf: 'RF002',
+        notes: 'Campo `presenca` é obrigatório. Reflete o registro de frequência em evento (RN03).',
+      },
+      {
+        method: 'DELETE',
+        path: '/participacoes-evento/:id_evento/:id_aluno',
+        summary: 'Remove participação do aluno no evento.',
+        pathParams: [
+          { name: 'id_evento', type: 'integer' },
+          { name: 'id_aluno', type: 'integer' },
+        ],
+        responses: [
+          { code: '204', description: 'Participação removida (sem corpo).' },
+          { code: '404', description: 'Participação não encontrada.' },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'gerencias',
+    title: 'Gerências',
+    prefix: '/gerencias',
+    endpoints: [
+      {
+        method: 'GET',
+        path: '/gerencias',
+        summary: 'Lista todos os vínculos coordenador–programa.',
+        responses: [
+          { code: '200', description: 'Lista de gerências.', body: 'Array<{ id_coordenador, id_programa }>' },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/gerencias',
+        summary: 'Cria vínculo de gerência entre coordenador e programa.',
+        body: '{ "id_coordenador": integer, "id_programa": integer }',
+        responses: [
+          { code: '201', description: 'Vínculo criado.', body: '{ id_coordenador, id_programa }' },
+          { code: '409', description: 'Vínculo já existente para este par coordenador/programa.' },
+        ],
+      },
+      {
+        method: 'GET',
+        path: '/gerencias/programa/:id_programa',
+        summary: 'Lista coordenadores responsáveis por um programa.',
+        pathParams: [{ name: 'id_programa', type: 'integer' }],
+        responses: [
+          { code: '200', description: 'Gerências do programa.', body: 'Array<{ id_coordenador, id_programa }>' },
+        ],
+      },
+      {
+        method: 'GET',
+        path: '/gerencias/coordenador/:id_coordenador',
+        summary: 'Lista programas gerenciados por um coordenador.',
+        pathParams: [{ name: 'id_coordenador', type: 'integer' }],
+        responses: [
+          { code: '200', description: 'Gerências do coordenador.', body: 'Array<{ id_coordenador, id_programa }>' },
+        ],
+      },
+      {
+        method: 'DELETE',
+        path: '/gerencias/:id_coordenador/:id_programa',
+        summary: 'Remove vínculo de gerência entre coordenador e programa.',
+        pathParams: [
+          { name: 'id_coordenador', type: 'integer' },
+          { name: 'id_programa', type: 'integer' },
+        ],
+        responses: [
+          { code: '204', description: 'Vínculo removido (sem corpo).' },
+          { code: '404', description: 'Vínculo não encontrado.' },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'anotacoes',
+    title: 'Anotações Privadas',
+    prefix: '/anotacoes',
+    endpoints: [
+      {
+        method: 'POST',
+        path: '/anotacoes',
+        summary: 'Registra anotação qualitativa de um mentor sobre um aluno.',
+        body: '{ "id_mentor": integer, "id_aluno": integer, "conteudo_texto": string }',
+        responses: [
+          { code: '201', description: 'Anotação registrada.', body: '{ id_mentor, id_aluno, data_registro, conteudo_texto }' },
+          { code: '404', description: 'Mentor ou aluno não encontrado.' },
+        ],
+        rf: 'RF012',
+        notes: 'Somente mentores podem criar anotações. O campo `data_registro` é preenchido automaticamente (RN13).',
+      },
+      {
+        method: 'GET',
+        path: '/anotacoes/aluno/:id_aluno',
+        summary: 'Lista todas as anotações de um aluno (visão coordenador — todos os mentores).',
+        pathParams: [{ name: 'id_aluno', type: 'integer' }],
+        responses: [
+          { code: '200', description: 'Anotações do aluno.', body: 'Array<{ id_mentor, id_aluno, data_registro, conteudo_texto }>' },
+        ],
+        rf: 'RF013',
+        notes: 'Retorna anotações de todos os mentores sobre o aluno. Acesso restrito ao coordenador (RN13).',
+      },
+      {
+        method: 'GET',
+        path: '/anotacoes/aluno/:id_aluno/mentor/:id_mentor',
+        summary: 'Lista anotações de um mentor específico sobre um aluno.',
+        pathParams: [
+          { name: 'id_aluno', type: 'integer' },
+          { name: 'id_mentor', type: 'integer' },
+        ],
+        responses: [
+          { code: '200', description: 'Anotações do mentor sobre o aluno.', body: 'Array<{ id_mentor, id_aluno, data_registro, conteudo_texto }>' },
+        ],
+        rf: 'RF013',
+        notes: 'Mentor acessa apenas suas próprias anotações sobre o aluno (RN13).',
+      },
+      {
+        method: 'GET',
+        path: '/anotacoes/mentor/:id_mentor',
+        summary: 'Lista todas as anotações feitas por um mentor (sobre todos os seus alunos).',
+        pathParams: [{ name: 'id_mentor', type: 'integer' }],
+        responses: [
+          { code: '200', description: 'Anotações do mentor.', body: 'Array<{ id_mentor, id_aluno, data_registro, conteudo_texto }>' },
+        ],
+        rf: 'RF013',
+      },
+      {
+        method: 'DELETE',
+        path: '/anotacoes/mentor/:id_mentor/aluno/:id_aluno',
+        summary: 'Remove anotação de um mentor sobre um aluno.',
+        pathParams: [
+          { name: 'id_mentor', type: 'integer' },
+          { name: 'id_aluno', type: 'integer' },
+        ],
+        queryParams: [{ name: 'data', type: 'string (ISO timestamp)', description: 'data_registro da anotação a remover' }],
+        responses: [
+          { code: '204', description: 'Anotação removida (sem corpo).' },
+          { code: '404', description: 'Anotação não encontrada.' },
+        ],
+        rf: 'RF012',
+        notes: 'O parâmetro `data` (query string) é obrigatório para identificar a anotação pelo timestamp exato (RN13).',
       },
     ],
   },

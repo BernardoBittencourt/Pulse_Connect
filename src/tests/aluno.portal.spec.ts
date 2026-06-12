@@ -22,7 +22,7 @@ const usuarioCompleto = {
   cpf: '111.222.333-44',
 };
 
-const alunoAtivo = { id_usuario: 1, id_mentor: null, ativo: true };
+const alunoAtivo = { id_usuario: 1, ativo: true };
 const usuarioAtualizado = {
   id_usuario: 1,
   nome: 'Novo Nome',
@@ -60,6 +60,11 @@ describe('PUT /alunos/:id/portal — controller', () => {
       email: 'novo@email.com',
       senha: undefined,
       cpf: undefined,
+      telefone: undefined,
+      empresa_atual: undefined,
+      cargo_atual: undefined,
+      area_interesse: undefined,
+      disponibilidade_mentoria: undefined,
     });
   });
 
@@ -87,6 +92,11 @@ describe('PUT /alunos/:id/portal — controller', () => {
       email: undefined,
       senha: undefined,
       cpf: undefined,
+      telefone: undefined,
+      empresa_atual: undefined,
+      cargo_atual: undefined,
+      area_interesse: undefined,
+      disponibilidade_mentoria: undefined,
     });
   });
 
@@ -163,9 +173,12 @@ describe('alunoService.atualizarPortalAluno — service (RF005)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     (bcrypt.hash as jest.Mock).mockResolvedValue('hash_nova');
-    mockedRepo.findById.mockResolvedValue(alunoAtivo);
+    // Portal do Ex-Aluno: o service usa findByIdIncludeInactive (atende ativos e ex-alunos)
+    mockedRepo.findByIdIncludeInactive.mockResolvedValue(alunoAtivo);
+    mockedRepo.updateDadosPortal.mockResolvedValue(alunoAtivo);
     mockedUsuarioSvc.buscarPorCpf.mockResolvedValue(null);
     mockedUsuarioSvc.buscarPorEmail.mockResolvedValue(null);
+    mockedUsuarioSvc.buscarUsuario.mockResolvedValue(usuarioAtualizado);
     mockedUsuarioSvc.atualizarDadosPessoais.mockResolvedValue(usuarioAtualizado);
   });
 
@@ -237,7 +250,7 @@ describe('alunoService.atualizarPortalAluno — service (RF005)', () => {
 
   it('400 — body sem nenhum campo lança BadRequestError', async () => {
     await expect(alunoSvc.atualizarPortalAluno(1, {})).rejects.toThrow(BadRequestError);
-    expect(mockedRepo.findById).not.toHaveBeenCalled();
+    expect(mockedRepo.findByIdIncludeInactive).not.toHaveBeenCalled();
   });
 
   it('400 — nome vazio lança BadRequestError', async () => {
@@ -259,19 +272,27 @@ describe('alunoService.atualizarPortalAluno — service (RF005)', () => {
   // não encontrado 404─
 
   it('404 — aluno inexistente lança NotFoundError', async () => {
-    mockedRepo.findById.mockResolvedValue(null);
+    mockedRepo.findByIdIncludeInactive.mockResolvedValue(null);
     await expect(alunoSvc.atualizarPortalAluno(99, { nome: 'Nome' })).rejects.toThrow(
       NotFoundError,
     );
     expect(mockedUsuarioSvc.atualizarDadosPessoais).not.toHaveBeenCalled();
   });
 
-  it('404 — aluno inativo lança NotFoundError', async () => {
-    mockedRepo.findById.mockResolvedValue({ id_usuario: 5, id_mentor: null, ativo: false });
-    await expect(alunoSvc.atualizarPortalAluno(5, { nome: 'Nome' })).rejects.toThrow(
-      NotFoundError,
+  // RF005 / Fluxo Principal 3: o Portal atende ex-alunos (ativo = false).
+  it('200 — ex-aluno (ativo=false) consegue atualizar o próprio perfil', async () => {
+    mockedRepo.findByIdIncludeInactive.mockResolvedValue({
+      id_usuario: 5,
+      id_mentor: null,
+      ativo: false,
+    });
+    await expect(alunoSvc.atualizarPortalAluno(5, { nome: 'Nome' })).resolves.toEqual(
+      usuarioAtualizado,
     );
-    expect(mockedUsuarioSvc.atualizarDadosPessoais).not.toHaveBeenCalled();
+    expect(mockedUsuarioSvc.atualizarDadosPessoais).toHaveBeenCalledWith(
+      5,
+      expect.objectContaining({ nome: 'Nome' }),
+    );
   });
 
   // conflito 409─
@@ -307,7 +328,7 @@ describe('alunoService.atualizarPortalAluno — service (RF005)', () => {
   // erro interno
 
   it('propaga exceção do repositório sem engolir', async () => {
-    mockedRepo.findById.mockRejectedValue(new Error('DB connection failed'));
+    mockedRepo.findByIdIncludeInactive.mockRejectedValue(new Error('DB connection failed'));
     await expect(alunoSvc.atualizarPortalAluno(1, { nome: 'Nome' })).rejects.toThrow(
       'DB connection failed',
     );

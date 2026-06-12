@@ -2,9 +2,15 @@ import { Request, Response } from 'express';
 import { asyncHandler } from '../helpers/asyncHandler';
 import * as svc from '../services/mentoriaService';
 
-export const listar = asyncHandler(async (_req: Request, res: Response) => {
-  const mentorias = await svc.listarMentorias();
-  res.json(mentorias);
+export const listar = asyncHandler(async (req: Request, res: Response) => {
+  const idAluno = req.query.id_aluno ? Number(req.query.id_aluno) : undefined;
+  if (idAluno) {
+    const mentorias = await svc.listarMentoriasDoAluno(idAluno);
+    res.json(mentorias);
+  } else {
+    const mentorias = await svc.listarMentorias();
+    res.json(mentorias);
+  }
 });
 
 // lança NotFoundError se mentoria não existir

@@ -1,8 +1,16 @@
 import { Request, Response } from 'express';
 import { asyncHandler } from '../helpers/asyncHandler';
-import { BadRequestError } from '../errors/AppError';
+import { BadRequestError, NotFoundError } from '../errors/AppError';
 import * as svc from '../services/alunoService';
 import { AlunoFiltros } from '../repositories/alunoRepository';
+
+export const loginPorEmail = asyncHandler(async (req: Request, res: Response) => {
+  const email = (req.query.email as string || '').trim();
+  if (!email) throw new BadRequestError('E-mail é obrigatório');
+  const aluno = await svc.loginAluno(email);
+  if (!aluno) throw new NotFoundError('E-mail não encontrado ou sem acesso de aluno');
+  res.json(aluno);
+});
 
 export const listar = asyncHandler(async (req: Request, res: Response) => {
   const { nome, cpf, email, ativo } = req.query;
@@ -20,6 +28,7 @@ export const listar = asyncHandler(async (req: Request, res: Response) => {
   // indefinido, e o service aplica o default = true.
 
   const alunos = await svc.listarAlunos(filtros);
+  console.log(`[API] Listando ${alunos.length} alunos (Filtros: ${JSON.stringify(filtros)})`);
   res.json(alunos);
 });
 
@@ -49,15 +58,33 @@ export const buscarPerfil = asyncHandler(async (req: Request, res: Response) => 
   res.json(perfil);
 });
 
+export const buscarConquistas = asyncHandler(async (req: Request, res: Response) => {
+  const conquistas = await svc.buscarConquistas(Number(req.params.id));
+  res.json(conquistas);
+});
+
+// RF005 — Portal do Aluno: visualização dos próprios dados cadastrais (RN07, RN09)
+export const buscarPortal = asyncHandler(async (req: Request, res: Response) => {
+  const dados = await svc.buscarDadosPortal(Number(req.params.id));
+  res.json(dados);
+});
+
 export const atualizarPortal = asyncHandler(async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   if (isNaN(id)) throw new BadRequestError('ID inválido');
 
   // extrai apenas os campos permitidos para evitar sobrescrita de campos não autorizados
-  const { nome, email, senha, cpf } = req.body as svc.UpdatePortalData;
-  const usuario = await svc.atualizarPortalAluno(id, { nome, email, senha, cpf });
+  const {
+    nome, email, senha, cpf,
+    telefone, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria,
+  } = req.body as svc.UpdatePortalData;
+
+  const resultado = await svc.atualizarPortalAluno(id, {
+    nome, email, senha, cpf,
+    telefone, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria,
+  });
 
   // remove a senha do retorno — campo sensível nunca é exposto na resposta
-  const { senha: _omit, ...dadosPublicos } = usuario;
+  const { senha: _omit, ...dadosPublicos } = resultado as any;
   res.json(dadosPublicos);
 });

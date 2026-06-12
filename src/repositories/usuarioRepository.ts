@@ -1,11 +1,22 @@
 import { supabase } from '../db/supabaseClient';
 
+export interface CoordData {
+  area: string;
+  telefone?: string | null;
+  cargo?: string | null;
+  data_admissao?: string | null;
+  cidade_nascimento?: string | null;
+  estado_nascimento?: string | null;
+}
+
 export interface Usuario {
   id_usuario: number;
   nome: string;
   email: string;
-  senha: string;
+  senha?: string;
   cpf: string;
+  foto_url?: string;
+  coordenador?: CoordData | null;
 }
 
 export interface CreateUsuarioData {
@@ -13,6 +24,7 @@ export interface CreateUsuarioData {
   email: string;
   senha: string;
   cpf: string;
+  foto_url?: string;
 }
 
 export async function findAll(): Promise<Usuario[]> {
@@ -24,21 +36,41 @@ export async function findAll(): Promise<Usuario[]> {
   return data ?? [];
 }
 
+const COORD_FIELDS = 'area, telefone, cargo, data_admissao, cidade_nascimento, estado_nascimento';
+
 export async function findById(id: number): Promise<Usuario | null> {
   const { data, error } = await supabase
     .from('usuario')
-    .select('*')
+    .select(`id_usuario, nome, email, cpf, foto_url, coordenador(${COORD_FIELDS})`)
     .eq('id_usuario', id)
     .single();
   if (error && error.code !== 'PGRST116') throw error;
   return data ?? null;
 }
 
+export async function findCoordByEmail(email: string): Promise<Usuario | null> {
+  const { data, error } = await supabase
+    .from('usuario')
+    .select(`id_usuario, nome, email, cpf, foto_url, coordenador!inner(${COORD_FIELDS})`)
+    .eq('email', email)
+    .single();
+  if (error && error.code !== 'PGRST116') throw error;
+  return data ?? null;
+}
+
+export async function updateCoord(id: number, fields: Partial<CoordData>): Promise<void> {
+  const { error } = await supabase
+    .from('coordenador')
+    .update(fields)
+    .eq('id_usuario', id);
+  if (error) throw error;
+}
+
 export async function findByEmail(email: string): Promise<Usuario | null> {
   const { data, error } = await supabase
     .from('usuario')
     .select('*')
-    .eq('email', email)
+    .ilike('email', email)
     .single();
   if (error && error.code !== 'PGRST116') throw error;
   return data ?? null;

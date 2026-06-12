@@ -1,219 +1,267 @@
 # Inteli - Instituto de Tecnologia e Liderança
 
 <p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="/assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
+<a href="https://www.inteli.edu.br/"><img src="documents/others/assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
 </p>
 
-# Pulse Mais — SSOT
+<h1 align="center">Pulse Mais — SSOT (Single Source of Truth)</h1>
+
+<p align="center">
+<img src="assets/logoPulse.png" alt="Pulse Mais" height="90">
+</p>
 
 ## Grupo 01
 
-## :student: Integrantes:
+### :student: Integrantes
 
-- <a href="https://www.linkedin.com/">Nome do integrante 1</a>
-- <a href="https://www.linkedin.com/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/">Nome do integrante 3</a>
-- <a href="https://www.linkedin.com/">Nome do integrante 4</a>
-- <a href="https://www.linkedin.com/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/">Nome do integrante 6</a>
-- <a href="https://www.linkedin.com/">Nome do integrante 7</a>
+- <a href="https://www.linkedin.com/in/bernardo-bittencourt-27b8643aa">Bernardo de Assis Bittencourt e Silva</a>
+- <a href="https://www.linkedin.com/in/breno-gallego-martins/">Breno Gallego Martins</a>
+- <a href="https://www.linkedin.com/in/eric-ferraz-52069b3b8/">Eric Pimentel Ferraz</a>
+- <a href="https://www.linkedin.com/in/erika-vieira-tech/">Erika Vieira de Souza</a>
+- <a href="https://www.linkedin.com/in/gabriel-lorenzo-baglioli-de-loyola/">Gabriel Lorenzo Baglioli de Loyola</a>
+- <a href="https://www.linkedin.com/in/guilhermebarbosa-souza">Guilherme Barbosa de Souza</a>
+- <a href="https://www.linkedin.com/in/leticia-antunes-0a3a843aa/">Leticia Antunes de Freitas</a>
+- <a href="https://www.linkedin.com/in/matteus-haikal-86b2bb39b/">Matteus Ferreira Haikal Giglio</a>
 
-## :teacher: Professores:
+### :teacher: Professores
 
-### Orientador(a)
+**Orientador(a)**
 
-- <a href="https://www.linkedin.com/">Nome do professor 1</a>
+- <a href="https://www.linkedin.com/in/juliastateri/">Julia Stateri</a>
 
-### Instrutores
+**Instrutores**
 
-- <a href="https://www.linkedin.com/">Nome do professor 2</a>
-- <a href="https://www.linkedin.com/">Nome do professor 3</a>
-- <a href="https://www.linkedin.com/">Nome do professor 4</a>
-- <a href="https://www.linkedin.com/">Nome do professor 5</a>
-- <a href="https://www.linkedin.com/">Nome do professor 6</a>
+- <a href="https://www.linkedin.com/in/anacristinadossantos/">Ana Cristina dos Santos</a>
+- <a href="https://www.linkedin.com/in/zotovici/">Andréa Zotovici</a>
+- <a href="https://www.linkedin.com/in/fabiocassiosouza/">Fábio Cássio de Souza</a>
+- <a href="https://www.linkedin.com/in/fernando-pizzo-208b526a/">Fernando Pizzo Ribeiro</a>
+- <a href="https://www.linkedin.com/in/vanunes/">Vanessa Tavares Nunes</a>
 
-## 📝 Descrição
+---
 
-Aplicação web centralizada que atua como a Única Fonte da Verdade (SSOT) da Pulse Mais — organização sem fins lucrativos que forma jovens de baixa renda para carreiras em tecnologia. A plataforma consolida perfis de alunos, registros de jornada, indicadores de impacto e um portal de acesso restrito ao próprio jovem, eliminando a fragmentação de dados em planilhas e WhatsApp.
+## 📝 Visão geral do sistema
 
-## 📝 Link de demonstração
+A **Pulse Mais** é uma organização sem fins lucrativos que forma jovens de baixa renda para carreiras em tecnologia. Hoje seus dados ficam fragmentados em planilhas e conversas de WhatsApp, o que dificulta acompanhar a jornada dos alunos e medir o impacto da organização.
 
-_Coloque aqui o link para o vídeo de demonstração do projeto_
+Esta aplicação web atua como a **Única Fonte da Verdade (Single Source of Truth — SSOT)** da Pulse Mais. Ela centraliza, em um só lugar:
 
-## 📁 Estrutura de pastas
+- **Perfis de alunos e ex-alunos**, com histórico acadêmico e profissional;
+- **Registros da jornada** (frequência, atividades, entregas, avaliações e mentorias);
+- **Indicadores de impacto** consolidados em dashboards para a coordenação;
+- **Importação de dados** em massa via planilhas (CSV/XLSX);
+- **Portal de acesso restrito** em que o próprio jovem visualiza seus dados e conquistas.
 
-Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
+A arquitetura segue o padrão em camadas **Rotas → Controllers → Services → Repositories**, com o back-end em Node.js/Express + TypeScript e persistência no PostgreSQL gerenciado pelo Supabase.
 
-- <b>assets</b>: aqui estão os arquivos relacionados a elementos não-estruturados deste repositório, como imagens.
+> 📄 Documentação completa do produto e da arquitetura: **[Web Application Document (WAD)](documents/wad.md)**.
 
-- <b>documentos</b>: aqui estão todos os documentos do projeto, como o Web Application Document (WAD) e o arquivo `migration.sql` com a estrutura do banco de dados.
+### 🏗 Diagrama de arquitetura
 
-- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto de aplicação web.
-  - `app.ts` — configuração do Express (rotas e middlewares)
-  - `server.ts` — ponto de entrada que sobe o servidor
-  - `db/` — conexão com o banco de dados Supabase
-  - `controllers/` — recebem as requisições HTTP
-  - `services/` — regras de negócio do sistema
-  - `repositories/` — consultas SQL no banco de dados
-  - `models/` — tipos e interfaces TypeScript das entidades
-  - `routes/` — definição de URLs e métodos HTTP
-  - `middlewares/` — tratamento global de erros
-  - `helpers/` — funções auxiliares reutilizáveis
-  - `errors/` — classes de erros customizados
+<p align="center">
+<img src="documents/others/assets/diagramaArquitetura.png" alt="Diagrama de arquitetura da aplicação Pulse Mais" width="720">
+</p>
 
-- <b>README.md</b>: arquivo que serve como guia introdutório e explicação geral sobre o projeto (o mesmo arquivo que você está lendo agora).
+> Imagem em alta resolução: [`documents/others/assets/diagramaArquitetura.png`](documents/others/assets/diagramaArquitetura.png). O detalhamento de cada camada está na seção de arquitetura do [WAD](documents/wad.md).
 
-## 💻 Configuração para desenvolvimento e execução do código
+## 🎬 Demonstração e deploy
 
-Aqui encontram-se todas as instruções necessárias para configurar o ambiente de desenvolvimento e rodar o projeto na sua máquina.
+- **Vídeo de demonstração:** _em breve_ (link será adicionado quando o vídeo for gravado).
+- **Ambiente de deploy:** _em breve_ (URL pública será adicionada após a publicação).
 
-### Pré-requisitos
+## 🛠 Tecnologias utilizadas
+
+| Camada | Tecnologias |
+| --- | --- |
+| **Linguagem** | TypeScript |
+| **Runtime** | Node.js (18+) |
+| **Servidor web** | Express 4 |
+| **Banco de dados** | PostgreSQL (gerenciado via Supabase) |
+| **Acesso a dados** | `pg` (Pool) e cliente `@supabase/supabase-js` |
+| **Views / templates** | EJS + páginas HTML estáticas |
+| **Importação de planilhas** | `csv-parser`, `xlsx`, `multer` (upload) |
+| **E-mail** | `nodemailer` (SMTP) |
+| **Autenticação / hashing** | `bcryptjs` |
+| **Configuração** | `dotenv` |
+| **Testes** | Jest, `ts-jest`, Supertest |
+| **Dev tooling** | `tsx` (hot reload), `tsc`, Husky + Commitlint (Conventional Commits) |
+
+## ✅ Pré-requisitos
 
 Antes de começar, verifique se você tem instalado:
 
-- **Node.js** versão 18 ou superior → [nodejs.org](https://nodejs.org/)
-  - Para verificar: abra o terminal e digite `node -v`
-- **Git** → [git-scm.com](https://git-scm.com/)
-  - Para verificar: `git -v`
+- **Node.js** versão 18 ou superior → [nodejs.org](https://nodejs.org/) — verifique com `node -v`
+- **npm** (vem junto com o Node) — verifique com `npm -v`
+- **Git** → [git-scm.com](https://git-scm.com/) — verifique com `git -v`
 - **VSCode** (recomendado) → [code.visualstudio.com](https://code.visualstudio.com/)
+- Acesso ao projeto no **[Supabase](https://supabase.com/)** (ou um banco PostgreSQL próprio) para obter as credenciais do `.env`.
 
----
+## 💻 Configuração e execução
 
 ### Passo a passo
 
 **1. Clone o repositório**
 
-Abra o terminal e rode:
-
 ```sh
-git clone [URL DO REPOSITÓRIO NO GITLAB]
+git clone https://git.inteli.edu.br/graduacao/2026-1b/t29/g01.git
 cd g01
 ```
 
-> Substitua `[URL DO REPOSITÓRIO NO GITLAB]` pela URL do projeto no GitLab do grupo.
-
 **2. Instale as dependências**
-
-Dentro da pasta do projeto, rode:
 
 ```sh
 npm install
 ```
 
-Aguarde terminar. Vai aparecer algo como `added 123 packages`.
+Aguarde terminar — vai aparecer algo como `added 123 packages`. Esse passo só precisa ser repetido quando alguém adicionar uma nova dependência.
 
-**3. Configure o arquivo .env**
+**3. Configure o arquivo `.env`**
 
-O projeto precisa de um arquivo `.env` com as chaves do Supabase. Esse arquivo **não está no GitLab** por segurança — cada pessoa precisa criar o seu a partir do modelo.
-
-Copie o arquivo de modelo:
+O projeto precisa de um arquivo `.env` na raiz com as credenciais do Supabase. Esse arquivo **não está versionado** (já está no `.gitignore`) — cada pessoa cria o seu a partir do modelo `.env.example`:
 
 ```sh
-# No terminal (Mac/Linux):
+# Mac/Linux
 cp .env.example .env
 
-# No Windows (PowerShell):
+# Windows (PowerShell)
 copy .env.example .env
 ```
 
-Abra o arquivo `.env` recém-criado no VSCode. Ele vai estar assim:
+Em seguida, preencha os valores conforme a seção **🔑 Variáveis de ambiente** abaixo.
 
-```
-SUPABASE_URL=https://xxxx.supabase.co
-SUPABASE_ANON_KEY=seu_anon_key_aqui
-SUPABASE_SERVICE_ROLE_KEY=seu_service_role_key_aqui
-PORT=3000
-```
+> ⚠️ Os valores reais (chaves do Supabase, SMTP) **não ficam no repositório**. Peça-os a um membro do time que já tem acesso. Nunca faça commit do arquivo `.env`.
 
-Agora preencha cada valor:
-
-- **`SUPABASE_URL`** — URL do projeto no Supabase. Exemplo: `https://abcdefgh.supabase.co`
-- **`SUPABASE_ANON_KEY`** — Chave publica do projeto (anon/publishable)
-- **`SUPABASE_SERVICE_ROLE_KEY`** — Chave secreta do projeto (recomendado para testes com escrita)
-
-> Opcional: voce pode usar `SUPABASE_KEY` no lugar de `SUPABASE_ANON_KEY`.
-
-> ⚠️ **Peca os valores para o Bernardo ou Matteus no grupo do WhatsApp.** Nunca suba o arquivo `.env` para o GitLab — ele já está no `.gitignore`.
-
-**Como quem tem acesso ao Supabase encontra as chaves:**
-
-1. Acesse [supabase.com](https://supabase.com) e abra o projeto
-2. No menu lateral esquerdo, clique em **Settings** (ícone de engrenagem)
-3. Clique em **API Keys**
-4. Role a pagina ate a secao **Legacy anon, service_role API keys**
-5. Copie a `SUPABASE_URL`, o `anon`/`publishable` (para `SUPABASE_ANON_KEY`) e o `service_role` (para `SUPABASE_SERVICE_ROLE_KEY`)
-
-**4. Suba o servidor**
+**4. Suba o servidor (modo desenvolvimento)**
 
 ```sh
 npm run dev
 ```
 
-Se tudo estiver certo, você vai ver no terminal:
+Se tudo estiver certo, o terminal mostra:
 
 ```
 🚀 Servidor rodando em http://localhost:3000
    Health check: http://localhost:3000/health
 ```
 
+O servidor precisa ficar rodando neste terminal enquanto você usa a aplicação. `Ctrl+C` encerra; rode `npm run dev` de novo para subir.
+
 **5. Verifique se está funcionando**
 
-Com o `npm run dev` rodando (passo 4), abra o navegador e acesse:
+Com o servidor no ar, acesse no navegador:
 
-- `http://localhost:3000/health` → deve mostrar `{"status":"ok","project":"Pulse Mais G01"}`
-- `http://localhost:3000/alunos` → deve mostrar `[]` ou uma lista de alunos
-- `http://localhost:3000/docs` → documentação navegável de todos os endpoints da API (mesma página descrita na seção 3.7 do WAD)
+- `http://localhost:3000/health` → deve retornar `{"status":"ok","db":"connected","project":"Pulse Mais G01"}`
+- `http://localhost:3000/alunos` → retorna `[]` ou a lista de alunos
+- `http://localhost:3000/docs` → documentação navegável de todos os endpoints da API
+- `http://localhost:3000/` → front-end (páginas estáticas em `pages/`)
 
-Se aparecer qualquer um dos três, está funcionando! ✅
+### Execução com o banco de dados
 
-> ⚠️ **Os dois comandos são obrigatórios para visualizar qualquer coisa em `localhost:3000`:**
->
-> 1. **`npm install`** (passo 2) — instala todas as dependências do projeto na pasta `node_modules`. Sem isso, o servidor nem sobe (`Cannot find module ...`). Só precisa rodar uma vez após clonar o repositório, ou de novo quando alguém adicionar uma nova dependência.
-> 2. **`npm run dev`** (passo 4) — sobe o servidor Express. Precisa ficar rodando em um terminal aberto enquanto você usa as URLs do `localhost:3000`. Se fechar o terminal ou apertar `Ctrl+C`, o servidor para e as URLs ficam inacessíveis — basta rodar `npm run dev` de novo para subir.
->
-> Se você baixou o repositório agora ou trocou de branch e algo deu errado ao subir o servidor, rode `npm install` antes de tentar de novo.
+A aplicação se conecta ao **PostgreSQL** de duas formas, dependendo do que está em uso:
 
----
+- **Cliente Supabase** (`@supabase/supabase-js`) — usado pela maior parte das consultas; precisa de `SUPABASE_URL` + uma chave (`SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_KEY` ou `SUPABASE_ANON_KEY`).
+- **Pool `pg`** (conexão direta) — usado por migrações e alguns testes de integração; precisa de `DATABASE_URL`.
+
+**Rodar as migrações** (cria/atualiza a estrutura de tabelas a partir de `src/db/migrations/migration.sql`):
+
+```sh
+npm run migrate
+```
+
+> O script de migração lê a `DATABASE_URL`. Em produção (`NODE_ENV=production`) a conexão usa SSL automaticamente.
+
+Para testar apenas a conexão com o banco:
+
+```sh
+npm run test:connection
+```
 
 ### Comandos disponíveis
 
-| Comando                 | O que faz                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------- |
-| `npm run dev`           | Sobe o servidor em modo desenvolvimento (reinicia automaticamente ao salvar) |
-| `npm run build`         | Compila o TypeScript para JavaScript                                         |
-| `npm test`              | Roda os testes automatizados                                                 |
-| `npm run test:watch`    | Roda os testes e fica observando mudanças                                    |
-| `npm run test:coverage` | Roda os testes e mostra a cobertura de código                                |
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Sobe o servidor em modo desenvolvimento (reinicia ao salvar) |
+| `npm run build` | Compila o TypeScript (`src/`) para JavaScript (`dist/`) |
+| `npm start` | Roda a versão compilada (`dist/server.js`) — use após `npm run build` |
+| `npm run migrate` | Executa as migrações do banco de dados |
+| `npm test` | Roda toda a suíte de testes |
+| `npm run test:connection` | Testa apenas a conexão com o PostgreSQL |
+| `npm run test:watch` | Roda os testes observando mudanças |
+| `npm run test:coverage` | Roda os testes e mostra a cobertura de código |
 
----
+## 🔑 Variáveis de ambiente
 
-### Problemas comuns
+Todas as variáveis ficam no arquivo `.env` na raiz do projeto. Use o `.env.example` como modelo. **Os exemplos abaixo são fictícios — nunca exponha valores reais de produção.**
 
-**"Cannot find module" ou erro de dependência**  
+| Variável | Obrigatória | Descrição | Exemplo |
+| --- | --- | --- | --- |
+| `SUPABASE_URL` | Sim | URL base do projeto no Supabase | `https://abcdefgh.supabase.co` |
+| `SUPABASE_ANON_KEY` | Sim* | Chave pública (anon). Segura para o front-end com RLS habilitado | `eyJhbGciOiJIUz...` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Recomendada | Chave secreta (service_role). **Somente back-end — nunca expor no front-end.** Recomendada para testes com escrita | `eyJhbGciOiJIUz...` |
+| `SUPABASE_KEY` | Opcional | Alternativa a `SUPABASE_ANON_KEY` (mesma função) | `eyJhbGciOiJIUz...` |
+| `DATABASE_URL` | Sim (migrações/testes) | String de conexão direta ao PostgreSQL, usada pelo pool `pg` e pelas migrações | `postgresql://postgres:senha@db.abcdefgh.supabase.co:5432/postgres` |
+| `PORT` | Não (padrão `3000`) | Porta em que o servidor Express roda | `3000` |
+| `SMTP_HOST` | Não | Servidor SMTP para envio de e-mails. Em branco no dev → e-mails só são logados no console | `smtp.exemplo.com` |
+| `SMTP_PORT` | Não | Porta do servidor SMTP | `587` |
+| `SMTP_USER` | Não | Usuário de autenticação SMTP | `seu_usuario@exemplo.com` |
+| `SMTP_PASS` | Não | Senha de autenticação SMTP | `sua_senha_smtp` |
+| `SMTP_FROM` | Não | Remetente exibido nos e-mails enviados | `noreply@pulsemais.com.br` |
+
+> \* É necessário ao menos **uma** chave do Supabase. A aplicação tenta, nesta ordem: `SUPABASE_SERVICE_ROLE_KEY` → `SUPABASE_KEY` → `SUPABASE_ANON_KEY`.
+
+**Onde encontrar as chaves do Supabase:** Acesse [supabase.com](https://supabase.com) → abra o projeto → **Settings** (engrenagem) → **API Keys** → seção **Legacy anon, service_role API keys**. Copie a `URL`, o `anon`/`publishable` e o `service_role`. A `DATABASE_URL` fica em **Settings → Database → Connection string**.
+
+## 📁 Estrutura de pastas
+
+```
+g01/
+├── assets/                 # Imagens e elementos estáticos (logo, ícones)
+├── css/                    # Folhas de estilo das páginas do front-end
+├── js/                     # Scripts do front-end (uma por página/tela)
+├── pages/                  # Páginas HTML do front-end (dashboards, perfis, login...)
+├── documents/              # Documentação do projeto
+│   ├── wad.md              #   Web Application Document (WAD) — documento principal
+│   └── others/             #   Diagramas, artefatos, padrões e materiais de apoio
+│       └── assets/         #     Imagens dos diagramas (arquitetura, ER, casos de uso)
+├── src/                    # Código-fonte do back-end
+│   ├── server.ts           #   Ponto de entrada — sobe o servidor Express
+│   ├── app.ts              #   Configuração do Express (middlewares e rotas)
+│   ├── routes/             #   Define URLs e métodos HTTP de cada recurso
+│   ├── controllers/        #   Recebem as requisições HTTP e devolvem respostas
+│   ├── services/           #   Regras de negócio do sistema
+│   ├── repositories/       #   Consultas ao banco de dados
+│   ├── db/                 #   Conexão com o banco (pool pg, cliente Supabase) e migrações
+│   │   └── migrations/     #     migration.sql e script de migração
+│   ├── middlewares/        #   Tratamento global de erros
+│   ├── helpers/            #   Funções auxiliares reutilizáveis (ex: asyncHandler)
+│   ├── errors/             #   Classes de erro customizadas (AppError)
+│   ├── docs/               #   Documentação navegável da API (/docs)
+│   ├── views/              #   Templates EJS renderizados pelo servidor
+│   └── tests/              #   Testes unitários e de integração (Jest)
+├── .env.example            # Modelo de variáveis de ambiente
+├── package.json            # Dependências e scripts npm
+├── tsconfig.json           # Configuração do TypeScript
+└── README.md               # Este arquivo
+```
+
+## 🐛 Problemas comuns
+
+**"Cannot find module" ou erro de dependência**
 → Rode `npm install` novamente.
 
-**Erro de conexao com o banco de dados** (`db: disconnected` no `/health`)  
-→ Verifique se o arquivo `.env` existe na raiz da pasta `g01` e se `SUPABASE_URL` e `SUPABASE_ANON_KEY` estao preenchidas corretamente (sem espacos nem aspas extras). Se tiver, confira `SUPABASE_SERVICE_ROLE_KEY`.
+**`db: disconnected` no `/health`**
+→ Verifique se o `.env` existe na raiz e se `SUPABASE_URL` e a chave do Supabase estão corretas (sem espaços nem aspas extras).
 
-**Porta 3000 já em uso**  
-→ Mude o valor de `PORT` no `.env` para `3001` ou outro número.
+**Porta 3000 já em uso**
+→ Mude o valor de `PORT` no `.env` para `3001` (ou outro número).
 
-**"tsx: command not found"**  
+**`tsx: command not found`**
 → Rode `npm install` novamente.
 
 ## 🗃 Histórico de lançamentos
 
-- 0.2.0 - XX/XX/2026
-  - Primeira versão funcional do backend (Artefato 8)
-- 0.1.0 - XX/XX/2026
-  - Estrutura inicial do projeto, modelagem do banco de dados e wireframes
+- **0.2.0** — Segunda versão funcional do back-end: fluxos principais operando (alunos, eventos, mentorias, dashboards, importação) e documentação da API em `/docs`.
+- **0.1.0** — Estrutura inicial do projeto, modelagem do banco de dados e wireframes.
 
-## 📋 Licença/License
+## 📋 Licença
 
-```
-Alunos inteli (remover essa observação do readme.md após leitura e execução, junto com o link para o tutorial):
-
-1. Siga o tutorial para criação da licença: https://drive.google.com/file/d/1hXWLHUhjBkPVuGqeE2LZKozFntnJZzlx/view
-```
-
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Intelihub/Template_M2/">MODELO GIT INTELI</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.yggbrasil.com.br/vr">Inteli, Nome do integrante 1, Nome do integrante 2, Nome do integrante 3, Nome do integrante 4, Nome do integrante 5, Nome do integrante 6, Nome do integrante 7</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Intelihub/Template_M2/">MODELO GIT INTELI</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/">Inteli e Grupo 01</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>

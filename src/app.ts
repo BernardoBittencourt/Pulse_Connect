@@ -1,4 +1,5 @@
 import express from 'express';
+import path from 'path';
 import { errorHandler } from './middlewares/errorHandler';
 import { supabase } from './db/supabaseClient';
 import { usuarioRoutes } from './routes/usuarioRoutes';
@@ -13,11 +14,20 @@ import { avaliacaoRoutes } from './routes/avaliacaoRoutes';
 import { dashboardRoutes } from './routes/dashboardRoutes';
 import { atividadeRoutes } from './routes/atividadeRoutes';
 import { importacaoRoutes } from './routes/importacaoRoutes';
+import { matriculaRoutes } from './routes/matriculaRoutes';
+import { participaEventoRoutes } from './routes/participaEventoRoutes';
+import { gerenciaRoutes } from './routes/gerenciaRoutes';
+import { anotacaoPrivadaRoutes } from './routes/anotacaoPrivadaRoutes';
+import { oportunidadeRoutes } from './routes/oportunidadeRoutes';
+import { frequenciaRoutes } from './routes/frequenciaRoutes';
 import { apiDocsHtml } from './docs/apiDocs';
 
 const app = express();
 
-app.use(express.json());
+app.use(express.json({ limit: '5mb' }));
+
+// Servir arquivos estáticos (Frontend)
+app.use(express.static(path.join(__dirname, '../')));
 
 app.get("/health", async (_req, res) => {
   try {
@@ -46,6 +56,12 @@ app.use('/avaliacoes', avaliacaoRoutes);
 app.use('/dashboard', dashboardRoutes);
 app.use('/atividades', atividadeRoutes);
 app.use('/importacao', importacaoRoutes);
+app.use('/matriculas', matriculaRoutes);
+app.use('/participacoes-evento', participaEventoRoutes);
+app.use('/gerencias', gerenciaRoutes);
+app.use('/anotacoes', anotacaoPrivadaRoutes);
+app.use('/oportunidades', oportunidadeRoutes);
+app.use('/frequencia', frequenciaRoutes);
 
 app.get('/docs', (_req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

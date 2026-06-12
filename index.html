@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Mais — Login</title>
+  <meta name="description" content="Plataforma de gestão de alunos da Pulse Mais. Faça login para acessar.">
+  <link rel="icon" type="image/png" href="assets/images/logoAzul.png">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Painel esquerdo: identidade visual -->
+  <div class="left">
+    <span class="left-deco left-deco--tl" aria-hidden="true"></span>
+    <span class="left-deco left-deco--bl" aria-hidden="true"></span>
+
+    <div class="left__logo">
+      <img src="assets/images/logo.png" alt="Logo Pulse Mais" onerror="this.style.display='none'">
+      <span class="left__logo-text">PULSE MAIS</span>
+    </div>
+    <span class="left__connect">PULSE <em class="left__connect-em">CONNECT</em></span>
+    <p class="left__subtitle">
+      Conectando talentos, construindo futuros.
+    </p>
+  </div>
+
+  <!-- Painel direito: formulário de login -->
+  <div class="right">
+    <h2>BEM-VINDO(A)!</h2>
+    <p class="subtitulo">Faça login para acessar sua conta</p>
+
+    <form id="loginForm">
+
+      <div class="input-group">
+        <label for="email">E-mail</label>
+        <input
+          type="text"
+          id="email"
+          name="email"
+          placeholder="seuemail@pulsemais.org"
+          required
+        >
+      </div>
+
+      <!-- Mensagem de erro (fica oculta até ser ativada pelo JS) -->
+      <p class="mensagem-erro" id="mensagemErro">
+        E-mail não encontrado. Verifique e tente novamente.
+      </p>
+
+      <button type="submit" class="btn-entrar" id="btnEntrar">
+        Entrar
+      </button>
+
+    </form>
+  </div>
+
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>
