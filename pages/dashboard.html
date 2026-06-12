@@ -54,6 +54,19 @@
       <p>Acompanhamento de impacto e engajamento dos alunos Pulse Mais.</p>
     </div>
 
+    <!-- Filtros -->
+    <div class="dashboard-filters">
+      <div class="dash-filter-group">
+        <button class="dash-filter-btn active" data-category="todas">Todas</button>
+        <button class="dash-filter-btn" data-category="conectado">Conectado</button>
+        <button class="dash-filter-btn" data-category="capacitado">Capacitado</button>
+        <button class="dash-filter-btn" data-category="transformado">Transformado</button>
+      </div>
+      <select class="dash-filter-select" id="filtroAno">
+        <option value="todos">Todos os anos</option>
+      </select>
+    </div>
+
     <div class="dashboard-content">
       
       <!-- SEÇÃO: INDICADORES DE IMPACTO -->
@@ -74,7 +87,7 @@
             <span class="indicador-card__label">Transformados</span>
           </article>
           <article class="indicador-card indicador-card--green">
-            <span class="indicador-card__valor" id="valMentores">78</span>
+            <span class="indicador-card__valor" id="valMentores">—</span>
             <span class="indicador-card__label">Mentores</span>
           </article>
         </div>
@@ -82,8 +95,9 @@
         <div class="graficos-container">
           <div class="grafico-card">
             <h3>Distribuição de Alunos</h3>
-            <div style="position:relative; height:300px;">
+            <div id="graficoPizzaWrapper" style="position:relative; height:300px;">
               <canvas id="graficoPizza"></canvas>
+              <p id="graficoPizzaSemDados" style="display:none; color:var(--color-text-support); font-size:14px; text-align:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:100%;">Nenhum aluno para os filtros selecionados.</p>
             </div>
           </div>
           <div class="grafico-card">

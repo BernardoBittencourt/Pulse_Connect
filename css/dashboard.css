@@ -3,9 +3,67 @@
 
 /* Alinhamento de margens laterais conforme o padrão */
 .page-header,
+.dashboard-filters,
 .dashboard-content {
   margin-left: 48px;
   margin-right: 48px;
+}
+
+/* Barra de filtros */
+.dashboard-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.dash-filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dash-filter-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Poppins', sans-serif;
+}
+
+.dash-filter-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.dash-filter-btn.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.dash-filter-select {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-size: 13px;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.dash-filter-select:focus,
+.dash-filter-select:hover {
+  border-color: var(--color-accent);
 }
 
 .dashboard-section {
@@ -134,6 +192,7 @@
 
 @media (max-width: 768px) {
   .page-header,
+  .dashboard-filters,
   .dashboard-content {
     margin-left: 0;
     margin-right: 0;

@@ -236,9 +236,8 @@ function previewFoto(input) {
 
 function logout() {
   if (confirm('Deseja realmente sair?')) {
-    localStorage.removeItem('nomeUsuario');
-    localStorage.removeItem('perfilUsuario');
-    localStorage.removeItem('idAluno');
+    ['pulsemais_token', 'pulsemais_usuario', 'nomeUsuario', 'perfilUsuario', 'idAluno', 'usuarioId', 'emailUsuario']
+      .forEach(function (k) { localStorage.removeItem(k); });
     window.location.href = '../index.html';
   }
 }

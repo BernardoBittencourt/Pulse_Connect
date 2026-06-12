@@ -6,58 +6,148 @@ document.addEventListener('DOMContentLoaded', function() {
     if (av) av.src = fotoCoord;
   }
 
-  const nomeUsuario = localStorage.getItem('nomeUsuario') || 'C';
-  const nomeCoord   = document.getElementById('nomeCoord');
-  if (nomeCoord) nomeCoord.textContent = nomeUsuario;
+  let todosAlunos = [];
+  let frequenciasCache = {};
+  let categoriaSelecionada = 'todas';
+  let anoSelecionado = 'todos';
+  let pizzaChart = null;
 
   // =============================================
-  // INDICADORES DE IMPACTO
+  // INICIALIZAÇÃO
   // =============================================
-  async function carregarIndicadores() {
+  async function inicializar() {
+    await Promise.all([carregarAlunos(), carregarBarrasEstatico(), carregarMentores()]);
+  }
+
+  async function carregarMentores() {
     try {
-      const response = await fetch('/dashboard');
-      if (!response.ok) throw new Error('Erro ' + response.status);
-      const data = await response.json();
-
-      const elConectados    = document.getElementById('valConectados');
-      const elCapacitados   = document.getElementById('valCapacitados');
-      const elTransformados = document.getElementById('valTransformados');
-      const elMentores      = document.getElementById('valMentores');
-
-      if (elConectados)    elConectados.textContent    = data.total_conectados   ?? 0;
-      if (elCapacitados)   elCapacitados.textContent   = data.total_capacitados  ?? 0;
-      if (elTransformados) elTransformados.textContent = data.total_transformados ?? 0;
-      if (elMentores)      elMentores.textContent      = '—';
-
-      renderizarPizza(data);
-      renderizarBarras(data.concluintes_por_programa ?? []);
-    } catch (error) {
-      console.error('Erro ao carregar indicadores:', error);
+      const res = await fetch('/mentores');
+      if (!res.ok) throw new Error('Erro ' + res.status);
+      const mentores = await res.json();
+      const el = document.getElementById('valMentores');
+      if (el) el.textContent = mentores.length;
+    } catch (err) {
+      console.error('Erro ao carregar mentores:', err);
+      const el = document.getElementById('valMentores');
+      if (el) el.textContent = '—';
     }
   }
 
-  function renderizarPizza(data) {
-    const ctx = document.getElementById('graficoPizza');
-    if (!ctx) return;
+  async function carregarAlunos() {
+    try {
+      const res = await fetch('/alunos');
+      if (!res.ok) throw new Error('Erro ' + res.status);
+      todosAlunos = await res.json();
 
-    const labels  = ['Conectados', 'Capacitados', 'Transformados'];
-    const valores  = [
-      data.total_conectados   ?? 0,
-      data.total_capacitados  ?? 0,
-      data.total_transformados ?? 0
-    ];
+      popularFiltroAno();
 
-    if (valores.every(function(v) { return v === 0; })) {
-      ctx.parentElement.innerHTML = '<p style="color:var(--color-text-support);font-size:14px;text-align:center;margin:auto;">Nenhum aluno cadastrado.</p>';
+      // Pré-carrega frequências de todos em paralelo
+      const freqs = await Promise.all(
+        todosAlunos.map(function(a) {
+          return fetch('/frequencia?id_aluno=' + a.id_usuario)
+            .then(function(r) { return r.ok ? r.json() : []; })
+            .catch(function() { return []; });
+        })
+      );
+      todosAlunos.forEach(function(a, i) {
+        frequenciasCache[a.id_usuario] = freqs[i];
+      });
+
+      aplicarFiltros();
+    } catch (err) {
+      console.error('Erro ao carregar alunos:', err);
+    }
+  }
+
+  async function carregarBarrasEstatico() {
+    try {
+      const res = await fetch('/dashboard');
+      if (!res.ok) throw new Error('Erro ' + res.status);
+      const data = await res.json();
+      renderizarBarras(data.concluintes_por_programa ?? []);
+    } catch (err) {
+      console.error('Erro ao carregar dashboard:', err);
+    }
+  }
+
+  // =============================================
+  // FILTROS
+  // =============================================
+  function popularFiltroAno() {
+    const anos = [...new Set(
+      todosAlunos
+        .map(function(a) { return a.data_ingresso ? new Date(a.data_ingresso).getFullYear() : null; })
+        .filter(Boolean)
+    )].sort(function(a, b) { return b - a; });
+
+    const select = document.getElementById('filtroAno');
+    if (!select) return;
+    anos.forEach(function(ano) {
+      const opt = document.createElement('option');
+      opt.value = String(ano);
+      opt.textContent = String(ano);
+      select.appendChild(opt);
+    });
+  }
+
+  function aplicarFiltros() {
+    const filtrados = todosAlunos.filter(function(a) {
+      const prog = (a.programa_ingresso || '').toLowerCase();
+      const matchCat = categoriaSelecionada === 'todas' || prog.includes(categoriaSelecionada);
+
+      const ano = a.data_ingresso ? new Date(a.data_ingresso).getFullYear() : null;
+      const matchAno = anoSelecionado === 'todos' || String(ano) === anoSelecionado;
+
+      return matchCat && matchAno;
+    });
+
+    renderizarIndicadores(filtrados);
+    renderizarTabelaEvasao(filtrados);
+  }
+
+  // =============================================
+  // INDICADORES
+  // =============================================
+  function renderizarIndicadores(alunos) {
+    const conectados    = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('conectado'); }).length;
+    const capacitados   = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('capacitado'); }).length;
+    const transformados = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('transformado'); }).length;
+
+    var elC = document.getElementById('valConectados');
+    var elCap = document.getElementById('valCapacitados');
+    var elT = document.getElementById('valTransformados');
+    if (elC)   elC.textContent   = conectados;
+    if (elCap) elCap.textContent = capacitados;
+    if (elT)   elT.textContent   = transformados;
+
+    renderizarPizza(conectados, capacitados, transformados);
+  }
+
+  function renderizarPizza(conectados, capacitados, transformados) {
+    const canvas   = document.getElementById('graficoPizza');
+    const semDados = document.getElementById('graficoPizzaSemDados');
+    if (!canvas) return;
+
+    if (pizzaChart) {
+      pizzaChart.destroy();
+      pizzaChart = null;
+    }
+
+    if (conectados + capacitados + transformados === 0) {
+      canvas.style.display = 'none';
+      if (semDados) semDados.style.display = 'block';
       return;
     }
 
-    new Chart(ctx.getContext('2d'), {
+    canvas.style.display = 'block';
+    if (semDados) semDados.style.display = 'none';
+
+    pizzaChart = new Chart(canvas.getContext('2d'), {
       type: 'pie',
       data: {
-        labels: labels,
+        labels: ['Conectados', 'Capacitados', 'Transformados'],
         datasets: [{
-          data: valores,
+          data: [conectados, capacitados, transformados],
           backgroundColor: ['#003870', '#25B057', '#F59E0B'],
           borderWidth: 2,
           borderColor: '#ffffff'
@@ -82,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!ctx || !wrapper) return;
 
     if (!concluintes || concluintes.length === 0) {
-      wrapper.innerHTML = '<p style="color:var(--color-text-support);font-size:14px;text-align:center;margin:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">Nenhum programa concluído ainda.</p>';
+      wrapper.innerHTML = '<p style="color:var(--color-text-support);font-size:14px;text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;">Nenhum programa concluído ainda.</p>';
       return;
     }
 
@@ -111,88 +201,86 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // =============================================
-  // TABELA DE EVASÃO — ordenada por frequência ASC
+  // TABELA DE EVASÃO
   // =============================================
-  async function carregarTabelaEvasao() {
+  function renderizarTabelaEvasao(alunos) {
     const tbody = document.getElementById('tabelaEvasao');
     if (!tbody) return;
 
-    try {
-      const response = await fetch('/alunos');
-      if (!response.ok) throw new Error('Erro ' + response.status);
-      const alunos = await response.json();
+    if (!alunos || alunos.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--color-text-support);padding:20px;">Nenhum aluno encontrado para os filtros selecionados.</td></tr>';
+      return;
+    }
 
-      if (!alunos || alunos.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--color-text-support);padding:20px;">Nenhum aluno ativo cadastrado.</td></tr>';
-        return;
+    var linhas = alunos.map(function(a) {
+      var nome      = a.usuario ? a.usuario.nome : '—';
+      var prog      = a.programa_ingresso || '—';
+      var ini       = nome.split(' ').map(function(p) { return p[0]; }).slice(0, 2).join('').toUpperCase();
+      var registros = Array.isArray(frequenciasCache[a.id_usuario]) ? frequenciasCache[a.id_usuario] : [];
+      var total     = registros.length;
+      var presentes = registros.filter(function(r) { return r.status === 'presente'; }).length;
+      var pct       = total > 0 ? Math.round((presentes / total) * 100) : null;
+      return { nome: nome, prog: prog, ini: ini, pct: pct };
+    });
+
+    linhas.sort(function(a, b) {
+      if (a.pct === null && b.pct === null) return 0;
+      if (a.pct === null) return 1;
+      if (b.pct === null) return -1;
+      return a.pct - b.pct;
+    });
+
+    tbody.innerHTML = linhas.map(function(l) {
+      var freqTexto, freqCor, priorizacao;
+
+      if (l.pct === null) {
+        freqTexto   = 'Sem registro';
+        freqCor     = 'var(--color-text-support)';
+        priorizacao = '<span class="badge badge--pendente">Em acompanhamento</span>';
+      } else if (l.pct < 50) {
+        freqTexto   = l.pct + '%';
+        freqCor     = 'var(--color-danger)';
+        priorizacao = '<span class="badge badge--inativo">Risco de evasão</span>';
+      } else if (l.pct < 75) {
+        freqTexto   = l.pct + '%';
+        freqCor     = 'var(--color-warning)';
+        priorizacao = '<span class="badge badge--pendente">Atenção</span>';
+      } else {
+        freqTexto   = l.pct + '%';
+        freqCor     = 'var(--color-accent)';
+        priorizacao = '<span class="badge badge--ativo">Regular</span>';
       }
 
-      // Busca frequência de todos em paralelo
-      const frequencias = await Promise.all(
-        alunos.map(function(a) {
-          return fetch('/frequencia?id_aluno=' + a.id_usuario)
-            .then(function(r) { return r.ok ? r.json() : []; })
-            .catch(function() { return []; });
-        })
-      );
-
-      // Monta objetos com percentual calculado para ordenação
-      var linhas = alunos.map(function(a, i) {
-        var nome      = a.usuario ? a.usuario.nome : '—';
-        var prog      = a.programa_ingresso || '—';
-        var ini       = nome.split(' ').map(function(p) { return p[0]; }).slice(0, 2).join('').toUpperCase();
-        var registros = Array.isArray(frequencias[i]) ? frequencias[i] : [];
-        var total     = registros.length;
-        var presentes = registros.filter(function(r) { return r.status === 'presente'; }).length;
-        var pct       = total > 0 ? Math.round((presentes / total) * 100) : null;
-        return { nome: nome, prog: prog, ini: ini, pct: pct };
-      });
-
-      // Ordena: menor % primeiro; sem registro (null) por último
-      linhas.sort(function(a, b) {
-        if (a.pct === null && b.pct === null) return 0;
-        if (a.pct === null) return 1;
-        if (b.pct === null) return -1;
-        return a.pct - b.pct;
-      });
-
-      tbody.innerHTML = linhas.map(function(l) {
-        var freqTexto, freqCor, priorizacao;
-
-        if (l.pct === null) {
-          freqTexto   = 'Sem registro';
-          freqCor     = 'var(--color-text-support)';
-          priorizacao = '<span class="badge badge--pendente">Em acompanhamento</span>';
-        } else if (l.pct < 50) {
-          freqTexto   = l.pct + '%';
-          freqCor     = 'var(--color-danger)';
-          priorizacao = '<span class="badge badge--inativo">Risco de evasão</span>';
-        } else if (l.pct < 75) {
-          freqTexto   = l.pct + '%';
-          freqCor     = 'var(--color-warning)';
-          priorizacao = '<span class="badge badge--pendente">Atenção</span>';
-        } else {
-          freqTexto   = l.pct + '%';
-          freqCor     = 'var(--color-accent)';
-          priorizacao = '<span class="badge badge--ativo">Regular</span>';
-        }
-
-        return '<tr>' +
-          '<td><div class="aluno-info-cell"><div class="aluno-avatar-mini">' + l.ini + '</div><span>' + l.nome + '</span></div></td>' +
-          '<td>' + l.prog + '</td>' +
-          '<td><span class="freq-valor" style="color:' + freqCor + ';font-weight:600">' + freqTexto + '</span></td>' +
-          '<td>' + priorizacao + '</td>' +
-        '</tr>';
-      }).join('');
-
-    } catch (err) {
-      console.error('Erro ao carregar tabela de evasão:', err);
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--color-danger);padding:16px;">Erro ao carregar dados do banco.</td></tr>';
-    }
+      return '<tr>' +
+        '<td><div class="aluno-info-cell"><div class="aluno-avatar-mini">' + l.ini + '</div><span>' + l.nome + '</span></div></td>' +
+        '<td>' + l.prog + '</td>' +
+        '<td><span class="freq-valor" style="color:' + freqCor + ';font-weight:600">' + freqTexto + '</span></td>' +
+        '<td>' + priorizacao + '</td>' +
+      '</tr>';
+    }).join('');
   }
 
-  carregarIndicadores();
-  carregarTabelaEvasao();
+  // =============================================
+  // EVENT LISTENERS
+  // =============================================
+  document.querySelectorAll('.dash-filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.dash-filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      categoriaSelecionada = this.dataset.category;
+      aplicarFiltros();
+    });
+  });
+
+  var selectAno = document.getElementById('filtroAno');
+  if (selectAno) {
+    selectAno.addEventListener('change', function() {
+      anoSelecionado = this.value;
+      aplicarFiltros();
+    });
+  }
+
+  inicializar();
 
 });
 

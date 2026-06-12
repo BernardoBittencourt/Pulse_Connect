@@ -23,6 +23,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   let aluna = {};
   let modoEdicao = false;
+  let fotoAlterada = false;
+  let novaFotoBase64 = undefined; // undefined = não tocada; null = removida; string = nova foto
 
   // =============================================
   // BUSCAR DADOS DO BANCO (API)
@@ -203,11 +205,56 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  // =============================================
+  // EDIÇÃO DE FOTO
+  // =============================================
+  const fotoEditAcoes   = document.getElementById('fotoEditAcoes');
+  const inputFotoPerfil = document.getElementById('inputFotoPerfil');
+  const btnRemoverFoto  = document.getElementById('btnRemoverFotoPerfil');
+
+  if (inputFotoPerfil) {
+    inputFotoPerfil.addEventListener('change', function() {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const MAX = 400;
+          const ratio = Math.min(MAX / img.width, MAX / img.height, 1);
+          const canvas = document.createElement('canvas');
+          canvas.width  = Math.round(img.width  * ratio);
+          canvas.height = Math.round(img.height * ratio);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          novaFotoBase64 = canvas.toDataURL('image/jpeg', 0.85);
+          fotoAlterada = true;
+          const perfilFoto = document.getElementById('perfilFoto');
+          if (perfilFoto) { perfilFoto.src = novaFotoBase64; perfilFoto.style.objectFit = 'cover'; }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (btnRemoverFoto) {
+    btnRemoverFoto.addEventListener('click', function() {
+      novaFotoBase64 = null;
+      fotoAlterada = true;
+      const perfilFoto = document.getElementById('perfilFoto');
+      if (perfilFoto) { perfilFoto.src = '../assets/images/avatar.png'; perfilFoto.style.objectFit = ''; }
+      if (inputFotoPerfil) inputFotoPerfil.value = '';
+    });
+  }
+
   function entrarModoEdicao() {
     modoEdicao = true;
+    fotoAlterada = false;
+    novaFotoBase64 = undefined;
     btnEditar.textContent = 'Salvar Alterações';
     btnEditar.classList.remove('btn--outline');
     btnEditar.classList.add('btn--accent');
+    if (fotoEditAcoes) fotoEditAcoes.style.display = 'flex';
 
     // Transforma campos em inputs (somente os editáveis pela API de Aluno)
     document.getElementById('perfilNome').innerHTML = `<input type="text" id="editNome" value="${aluna.nome}" class="form-input-edit">`;
@@ -245,6 +292,11 @@ document.addEventListener('DOMContentLoaded', function() {
       observacoes: document.getElementById('editObservacoes').value
     };
 
+    // Inclui foto_url apenas se foi alterada (null = remover, string = nova foto)
+    if (fotoAlterada) {
+      dadosAtualizados.foto_url = novaFotoBase64;
+    }
+
     btnEditar.textContent = 'Salvando no Banco...';
     btnEditar.disabled = true;
 
@@ -271,12 +323,17 @@ document.addEventListener('DOMContentLoaded', function() {
         observacoes: dadosAtualizados.observacoes
       });
 
+      if (fotoAlterada) aluna.foto_url = novaFotoBase64;
+
       modoEdicao = false;
+      fotoAlterada = false;
+      novaFotoBase64 = undefined;
       btnEditar.disabled = false;
       btnEditar.textContent = 'Editar Dados';
       btnEditar.classList.remove('btn--accent');
       btnEditar.classList.add('btn--outline');
-      
+      if (fotoEditAcoes) fotoEditAcoes.style.display = 'none';
+
       preencherDados();
       alert('Alterações sincronizadas com o banco de dados!');
 

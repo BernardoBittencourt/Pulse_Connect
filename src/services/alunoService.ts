@@ -64,14 +64,18 @@ export async function criarAluno(data: CreateAlunoData) {
 
 export async function atualizarAluno(
   id: number,
-  data: Parameters<typeof repo.update>[1] & { nome?: string },
+  data: Parameters<typeof repo.update>[1] & { nome?: string; foto_url?: string | null },
 ) {
-  // `nome` pertence à tabela `usuario`, não à tabela `aluno`.
+  // `nome` e `foto_url` pertencem à tabela `usuario`, não à tabela `aluno`.
   // Extraímos e persistimos separadamente para evitar erro PGRST no Supabase.
-  const { nome, ...alunoData } = data as Record<string, unknown>;
+  const { nome, foto_url, ...alunoData } = data as Record<string, unknown>;
 
-  if (nome !== undefined && nome !== '') {
-    await usuarioSvc.atualizarDadosPessoais(id, { nome: String(nome) });
+  const usuarioUpdates: Record<string, unknown> = {};
+  if (nome !== undefined && nome !== '') usuarioUpdates.nome = String(nome);
+  if (foto_url !== undefined) usuarioUpdates.foto_url = foto_url ?? null;
+
+  if (Object.keys(usuarioUpdates).length > 0) {
+    await usuarioSvc.atualizarDadosPessoais(id, usuarioUpdates as Parameters<typeof usuarioSvc.atualizarDadosPessoais>[1]);
   }
 
   const aluno = await repo.update(id, alunoData as Parameters<typeof repo.update>[1]);
