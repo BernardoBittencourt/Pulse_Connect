@@ -1,18 +1,79 @@
+/**
+ * homepageAluno.js — Homepage do Portal do Aluno.
+ *
+ * Carrega dados reais do backend:
+ *   GET /alunos/:id/portal  → badge do programa
+ *   GET /atividades         → lista de programas abertos
+ *
+ * Depende de: auth.js, portalAluno.js (carregados antes)
+ */
 document.addEventListener('DOMContentLoaded', function () {
 
-  const nome = localStorage.getItem('nomeUsuario') || 'Aluno(a)';
-  const primeiroNome = nome.split(' ')[0];
+  const usuario      = Auth.getUsuario();
+  const idAluno      = usuario ? usuario.id_usuario : localStorage.getItem('idAluno');
+  const nomeCompleto = usuario ? usuario.nome : (localStorage.getItem('nomeUsuario') || 'Aluno(a)');
+  const primeiroNome = nomeCompleto.split(' ')[0];
 
   const elSaudacao = document.getElementById('heroSaudacao');
   if (elSaudacao) elSaudacao.textContent = 'Olá, ' + primeiroNome + '. Bom te ver por aqui.';
 
-  getMockAluno().then(function (aluno) {
-    const badge = document.getElementById('heroBadge');
-    if (badge) badge.textContent = aluno.programa.toUpperCase() + ' - ' + aluno.turma.toUpperCase();
-    renderProgramas(aluno.proximasAtividades);
-  });
+  carregarPortal(idAluno);
+  carregarAtividades();
 
-  // Ícones SVG por tipo de atividade — cor herdada via currentColor
+  // ── Badge do programa ────────────────────────────────────────────────────────
+
+  async function carregarPortal(id) {
+    if (!id) return;
+    const badge = document.getElementById('heroBadge');
+    try {
+      const dados = await Auth.fetch('/alunos/' + id + '/portal');
+      if (!dados || !badge) return;
+
+      const programa = dados.programa_ingresso || 'Pulse Mais';
+      const ano      = dados.data_ingresso
+        ? new Date(dados.data_ingresso + 'T00:00:00').getFullYear()
+        : '';
+      badge.textContent = programa.toUpperCase() + (ano ? ' — ' + ano : '');
+    } catch (err) {
+      if (badge) badge.textContent = 'Programa não disponível';
+      console.error('Erro ao carregar badge do programa:', err);
+    }
+  }
+
+  // ── Programas abertos ────────────────────────────────────────────────────────
+
+  async function carregarAtividades() {
+    const lista   = document.getElementById('programasLista');
+    const loading = document.getElementById('loadingProgramas');
+    if (!lista) return;
+
+    try {
+      const dados = await Auth.fetch('/atividades');
+      if (loading) loading.remove();
+
+      if (!dados || dados.length === 0) {
+        lista.innerHTML = '<p class="estado-vazio">Nenhuma atividade programada.</p>';
+        return;
+      }
+
+      // Normaliza campos — o schema pode variar conforme a migration aplicada
+      const atividades = dados.slice(0, 6).map(a => ({
+        nome:   a.nome   || a.titulo      || 'Atividade',
+        data:   a.data   || a.data_inicio || '',
+        tipo:   a.tipo   || 'Aula',
+        status: a.status || 'pendente',
+      }));
+
+      renderProgramas(atividades);
+    } catch (err) {
+      if (loading) loading.remove();
+      lista.innerHTML = '<p class="estado-vazio">Não foi possível carregar as atividades.</p>';
+      console.error('Erro ao carregar atividades:', err);
+    }
+  }
+
+  // ── Renderização ─────────────────────────────────────────────────────────────
+
   const TIPO_ICONE = {
     'Aula':
       '<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>',
@@ -21,39 +82,30 @@ document.addEventListener('DOMContentLoaded', function () {
     'Mentoria':
       '<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>',
     'Evento':
-      '<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>'
+      '<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>',
   };
 
   const TIPO_CLASSE = {
-    'Aula': 'aula', 'Workshop': 'workshop', 'Mentoria': 'mentoria', 'Evento': 'evento'
+    'Aula': 'aula', 'Workshop': 'workshop', 'Mentoria': 'mentoria', 'Evento': 'evento',
   };
 
   function renderProgramas(atividades) {
-    const lista    = document.getElementById('programasLista');
-    const loading  = document.getElementById('loadingProgramas');
+    const lista = document.getElementById('programasLista');
     if (!lista) return;
-    if (loading) loading.remove();
 
-    if (!atividades || atividades.length === 0) {
-      lista.innerHTML = '<p class="estado-carregando">Nenhuma atividade programada.</p>';
-      return;
-    }
-
-    lista.innerHTML = atividades.map(function (a) {
+    lista.innerHTML = atividades.map(a => {
       const classe = TIPO_CLASSE[a.tipo] || 'aula';
       const icone  = TIPO_ICONE[a.tipo]  || TIPO_ICONE['Aula'];
-      return `
-        <div class="programa-item">
-          <div class="programa-item__icone programa-item__icone--${classe}">
-            ${icone}
-          </div>
-          <div class="programa-item__info">
-            <p class="programa-item__nome">${esc(a.nome)}</p>
-            <p class="programa-item__data">${formatarDataMedia(a.data)}</p>
-          </div>
-          <span class="programa-item__badge programa-item__badge--${classe}">${esc(a.tipo)}</span>
-        </div>
-      `;
+      return (
+        '<div class="programa-item">' +
+          '<div class="programa-item__icone programa-item__icone--' + classe + '">' + icone + '</div>' +
+          '<div class="programa-item__info">' +
+            '<p class="programa-item__nome">' + esc(a.nome) + '</p>' +
+            '<p class="programa-item__data">' + formatarDataMedia(a.data) + '</p>' +
+          '</div>' +
+          '<span class="programa-item__badge programa-item__badge--' + classe + '">' + esc(a.tipo) + '</span>' +
+        '</div>'
+      );
     }).join('');
   }
 

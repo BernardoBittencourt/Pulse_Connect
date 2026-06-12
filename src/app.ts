@@ -20,6 +20,7 @@ import { gerenciaRoutes } from './routes/gerenciaRoutes';
 import { anotacaoPrivadaRoutes } from './routes/anotacaoPrivadaRoutes';
 import { oportunidadeRoutes } from './routes/oportunidadeRoutes';
 import { frequenciaRoutes } from './routes/frequenciaRoutes';
+import { authRoutes } from './routes/authRoutes';
 import { apiDocsHtml } from './docs/apiDocs';
 
 const app = express();
@@ -44,6 +45,7 @@ app.get("/health", async (_req, res) => {
   }
 });
 
+app.use('/auth', authRoutes);
 app.use('/usuarios', usuarioRoutes);
 app.use('/alunos', alunoRoutes);
 app.use('/eventos', eventoRoutes);
