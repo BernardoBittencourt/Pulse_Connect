@@ -420,7 +420,7 @@ describe('mentorRepository', () => {
 // ── alunoRepository ───────────────────────────────────────────────────────────
 
 describe('alunoRepository', () => {
-  const aluno = { id_usuario: 1, id_mentor: null, ativo: true };
+  const aluno = { id_usuario: 1, ativo: true };
   const alunoComUsuario = { ...aluno, usuario: { nome: 'T', email: 't@t.com', cpf: '111' } };
 
   it('findAll — erro, null e filtros', async () => {

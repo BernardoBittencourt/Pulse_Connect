@@ -108,7 +108,7 @@ describe('Cenarios 404 — recurso nao encontrado', () => {
     it('PUT /alunos/:id lanca NotFoundError quando id nao existe', async () => {
       mocked(alunoRepo.update).mockResolvedValue(null);
       await expect(
-        alunoSvc.atualizarAluno(ID_INEXISTENTE, { id_mentor: 1 } as any),
+        alunoSvc.atualizarAluno(ID_INEXISTENTE, { ativo: true } as any),
       ).rejects.toThrow(NotFoundError);
     });
 

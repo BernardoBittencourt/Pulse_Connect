@@ -22,7 +22,7 @@ const usuarioCompleto = {
   cpf: '111.222.333-44',
 };
 
-const alunoAtivo = { id_usuario: 1, id_mentor: null, ativo: true };
+const alunoAtivo = { id_usuario: 1, ativo: true };
 const usuarioAtualizado = {
   id_usuario: 1,
   nome: 'Novo Nome',

@@ -77,7 +77,6 @@ async function createMentorRow(payload: {
 
 async function createAlunoRow(payload: {
   id_usuario: number;
-  id_mentor?: number | null;
   ativo?: boolean;
 }): Promise<AlunoRow> {
   const { data, error } = await supabase
@@ -106,6 +105,20 @@ async function createProgramaRow(): Promise<ProgramaRow> {
 
   if (error) throw error;
   return data as ProgramaRow;
+}
+
+async function createAcompanhaRow(payload: {
+  id_mentor: number;
+  id_aluno: number;
+  id_programa: number;
+}) {
+  const { data, error } = await supabase
+    .from("acompanha")
+    .insert(payload)
+    .select("id_mentor, id_aluno, id_programa")
+    .single();
+  if (error) throw error;
+  return data;
 }
 
 async function cleanup({
@@ -314,6 +327,15 @@ describe("MentoriaController", () => {
         ativo: true,
       });
       created.alunos.push(aluno.id_usuario);
+
+      // Criar programa e vínculo acompanha (necessário para criarMentoria)
+      const programa = await createProgramaRow();
+      created.programas.push(programa.id_programa);
+      await createAcompanhaRow({
+        id_mentor: mentor.id_usuario,
+        id_aluno: aluno.id_usuario,
+        id_programa: programa.id_programa,
+      });
 
       const payload = {
         formato: "online",

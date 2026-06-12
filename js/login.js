@@ -46,6 +46,15 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     } catch (_) {}
 
+    // 3. Mentor mock (sem endpoint de auth ainda)
+    if (email === 'mentor@pulsemais.org.br') {
+      localStorage.setItem('nomeUsuario',  'Ana Oliveira');
+      localStorage.setItem('perfilUsuario', 'mentor');
+      localStorage.setItem('idUsuario',     '1');
+      window.location.href = 'pages/homepageMentor.html';
+      return;
+    }
+
     mensagemErro.style.display = 'block';
     btnEntrar.textContent = 'Entrar';
     btnEntrar.disabled = false;

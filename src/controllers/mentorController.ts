@@ -21,6 +21,15 @@ export const listarMentorandos = asyncHandler(
   },
 );
 
+export const listarMentorias = asyncHandler(
+  async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+    const mes = req.query.mes as string | undefined;
+    const mentorias = await svc.listarMentoriasByMentor(id, mes);
+    res.json(mentorias);
+  },
+);
+
 export const criar = asyncHandler(async (req: Request, res: Response) => {
   const mentor = await svc.criarMentor(req.body);
   res.status(201).json(mentor);

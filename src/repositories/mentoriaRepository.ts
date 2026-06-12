@@ -68,7 +68,6 @@ export async function update(
   return result ?? null;
 }
 
-// exclui fisicamente; mentoria não adota inativação lógica como mentor (RN13 não se aplica aqui)
 export async function remove(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from("mentoria")
@@ -86,6 +85,69 @@ export async function createRealiza(data: Realiza): Promise<Realiza> {
     .single();
   if (error) throw error;
   return result;
+}
+
+export async function findByMentor(
+  idMentor: number,
+  mes?: string,
+): Promise<any[]> {
+  const { data: realizas, error: rError } = await supabase
+    .from("realiza")
+    .select("id_mentoria")
+    .eq("id_mentor", idMentor);
+  if (rError) throw rError;
+  const ids = (realizas ?? []).map((r: any) => r.id_mentoria);
+  if (ids.length === 0) return [];
+
+  let query = supabase
+    .from("mentoria")
+    .select("*, participa_mentoria(id_aluno, aluno:aluno!inner(usuario!inner(nome)))")
+    .in("id_mentoria", ids)
+    .order("data", { ascending: true });
+
+  if (mes) {
+    const inicio = `${mes}-01T00:00:00`;
+    const [ano, m] = mes.split("-").map(Number);
+    const ultimoDia = new Date(ano, m, 0).getDate();
+    const fim = `${mes}-${String(ultimoDia).padStart(2, "0")}T23:59:59`;
+    query = query.gte("data", inicio).lte("data", fim);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+
+  return (data ?? []).map((m: any) => {
+    const participacoes = m.participa_mentoria ?? [];
+    const primeiro = participacoes[0];
+    const nomeAluno = primeiro?.aluno?.usuario?.nome ?? null;
+    const idAluno = primeiro?.id_aluno ?? null;
+    return {
+      id_mentoria: m.id_mentoria,
+      formato: m.formato,
+      tema: m.tema,
+      duracao: m.duracao,
+      data: m.data,
+      nome_aluno: nomeAluno,
+      id_aluno: idAluno,
+    };
+  });
+}
+
+export async function findByAluno(idAluno: number): Promise<Mentoria[]> {
+  const { data: participacoes, error: pError } = await supabase
+    .from("participa_mentoria")
+    .select("id_mentoria")
+    .eq("id_aluno", idAluno);
+  if (pError) throw pError;
+  const ids = (participacoes ?? []).map((p: any) => p.id_mentoria);
+  if (ids.length === 0) return [];
+  const { data, error } = await supabase
+    .from("mentoria")
+    .select("*")
+    .in("id_mentoria", ids)
+    .order("data", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as Mentoria[];
 }
 
 export async function createParticipaMentoria(

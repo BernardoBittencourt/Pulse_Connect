@@ -2,7 +2,6 @@ import { supabase } from "../db/supabaseClient";
 
 export interface Aluno {
   id_usuario: number;
-  id_mentor: number | null;
   ativo: boolean;
   telefone?: string;
   data_nascimento?: string;
@@ -153,6 +152,17 @@ export async function findByIdComUsuario(
     .single();
   if (error && error.code !== "PGRST116") throw error;
   return data ?? null;
+}
+
+// Cria registro de aluno para um usuario ja existente (ex: importacao em lote)
+export async function createForExistingUser(idUsuario: number): Promise<Aluno> {
+  const { data: result, error } = await supabase
+    .from("aluno")
+    .insert({ id_usuario: idUsuario, ativo: true })
+    .select()
+    .single();
+  if (error) throw error;
+  return result;
 }
 
 export async function create(data: CreateAlunoData): Promise<Aluno> {

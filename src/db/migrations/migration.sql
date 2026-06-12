@@ -88,9 +88,9 @@ CREATE TABLE mentor (
 );
 
 -- Tabela aluno: perfil de aluno ligado ao usuario
+-- O vinculo aluno-mentor é gerenciado pela tabela acompanha (N:N com programa).
 CREATE TABLE aluno (
   id_usuario INT      PRIMARY KEY,
-  id_mentor  INT,
   ativo      BOOLEAN  NOT NULL DEFAULT TRUE,
   telefone            VARCHAR(20),
   data_nascimento     DATE,
@@ -102,9 +102,7 @@ CREATE TABLE aluno (
   status_profissional VARCHAR(100),
   observacoes         TEXT,
   CONSTRAINT fk_aluno_usuario FOREIGN KEY (id_usuario)
-    REFERENCES usuario (id_usuario) ON DELETE RESTRICT,
-  CONSTRAINT fk_aluno_mentor FOREIGN KEY (id_mentor)
-    REFERENCES mentor (id_usuario) ON DELETE SET NULL
+    REFERENCES usuario (id_usuario) ON DELETE RESTRICT
 );
 
 
@@ -248,7 +246,6 @@ CREATE INDEX idx_usuario_email ON usuario (email);
 CREATE INDEX idx_usuario_cpf   ON usuario (cpf);
 
 CREATE INDEX idx_aluno_ativo     ON aluno (ativo);
-CREATE INDEX idx_aluno_id_mentor ON aluno (id_mentor);
 
 CREATE INDEX idx_matricula_id_aluno          ON matricula (id_aluno);
 CREATE INDEX idx_participa_evento_id_aluno   ON participa_evento (id_aluno);
