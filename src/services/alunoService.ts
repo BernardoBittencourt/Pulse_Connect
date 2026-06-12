@@ -94,6 +94,7 @@ export interface UpdatePortalData {
   senha?: string;
   cpf?: string;
   telefone?: string;
+  status_profissional?: string;
   empresa_atual?: string | null;
   cargo_atual?: string | null;
   area_interesse?: string | null;
@@ -104,10 +105,11 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // TODO(auth): verificar que o solicitante é o próprio aluno antes de prosseguir
 
   const { nome, email, cpf, senha } = data;
-  const { telefone, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria } = data;
+  const { telefone, status_profissional, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria } = data;
 
   const algumCampoAluno =
     telefone !== undefined ||
+    status_profissional !== undefined ||
     empresa_atual !== undefined ||
     cargo_atual !== undefined ||
     area_interesse !== undefined ||
@@ -150,6 +152,7 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   if (algumCampoAluno) {
     const alunoPayload: repo.UpdateAlunoPortalData = {};
     if (telefone !== undefined) alunoPayload.telefone = telefone;
+    if (status_profissional !== undefined) alunoPayload.status_profissional = status_profissional;
     if (empresa_atual !== undefined) alunoPayload.empresa_atual = empresa_atual;
     if (cargo_atual !== undefined) alunoPayload.cargo_atual = cargo_atual;
     if (area_interesse !== undefined) alunoPayload.area_interesse = area_interesse;

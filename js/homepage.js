@@ -22,8 +22,11 @@ document.addEventListener('DOMContentLoaded', function() {
 // Função de logout: remove dados salvos e volta para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
+    localStorage.removeItem('pulsemais_token');
+    localStorage.removeItem('pulsemais_usuario');
     localStorage.removeItem('nomeUsuario');
     localStorage.removeItem('perfilUsuario');
+    localStorage.removeItem('usuarioId');
     window.location.href = '../index.html';
   }
 }
