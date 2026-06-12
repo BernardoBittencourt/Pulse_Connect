@@ -4751,7 +4751,166 @@ O desenvolvimento continuará de forma iterativa, com validações constantes ju
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
-_Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos._
+Durante a Sprint 4 (Semanas 7 e 8), o desenvolvimento avançou da etapa de prototipação para a construção de um **sistema funcional integrado**. Enquanto a primeira versão (Sprint 3) entregou um protótipo de alta fidelidade — telas estáticas que representavam visualmente o PulseConnect, sem comportamento real —, a segunda versão consolidou a aplicação operando ponta a ponta: as interfaces deixaram de ser maquetes e passaram a se comunicar com a **WebAPI**, que por sua vez processa as regras de negócio e persiste os dados em um banco **PostgreSQL** hospedado no Supabase.
+
+A diferença central entre as duas versões, portanto, é a **passagem do estático para o funcional**: na Sprint 3, as telas exibiam dados fictícios embutidos no layout; na Sprint 4, as mesmas telas passam a refletir dados reais vindos do banco, com cadastro, listagem, edição e exclusão efetivamente funcionando. Esse avanço atende diretamente aos itens que haviam ficado pendentes na primeira versão (seção 4.1, item b): a implementação completa da WebAPI, as atualizações complementares da arquitetura e a integração entre frontend, backend e banco de dados.
+
+---
+
+### (a) O que foi implementado
+
+#### 4.2.1. Evolução da Arquitetura e Integração com o Banco de Dados
+
+A arquitetura em camadas projetada na Sprint 3 (seção 4.1.2) foi efetivamente implementada nesta sprint. O sistema passou a operar no modelo **rotas → controllers → services → repositories**, em Node.js com TypeScript e Express, com cada responsabilidade isolada em sua camada: as `routes` definem as URLs e os métodos HTTP, os `controllers` recebem e validam as requisições, os `services` concentram as regras de negócio e os `repositories` executam as consultas SQL.
+
+O principal salto desta versão foi a **integração real com o banco de dados**: a aplicação deixou de depender de dados embutidos no front-end e passou a ler e gravar em um banco PostgreSQL no Supabase, com pool de conexões (`pg`), cliente Supabase e *script* de migração (`migrate.ts` + `migration.sql`) versionando a estrutura das tabelas. A rota `GET /health` reporta o estado dessa conexão (`db: connected` / `disconnected`), servindo como verificação rápida de que a integração está ativa.
+
+#### 4.2.2. WebAPI Funcional
+
+A entrega central da Sprint 4 foi a **WebAPI completa e funcional**, com 84 endpoints distribuídos entre os módulos de domínio do sistema (alunos, indicadores, avaliações, atividades, entregas, histórico profissional, eventos, participações em evento, mentores, mentorias, acompanhamento, anotações privadas, importação, dashboard, matrículas, gerências e usuários). A relação completa dos endpoints, com método, descrição e RF/RN vinculados, está documentada na seção 3.7 e na rota navegável `GET /docs`. Os principais avanços consolidados foram:
+
+- **Fluxos principais ponta a ponta:** cadastro de aluno (RF001), registro de indicadores e avaliações (RF002), registro de entregas e atividades (RF003) e consulta de perfil consolidado do aluno (RF004), todos com status "Implementado" na Matriz de Rastreabilidade (seção 3.9).
+- **Importação de dados em massa (RF006):** implementada com `multer`, `csv-parser` e `xlsx`, validando o formato do arquivo, reportando conflitos de CPF (HTTP 207) e rejeitando arquivos inválidos (HTTP 400).
+- **Portal do Aluno e do Ex-Aluno (RF005):** endpoints que isolam os dados do próprio usuário e ignoram silenciosamente campos restritos.
+- **Dashboard institucional (RF008):** indicadores de impacto calculados dinamicamente a partir dos dados persistidos.
+- **Serviço de e-mail (RF007):** `emailService.ts` com `nodemailer`, acionado como efeito colateral do cadastro de eventos.
+- **Tratamento global de erros:** middleware centralizado (`errorHandler`) e classes de erro customizadas (`AppError`) padronizam as respostas HTTP (400, 404, 409 etc.) em toda a API.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 4.2-A: Documentação navegável da WebAPI (rota <code>GET /docs</code>)
+</figcaption>
+<img src="../documents/others/assets/segunda-versao/api-docs.png" alt="Documentação da WebAPI servida em /docs" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 4.2-B: Health check do servidor e do banco de dados (rota <code>GET /health</code>)
+</figcaption>
+<img src="../documents/others/assets/segunda-versao/health-check.png" alt="Resposta da rota /health com db connected" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### 4.2.3. Telas Funcionais Integradas
+
+As telas que na Sprint 3 eram apenas protótipos passaram, nesta sprint, a operar de forma funcional, refletindo dados reais do banco e disparando requisições à WebAPI. As figuras a seguir registram as telas da segunda versão; quando aplicável, indica-se a figura correspondente da primeira versão (Seção 4.1.4) para evidenciar a evolução do protótipo estático para a interface integrada.
+
+#### Homepage do Coordenador
+
+Homepage do coordenador na versão funcional, exibindo o panorama de gestão com navegação ativa entre os módulos do sistema. Compare com o protótipo da Figura 23.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 4.2-C: Homepage do Coordenador — versão funcional
+</figcaption>
+<img src="../documents/others/assets/segunda-versao/homepage-coordenador.png" alt="Homepage funcional do coordenador" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Listagem de Alunos
+
+Tela de listagem de alunos consumindo o endpoint `GET /alunos`, exibindo os registros efetivamente persistidos no banco de dados (e não mais dados fictícios do layout). Compare com o protótipo da Figura 26.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 4.2-D: Listagem de Alunos — versão funcional (dados reais do banco)
+</figcaption>
+<img src="../documents/others/assets/segunda-versao/listagem-alunos.png" alt="Listagem de alunos com dados reais" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Cadastro de Novo Aluno
+
+Formulário de cadastro acionando o endpoint `POST /alunos`, com persistência real no banco e validação de CPF duplicado (HTTP 409). Compare com o protótipo da Figura 27.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 4.2-E: Cadastro de Novo Aluno — versão funcional (<code>POST /alunos</code>)
+</figcaption>
+<img src="../documents/others/assets/segunda-versao/cadastro-aluno.png" alt="Cadastro funcional de novo aluno" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Perfil do Aluno
+
+Tela de perfil consolidado do aluno alimentada pelo endpoint `GET /alunos/:id/perfil`, reunindo dados cadastrais, histórico e indicadores. Compare com o protótipo da Figura 22.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 4.2-F: Perfil do Aluno — versão funcional (<code>GET /alunos/:id/perfil</code>)
+</figcaption>
+<img src="../documents/others/assets/segunda-versao/perfil-aluno.png" alt="Perfil funcional do aluno" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Dashboard Institucional
+
+Dashboard alimentado pelo endpoint `GET /dashboard`, com os indicadores de impacto calculados dinamicamente a partir dos dados persistidos. Compare com o protótipo da Figura 25.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 4.2-G: Dashboard Institucional — versão funcional (<code>GET /dashboard</code>)
+</figcaption>
+<img src="../documents/others/assets/segunda-versao/dashboard-coordenador.png" alt="Dashboard institucional funcional" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### Registro de Frequência
+
+Tela de registro de frequência integrada aos endpoints de indicadores, avaliações e participações em evento. Compare com o protótipo da Figura 28.
+
+<figure style="text-align: center; margin: 1.5rem auto;">
+<figcaption>
+Figura 4.2-H: Registro de Frequência — versão funcional
+</figcaption>
+<img src="../documents/others/assets/segunda-versao/frequencia.png" alt="Registro de frequência funcional" width="620">
+<figcaption>
+Fonte: Produção dos Autores (2026)
+</figcaption>
+</figure>
+
+#### 4.2.4. Testes Automatizados
+
+Para garantir a confiabilidade da WebAPI, foi implementada uma suíte de testes automatizados com **Jest + Supertest**, combinando testes unitários de *service* (*white-box*) e testes de contrato de endpoints (*black-box*), além de cenários de erro dedicados (400, 404, 409). A suíte atingiu a meta de cobertura definida pelo time (≈80%) e está detalhada na seção 5.1.
+
+---
+
+### (b) O que não foi concluído
+
+Apesar da consolidação da WebAPI e da integração funcional, alguns itens permaneceram pendentes ao final da Sprint 4 e foram remetidos à versão final (Sprint 5):
+
+- **Camada de autenticação e autorização:** o controle de acesso por perfil ainda não foi implementado. Por isso, endpoints que dependem de identidade autenticada — como o bloqueio de mentorias para o perfil Aluno (RF012/RN13) e a filtragem de observações privadas por mentor (RF013/RN16) — aparecem como "Implementado (parcial)" na Matriz de Rastreabilidade. As regras de negócio existem no código, mas a restrição efetiva de acesso depende da autenticação.
+- **Integração completa do front-end com a API:** parte das telas ainda não consome dinamicamente todos os endpoints disponíveis. A ligação completa entre interface e backend, com renderização de dados reais em todas as telas, ainda será finalizada.
+- **Telas sem protótipo documentado:** os fluxos de gestão de mentores, registro de mentorias, importação de dados e envio de convites possuem os endpoints implementados, mas seguem marcados como "(a definir — sem protótipo)" na RTM, sem tela correspondente finalizada.
+
+---
+
+### (c) Dificuldades técnicas enfrentadas e próximos passos
+
+As principais dificuldades técnicas desta sprint estiveram ligadas à transição do protótipo estático para um sistema integrado:
+
+- **Organização da arquitetura em camadas:** distribuir corretamente as responsabilidades entre rotas, controllers, services e repositories exigiu disciplina para evitar acoplamento e duplicação de lógica.
+- **Conflitos de roteamento:** o casamento de rotas com parâmetros dinâmicos (`/:id`) e sub-recursos (`/:id/perfil`, `/:id/portal`, `/:id/entregas`) exigiu ordenação cuidadosa das definições para evitar capturas indevidas de URL.
+- **Integração com o Supabase:** configurar a conexão, as variáveis de ambiente (`.env`) e as migrações de forma reprodutível entre as máquinas do time foi um ponto sensível, mitigado pela documentação no README e pela rota de *health check*.
+- **Determinismo dos testes:** garantir testes estáveis exigiu fixar o *timezone* em UTC, injetar credenciais *placeholder* e limpar o estado dos *mocks* entre execuções, evitando falhas intermitentes entre o ambiente local e o CI.
+- **Alcance da meta de cobertura:** chegar a ≈80% de cobertura demandou a criação de cenários de erro dedicados (400, 404, 409) e o isolamento dos *services* das dependências externas.
+
+Com a conclusão da Sprint 4, os próximos passos previstos para a Sprint 5 (versão final) são: implementar a camada de autenticação e autorização por perfil (seção 3.8); concluir a integração dinâmica entre front-end e WebAPI; finalizar as telas ainda pendentes; realizar refatorações e correções finais; e conduzir os testes de usabilidade junto aos usuários da Pulse Mais.
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
