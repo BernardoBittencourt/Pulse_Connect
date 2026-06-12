@@ -22,8 +22,10 @@ document.addEventListener('DOMContentLoaded', function() {
 // Função de logout: remove dados salvos e volta para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
+    if (typeof Auth !== 'undefined') Auth.clearSession();
     localStorage.removeItem('nomeUsuario');
     localStorage.removeItem('perfilUsuario');
+    localStorage.removeItem('usuarioId');
     window.location.href = '../index.html';
   }
 }

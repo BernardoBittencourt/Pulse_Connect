@@ -1,18 +1,28 @@
-// Utilitários do Portal do Aluno — carregue antes dos scripts de cada página
+/**
+ * portalAluno.js — Utilitários compartilhados do Portal do Aluno.
+ * Carregado antes dos scripts de cada página do portal.
+ *
+ * Depende de: auth.js (carregado antes deste arquivo)
+ */
 
-// Redireciona para o login se o usuário não estiver autenticado como aluno
+// Guard de sessão: exige JWT válido com perfil 'aluno'
 (function sessionGuard() {
-  const perfil = localStorage.getItem('perfilUsuario');
-  if (!perfil || perfil !== 'aluno') {
+  if (!Auth.isAuthenticated()) {
+    window.location.replace('../index.html');
+    return;
+  }
+  const usuario = Auth.getUsuario();
+  if (!usuario || usuario.perfil !== 'aluno') {
     window.location.replace('../index.html');
   }
 }());
 
 // Toggle da sidebar mobile e logout declarativo
 document.addEventListener('DOMContentLoaded', function () {
-  const toggle = document.querySelector('.menu-toggle');
+  const toggle  = document.querySelector('.menu-toggle');
   const sidebar = document.querySelector('.sidebar');
   const overlay = document.querySelector('.sidebar-overlay');
+
   if (toggle && sidebar && overlay) {
     toggle.addEventListener('click', function () {
       sidebar.classList.toggle('aberta');
@@ -28,17 +38,15 @@ document.addEventListener('DOMContentLoaded', function () {
   if (btnLogout) btnLogout.addEventListener('click', logout);
 });
 
-// Encerra a sessão e redireciona ao login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
-    localStorage.removeItem('nomeUsuario');
-    localStorage.removeItem('perfilUsuario');
-    localStorage.removeItem('idAluno');
+    Auth.clearSession();
     window.location.href = '../index.html';
   }
 }
 
-// Formata datas em pt-BR
+// ── Utilitários de formatação de data ─────────────────────────────────────────
+
 function formatarDataCurta(isoDate) {
   if (!isoDate) return '';
   const d = new Date(isoDate + 'T00:00:00');
@@ -51,13 +59,7 @@ function formatarDataMedia(isoDate) {
   return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
-function formatarDataLonga(isoDate) {
-  if (!isoDate) return '';
-  const d = new Date(isoDate + 'T00:00:00');
-  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-}
-
-// Escapa caracteres HTML antes de inserir em innerHTML
+// Escapa caracteres HTML antes de inserir em innerHTML (prevenção de XSS)
 function esc(str) {
   return String(str == null ? '' : str)
     .replace(/&/g, '&amp;')

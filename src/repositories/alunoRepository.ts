@@ -22,9 +22,10 @@ export interface Aluno {
 }
 
 // Campos do Portal que o próprio aluno/ex-aluno pode editar na tabela `aluno`.
-// `data_formatura` NÃO entra aqui: é dado institucional (somente leitura).
+// `data_formatura` NÃO entra aqui: é dado institucional (somente leitura — RN09).
 export interface UpdateAlunoPortalData {
   telefone?: string;
+  status_profissional?: string;
   empresa_atual?: string | null;
   cargo_atual?: string | null;
   area_interesse?: string | null;
