@@ -5061,73 +5061,7 @@ Com a conclusão da Sprint 4, os próximos passos previstos para a Sprint 5 (ver
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
-A Sprint 5 consolidou a camada de qualidade da aplicação e encerrou o ciclo de desenvolvimento com três frentes principais: expansão da suíte de testes automatizados (white-box), limpeza de artefatos técnicos legados e atualização da documentação de rastreabilidade.
-
----
-
-### (a) O que foi refinado ou adicionado desde a sprint 4
-
-#### Suíte de testes white-box (CT23–CT32 + arquivos complementares)
-
-A principal entrega de desenvolvimento desta sprint foi a criação de **10 arquivos de testes unitários** (CT23 a CT32) para a camada de serviço e de repositório, adicionando **245 novos casos de teste** que independem de conexão com o banco de dados:
-
-| CT   | Arquivo                          | Testes | Foco                                               |
-| ---- | -------------------------------- | ------ | -------------------------------------------------- |
-| CT23 | cenarios-404.test.ts             | 37     | `NotFoundError` em todos os serviços               |
-| CT24 | cenarios-400.test.ts             | 23     | `BadRequestError` — RN03, RN04, RN08, RN10         |
-| CT25 | cenarios-409.test.ts             | 8      | `ConflictError` — RN01 (CPF/e-mail duplicado)      |
-| CT26 | service.essential.test.ts        | 12     | Caminhos de sucesso, rollback, update nulo         |
-| CT27 | matricula.service.test.ts        | 23     | CRUD de matrículas                                 |
-| CT28 | participaEvento.service.test.ts  | 23     | CRUD de participações em evento — RN03             |
-| CT29 | gerencia.service.test.ts         | 14     | Vínculo coordenador–programa                       |
-| CT30 | anotacaoPrivada.service.test.ts  | 12     | Anotações privadas — RN13                          |
-| CT31 | dashboard.service.test.ts        | 4      | Indicadores do dashboard                           |
-| CT32 | repositories.unit.test.ts        | ~90    | Todos os 17 repositórios com Supabase mockado      |
-
-Adicionalmente, o time expandiu a suíte com mais **3 arquivos de teste determinísticos** (sem dependência de banco), cobrindo caminhos de sucesso dos controllers e validação explícita de RNs por serviço:
-
-| Arquivo                              | Testes | Foco                                                       |
-| ------------------------------------ | ------ | ---------------------------------------------------------- |
-| cenarios-sucesso.controller.test.ts  | 36     | HTTP 200/201 por endpoint — caminho feliz (Supertest)      |
-| services-rn.service.test.ts          | 13     | Happy paths de serviços vinculados explicitamente a RNs    |
-| services-extras.service.test.ts      | 15     | Cobertura complementar de serviços (listar/buscar/criar)   |
-
-Combinados com os 130 testes black-box e de integração existentes (CT01–CT22), a suíte total atingiu **439 testes** com cobertura de:
-
-| Métrica    | Sprint 4 (estimado) | Sprint 5 (final) |
-| ---------- | ------------------- | ---------------- |
-| Statements | ~60 %               | 92,00 %          |
-| Branches   | ~50 %               | 87,98 %          |
-| Functions  | ~55 %               | 89,67 %          |
-| Lines      | ~60 %               | 92,37 %          |
-
-#### Limpeza de código
-
-- Removido `src/db/pool.ts` — arquivo que instanciava um `Pool` do pacote `pg` (PostgreSQL nativo) sem nenhum importador no código-fonte. O projeto utiliza exclusivamente o cliente Supabase para acesso ao banco de dados; o pool era um resíduo de exploração anterior.
-- A dependência `pg` permanece no `package.json` por ser necessária ao script de migração (`src/db/migrations/`), mas não é mais instanciada fora desse contexto.
-
-#### Documentação (WAD)
-
-- Seção 3.9 (Matriz de Rastreabilidade) atualizada com referências CT para as linhas que tinham comportamento coberto pela suíte: das 26 linhas que constavam "Sem teste", 21 receberam um CT associado e **5 permanecem "Sem teste"** por gap de cobertura ainda em aberto — duas de leitura de portal (`GET /alunos/:id/portal`, para aluno ativo e ex-aluno, cujo `PUT` correspondente já é coberto pelo CT10), uma de efeito colateral de e-mail (RF007 — `POST /eventos`, sem rota dedicada de e-mail exposta) e duas de controle de acesso por perfil dependentes de autenticação (`GET /mentorias` RN13 e observações privadas RN16). Essas cinco linhas estão registradas como débito técnico na seção de pendências (b).
-- Seção 5.1 completa com tabelas CT01–CT32, mapeamento de RNs e evidências de execução.
-
----
-
-### (b) Pendências remanescentes
-
-- **Linhas "Sem teste" na RTM (seção 3.9)** — 5 das 66 linhas permanecem sem CT associado e ficam registradas aqui como débito de cobertura: (i) `GET /alunos/:id/portal` para Aluno ativo e para Ex-aluno (2 linhas) — a leitura do portal não tem teste próprio, embora o `PUT` correspondente seja coberto pelo CT10 e a rota aplique os mesmos middlewares `autenticar` + `verificarProprioAluno`; (ii) `POST /eventos` (RF007) — o envio de e-mail é efeito colateral exercitado por `evento.controller.spec.ts`, mas não há rota dedicada nem CT formal; (iii) `GET /mentorias` (RN13) e observações privadas por perfil (RN16) — ambas dependem de **autorização por perfil**, ainda não implementada, e por isso não há cenário de 403 a testar. As linhas (ii) e (iii) seguem como "Implementado (parcial)" na RTM.
-- **Testes black-box em ambiente de CI** — os testes CT01–CT22 (Supertest + Supabase real) ainda requerem configuração manual do `.env` para execução; não estão integrados a um pipeline de CI/CD.
-- **Cobertura de `eventoService.ts`** — 73,52 % de statements com a suíte determinística; cobertura adicional via testes de integração (`evento.controller.spec.ts`). Não possui teste unitário próprio de serviço.
-- **Seção 4.2 do WAD** — relatório da segunda versão (sprint 4) ainda não preenchido com capturas de ecrã das telas implementadas.
-- **Autenticação/autorização** — o middleware de autenticação (`src/middlewares/`) está implementado mas com cobertura de 75 % (ramo de token inválido não coberto por testes automatizados).
-
----
-
-### (c) Dificuldades técnicas enfrentadas
-
-- **Merge de branches paralelas** — as branches `docs/comentarTestes` e `dev` introduziram numerações de CT conflitantes na seção 3.9 do WAD (HEAD com agrupamento por arquivo de teste vs. dev com IDs sequenciais por endpoint). A resolução preservou o esquema por arquivo de teste (CT23–CT32), que é mais coerente com a estrutura da suíte Jest.
-- **Isolamento dos testes unitários** — garantir que os 245 testes white-box passem sem variáveis de ambiente do Supabase exigiu refinamento do `jest.setup.ts` (injeção de placeholders após leitura do `.env`, nunca sobrescrevendo credenciais reais).
-- **Cobertura de controllers** — os controllers têm 53,74 % de cobertura quando apenas os testes unitários rodam, pois dependem de Supertest + app real. A cobertura sobe para ~90 % com a suíte completa (CT01–CT22 conectados ao Supabase).
+_Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas._
 
 # <a name="c5"></a>5. Testes
 
@@ -5677,24 +5611,24 @@ Converter impacto social em evidência auditável é o desafio central das organ
 
 Com mais de 815 mil organizações da sociedade civil ativas no Brasil e R$5,8 bilhões em Investimento Social Privado em 2025, a pressão por evidências mensuráveis de retorno social nunca foi tão alta. A solução responde a essa demanda centralizando, em repositório único e auditável, cadastros de alunos e ex-alunos, indicadores de empregabilidade e um portal de acesso direto do jovem ao seu histórico. Com isso, a equipe reduz o tempo de consulta de horas para menos de 2 minutos e passa a tomar decisões com base em dados reais, não em memória.
 
-Três diferenciais posicionam a solução acima de planilhas e sistemas de gestão não especializados em impacto social. O acompanhamento longitudinal da jornada, do ingresso à empregabilidade, garante continuidade que bootcamps e cursos avulsos não oferecem. A preservação digital da memória institucional elimina a dependência de colaboradores específicos. Painéis gerenciais de impacto reforçam a credibilidade junto a financiadores corporativos, convertendo resultados em argumento de captação.
+Foram identificados três diferenciais que posicionam a solução acima de planilhas e sistemas de gestão não especializados em impacto social. O acompanhamento longitudinal da jornada, do ingresso à empregabilidade, garante continuidade que bootcamps e cursos avulsos não oferecem. Observou-se que a preservação digital da memória institucional reduz a dependência de colaboradores específicos. Painéis gerenciais de impacto reforçam a credibilidade junto a financiadores corporativos, convertendo resultados em argumento de captação.
 
-Estrategicamente, a plataforma transforma a Pulse Mais em organização orientada por dados, capaz de escalar impacto sem ampliar custos proporcionalmente. A equipe ganha agilidade decisória e capacidade de prevenção de evasão; os jovens, autonomia sobre seu próprio histórico; e os financiadores, transparência comprovável. A solução posiciona a Pulse Mais para demonstrar, a cada ciclo, que investir em jovens de baixa renda gera resultado mensurável.
+Estrategicamente, verificou-se que a plataforma contribui para a transformação da Pulse Mais em uma organização orientada por dados, capaz de escalar impacto sem ampliar custos proporcionalmente. A equipe ganha agilidade decisória e capacidade de prevenção de evasão; os jovens, autonomia sobre seu próprio histórico; e os financiadores, transparência comprovável. A solução posiciona a Pulse Mais para demonstrar, a cada ciclo, que investir em jovens de baixa renda gera resultado mensurável.
 
 ## 6.2 Análise de Mercado
 
 ### a) Visão Geral do Setor
 
-O setor de educação profissional em tecnologia no Brasil atravessa um momento de transformação estrutural, impulsionado pela convergência entre a digitalização da economia e uma demanda crescente por mão de obra qualificada em áreas como desenvolvimento de software, segurança da informação e inteligência artificial. As EdTechs, empresas que combinam tecnologia e modelos pedagógicos, consolidaram-se como protagonistas na formação de novos profissionais e no apoio a instituições que atuam na qualificação de jovens em situação de vulnerabilidade social. Do ponto de vista econômico, o mercado beneficia-se de um cenário em que a adoção de tecnologias digitais pelas empresas brasileiras aprofunda as exigências por competências técnicas que o sistema educacional tradicional ainda não consegue suprir de forma satisfatória. No plano regulatório e governamental, iniciativas como o Programa Bolsa Futuro Digital, lançado pelo Governo Federal em 2025 com a meta de formar 10 mil profissionais em TI nos próximos 24 meses, sinalizam uma aproximação entre políticas públicas e o ecossistema de capacitação tecnológica privado, criando condições favoráveis para organizações que atuam na formação de jovens de baixa renda. A aplicação desenvolvida para a Pulse Mais está inserida nesse setor de duas formas complementares: como plataforma de suporte à gestão de uma instituição de capacitação profissional em tecnologia e como ferramenta que contribui para a geração de evidências de impacto social, dimensão crescentemente valorizada por financiadores corporativos no contexto das agendas ESG.
+O setor de educação profissional em tecnologia no Brasil atravessa um momento de transformação estrutural, impulsionado pela convergência entre a digitalização da economia e uma demanda crescente por mão de obra qualificada em áreas como desenvolvimento de software, segurança da informação e inteligência artificial. Observou-se que as EdTechs, empresas que combinam tecnologia e modelos pedagógicos, consolidaram-se como protagonistas na formação de novos profissionais e no apoio a instituições que atuam na qualificação de jovens em situação de vulnerabilidade social. Do ponto de vista econômico, o mercado beneficia-se de um cenário em que a adoção de tecnologias digitais pelas empresas brasileiras aprofunda as exigências por competências técnicas que o sistema educacional tradicional ainda não consegue suprir de forma satisfatória. No plano regulatório e governamental, iniciativas como o Programa Bolsa Futuro Digital, lançado pelo Governo Federal em 2025 com a meta de formar 10 mil profissionais em TI nos próximos 24 meses, sinalizam uma aproximação entre políticas públicas e o ecossistema de capacitação tecnológica privado, criando condições favoráveis para organizações que atuam na formação de jovens de baixa renda. A aplicação desenvolvida para a Pulse Mais está inserida nesse setor de duas formas complementares: como plataforma de suporte à gestão de uma instituição de capacitação profissional em tecnologia e como ferramenta que contribui para a geração de evidências de impacto social, dimensão crescentemente valorizada por financiadores corporativos no contexto das agendas ESG.
 
 ### b) Tamanho e Crescimento do Mercado
 
-O mercado brasileiro de EdTech atingiu 6 bilhões de dólares em 2025 e deve alcançar 15,6 bilhões até 2034, com taxa de crescimento anual composta de 11,12%, segundo o IMARC Group. No âmbito regional, o setor movimentou 7,5 bilhões de dólares na América Latina em 2025 e projeta expansão para 28,9 bilhões até 2035, a uma taxa anual de 14,5%, conforme estimativas da Future Market Insights. O Brasil lidera esse ecossistema, concentrando 68,93% das 898 empresas ativas no setor e absorvendo aproximadamente 80% dos investimentos realizados em toda a América Latina entre 2015 e 2024, o que equivale a 475,6 milhões de dólares captados no país no período, segundo levantamento da Startups.com.br com base em dados do Distrito. No que diz respeito à demanda por profissionais qualificados em TI, os dados da Brasscom evidenciam uma lacuna estrutural onde, entre 2019 e 2024, o mercado demandou 665.403 profissionais no Brasil, enquanto o sistema de ensino formou apenas 464.569 no mesmo período. Atualmente, o país forma cerca de 53 mil profissionais por ano, frente a uma demanda estimada em 159 mil vagas anuais, o que representa um déficit superior a 30%. Esse descompasso posiciona iniciativas de capacitação acelerada, como os programas da Pulse Mais, em um nicho de alta relevância econômica e social, cujo crescimento é sustentado tanto pela expansão do mercado de trabalho em tecnologia quanto pela insuficiência crônica da oferta formativa convencional.
+O mercado brasileiro de EdTech atingiu 6 bilhões de dólares em 2025 e deve alcançar 15,6 bilhões até 2034, com taxa de crescimento anual composta de 11,12%, segundo o IMARC Group. No âmbito regional, o setor movimentou 7,5 bilhões de dólares na América Latina em 2025 e projeta expansão para 28,9 bilhões até 2035, a uma taxa anual de 14,5%, conforme estimativas da Future Market Insights. O Brasil lidera esse ecossistema, concentrando 68,93% das 898 empresas ativas no setor e absorvendo aproximadamente 80% dos investimentos realizados em toda a América Latina entre 2015 e 2024, o que equivale a 475,6 milhões de dólares captados no país no período, segundo levantamento da Startups.com.br com base em dados do Distrito. No que diz respeito à demanda por profissionais qualificados em TI, os dados da Brasscom evidenciam uma lacuna estrutural onde, entre 2019 e 2024, o mercado demandou 665.403 profissionais no Brasil, enquanto o sistema de ensino formou apenas 464.569 no mesmo período. Atualmente, o país forma cerca de 53 mil profissionais por ano, frente a uma demanda estimada em 159 mil vagas anuais, o que representa um déficit superior a 30%. Esse descompasso evidencia a relevância de iniciativas de capacitação acelerada, como os programas da Pulse Mais, em um nicho de alta relevância econômica e social, cujo crescimento é sustentado tanto pela expansão do mercado de trabalho em tecnologia quanto pela insuficiência crônica da oferta formativa convencional.
 
 
 ### c) Tendências de Mercado
 
-O setor de capacitação profissional em tecnologia no Brasil é atravessado por tendências que transformam simultaneamente a forma como o conhecimento é entregue e a maneira como as instituições gerenciam seus resultados. A tendência tecnológica que mais vem redefinindo o setor é a incorporação de inteligência artificial nas plataformas educacionais, que passa a viabilizar trilhas de aprendizado adaptativas e personalizadas de acordo com o ritmo e o perfil de cada estudante. O Distrito EdTech Report 2025 aponta que essa capacidade de personalização passou de um diferencial competitivo a um requisito operacional para as instituições que pretendem competir por financiamento e reconhecimento no setor. Uma segunda tendência relevante é a digitalização da gestão institucional em organizações do terceiro setor, que adotam de forma crescente ferramentas de software para controlar dados de beneficiários, frequência, resultados e prestação de contas a financiadores. Esse movimento é acelerado pela exigência de transparência por parte de empresas que alocam recursos via agendas ESG, as quais demandam métricas auditáveis e dados longitudinais para justificar seus investimentos sociais. A terceira tendência que molda o setor é o crescimento do modelo de aprendizado orientado à empregabilidade rápida, representado por bootcamps e programas intensivos de curta duração, que ganha tração especialmente junto ao público jovem de baixa renda em busca de inserção no mercado de trabalho em tecnologia. Segundo dados da HolonIQ, o segmento de qualificação profissional e empregabilidade é um dos mais fortes na América Latina no contexto EdTech de 2025, refletindo a pressão social e econômica por formação técnica acessível. A convergência dessas três tendências reforça a pertinência de uma plataforma como a desenvolvida para a Pulse Mais, que une gestão de dados, acompanhamento longitudinal e evidência de impacto em um único ambiente centralizado.
+O setor de capacitação profissional em tecnologia no Brasil é atravessado por tendências que transformam simultaneamente a forma como o conhecimento é entregue e a maneira como as instituições gerenciam seus resultados. Foi identificado que a principal tendência tecnológica que vem redefinindo o setor é a incorporação de inteligência artificial, que passa a viabilizar trilhas de aprendizado adaptativas e personalizadas de acordo com o ritmo e o perfil de cada estudante. O Distrito EdTech Report 2025 aponta que essa capacidade de personalização passou de um diferencial competitivo a um requisito operacional para as instituições que pretendem competir por financiamento e reconhecimento no setor. Uma segunda tendência relevante é a digitalização da gestão institucional em organizações do terceiro setor, que adotam de forma crescente ferramentas de software para controlar dados de beneficiários, frequência, resultados e prestação de contas a financiadores. Esse movimento é acelerado pela exigência de transparência por parte de empresas que alocam recursos via agendas ESG, as quais demandam métricas auditáveis e dados longitudinais para justificar seus investimentos sociais. A terceira tendência que molda o setor é o crescimento do modelo de aprendizado orientado à empregabilidade rápida, representado por bootcamps e programas intensivos de curta duração, que ganha tração especialmente junto ao público jovem de baixa renda em busca de inserção no mercado de trabalho em tecnologia. Segundo dados da HolonIQ, o segmento de qualificação profissional e empregabilidade é um dos mais fortes na América Latina no contexto EdTech de 2025, refletindo a pressão social e econômica por formação técnica acessível. Concluiu-se que a convergência dessas três tendências reforça a pertinência de uma plataforma como a desenvolvida para a Pulse Mais, que une gestão de dados, acompanhamento longitudinal e evidência de impacto em um único ambiente centralizado.
 
 ## 6.3 Público-Alvo
 
@@ -5795,7 +5729,7 @@ As parcerias são atores externos dos quais a Pulse Mais depende para entregar o
 
 A estrutura de custo é enxuta e compatível com a realidade de uma ONG de pequeno porte. Os custos não-recorrentes incluem a migração e higienização dos dados históricos — que exige tempo significativo da equipe da ONG para validação e limpeza — e o onboarding e capacitação dos coordenadores na fase de implantação. Os custos recorrentes compreendem a hospedagem em nuvem, planejada com escalabilidade controlada para não onerar o orçamento futuro, e as horas de suporte técnico pós-entrega para manutenção e evolução da plataforma. A ausência de licenças de software — viabilizada pela stack open-source — é um alívio estrutural que diferencia este modelo de soluções proprietárias pagas.
 
-## 6.6 Estratégia de Marketing
+## 6.6 Estratégia de Marketing (4Ps)
 
 ### a) Produto/Serviço
 
