@@ -29,7 +29,7 @@ export async function atualizarMentor(
   return atualizado;
 }
 
-// RN13: inativação lógica
+// RN12: inativação lógica (soft-delete) — preserva histórico de mentorias
 export async function inativarMentor(id: number) {
   const mentor = await repo.findByIdIncludeInactive(id);
   if (!mentor) throw new NotFoundError(`Mentor com id ${id} não encontrado`);
