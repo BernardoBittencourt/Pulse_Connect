@@ -6,29 +6,26 @@ document.addEventListener('DOMContentLoaded', function() {
     if (av) av.src = fotoCoord;
   }
 
-  // Atualiza a sidebar
   const nomeUsuario = localStorage.getItem('nomeUsuario') || 'C';
   const nomeCoord = document.getElementById('nomeCoord');
   if (nomeCoord) nomeCoord.textContent = nomeUsuario;
 
-  const form = document.getElementById('formCadastro');
-  const mensagemFeedback = document.getElementById('mensagemFeedback');
-  const btnCadastrar = document.getElementById('btnCadastrar');
-  const inputFoto = document.getElementById('fotoPerfil');
-  const imgPreview = document.getElementById('imgPreview');
-  const placeholderIcon = document.getElementById('placeholderIcon');
-  
-  const modalFeedback = document.getElementById('modalFeedback');
+  const form              = document.getElementById('formCadastro');
+  const btnCadastrar      = document.getElementById('btnCadastrar');
+  const inputFoto         = document.getElementById('fotoPerfil');
+  const imgPreview        = document.getElementById('imgPreview');
+  const placeholderIcon   = document.getElementById('placeholderIcon');
+  const modalFeedback     = document.getElementById('modalFeedback');
   const feedbackIconContainer = document.getElementById('feedbackIconContainer');
-  const feedbackTitle = document.getElementById('feedbackTitle');
-  const feedbackMessage = document.getElementById('feedbackMessage');
+  const feedbackTitle     = document.getElementById('feedbackTitle');
+  const feedbackMessage   = document.getElementById('feedbackMessage');
   const btnFeedbackAction = document.getElementById('btnFeedbackAction');
-  const btnRemoverFoto = document.getElementById('btnRemoverFoto');
+  const btnRemoverFoto    = document.getElementById('btnRemoverFoto');
 
   let base64Foto = '';
   let sucessoNoCadastro = false;
 
-  // Lógica de preview da foto — com compressão (máx 400px, JPEG 85%)
+  // Comprime a imagem selecionada (máx. 400px, JPEG 85%) e exibe a pré-visualização
   inputFoto.addEventListener('change', function() {
     const file = this.files[0];
     if (!file) return;
@@ -54,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function() {
     reader.readAsDataURL(file);
   });
 
-  // Botão remover foto
+  // Remove a foto selecionada e restaura o placeholder
   if (btnRemoverFoto) {
     btnRemoverFoto.addEventListener('click', function() {
       base64Foto = '';
@@ -66,10 +63,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // Configura o ícone, as cores e o texto do botão do modal conforme o tipo (sucesso ou erro)
   function mostrarFeedback(tipo, titulo, mensagem) {
     sucessoNoCadastro = (tipo === 'sucesso');
-    
-    // Configura ícone e cores
+
     if (tipo === 'sucesso') {
       feedbackIconContainer.style.background = 'rgba(37, 176, 87, 0.1)';
       feedbackIconContainer.innerHTML = `
@@ -95,18 +92,17 @@ document.addEventListener('DOMContentLoaded', function() {
     modalFeedback.classList.add('aberto');
   }
 
+  // Valida as datas, monta o payload e envia o cadastro via POST /alunos
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    // Coleta os dados do formulário
     const formData = new FormData(form);
-    
-    // VALIDACÕES DE DATA
-    const dataIngressoValue = formData.get('dataIngresso');
+
+    const dataIngressoValue   = formData.get('dataIngresso');
     const dataNascimentoValue = formData.get('dataNascimento');
     const hoje = new Date();
-    
-    // 1. Data de Ingresso não pode ser futura
+
+    // Validação: data de ingresso não pode ser futura
     if (dataIngressoValue) {
       const dIng = new Date(dataIngressoValue);
       if (dIng > hoje) {
@@ -115,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
-    // 2. Data de Nascimento (Mínimo 15 anos)
+    // Validação: aluno deve ter no mínimo 15 anos
     if (dataNascimentoValue) {
       const dNasc = new Date(dataNascimentoValue);
       let idade = hoje.getFullYear() - dNasc.getFullYear();
@@ -129,25 +125,25 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
-    // Desabilita o botão para evitar duplo clique
+    // Desabilita o botão para evitar duplo envio
     btnCadastrar.disabled = true;
     btnCadastrar.textContent = 'Salvando no Banco de Dados...';
 
     // Constrói o objeto conforme esperado pela API (CreateAlunoData)
     const dadosParaAPI = {
-      nome: formData.get('nome'),
-      email: formData.get('email'),
-      cpf: formData.get('cpf'),
-      telefone: formData.get('telefone'),
-      data_nascimento: dataNascimentoValue,
-      cidade_nascimento: formData.get('cidade'),
-      estado_nascimento: formData.get('estado'),
-      programa_ingresso: formData.get('programa'),
-      data_ingresso: dataIngressoValue,
-      escolaridade: formData.get('escolaridade'),
-      status_profissional: formData.get('statusProfissional'),
-      observacoes: formData.get('observacoes'),
-      foto_url: base64Foto
+      nome:                 formData.get('nome'),
+      email:                formData.get('email'),
+      cpf:                  formData.get('cpf'),
+      telefone:             formData.get('telefone'),
+      data_nascimento:      dataNascimentoValue,
+      cidade_nascimento:    formData.get('cidade'),
+      estado_nascimento:    formData.get('estado'),
+      programa_ingresso:    formData.get('programa'),
+      data_ingresso:        dataIngressoValue,
+      escolaridade:         formData.get('escolaridade'),
+      status_profissional:  formData.get('statusProfissional'),
+      observacoes:          formData.get('observacoes'),
+      foto_url:             base64Foto
     };
 
     try {
@@ -163,7 +159,6 @@ document.addEventListener('DOMContentLoaded', function() {
         throw new Error(result.message || result.error || 'Erro desconhecido ao cadastrar');
       }
 
-      // SUCESSO: Abre o modal
       mostrarFeedback('sucesso', 'Cadastro Realizado!', 'O aluno foi cadastrado com sucesso no banco de dados e já está disponível na lista para acompanhamento.');
 
     } catch (error) {
@@ -174,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // Ação do botão do modal
+  // Fecha o modal e redireciona para a lista de alunos em caso de sucesso
   btnFeedbackAction.addEventListener('click', function() {
     modalFeedback.classList.remove('aberto');
     if (sucessoNoCadastro) {
@@ -184,6 +179,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 });
 
+// Remove a sessão do coordenador e redireciona para o login; preserva a foto local
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     const foto = localStorage.getItem('fotoCoord');

@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const idAluno = localStorage.getItem('idAluno');
   let nomeExAluno = localStorage.getItem('nomeUsuario') || '';
 
-  // Renderiza placeholder imediatamente (evita FOUC)
+  // Renderiza o placeholder da linha do tempo imediatamente para evitar FOUC
   renderJornada({}, 0);
 
   // Busca conquistas e dados do portal em paralelo para montar a linha do tempo
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       renderConquistas(conquistas);
 
-      // Datas da jornada derivadas das conquistas e do perfil
+      // Deriva as datas da jornada a partir das conquistas e do perfil do portal
       var certificados = conquistas
         .filter(function (c) { return c.categoria === 'Certificado'; })
         .sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
@@ -38,18 +38,18 @@ document.addEventListener('DOMContentLoaded', function () {
         mentor:       null
       };
 
-      // Ex-aluno sempre completou pelo menos até "Transformado" (nível 3)
+      // Ex-aluno sempre completou pelo menos até o nível "Transformado" (nível 3)
       renderJornada(jornada, 3);
     })
     .catch(function (err) {
       const lista = document.getElementById('conquistasLista');
       if (lista) lista.innerHTML = '<p class="estado-carregando">Não foi possível carregar as conquistas.</p>';
       console.error(err);
-      // Mesmo em caso de erro, marca a jornada como completa até Transformado
+      // Mesmo com erro, marca a jornada como concluída até Transformado
       renderJornada({}, 3);
     });
 
-  /* ---- Linha do tempo horizontal: Histórico na Pulse Mais ---- */
+  // Renderiza a linha do tempo horizontal da jornada do ex-aluno
   // nivelConcluido: 0=nenhum, 1=conectado, 2=capacitado, 3=transformado, 4=mentor
   function renderJornada(jornada, nivelConcluido) {
     const el = document.getElementById('jornadaTimeline');
@@ -66,9 +66,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     el.innerHTML = etapas.map(function (etapa, i) {
       const data = jornada[etapa.chave];
-      // Etapa é concluída se o nível garante isso OU se há uma data registrada
+      // Etapa concluída se o nível garante isso OU se há uma data registrada
       const concluida = (i < nivelConcluido) || !!data;
-      // Conector verde se a PRÓXIMA etapa também está concluída
+      // Conector verde somente se a próxima etapa também está concluída
       const proximaConcluida = i < etapas.length - 1 &&
         ((i + 1 < nivelConcluido) || !!jornada[etapas[i + 1].chave]);
 
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
   }
 
-  /* ---- Lista de conquistas e certificados ---- */
+  // Renderiza a lista de conquistas e certificados ordenada da mais recente para a mais antiga
   function renderConquistas(conquistas) {
     const lista = document.getElementById('conquistasLista');
     if (!lista) return;
@@ -133,21 +133,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
   }
 
+  // Formata data ISO para o padrão brasileiro (ex.: "15 jun. 2025")
   function formatarData(isoDate) {
     if (!isoDate) return '';
     const d = new Date(isoDate + 'T00:00:00');
     return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
   }
 
-  /* Expõe o nome para o gerador de PDF (escopo global) */
+  // Expõe o nome do ex-aluno para o gerador de PDF no escopo global
   window.__nomeExAluno = function () { return nomeExAluno; };
 });
 
-/*
- * Gera e baixa um certificado em PDF (mock client-side).
- * Monta um PDF mínimo e válido calculando os offsets reais da xref.
- * Substituir por download do arquivo real quando a API estiver disponível.
- */
+// Gera e baixa um certificado em PDF minimal client-side (mock).
+// Substituir por download do arquivo real quando a API estiver disponível.
 function baixarCertificado(titulo) {
   const nome = (typeof window.__nomeExAluno === 'function' && window.__nomeExAluno()) || 'Ex-Aluno(a)';
 
@@ -189,6 +187,7 @@ function baixarCertificado(titulo) {
   URL.revokeObjectURL(url);
 }
 
+// Remove a sessão do usuário e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     ['pulsemais_token', 'pulsemais_usuario', 'nomeUsuario', 'perfilUsuario', 'idAluno', 'usuarioId', 'emailUsuario']

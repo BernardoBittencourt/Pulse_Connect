@@ -1,25 +1,20 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // =============================================
-  // SAUDAÇÃO + SIDEBAR
-  // =============================================
   const nome = localStorage.getItem('nomeUsuario') || 'Mentor(a)';
   const saudacao = document.getElementById('saudacao');
   if (saudacao) saudacao.textContent = `Olá, ${nome}! Bom te ver por aqui.`;
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nome;
 
-  // ID do mentor: preferência ao objeto de sessão JWT, fallback à chave legada
+  // Prefere o objeto de sessão JWT; usa a chave legada como fallback
   const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
   const idMentor = sessao
     ? String(sessao.id_usuario)
     : (localStorage.getItem('idUsuario') || null);
 
-  // =============================================
-  // CARREGAR MENTORANDOS
-  // =============================================
+  // Busca os alunos vinculados ao mentor e exibe a tabela e o KPI de alunos ativos
   async function carregarMentorandos() {
-    const tbody    = document.getElementById('tabelaMentorandos');
+    const tbody     = document.getElementById('tabelaMentorandos');
     const kpiAlunos = document.getElementById('kpiAlunos');
 
     if (!idMentor) {
@@ -77,9 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // =============================================
-  // CARREGAR MENTORIAS (KPIs: realizadas + próxima)
-  // =============================================
+  // Busca as mentorias do mentor e calcula os KPIs de realizadas e próxima data
   async function carregarMentorias() {
     const kpiMentorias = document.getElementById('kpiMentorias');
     const kpiProxima   = document.getElementById('kpiProxima');
@@ -122,14 +115,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // =============================================
-  // INICIALIZAÇÃO
-  // =============================================
   carregarMentorandos();
   carregarMentorias();
 
 });
 
+// Remove a sessão do mentor e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     localStorage.clear();

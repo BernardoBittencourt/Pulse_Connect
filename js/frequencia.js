@@ -1,4 +1,4 @@
-// Aulas fixas (fonte local até existir tabela de aulas no banco)
+// Lista de aulas fixas — fonte local até existir tabela de aulas no banco
 const aulas = [
   { id: 1, nome: 'Aula 01 — Introdução à Tecnologia',  data: '05/02/2025', status: null },
   { id: 2, nome: 'Aula 02 — Lógica de Programação',    data: '12/02/2025', status: null },
@@ -16,13 +16,11 @@ const barraFreq        = document.getElementById('barraFreq');
 const totalRegistradas = document.getElementById('totalRegistradas');
 const totalAulas       = document.getElementById('totalAulas');
 
-// Lê o ID do aluno da URL (?id=X)
+// Lê o ID do aluno da URL (?id=X) para carregar e salvar frequências corretas
 const urlParams = new URLSearchParams(window.location.search);
 const idAluno   = urlParams.get('id');
 
-// =============================================
-// FUNÇÃO: Calcula e atualiza o percentual
-// =============================================
+// Recalcula e exibe o percentual de presença com base nos status atuais das aulas
 function atualizarPercentual() {
   const registradas = aulas.filter(function (a) { return a.status !== null; }).length;
   const presentes   = aulas.filter(function (a) { return a.status === 'presente'; }).length;
@@ -40,9 +38,7 @@ function atualizarPercentual() {
   }
 }
 
-// =============================================
-// FUNÇÃO: Renderiza a lista de aulas
-// =============================================
+// Renderiza a lista de aulas com os botões de presença/ausência e chama atualizarPercentual
 function renderizarAulas() {
   if (!listaAulas) return;
   listaAulas.innerHTML = '';
@@ -70,9 +66,7 @@ function renderizarAulas() {
   atualizarPercentual();
 }
 
-// =============================================
-// FUNÇÃO: Registra presença ou ausência (local)
-// =============================================
+// Alterna o status de presença de uma aula; clicar no mesmo botão novamente limpa o status
 function registrar(idAula, novoStatus) {
   const aula = aulas.find(function (a) { return a.id === idAula; });
   if (!aula) return;
@@ -80,12 +74,8 @@ function registrar(idAula, novoStatus) {
   renderizarAulas();
 }
 
-// =============================================
-// INICIALIZAÇÃO
-// =============================================
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Sidebar
   const nome = localStorage.getItem('nomeUsuario') || 'C';
   const nomeCoord = document.getElementById('nomeCoord');
   if (nomeCoord) nomeCoord.textContent = nome;
@@ -96,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (av) av.src = fotoCoord;
   }
 
-  // Corrige link "Voltar ao Perfil" com o ID real do aluno
+  // Corrige o link "Voltar ao Perfil" com o ID real do aluno vindo da URL
   const linkVoltar = document.getElementById('linkVoltarPerfil');
   if (linkVoltar && idAluno) {
     linkVoltar.href = 'perfilAluno.html?id=' + idAluno;
@@ -108,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
-  // Carrega nome do aluno para o subtítulo
+  // Busca o nome do aluno para exibir no subtítulo via GET /alunos/:id/portal
   fetch('/alunos/' + idAluno + '/portal')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (dados) {
@@ -122,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function () {
     })
     .catch(function () {});
 
-  // Carrega frequência já salva no banco
+  // Carrega os registros de frequência já salvos no banco via GET /frequencia?id_aluno=:id
   fetch('/frequencia?id_aluno=' + idAluno)
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -144,9 +134,7 @@ document.addEventListener('DOMContentLoaded', function () {
   configurarBtnSalvar();
 });
 
-// =============================================
-// BOTÃO SALVAR — persiste no banco via API
-// =============================================
+// Configura o botão "Salvar Frequência" para persistir os registros no banco via POST /frequencia
 function configurarBtnSalvar() {
   const btn = document.getElementById('btnSalvar');
   if (!btn) return;
@@ -192,6 +180,7 @@ function configurarBtnSalvar() {
   });
 }
 
+// Remove a sessão do coordenador e redireciona para o login; preserva a foto local
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     const foto = localStorage.getItem('fotoCoord');

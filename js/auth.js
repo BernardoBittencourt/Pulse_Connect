@@ -1,31 +1,18 @@
-/**
- * auth.js — Utilitário central de autenticação do Portal Pulse Mais.
- *
- * Expõe o objeto global `Auth` com:
- *   Auth.setSession(token, usuario) → persiste sessão JWT
- *   Auth.clearSession()             → encerra sessão
- *   Auth.getToken()                 → token JWT atual
- *   Auth.getUsuario()               → dados do usuário autenticado
- *   Auth.isAuthenticated()          → token existe e não expirou
- *   Auth.fetch(url, options)        → fetch() autenticado com timeout e tratamento de 401
- *
- * Deve ser carregado ANTES de qualquer outro script da aplicação.
- *
- * Fluxo de autenticação:
- *   Login   → POST /auth/login → JWT (7 dias) → Auth.setSession()
- *   Guard   → Auth.isAuthenticated() + Auth.getUsuario().perfil
- *   Logout  → Auth.clearSession() → redirect /index.html
- */
+// Utilitário central de autenticação. Deve ser carregado antes de qualquer outro script.
+// Expõe o objeto global `Auth` com métodos para gerenciar a sessão JWT.
+// Fluxo: Login → POST /auth/login → JWT (7 dias) → Auth.setSession() → guard por perfil → logout via Auth.clearSession()
 
 const Auth = (function () {
   const TOKEN_KEY   = 'pulsemais_token';
   const USUARIO_KEY = 'pulsemais_usuario';
   const FETCH_TIMEOUT_MS = 15000;
 
+  // Retorna o token JWT armazenado no localStorage
   function getToken() {
     return localStorage.getItem(TOKEN_KEY);
   }
 
+  // Retorna o objeto do usuário autenticado parseado do localStorage
   function getUsuario() {
     try {
       return JSON.parse(localStorage.getItem(USUARIO_KEY) || 'null');
@@ -34,11 +21,8 @@ const Auth = (function () {
     }
   }
 
-  /**
-   * Verifica se há um token JWT válido e não expirado.
-   * Decodifica o payload sem verificar a assinatura — a verificação
-   * criptográfica fica no backend em cada requisição autenticada.
-   */
+  // Verifica se há token JWT válido e não expirado decodificando o payload sem verificar assinatura
+  // (a verificação criptográfica fica no backend em cada requisição autenticada)
   function isAuthenticated() {
     const token = getToken();
     if (!token) return false;
@@ -54,10 +38,7 @@ const Auth = (function () {
     }
   }
 
-  /**
-   * Persiste o token JWT e os dados públicos do usuário.
-   * Mantém as chaves legadas para compatibilidade com scripts existentes.
-   */
+  // Persiste o token JWT e os dados do usuário; mantém chaves legadas para compatibilidade
   function setSession(token, usuario) {
     localStorage.setItem(TOKEN_KEY,   token);
     localStorage.setItem(USUARIO_KEY, JSON.stringify(usuario));
@@ -66,25 +47,15 @@ const Auth = (function () {
     localStorage.setItem('idAluno',       String(usuario.id_usuario));
   }
 
+  // Remove o token, os dados do usuário e todas as chaves legadas do localStorage
   function clearSession() {
     [TOKEN_KEY, USUARIO_KEY,
      'nomeUsuario', 'perfilUsuario', 'idAluno', 'usuarioId', 'emailUsuario',
     ].forEach(k => localStorage.removeItem(k));
   }
 
-  /**
-   * fetch() autenticado centralizado.
-   *
-   * - Injeta Authorization: Bearer <token> automaticamente.
-   * - Cancela a requisição após FETCH_TIMEOUT_MS (padrão: 15s).
-   * - Em 401: limpa sessão e redireciona para /index.html.
-   * - Em outros erros HTTP: lança Error com a mensagem do servidor.
-   * - Em sucesso: retorna o JSON já parseado.
-   *
-   * @param {string} url
-   * @param {RequestInit} [options]
-   * @returns {Promise<any>}
-   */
+  // fetch() autenticado centralizado: injeta Bearer token, aplica timeout de 15s,
+  // trata 401 limpando a sessão e redirecionando, e retorna o JSON já parseado
   async function apiFetch(url, options = {}) {
     const token      = getToken();
     const controller = new AbortController();

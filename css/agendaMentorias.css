@@ -1,12 +1,12 @@
-@import url('../css/global.css');
+﻿@import url('../css/global.css');
 
-/* ===== CABEÇALHO DA PÁGINA ===== */
+/* Cabeçalho da página */
 .page-header {
   margin-left: 48px;
   margin-right: 48px;
 }
 
-/* ===== WRAPPER DO CALENDÁRIO ===== */
+/* Wrapper do calendário */
 .calendario-wrapper {
   background: var(--color-white);
   border-radius: var(--radius-md);
@@ -17,7 +17,7 @@
   margin-bottom: 16px;
 }
 
-/* ===== NAVEGAÇÃO DO CALENDÁRIO ===== */
+/* Navegação do calendário */
 .calendario-nav {
   display: flex;
   align-items: center;
@@ -65,7 +65,7 @@
   text-align: center;
 }
 
-/* ===== GRID DO CALENDÁRIO ===== */
+/* Grid do calendário */
 .calendario-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -156,7 +156,7 @@
   display: block;
 }
 
-/* ===== LEGENDA ===== */
+/* Legenda */
 .calendario-legenda {
   display: flex;
   align-items: center;
@@ -179,7 +179,7 @@
   color: var(--color-text-support);
 }
 
-/* ===== MODAL COM HEADER AZUL ===== */
+/* Modal com header azul */
 .modal-azul {
   position: fixed;
   inset: 0;
@@ -268,7 +268,7 @@
   margin-top: 20px;
 }
 
-/* ===== BUSCA DE ALUNOS NO MODAL ===== */
+/* Busca de alunos no modal */
 .modal-section-label {
   font-size: 13px;
   font-weight: 600;
@@ -369,14 +369,14 @@
   display: block;
 }
 
-/* ===== GRID 2 COLUNAS (data + horário) ===== */
+/* Grid 2 colunas: data e horário */
 .form-2col {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-/* ===== RESPONSIVO ===== */
+/* Responsivo */
 @media (max-width: 768px) {
   .calendario-wrapper,
   .page-header {

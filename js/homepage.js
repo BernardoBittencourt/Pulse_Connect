@@ -6,20 +6,17 @@ document.addEventListener('DOMContentLoaded', function() {
     if (av) av.src = fotoCoord;
   }
 
-  // Pega o nome do usuário que foi salvo no login
+  // Lê o nome do coordenador salvo no login e atualiza a saudação e o nome na sidebar
   const nome = localStorage.getItem('nomeUsuario') || 'Coordenador(a)';
 
-  // Atualiza a saudação e o nome na sidebar
-  const saudacao = document.getElementById('saudacao');
-  const subSaudacao = document.getElementById('subSaudacao');
+  const saudacao  = document.getElementById('saudacao');
   const nomeCoord = document.getElementById('nomeCoord');
-  const avatarLetra = document.getElementById('avatarLetra');
 
   if (saudacao) saudacao.textContent = `Olá, ${nome}! Bom te ver por aqui.`;
   if (nomeCoord) nomeCoord.textContent = nome;
 });
 
-// Função de logout: remove dados salvos e volta para o login
+// Remove a sessão do coordenador e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     localStorage.removeItem('pulsemais_token');

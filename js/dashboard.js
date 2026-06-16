@@ -12,13 +12,12 @@ document.addEventListener('DOMContentLoaded', function() {
   let anoSelecionado = 'todos';
   let pizzaChart = null;
 
-  // =============================================
-  // INICIALIZAÇÃO
-  // =============================================
+  // Dispara as três cargas de dados em paralelo ao inicializar a página
   async function inicializar() {
     await Promise.all([carregarAlunos(), carregarBarrasEstatico(), carregarMentores()]);
   }
 
+  // Busca a contagem de mentores ativos via GET /mentores e exibe no card de KPI
   async function carregarMentores() {
     try {
       const res = await fetch('/mentores');
@@ -33,6 +32,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  // Busca todos os alunos via GET /alunos, pré-carrega as frequências e aplica os filtros
   async function carregarAlunos() {
     try {
       const res = await fetch('/alunos');
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       popularFiltroAno();
 
-      // Pré-carrega frequências de todos em paralelo
+      // Carrega frequências de todos os alunos em paralelo para evitar N requisições sequenciais
       const freqs = await Promise.all(
         todosAlunos.map(function(a) {
           return fetch('/frequencia?id_aluno=' + a.id_usuario)
@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  // Busca os dados estáticos de concluintes via GET /dashboard e renderiza o gráfico de barras
   async function carregarBarrasEstatico() {
     try {
       const res = await fetch('/dashboard');
@@ -70,9 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // =============================================
-  // FILTROS
-  // =============================================
+  // Preenche o select de ano com os anos únicos de ingresso dos alunos carregados
   function popularFiltroAno() {
     const anos = [...new Set(
       todosAlunos
@@ -90,6 +89,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // Filtra os alunos pelo programa e ano selecionados e atualiza os indicadores e a tabela
   function aplicarFiltros() {
     const filtrados = todosAlunos.filter(function(a) {
       const prog = (a.programa_ingresso || '').toLowerCase();
@@ -105,9 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
     renderizarTabelaEvasao(filtrados);
   }
 
-  // =============================================
-  // INDICADORES
-  // =============================================
+  // Conta os alunos por programa e atualiza os cards de KPI e o gráfico de pizza
   function renderizarIndicadores(alunos) {
     const conectados    = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('conectado'); }).length;
     const capacitados   = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('capacitado'); }).length;
@@ -123,6 +121,7 @@ document.addEventListener('DOMContentLoaded', function() {
     renderizarPizza(conectados, capacitados, transformados);
   }
 
+  // Renderiza o gráfico de pizza com a distribuição por programa; destrói instância anterior se existir
   function renderizarPizza(conectados, capacitados, transformados) {
     const canvas   = document.getElementById('graficoPizza');
     const semDados = document.getElementById('graficoPizzaSemDados');
@@ -166,6 +165,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // Renderiza o gráfico de barras com a contagem de concluintes por programa
   function renderizarBarras(concluintes) {
     const wrapper = document.getElementById('graficoBarrasWrapper');
     const ctx     = document.getElementById('graficoBarras');
@@ -200,9 +200,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // =============================================
-  // TABELA DE EVASÃO
-  // =============================================
+  // Renderiza a tabela de evasão ordenando os alunos pelo menor percentual de frequência
   function renderizarTabelaEvasao(alunos) {
     const tbody = document.getElementById('tabelaEvasao');
     if (!tbody) return;
@@ -260,9 +258,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }).join('');
   }
 
-  // =============================================
-  // EVENT LISTENERS
-  // =============================================
+  // Filtros de programa: atualiza a categoria selecionada e re-aplica os filtros
   document.querySelectorAll('.dash-filter-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       document.querySelectorAll('.dash-filter-btn').forEach(function(b) { b.classList.remove('active'); });
@@ -272,6 +268,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  // Filtro de ano: atualiza o ano selecionado e re-aplica os filtros
   var selectAno = document.getElementById('filtroAno');
   if (selectAno) {
     selectAno.addEventListener('change', function() {
@@ -284,6 +281,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 });
 
+// Remove a sessão do coordenador e redireciona para o login; preserva a foto local
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     const foto = localStorage.getItem('fotoCoord');

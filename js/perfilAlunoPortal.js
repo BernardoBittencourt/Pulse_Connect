@@ -1,14 +1,10 @@
-/**
- * perfilAlunoPortal.js — Visualização e edição do perfil no Portal do Aluno.
- *
- * Leitura:  GET /alunos/:id/portal
- * Escrita:  PUT /alunos/:id/portal
- *
- * Campos editáveis:    nome, email, telefone, status_profissional
- * Somente-leitura:     programa_ingresso, data_ingresso (RN09)
- *
- * Depende de: auth.js, portalAluno.js (carregados antes)
- */
+// Visualização e edição do perfil no Portal do Aluno.
+// Leitura:  GET /alunos/:id/portal
+// Escrita:  PUT /alunos/:id/portal
+// Campos editáveis: nome, email, telefone, status_profissional
+// Somente-leitura:  programa_ingresso, data_ingresso (RN09)
+// Depende de: auth.js, portalAluno.js (carregados antes)
+
 document.addEventListener('DOMContentLoaded', function () {
 
   const form      = document.getElementById('perfilPortalForm');
@@ -25,8 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   let dadosOriginais = {};
 
-  // ── Máscara de telefone ──────────────────────────────────────────────────────
-
+  // Aplica máscara progressiva ao campo de telefone enquanto o usuário digita
   const inputTel = document.getElementById('portalInputTelefone');
   if (inputTel) {
     inputTel.addEventListener('input', function () {
@@ -34,8 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ── Carregar dados do portal ─────────────────────────────────────────────────
-
+  // Busca os dados do portal do aluno via GET /alunos/:id/portal e preenche o formulário
   Auth.fetch('/alunos/' + idAluno + '/portal')
     .then(function (dados) {
       if (!dados) return;
@@ -57,8 +51,7 @@ document.addEventListener('DOMContentLoaded', function () {
       mostrarFeedback('erro', 'Não foi possível carregar seus dados. Tente novamente.');
     });
 
-  // ── Salvar alterações ────────────────────────────────────────────────────────
-
+  // Valida o formulário e envia as alterações via PUT /alunos/:id/portal
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validarFormulario()) return;
@@ -113,13 +106,13 @@ document.addEventListener('DOMContentLoaded', function () {
       });
   });
 
+  // Restaura os valores originais no formulário e oculta os feedbacks
   btnCancel.addEventListener('click', function () {
     preencherFormulario(dadosOriginais);
     ocultarFeedbacks();
   });
 
-  // ── Validação ────────────────────────────────────────────────────────────────
-
+  // Valida nome e e-mail; exibe mensagens de erro inline e retorna false se inválido
   function validarFormulario() {
     let valido = true;
     const erroNome  = document.getElementById('erroNome');
@@ -141,8 +134,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return valido;
   }
 
-  // ── Helpers de DOM ───────────────────────────────────────────────────────────
-
+  // Preenche os inputs editáveis do formulário com os dados do objeto aluno
   function preencherFormulario(aluno) {
     setValue('portalInputNome',     aluno.nome);
     setValue('portalInputEmail',    aluno.email);
@@ -152,12 +144,14 @@ document.addEventListener('DOMContentLoaded', function () {
     setValue('portalRoIngresso', formatarData(aluno.data_ingresso));
   }
 
+  // Atualiza os campos de exibição (nome, email, telefone) no cabeçalho do perfil
   function preencherIdentidade(aluno) {
     setText('portalNome',      aluno.nome);
     setText('portalEmailInfo', aluno.email);
     setText('portalTelInfo',   aluno.telefone || '—');
   }
 
+  // Exibe o banner de sucesso (auto-oculta após 4s) ou o de erro com a mensagem recebida
   function mostrarFeedback(tipo, msg) {
     ocultarFeedbacks();
     if (tipo === 'sucesso') {
@@ -176,6 +170,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Oculta todos os banners de feedback
   function ocultarFeedbacks() {
     ['feedbackSucesso', 'feedbackErro'].forEach(function (id) {
       const el = document.getElementById(id);
@@ -183,17 +178,20 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Define o value de um input pelo ID
   function setValue(id, val) {
     const el = document.getElementById(id);
     if (el) el.value = val || '';
   }
 
+  // Seleciona a opção correta num <select> pelo valor
   function setSelectValue(id, val) {
     const el = document.getElementById(id);
     if (!el) return;
     Array.from(el.options).forEach(opt => { opt.selected = opt.value === val; });
   }
 
+  // Define o textContent de um elemento pelo ID
   function setText(id, val) {
     const el = document.getElementById(id);
     if (el) el.textContent = val || '—';
@@ -201,15 +199,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 
-// ── Utilitários globais (usados inline pelo HTML) ────────────────────────────
-
+// Formata data ISO para o padrão brasileiro DD/MM/YYYY (usada inline no HTML)
 function formatarData(isoDate) {
   if (!isoDate) return '';
   const d = new Date(isoDate + 'T00:00:00');
   return d.toLocaleDateString('pt-BR');
 }
 
-// Máscara progressiva: (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
+// Aplica máscara progressiva: (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
 function mascaraTelefone(valor) {
   const d = valor.replace(/\D/g, '').substring(0, 11);
   if (d.length === 0)  return '';
@@ -219,6 +216,7 @@ function mascaraTelefone(valor) {
   return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
 }
 
+// Pré-visualiza a foto selecionada no elemento #portalFoto
 function previewFoto(input) {
   if (input.files && input.files[0]) {
     const reader = new FileReader();
