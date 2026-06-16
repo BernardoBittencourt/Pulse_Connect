@@ -34,10 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     try {
-      const res = await fetch(`/mentores/${idMentor}/mentorandos`);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const dados = await res.json();
+      const dados = await Auth.fetch(`/mentores/${idMentor}/mentorandos`);
 
       if (kpiAlunos) kpiAlunos.textContent = dados.length;
 
@@ -91,10 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     try {
-      const res = await fetch(`/mentores/${idMentor}/mentorias`);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const dados = await res.json();
+      const dados = await Auth.fetch(`/mentores/${idMentor}/mentorias`);
 
       const hoje = new Date();
       hoje.setHours(0, 0, 0, 0);

@@ -50,10 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // =============================================
   async function carregarDadosAluno() {
     try {
-      const res = await fetch(`/alunos/${idAluno}/perfil`);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const dados = await res.json();
+      const dados = await Auth.fetch(`/alunos/${idAluno}/perfil`);
 
       // Tenta extrair os dados — a API pode retornar aninhado ou flat
       const aluno = dados.usuario || dados;
@@ -81,10 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const idMentor = localStorage.getItem('idUsuario') || null;
       const endpoint = `/mentorias?id_aluno=${idAluno}`;
 
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const mentorias = await res.json();
+      const mentorias = await Auth.fetch(endpoint);
       renderizarHistorico(mentorias);
 
     } catch (err) {
@@ -134,10 +128,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // =============================================
   window.verRelatorio = async function (idMentoria) {
     try {
-      const res = await fetch(`/mentorias/${idMentoria}`);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const m = await res.json();
+      const m = await Auth.fetch(`/mentorias/${idMentoria}`);
 
       document.getElementById('verData').textContent            = m.data ? new Date(m.data).toLocaleDateString('pt-BR') : '—';
       document.getElementById('verTema').textContent            = m.tema || '—';
@@ -183,13 +174,10 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     try {
-      const res = await fetch('/mentorias', {
+      await Auth.fetch('/mentorias', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
 
       fecharModal(modalNovo);
       formNovo.reset();

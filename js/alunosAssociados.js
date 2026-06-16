@@ -39,11 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     try {
       const endpoint = `/mentores/${idMentor}/mentorandos`;
-      const res = await fetch(endpoint);
-
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const dados = await res.json();
+      const dados = await Auth.fetch(endpoint);
 
       alunos = dados.map(item => ({
         id:       item.id_usuario,
