@@ -1,13 +1,8 @@
-/*
- * MOCK — Dados do Portal do Aluno
- *
- * Centraliza todos os dados mockados do Fluxo Principal 2.
- * Para integrar com a API real, substituir as funções abaixo
- * por chamadas fetch() aos endpoints correspondentes.
- *
- * Endpoint real: PUT /alunos/:id/portal  (atualização de dados permitidos)
- *                GET /alunos/:id/portal  (leitura dos dados do portal)
- */
+// Dados mockados do Portal do Aluno (Fluxo Principal 2).
+// Centraliza todos os dados estáticos usados enquanto a API real não está disponível.
+// Para integrar com a API, substituir as funções abaixo por chamadas fetch():
+//   GET /alunos/:id/portal  → leitura
+//   PUT /alunos/:id/portal  → atualização dos campos permitidos
 
 const MOCK_ALUNO = {
   id: '42',
@@ -67,21 +62,14 @@ const MOCK_ALUNO = {
   ]
 };
 
-/*
- * Retorna os dados do aluno logado.
- * TODO: substituir por fetch(`/alunos/${id}/portal`) quando a API estiver disponível.
- */
+// Retorna os dados mockados do aluno; substituir por fetch('/alunos/:id/portal') quando disponível
 function getMockAluno() {
   return Promise.resolve({ ...MOCK_ALUNO });
 }
 
-/*
- * Simula a atualização dos dados permitidos no Portal do Aluno.
- * Campos aceitos: nome, email, telefone, cidade, estado, endereco, statusProfissional, escolaridade.
- * Campos restritos são ignorados silenciosamente (RN09).
- *
- * TODO: substituir por fetch(`/alunos/${id}/portal`, { method: 'PUT', body: JSON.stringify(dados) })
- */
+// Simula a atualização dos campos permitidos no Portal do Aluno (RN09).
+// Campos restritos são ignorados silenciosamente.
+// Substituir por fetch('/alunos/:id/portal', { method: 'PUT', body: JSON.stringify(dados) })
 function putMockAluno(dadosAtualizados) {
   const CAMPOS_PERMITIDOS = ['nome', 'email', 'telefone', 'cidade', 'estado', 'endereco', 'statusProfissional', 'escolaridade'];
 

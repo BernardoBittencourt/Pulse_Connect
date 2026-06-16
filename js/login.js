@@ -1,26 +1,16 @@
-/**
- * login.js — Autenticação passwordless do Portal Pulse Mais.
- *
- * Fluxo:
- *  1. Se sessão JWT ainda for válida, redireciona direto para a área do perfil.
- *  2. Usuário informa e-mail → POST /auth/login.
- *  3. Backend valida e-mail, determina perfil e retorna { token, usuario }.
- *  4. Frontend persiste sessão via Auth.setSession() e redireciona por perfil.
- *
- * Fallback do mentor: enquanto o mentor não estiver cadastrado no Supabase,
- * o e-mail mentor@pulsemais.org.br usa um mock local (ver bloco catch).
- * Quando o mentor for cadastrado, o /auth/login passa a respondê-lo e o mock
- * deixa de ser acionado automaticamente.
- *
- * Depende de: auth.js (carregado antes deste arquivo)
- */
+// Autenticação passwordless do Portal Pulse Mais.
+// Fluxo: verifica sessão ativa → usuário informa e-mail → POST /auth/login
+// → backend retorna { token, usuario } → Auth.setSession() → redirecionamento por perfil.
+// Fallback do mentor: enquanto mentor@pulsemais.org.br não estiver no Supabase, usa mock local (ver bloco catch).
+// Depende de: auth.js (carregado antes deste arquivo)
+
 document.addEventListener('DOMContentLoaded', function () {
 
   const form         = document.getElementById('loginForm');
   const mensagemErro = document.getElementById('mensagemErro');
   const btnEntrar    = document.getElementById('btnEntrar');
 
-  // Se já houver sessão JWT válida, restaura as chaves legadas e redireciona
+  // Se já houver sessão JWT válida, restaura as chaves legadas e redireciona sem exibir o formulário
   if (Auth.isAuthenticated()) {
     const sessao = Auth.getUsuario();
     if (sessao) {
@@ -30,6 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Valida o e-mail, envia para POST /auth/login e redireciona conforme o perfil retornado
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     ocultarErro();
@@ -57,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
         throw new Error(data.error || 'E-mail não encontrado. Verifique e tente novamente.');
       }
 
-      // Sessão JWT + chaves legadas usadas pelas páginas existentes
+      // Persiste sessão JWT e chaves legadas, depois redireciona por perfil
       Auth.setSession(data.token, data.usuario);
       restaurarChavesLegadas(data.usuario);
       redirecionarPorPerfil(data.usuario.perfil);
@@ -78,11 +69,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  /**
-   * Grava as chaves de localStorage que as páginas legadas esperam, conforme
-   * o perfil. auth.js (setSession) já grava token, nomeUsuario, perfilUsuario
-   * e idAluno; aqui cobrimos as chaves específicas de coordenador e mentor.
-   */
+  // Grava as chaves de localStorage que as páginas legadas esperam conforme o perfil
+  // (auth.js já grava token, nomeUsuario, perfilUsuario e idAluno; aqui cobre coordenador e mentor)
   function restaurarChavesLegadas(usuario) {
     const id = String(usuario.id_usuario || '');
     localStorage.setItem('nomeUsuario',   usuario.nome   || '');
@@ -100,6 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Redireciona o usuário para a página inicial do seu perfil após login bem-sucedido
   function redirecionarPorPerfil(perfil) {
     const destinos = {
       'aluno':       'pages/homepageAluno.html',
@@ -110,6 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
     window.location.href = destinos[perfil] || 'pages/homepage.html';
   }
 
+  // Exibe a mensagem de erro abaixo do campo de e-mail
   function exibirErro(msg) {
     if (mensagemErro) {
       mensagemErro.textContent = msg || 'E-mail não encontrado.';
@@ -117,6 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Oculta a mensagem de erro antes de cada nova tentativa
   function ocultarErro() {
     if (mensagemErro) mensagemErro.style.display = 'none';
   }

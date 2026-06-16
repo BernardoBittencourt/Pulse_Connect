@@ -19,9 +19,7 @@ document.addEventListener('DOMContentLoaded', function() {
   let coordenador = {};
   let modoEdicao = false;
 
-  // =============================================
-  // BUSCAR DADOS DO COORDENADOR (API)
-  // =============================================
+  // Busca os dados do coordenador logado via GET /usuarios/:id e preenche a tela
   async function carregarPerfil() {
     try {
       const response = await fetch('/usuarios/' + coordId);
@@ -47,6 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  // Formata uma data ISO (YYYY-MM-DD ou com T) para o padrão DD/MM/YYYY
   function formatarData(dataStr) {
     if (!dataStr) return 'Não informada';
     const partes = dataStr.split('T')[0].split('-');
@@ -54,6 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
     return partes[2] + '/' + partes[1] + '/' + partes[0];
   }
 
+  // Preenche todos os campos de exibição com os dados do objeto coordenador
   function preencherDados() {
     document.getElementById('coordNome').textContent     = coordenador.nome;
     document.getElementById('coordEmail').textContent    = coordenador.email;
@@ -69,11 +69,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (sidebarName) sidebarName.textContent = coordenador.nome;
   }
 
-  // =============================================
-  // LÓGICA DE EDIÇÃO
-  // =============================================
   const btnEditar = document.getElementById('btnEditarCoord');
 
+  // Alterna entre modo de visualização e modo de edição ao clicar no botão
   btnEditar.addEventListener('click', function() {
     if (!modoEdicao) {
       entrarModoEdicao();
@@ -82,6 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  // Substitui os textos estáticos por inputs preenchidos com os valores atuais
   function entrarModoEdicao() {
     modoEdicao = true;
     btnEditar.textContent = 'Salvar Alterações';
@@ -100,18 +99,22 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('coordEstado').innerHTML   = inp('text',  'editEstado',   naoInfo(coordenador.estado));
   }
 
+  // Gera a string HTML de um input genérico para uso no modo de edição
   function inp(type, id, value) {
     return '<input type="' + type + '" id="' + id + '" value="' + esc(value) + '" class="form-input-edit">';
   }
 
+  // Escapa aspas duplas para uso seguro em atributos HTML
   function esc(str) {
     return String(str || '').replace(/"/g, '&quot;');
   }
 
+  // Retorna string vazia se o valor for um placeholder "Não informado"
   function naoInfo(val) {
     return (val === 'Não informado' || val === 'Não informada') ? '' : val;
   }
 
+  // Coleta os dados dos inputs e envia via PUT /usuarios/:id; atualiza a tela em caso de sucesso
   async function salvarAlteracoes() {
     const dados = {
       nome:              document.getElementById('editNome').value,
@@ -164,6 +167,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 });
 
+// Comprime a imagem selecionada (máx. 300px, JPEG 85%) e salva em localStorage e na tela
 function previewFotoCoord(input) {
   if (!input.files || !input.files[0]) return;
   const reader = new FileReader();
@@ -192,6 +196,7 @@ function previewFotoCoord(input) {
   reader.readAsDataURL(input.files[0]);
 }
 
+// Remove a foto do coordenador do localStorage e restaura o avatar padrão
 function limparFotoCoord() {
   localStorage.removeItem('fotoCoord');
   const avatar = '../assets/images/avatar.png';
@@ -203,6 +208,7 @@ function limparFotoCoord() {
   if (btnRemover) btnRemover.style.display = 'none';
 }
 
+// Remove a sessão do coordenador e redireciona para o login; preserva a foto local
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     const foto = localStorage.getItem('fotoCoord');
