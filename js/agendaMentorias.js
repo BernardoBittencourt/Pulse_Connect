@@ -121,10 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       const endpoint = `/mentores/${idMentor}/mentorias?mes=${anoAtual}-${mesParam}`;
 
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      mentoriasDoMes = await res.json();
+      mentoriasDoMes = await Auth.fetch(endpoint);
 
     } catch (err) {
       console.error('Erro ao buscar mentorias do mês:', err);
@@ -142,9 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
       const endpoint = `/mentores/${idMentor}/mentorandos`;
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-      mentorandosLista = await res.json();
+      mentorandosLista = await Auth.fetch(endpoint);
     } catch (err) {
       console.error('Erro ao carregar mentorandos para busca:', err);
       mentorandosLista = [];
@@ -236,13 +231,10 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     try {
-      const res = await fetch('/mentorias', {
+      await Auth.fetch('/mentorias', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
 
       fecharModal(modalAgendar);
       formAgendar.reset();

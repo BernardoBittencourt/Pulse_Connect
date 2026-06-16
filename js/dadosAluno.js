@@ -36,10 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Busca os dados do aluno selecionado via GET /alunos/:id/perfil e preenche os campos da tela
   async function carregarDadosAluno() {
     try {
-      const res = await fetch(`/alunos/${idAluno}/perfil`);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const dados = await res.json();
+      const dados = await Auth.fetch(`/alunos/${idAluno}/perfil`);
 
       // A API pode retornar os dados aninhados em `usuario` ou direto no objeto raiz
       const aluno = dados.usuario || dados;
@@ -64,10 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       const endpoint = `/mentorias?id_aluno=${idAluno}`;
 
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const mentorias = await res.json();
+      const mentorias = await Auth.fetch(endpoint);
       renderizarHistorico(mentorias);
 
     } catch (err) {
@@ -113,10 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Abre o modal com os detalhes de uma mentoria específica via GET /mentorias/:id
   window.verRelatorio = async function (idMentoria) {
     try {
-      const res = await fetch(`/mentorias/${idMentoria}`);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const m = await res.json();
+      const m = await Auth.fetch(`/mentorias/${idMentoria}`);
 
       document.getElementById('verData').textContent            = m.data ? new Date(m.data).toLocaleDateString('pt-BR') : '—';
       document.getElementById('verTema').textContent            = m.tema || '—';
@@ -160,13 +151,10 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     try {
-      const res = await fetch('/mentorias', {
+      await Auth.fetch('/mentorias', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
 
       fecharModal(modalNovo);
       formNovo.reset();
