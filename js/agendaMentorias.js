@@ -1,8 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // =============================================
-  // ESTADO DO CALENDÁRIO
-  // =============================================
   const hoje = new Date();
   let mesAtual  = hoje.getMonth();      // 0-11
   let anoAtual  = hoje.getFullYear();
@@ -12,8 +9,8 @@ document.addEventListener('DOMContentLoaded', function () {
     'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
   ];
 
-  let mentoriasDoMes = [];  // Cache das mentorias do mês atual
-  let mentorandosLista = []; // Cache para busca no modal
+  let mentoriasDoMes = [];   // cache das mentorias do mês atual para o calendário
+  let mentorandosLista = []; // cache dos mentorandos para busca no modal de agendamento
   let idAlunoSelecionado = null;
   let tipoBuscaAtivo = 'nome';
 
@@ -24,17 +21,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nomeMentor;
 
-
-  // =============================================
-  // ELEMENTOS
-  // =============================================
-  const tituloMesEl   = document.getElementById('tituloMes');
+  const tituloMesEl    = document.getElementById('tituloMes');
   const calendarioGrid = document.getElementById('calendarioGrid');
-  const btnAnterior   = document.getElementById('btnMesAnterior');
-  const btnProximo    = document.getElementById('btnProximoMes');
-  const btnAgendar    = document.getElementById('btnAgendar');
+  const btnAnterior    = document.getElementById('btnMesAnterior');
+  const btnProximo     = document.getElementById('btnProximoMes');
+  const btnAgendar     = document.getElementById('btnAgendar');
 
-  // Modal agendar
   const modalAgendar       = document.getElementById('modalAgendar');
   const btnFecharAgendar   = document.getElementById('btnFecharAgendar');
   const btnCancelarAgendar = document.getElementById('btnCancelarAgendar');
@@ -43,9 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const resultadosBusca    = document.getElementById('resultadosBusca');
   const alunoSelecionadoInfo = document.getElementById('alunoSelecionadoInfo');
 
-  // =============================================
-  // RENDERIZAR CALENDÁRIO
-  // =============================================
+  // Renderiza o grid do calendário para o mês atual marcando os dias com mentorias
   function renderizarCalendario() {
     tituloMesEl.textContent = `${MESES_PT[mesAtual]} ${anoAtual}`;
 
@@ -60,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let celulas = [];
 
-    // Dias do mês anterior (preenchimento)
+    // Dias do mês anterior para preencher o início da grade
     for (let i = primeiroDia - 1; i >= 0; i--) {
       celulas.push({ dia: diasMesAnt - i, outroMes: true });
     }
@@ -70,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
       celulas.push({ dia: d, outroMes: false });
     }
 
-    // Dias do próximo mês para completar a grade
+    // Dias do próximo mês para completar a última linha
     const resto = celulas.length % 7;
     if (resto !== 0) {
       for (let d = 1; d <= (7 - resto); d++) {
@@ -93,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
         div.classList.add('calendario-celula--outro-mes');
       }
 
-      // Verifica se há mentoria neste dia
+      // Verifica se há mentoria agendada neste dia específico
       const evento = !celula.outroMes
         ? mentoriasDoMes.find(m => {
             const dataM = new Date(m.data);
@@ -119,9 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // =============================================
-  // BUSCAR MENTORIAS DO MÊS
-  // =============================================
+  // Busca as mentorias do mês atual do mentor logado via GET /mentores/:id/mentorias?mes=YYYY-MM
   async function buscarMentoriasMes() {
     try {
       const mesParam = String(mesAtual + 1).padStart(2, '0');
@@ -133,10 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       const endpoint = `/mentores/${idMentor}/mentorias?mes=${anoAtual}-${mesParam}`;
 
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      mentoriasDoMes = await res.json();
+      mentoriasDoMes = await Auth.fetch(endpoint);
 
     } catch (err) {
       console.error('Erro ao buscar mentorias do mês:', err);
@@ -146,9 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
     renderizarCalendario();
   }
 
-  // =============================================
-  // CARREGAR MENTORANDOS (para busca no modal)
-  // =============================================
+  // Busca os mentorandos associados ao mentor logado para popular a busca no modal
   async function carregarMentorandos() {
     try {
       if (!idMentor) {
@@ -156,18 +139,14 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
       const endpoint = `/mentores/${idMentor}/mentorandos`;
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-      mentorandosLista = await res.json();
+      mentorandosLista = await Auth.fetch(endpoint);
     } catch (err) {
       console.error('Erro ao carregar mentorandos para busca:', err);
       mentorandosLista = [];
     }
   }
 
-  // =============================================
-  // BUSCA DE ALUNOS NO MODAL
-  // =============================================
+  // Filtra os mentorandos pelo termo digitado e exibe os resultados abaixo do campo
   function filtrarMentorandos(termo) {
     if (!termo.trim()) {
       resultadosBusca.classList.remove('visivel');
@@ -207,6 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
     resultadosBusca.classList.add('visivel');
   }
 
+  // Confirma a seleção de um aluno no modal e exibe o nome escolhido abaixo do campo de busca
   function selecionarAluno(id, nome) {
     idAlunoSelecionado = id;
     campoBuscaAluno.value = nome;
@@ -215,9 +195,7 @@ document.addEventListener('DOMContentLoaded', function () {
     alunoSelecionadoInfo.classList.add('visivel');
   }
 
-  // =============================================
-  // SUBMIT DO FORMULÁRIO DE AGENDAMENTO
-  // =============================================
+  // Envia o agendamento de mentoria via POST /mentorias e atualiza o calendário ao concluir
   formAgendar.addEventListener('submit', async function (e) {
     e.preventDefault();
 
@@ -253,13 +231,10 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     try {
-      const res = await fetch('/mentorias', {
+      await Auth.fetch('/mentorias', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
 
       fecharModal(modalAgendar);
       formAgendar.reset();
@@ -276,9 +251,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // =============================================
-  // CONTROLE DOS MODAIS
-  // =============================================
+  // Adiciona ou remove a classe 'aberto' no modal para controlar visibilidade
   function abrirModal(modal)  { modal.classList.add('aberto');    }
   function fecharModal(modal) { modal.classList.remove('aberto'); }
 
@@ -286,32 +259,31 @@ document.addEventListener('DOMContentLoaded', function () {
   btnFecharAgendar.addEventListener('click',   () => fecharModal(modalAgendar));
   btnCancelarAgendar.addEventListener('click', () => fecharModal(modalAgendar));
 
+  // Fecha o modal ao clicar no fundo escuro (fora do conteúdo)
   modalAgendar.addEventListener('click', (e) => {
     if (e.target === modalAgendar) fecharModal(modalAgendar);
   });
 
+  // Fecha o modal com a tecla Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') fecharModal(modalAgendar);
   });
 
-  // =============================================
-  // NAVEGAÇÃO DE MESES
-  // =============================================
+  // Navega para o mês anterior e recarrega as mentorias
   btnAnterior.addEventListener('click', () => {
     mesAtual--;
     if (mesAtual < 0) { mesAtual = 11; anoAtual--; }
     buscarMentoriasMes();
   });
 
+  // Navega para o próximo mês e recarrega as mentorias
   btnProximo.addEventListener('click', () => {
     mesAtual++;
     if (mesAtual > 11) { mesAtual = 0; anoAtual++; }
     buscarMentoriasMes();
   });
 
-  // =============================================
-  // PILLS DE FILTRO DE BUSCA
-  // =============================================
+  // Alterna o tipo de busca (nome/email) e reexecuta o filtro com o valor atual do campo
   document.querySelectorAll('.pill').forEach(pill => {
     pill.addEventListener('click', function () {
       document.querySelectorAll('.pill').forEach(p => p.classList.remove('ativo'));
@@ -324,24 +296,19 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // =============================================
-  // EVENTO DE BUSCA NO MODAL
-  // =============================================
+  // Executa o filtro de mentorandos a cada caractere digitado no campo de busca do modal
   campoBuscaAluno.addEventListener('input', function () {
     idAlunoSelecionado = null;
     alunoSelecionadoInfo.classList.remove('visivel');
     filtrarMentorandos(this.value);
   });
 
-  // =============================================
-  // INICIALIZAÇÃO
-  // =============================================
   carregarMentorandos();
   buscarMentoriasMes();
 
 });
 
-// Logout
+// Remove a sessão do mentor e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     localStorage.clear();

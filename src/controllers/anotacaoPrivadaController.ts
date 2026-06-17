@@ -2,7 +2,11 @@ import { Request, Response } from "express";
 import { asyncHandler } from "../helpers/asyncHandler";
 import * as svc from "../services/anotacaoPrivadaService";
 
-// RN13: coordenador vê todas as anotações de um aluno
+/**
+ * GET /anotacoes/aluno/:id_aluno — lista todas as anotações de um aluno (visão do coordenador).
+ * RN13: coordenador vê anotações de todos os mentores sobre o aluno.
+ * Retorna 200 com array de AnotacaoPrivadaRow ordenado por data desc.
+ */
 export const listarPorAluno = asyncHandler(
   async (req: Request, res: Response) => {
     const id_aluno = Number(req.params.id_aluno);
@@ -11,7 +15,11 @@ export const listarPorAluno = asyncHandler(
   },
 );
 
-// RN13: mentor vê apenas suas próprias anotações sobre um aluno
+/**
+ * GET /anotacoes/aluno/:id_aluno/mentor/:id_mentor — lista anotações de um mentor sobre um aluno.
+ * RN13: mentor vê apenas suas próprias anotações; não acessa as de outros mentores.
+ * Retorna 200 com array de AnotacaoPrivadaRow.
+ */
 export const listarPorAlunoEMentor = asyncHandler(
   async (req: Request, res: Response) => {
     const id_aluno = Number(req.params.id_aluno);
@@ -21,7 +29,11 @@ export const listarPorAlunoEMentor = asyncHandler(
   },
 );
 
-// Mentor lista todas as suas anotações
+/**
+ * GET /anotacoes/mentor/:id_mentor — lista todas as anotações feitas por um mentor.
+ * RF013: área somente leitura do mentor (visualiza anotações sobre todos os mentorandos).
+ * Retorna 200 com array de AnotacaoPrivadaRow.
+ */
 export const listarPorMentor = asyncHandler(
   async (req: Request, res: Response) => {
     const id_mentor = Number(req.params.id_mentor);
@@ -30,14 +42,22 @@ export const listarPorMentor = asyncHandler(
   },
 );
 
-// RF012 — mentor registra observação qualitativa
+/**
+ * POST /anotacoes — registra uma observação qualitativa do mentor sobre um mentorando (RF012).
+ * Body: { id_mentor, id_aluno, conteudo_texto }.
+ * Retorna 201 com AnotacaoPrivadaRow criada.
+ */
 export const criar = asyncHandler(async (req: Request, res: Response) => {
   const anotacao = await svc.criarAnotacao(req.body);
   res.status(201).json(anotacao);
 });
 
-// RN13: somente mentor autor ou coordenador remove
-// data_registro deve ser passada como query param: ?data=<ISO string>
+/**
+ * DELETE /anotacoes/mentor/:id_mentor/aluno/:id_aluno?data=<ISO> — remove anotação pela chave composta.
+ * RN13: somente o mentor autor ou o coordenador pode remover.
+ * Query param `data` obrigatório (timestamp ISO da anotação).
+ * Retorna 204 sem corpo; 404 se não encontrada.
+ */
 export const deletar = asyncHandler(async (req: Request, res: Response) => {
   const id_mentor = Number(req.params.id_mentor);
   const id_aluno = Number(req.params.id_aluno);

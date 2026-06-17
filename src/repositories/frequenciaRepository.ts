@@ -6,8 +6,13 @@ export interface RegistroPresenca {
   status: 'presente' | 'ausente';
 }
 
+// PGRST205 = tabela não encontrada no schema cache (migration pendente)
 const TABLE_MISSING_CODE = 'PGRST205';
 
+/**
+ * SELECT id_aula, status FROM presenca WHERE id_aluno = id_aluno ORDER BY id_aula.
+ * Retorna array vazio silenciosamente se a tabela ainda não existir (migration 004 pendente).
+ */
 export async function findByAluno(id_aluno: number): Promise<{ id_aula: number; status: string }[]> {
   const { data, error } = await supabase
     .from('presenca')
@@ -22,6 +27,11 @@ export async function findByAluno(id_aluno: number): Promise<{ id_aula: number; 
   return data ?? [];
 }
 
+/**
+ * UPSERT em presenca com chave de conflito (id_aluno, id_aula).
+ * Permite salvar ou atualizar múltiplos registros em uma só operação.
+ * Lança erro com mensagem orientada ao desenvolvedor se a tabela não existir.
+ */
 export async function upsertMany(registros: RegistroPresenca[]): Promise<void> {
   if (registros.length === 0) return;
   const { error } = await supabase

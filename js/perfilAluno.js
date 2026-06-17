@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (av) av.src = fotoCoord;
   }
 
-  // Pega o ID da URL
+  // Lê o ID do aluno da URL (?id=X) — obrigatório para carregar os dados corretos
   const urlParams = new URLSearchParams(window.location.search);
   const alunoId = urlParams.get('id');
 
@@ -16,7 +16,6 @@ document.addEventListener('DOMContentLoaded', function() {
     return;
   }
 
-  // Sidebar
   const nomeUsuario = localStorage.getItem('nomeUsuario') || 'C';
   const nomeCoord = document.getElementById('nomeCoord');
   if (nomeCoord) nomeCoord.textContent = nomeUsuario;
@@ -26,9 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
   let fotoAlterada = false;
   let novaFotoBase64 = undefined; // undefined = não tocada; null = removida; string = nova foto
 
-  // =============================================
-  // BUSCAR DADOS DO BANCO (API)
-  // =============================================
+  // Busca o perfil completo do aluno e suas frequências em paralelo via API
   async function carregarPerfil() {
     try {
       const [perfilRes, freqRes] = await Promise.all([
@@ -41,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const data        = await perfilRes.json();
       const frequencias = freqRes.ok ? await freqRes.json() : [];
 
-      // Normaliza os dados para o objeto interno
+      // Normaliza a resposta para o objeto interno de exibição
       aluna = {
         id: data.id_usuario,
         nome: data.usuario ? data.usuario.nome : '',
@@ -63,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function() {
       preencherIndicadores(data, frequencias);
       preencherHistorico(data);
 
-      // Corrige o href do botão "Registrar Frequência" com o ID real
+      // Corrige o href do botão "Registrar Frequência" com o ID real do aluno
       const btnFrequencia = document.getElementById('btnFrequencia');
       if (btnFrequencia) btnFrequencia.href = 'frequencia.html?id=' + alunoId;
 
@@ -74,6 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  // Calcula o percentual de frequência e atualiza os indicadores de programas, eventos e mentorias
   function preencherIndicadores(data, frequencias) {
     const elFrequencia = document.getElementById('indFrequencia');
     const elProgramas  = document.getElementById('indProgramas');
@@ -95,6 +93,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (elMentorias)  elMentorias.textContent  = (data.mentorias  || []).length;
   }
 
+  // Renderiza a lista de programas e eventos do histórico do aluno com badges de status
   function preencherHistorico(data) {
     const container = document.getElementById('historicoLista');
     if (!container) return;
@@ -146,6 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
     container.innerHTML = items.join('');
   }
 
+  // Formata data ISO para "mês abreviado ano" (ex.: "jan. 2025")
   function formatarMes(isoDate) {
     if (!isoDate) return '';
     const str = String(isoDate).slice(0, 10);
@@ -153,6 +153,7 @@ document.addEventListener('DOMContentLoaded', function() {
     return d.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
   }
 
+  // Escapa caracteres HTML antes de inserir em innerHTML para prevenir XSS
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -161,13 +162,15 @@ document.addEventListener('DOMContentLoaded', function() {
       .replace(/"/g, '&quot;');
   }
 
+  // Formata data ISO ou YYYY-MM-DD para o padrão brasileiro DD/MM/YYYY
   function formatarData(dataStr) {
     if (!dataStr) return 'Não informada';
-    const partes = dataStr.split('T')[0].split('-'); // Lida com formatos ISO e YYYY-MM-DD
+    const partes = dataStr.split('T')[0].split('-');
     if (partes.length !== 3) return dataStr;
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
   }
 
+  // Preenche todos os campos de texto com os dados do objeto aluna
   function preencherDados() {
     document.getElementById('perfilNome').textContent        = aluna.nome;
     document.getElementById('perfilCpf').textContent         = aluna.cpf;
@@ -176,27 +179,24 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('perfilDataNascimento').textContent = formatarData(aluna.dataNascimento);
     document.getElementById('perfilCidade').textContent      = aluna.cidade;
     document.getElementById('perfilEstado').textContent      = aluna.estado;
-    
+
     document.getElementById('perfilPrograma').textContent    = aluna.programa;
     document.getElementById('perfilDataIngresso').textContent = formatarData(aluna.dataIngresso);
     document.getElementById('perfilEscolaridade').textContent = aluna.escolaridade;
     document.getElementById('perfilStatusProfissional').textContent = aluna.statusProfissional;
-    
+
     document.getElementById('perfilObservacoes').textContent = aluna.observacoes;
     document.getElementById('nomeExcluir').textContent       = aluna.nome;
 
-    // Atualiza a foto se houver
     if (aluna.foto_url) {
       const img = document.getElementById('perfilFoto');
       if (img) { img.src = aluna.foto_url; img.style.objectFit = 'cover'; }
     }
   }
 
-  // =============================================
-  // LÓGICA DE EDIÇÃO
-  // =============================================
   const btnEditar = document.getElementById('btnEditar');
 
+  // Alterna entre modo de visualização e modo de edição ao clicar no botão
   btnEditar.addEventListener('click', function() {
     if (!modoEdicao) {
       entrarModoEdicao();
@@ -205,13 +205,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // =============================================
-  // EDIÇÃO DE FOTO
-  // =============================================
   const fotoEditAcoes   = document.getElementById('fotoEditAcoes');
   const inputFotoPerfil = document.getElementById('inputFotoPerfil');
   const btnRemoverFoto  = document.getElementById('btnRemoverFotoPerfil');
 
+  // Comprime a nova foto selecionada (máx. 400px, JPEG 85%) e pré-visualiza na tela
   if (inputFotoPerfil) {
     inputFotoPerfil.addEventListener('change', function() {
       const file = this.files[0];
@@ -237,6 +235,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // Marca a foto para remoção e exibe o avatar padrão imediatamente
   if (btnRemoverFoto) {
     btnRemoverFoto.addEventListener('click', function() {
       novaFotoBase64 = null;
@@ -247,6 +246,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // Substitui os textos estáticos por inputs editáveis com os valores atuais do aluno
   function entrarModoEdicao() {
     modoEdicao = true;
     fotoAlterada = false;
@@ -256,13 +256,13 @@ document.addEventListener('DOMContentLoaded', function() {
     btnEditar.classList.add('btn--accent');
     if (fotoEditAcoes) fotoEditAcoes.style.display = 'flex';
 
-    // Transforma campos em inputs (somente os editáveis pela API de Aluno)
+    // Somente campos editáveis pela API de Aluno são convertidos em inputs
     document.getElementById('perfilNome').innerHTML = `<input type="text" id="editNome" value="${aluna.nome}" class="form-input-edit">`;
     document.getElementById('perfilTelefone').innerHTML = `<input type="text" id="editTelefone" value="${aluna.telefone}" class="form-input-edit">`;
     document.getElementById('perfilDataNascimento').innerHTML = `<input type="date" id="editDataNascimento" value="${aluna.dataNascimento ? aluna.dataNascimento.split('T')[0] : ''}" class="form-input-edit">`;
     document.getElementById('perfilCidade').innerHTML = `<input type="text" id="editCidade" value="${aluna.cidade}" class="form-input-edit">`;
     document.getElementById('perfilEstado').innerHTML = `<input type="text" id="editEstado" value="${aluna.estado}" class="form-input-edit">`;
-    
+
     const progAtual = (aluna.programa || '').toLowerCase();
     document.getElementById('perfilPrograma').innerHTML =
       '<select id="editPrograma" class="form-input-edit">' +
@@ -274,10 +274,11 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('perfilDataIngresso').innerHTML = `<input type="date" id="editDataIngresso" value="${aluna.dataIngresso ? aluna.dataIngresso.split('T')[0] : ''}" class="form-input-edit">`;
     document.getElementById('perfilEscolaridade').innerHTML = `<input type="text" id="editEscolaridade" value="${aluna.escolaridade}" class="form-input-edit">`;
     document.getElementById('perfilStatusProfissional').innerHTML = `<input type="text" id="editStatusProfissional" value="${aluna.statusProfissional}" class="form-input-edit">`;
-    
+
     document.getElementById('perfilObservacoes').innerHTML = `<textarea id="editObservacoes" class="form-input-edit" style="height:200px;">${aluna.observacoes}</textarea>`;
   }
 
+  // Coleta os dados dos inputs e envia via PUT /alunos/:id; atualiza a tela em caso de sucesso
   async function salvarAlteracoes() {
     const dadosAtualizados = {
       nome: document.getElementById('editNome').value,
@@ -309,7 +310,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (!response.ok) throw new Error('Erro ao atualizar dados');
 
-      // Atualiza objeto local e UI
+      // Atualiza o objeto local e re-preenche a tela sem nova requisição
       Object.assign(aluna, {
         nome: dadosAtualizados.nome,
         telefone: dadosAtualizados.telefone,
@@ -345,18 +346,17 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // =============================================
-  // MODAL DE EXCLUSÃO (Soft Delete)
-  // =============================================
   const modal              = document.getElementById('modalExclusao');
   const modalFeedback      = document.getElementById('modalFeedbackExclusao');
   const btnExcluir         = document.getElementById('btnExcluir');
   const btnCancelar        = document.getElementById('btnCancelarExclusao');
   const btnConfirmar       = document.getElementById('btnConfirmarExclusao');
 
+  // Abre e fecha o modal de confirmação de exclusão (soft delete)
   btnExcluir.addEventListener('click', function () { modal.classList.add('aberto'); });
   btnCancelar.addEventListener('click', function () { modal.classList.remove('aberto'); });
 
+  // Executa o soft delete via DELETE /alunos/:id e exibe o modal de feedback com o resultado
   btnConfirmar.addEventListener('click', async function () {
     btnConfirmar.textContent = 'Desativando...';
     btnConfirmar.disabled = true;
@@ -384,6 +384,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  // Configura e exibe o modal de feedback após tentativa de exclusão (sucesso ou erro)
   function mostrarFeedbackExclusao(tipo, titulo, mensagem) {
     const iconEl  = document.getElementById('excFeedbackIcon');
     const titleEl = document.getElementById('excFeedbackTitle');
@@ -415,11 +416,11 @@ document.addEventListener('DOMContentLoaded', function() {
     modalFeedback.classList.add('aberto');
   }
 
-  // Inicialização
   carregarPerfil();
 
 });
 
+// Remove a sessão do coordenador e redireciona para o login; preserva a foto local
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     const foto = localStorage.getItem('fotoCoord');

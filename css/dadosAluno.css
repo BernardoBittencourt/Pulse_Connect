@@ -1,6 +1,6 @@
-@import url('../css/global.css');
+﻿@import url('../css/global.css');
 
-/* ===== CABEÇALHO DA PÁGINA ===== */
+/* Cabeçalho da página */
 .page-header {
   margin-left: 48px;
   margin-right: 48px;
@@ -27,7 +27,7 @@
   height: 16px;
 }
 
-/* ===== CARD PRINCIPAL ===== */
+/* Card principal */
 .dados-card {
   background: var(--color-white);
   border-radius: var(--radius-md);
@@ -38,7 +38,7 @@
   margin-bottom: 28px;
 }
 
-/* ===== GRID DO PERFIL DO ALUNO ===== */
+/* Grid do perfil do aluno */
 .dados-aluno-grid {
   display: grid;
   grid-template-columns: 130px 1fr;
@@ -101,7 +101,7 @@
   min-height: 40px;
 }
 
-/* ===== CABEÇALHO DO HISTÓRICO ===== */
+/* Cabeçalho do histórico */
 .historico-header {
   display: flex;
   justify-content: space-between;
@@ -116,7 +116,7 @@
   margin: 0;
 }
 
-/* ===== TABELA DE HISTÓRICO ===== */
+/* Tabela de histórico */
 .tabela-historico {
   width: 100%;
   border-collapse: collapse;
@@ -196,14 +196,14 @@
   color: var(--color-text-support);
 }
 
-/* ===== RODAPÉ DO CARD ===== */
+/* Rodapé do card */
 .acoes-rodape {
   margin-top: 24px;
   display: flex;
   gap: 12px;
 }
 
-/* ===== MODAL COM HEADER AZUL ===== */
+/* Modal com header azul */
 .modal-azul {
   position: fixed;
   inset: 0;
@@ -288,7 +288,7 @@
   margin-top: 20px;
 }
 
-/* ===== RESPONSIVO ===== */
+/* Responsivo */
 @media (max-width: 768px) {
   .dados-card,
   .page-header {

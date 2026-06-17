@@ -2,12 +2,18 @@ import * as repo from "../repositories/anotacaoPrivadaRepository";
 import { CreateAnotacaoData } from "../repositories/anotacaoPrivadaRepository";
 import { NotFoundError } from "../errors/AppError";
 
-// RN13: coordenador vê todas as anotações de um aluno (de todos os mentores)
+/**
+ * Lista todas as anotações de um aluno feitas por qualquer mentor (visão do coordenador).
+ * RN13: apenas o coordenador acessa esta visão completa.
+ */
 export async function listarPorAluno(id_aluno: number) {
   return repo.findByAluno(id_aluno);
 }
 
-// RN13: mentor vê apenas suas próprias anotações sobre um aluno
+/**
+ * Lista as anotações de um mentor específico sobre um aluno.
+ * RN13: mentor vê apenas suas próprias anotações; não acessa as de outros mentores.
+ */
 export async function listarPorAlunoEMentor(
   id_aluno: number,
   id_mentor: number,
@@ -15,17 +21,24 @@ export async function listarPorAlunoEMentor(
   return repo.findByAlunoAndMentor(id_aluno, id_mentor);
 }
 
-// Mentor pode listar todas as suas anotações (sobre todos os alunos vinculados)
+/** Lista todas as anotações feitas por um mentor sobre quaisquer mentorandos (RF013). */
 export async function listarPorMentor(id_mentor: number) {
   return repo.findByMentor(id_mentor);
 }
 
-// RF012 / RF013 — mentor registra observação qualitativa sobre mentorando
+/**
+ * Registra uma observação qualitativa do mentor sobre um mentorando (RF012/RF013).
+ * Body: { id_mentor, id_aluno, conteudo_texto }.
+ */
 export async function criarAnotacao(data: CreateAnotacaoData) {
   return repo.create(data);
 }
 
-// RN13: somente o mentor autor ou coordenador pode remover
+/**
+ * Remove uma anotação pela chave composta (mentor + aluno + data_registro).
+ * RN13: somente o mentor autor ou o coordenador pode remover.
+ * @throws {NotFoundError} se não encontrada
+ */
 export async function deletarAnotacao(
   id_mentor: number,
   id_aluno: number,

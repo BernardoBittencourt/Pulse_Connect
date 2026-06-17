@@ -61,6 +61,13 @@ export interface AlunoFiltros {
   ativo?: boolean;
 }
 
+/**
+ * SELECT aluno.* JOIN usuario(nome, email, cpf, foto_url) WHERE ativo = ? ORDER BY id_usuario.
+ * LEFT JOIN implícito do PostgREST: inclui aluno mesmo que o usuario não corresponda ao filtro
+ * (filtragens em campos de `usuario` são ignoradas silenciosamente). Prefira `findAllComUsuario`
+ * quando os filtros de nome/cpf/email precisam eliminar linhas da resposta.
+ * Se `ativo` não for informado, aplica ativo = true como padrão.
+ */
 export async function findAll(filtros: AlunoFiltros = {}): Promise<Aluno[]> {
   let query = supabase
     .from("aluno")
@@ -88,6 +95,13 @@ export async function findAll(filtros: AlunoFiltros = {}): Promise<Aluno[]> {
   return data ?? [];
 }
 
+/**
+ * SELECT aluno.* JOIN usuario!inner(nome, email, cpf, foto_url) WHERE [filtros] ORDER BY id_usuario.
+ * Usa INNER JOIN (!) com `usuario` para que filtros em campos de usuario (nome/cpf/email)
+ * eliminem linhas da resposta em vez de virem como null (comportamento de LEFT JOIN).
+ * Não aplica filtro de `ativo` por padrão — o chamador deve passar filtros.ativo explicitamente
+ * quando necessário (ex: listagem pelo coordenador que pode ver inativos).
+ */
 export async function findAllComUsuario(
   filtros: AlunoFiltros = {},
 ): Promise<AlunoComUsuario[]> {
@@ -120,6 +134,11 @@ export async function findAllComUsuario(
   return (data ?? []) as unknown as AlunoComUsuario[];
 }
 
+/**
+ * SELECT * FROM aluno WHERE id_usuario = ? AND ativo = true.
+ * Retorna null para alunos inativos (egressos). Use `findByIdIncludeInactive`
+ * quando for necessário acessar ex-alunos, por exemplo no Portal (RF005).
+ */
 export async function findById(id: number): Promise<Aluno | null> {
   const { data, error } = await supabase
     .from("aluno")
@@ -131,6 +150,11 @@ export async function findById(id: number): Promise<Aluno | null> {
   return data ?? null;
 }
 
+/**
+ * SELECT * FROM aluno WHERE id_usuario = ? (sem filtro de ativo).
+ * Permite recuperar egressos (ativo = false), necessário em fluxos como autenticação
+ * no Portal do Ex-Aluno e atualização de dados do ex-aluno (RF005).
+ */
 export async function findByIdIncludeInactive(
   id: number,
 ): Promise<Aluno | null> {
@@ -143,6 +167,10 @@ export async function findByIdIncludeInactive(
   return data ?? null;
 }
 
+/**
+ * SELECT aluno.* JOIN usuario(nome, email, cpf, foto_url) WHERE id_usuario = ?.
+ * LEFT JOIN: retorna aluno independentemente de ativo. Retorna null se não encontrado.
+ */
 export async function findByIdComUsuario(
   id: number,
 ): Promise<AlunoComUsuario | null> {
@@ -155,7 +183,11 @@ export async function findByIdComUsuario(
   return data ?? null;
 }
 
-// Cria registro de aluno para um usuario ja existente (ex: importacao em lote)
+/**
+ * INSERT INTO aluno (id_usuario, ativo = true).
+ * Cria o registro de aluno para um usuário já existente — padrão usado na importação em lote
+ * (RF009), onde `usuario` é criado primeiro e `aluno` é associado em seguida.
+ */
 export async function createForExistingUser(idUsuario: number): Promise<Aluno> {
   const { data: result, error } = await supabase
     .from("aluno")
@@ -166,6 +198,10 @@ export async function createForExistingUser(idUsuario: number): Promise<Aluno> {
   return result;
 }
 
+/**
+ * INSERT INTO aluno com campos opcionais explicitamente filtrados (evita enviar undefined ao banco).
+ * Sempre seta ativo = true (RF009: todo aluno criado começa ativo).
+ */
 export async function create(data: CreateAlunoData): Promise<Aluno> {
   const insert: Record<string, unknown> = {
     id_usuario: data.id_usuario,
@@ -190,6 +226,11 @@ export async function create(data: CreateAlunoData): Promise<Aluno> {
   return result;
 }
 
+/**
+ * UPDATE aluno WHERE id_usuario = ? AND ativo = true.
+ * O filtro ativo = true impede edição de egressos por esta via.
+ * Para atualizar dados de ex-alunos use `updateDadosPortal`.
+ */
 export async function update(
   id: number,
   data: Partial<Omit<Aluno, "id_usuario">>,
@@ -205,9 +246,12 @@ export async function update(
   return result ?? null;
 }
 
-// Atualiza os campos do Portal na tabela `aluno`. Diferente de `update`, NÃO
-// filtra por ativo = true, pois o Portal do Ex-Aluno (RF005) precisa permitir
-// que egressos (ativo = false) editem os próprios dados.
+/**
+ * UPDATE aluno WHERE id_usuario = ? (sem filtro de ativo).
+ * RF005: o Portal do Ex-Aluno permite que egressos (ativo = false) editem os próprios dados.
+ * Diferente de `update`, não restringe a registros ativos.
+ * Silencia PGRST116 (não encontrado) e PGRST204 (coluna ausente por migration pendente).
+ */
 export async function updateDadosPortal(
   id: number,
   data: UpdateAlunoPortalData,
@@ -228,8 +272,11 @@ export async function updateDadosPortal(
   return result ?? null;
 }
 
-// função que inativa um aluno e retorna true se a operação foi bem-sucedida,
-// ou false se o aluno não existia (ou já estava inativo).
+/**
+ * UPDATE aluno SET ativo = false WHERE id_usuario = ? AND ativo = true.
+ * Inativação lógica (soft delete) — nunca exclui o registro fisicamente.
+ * Retorna true se o aluno foi inativado, false se já estava inativo ou não existia.
+ */
 export async function inactivate(id: number): Promise<boolean> {
   const { data, error } = await supabase
     .from("aluno")
@@ -251,6 +298,13 @@ export interface Conquista {
   descricao: string;
 }
 
+/**
+ * Retorna a lista de conquistas de um aluno combinando três fontes em paralelo:
+ * 1. SELECT participa_evento JOIN evento(nome, data) WHERE id_aluno = ? → categoria "Evento"
+ * 2. SELECT matricula JOIN programa(titulo, fim) WHERE id_aluno = ? AND status_conclusao = 1 → "Certificado"
+ * 3. SELECT historico_profissional(cargo, empresa, data_inicio) WHERE id_aluno = ? → "Conquista Profissional"
+ * Verifica existência do aluno antes para retornar null em vez de lista vazia quando não encontrado.
+ */
 export async function findConquistasById(id: number): Promise<Conquista[] | null> {
   const { data: alunoData, error: alunoError } = await supabase
     .from("aluno")
@@ -350,6 +404,26 @@ export interface PerfilAluno {
   }[];
 }
 
+/**
+ * Monta o perfil consolidado do aluno (RF004) em duas etapas:
+ *
+ * Etapa 1 — busca o registro base:
+ *   SELECT aluno.* JOIN usuario(nome, email, cpf, foto_url) WHERE id_usuario = ?
+ *   Retorna null se não encontrado ou se ativo = false.
+ *
+ * Etapa 2 — cinco consultas em paralelo para as relações:
+ *   1. SELECT matricula JOIN programa(titulo, inicio, fim) WHERE id_aluno = ?
+ *   2. SELECT participa_evento JOIN evento(nome, data) WHERE id_aluno = ?
+ *   3. SELECT avaliacao.* WHERE id_aluno = ?
+ *   4. SELECT participa_mentoria(id_mentoria) WHERE id_aluno = ? (evita nesting 4 níveis no PostgREST)
+ *   5. SELECT historico_profissional(cargo, empresa, data_inicio, data_fim) WHERE id_aluno = ?
+ *
+ * Etapa 2b — lookup secundário de indicadores (não-fatal):
+ *   SELECT indicador(id_indicador, nome) WHERE id_indicador IN (ids das avaliações)
+ *   Resolve os nomes dos indicadores para enriquecer o campo `avaliacoes`.
+ *
+ * Erros individuais nas consultas paralelas não derrubam o endpoint — retornam lista vazia.
+ */
 export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
   const alunoRes = await supabase
     .from("aluno")

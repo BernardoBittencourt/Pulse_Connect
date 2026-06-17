@@ -1,27 +1,18 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // =============================================
-  // SIDEBAR — nome do mentor
-  // =============================================
   const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
   const nomeMentor = sessao ? sessao.nome : (localStorage.getItem('nomeUsuario') || 'Mentor');
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nomeMentor;
 
-  // =============================================
-  // PARÂMETROS DA URL
-  // =============================================
-  const params   = new URLSearchParams(window.location.search);
-  const idAluno  = params.get('id');
+  const params  = new URLSearchParams(window.location.search);
+  const idAluno = params.get('id');
 
   if (!idAluno) {
     window.location.href = 'alunosAssociados.html';
     return;
   }
 
-  // =============================================
-  // ELEMENTOS DO DOM
-  // =============================================
   const tituloPagina    = document.getElementById('tituloPagina');
   const campoNome       = document.getElementById('campoNome');
   const campoEmail      = document.getElementById('campoEmail');
@@ -29,7 +20,6 @@ document.addEventListener('DOMContentLoaded', function () {
   const campoTelefone   = document.getElementById('campoTelefone');
   const listaHistorico  = document.getElementById('listaHistorico');
 
-  // Modal novo relatório
   const modalNovo        = document.getElementById('modalNovoRelatorio');
   const btnNovoRelatorio = document.getElementById('btnNovoRelatorio');
   const btnFecharModal   = document.getElementById('btnFecharModal');
@@ -37,25 +27,18 @@ document.addEventListener('DOMContentLoaded', function () {
   const formNovo         = document.getElementById('formNovoRelatorio');
   const campoAlunoModal  = document.getElementById('campoAlunoModal');
 
-  // Modal ver relatório
-  const modalVer           = document.getElementById('modalVerRelatorio');
-  const btnFecharVerModal  = document.getElementById('btnFecharVerModal');
-  const btnFecharVerRel    = document.getElementById('btnFecharVerRelatorio');
+  const modalVer          = document.getElementById('modalVerRelatorio');
+  const btnFecharVerModal = document.getElementById('btnFecharVerModal');
+  const btnFecharVerRel   = document.getElementById('btnFecharVerRelatorio');
 
   let nomeAlunoAtual = '';
 
-
-  // =============================================
-  // CARREGAR DADOS DO ALUNO
-  // =============================================
+  // Busca os dados do aluno selecionado via GET /alunos/:id/perfil e preenche os campos da tela
   async function carregarDadosAluno() {
     try {
-      const res = await fetch(`/alunos/${idAluno}/perfil`);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
+      const dados = await Auth.fetch(`/alunos/${idAluno}/perfil`);
 
-      const dados = await res.json();
-
-      // Tenta extrair os dados — a API pode retornar aninhado ou flat
+      // A API pode retornar os dados aninhados em `usuario` ou direto no objeto raiz
       const aluno = dados.usuario || dados;
       nomeAlunoAtual = aluno.nome || '—';
 
@@ -73,18 +56,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // =============================================
-  // CARREGAR HISTÓRICO DE MENTORIAS
-  // =============================================
+  // Busca o histórico de mentorias do aluno via GET /mentorias?id_aluno=:id e renderiza a tabela
   async function carregarHistorico() {
     try {
-      const idMentor = localStorage.getItem('idUsuario') || null;
       const endpoint = `/mentorias?id_aluno=${idAluno}`;
 
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const mentorias = await res.json();
+      const mentorias = await Auth.fetch(endpoint);
       renderizarHistorico(mentorias);
 
     } catch (err) {
@@ -93,9 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // =============================================
-  // RENDERIZAR LINHAS DO HISTÓRICO
-  // =============================================
+  // Renderiza as linhas da tabela de histórico de mentorias com botão de ver relatório
   function renderizarHistorico(lista) {
     if (!lista || lista.length === 0) {
       listaHistorico.innerHTML = `
@@ -129,15 +104,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
   }
 
-  // =============================================
-  // VER RELATÓRIO — abre modal com dados da mentoria
-  // =============================================
+  // Abre o modal com os detalhes de uma mentoria específica via GET /mentorias/:id
   window.verRelatorio = async function (idMentoria) {
     try {
-      const res = await fetch(`/mentorias/${idMentoria}`);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const m = await res.json();
+      const m = await Auth.fetch(`/mentorias/${idMentoria}`);
 
       document.getElementById('verData').textContent            = m.data ? new Date(m.data).toLocaleDateString('pt-BR') : '—';
       document.getElementById('verTema').textContent            = m.tema || '—';
@@ -152,9 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
-  // =============================================
-  // SALVAR NOVO RELATÓRIO
-  // =============================================
+  // Envia um novo relatório de mentoria via POST /mentorias e recarrega o histórico
   formNovo.addEventListener('submit', async function (e) {
     e.preventDefault();
 
@@ -183,13 +151,10 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     try {
-      const res = await fetch('/mentorias', {
+      await Auth.fetch('/mentorias', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
 
       fecharModal(modalNovo);
       formNovo.reset();
@@ -207,9 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // =============================================
-  // CONTROLE DOS MODAIS
-  // =============================================
+  // Adiciona ou remove a classe 'aberto' no modal para controlar visibilidade
   function abrirModal(modal)  { modal.classList.add('aberto');    }
   function fecharModal(modal) { modal.classList.remove('aberto'); }
 
@@ -219,14 +182,14 @@ document.addEventListener('DOMContentLoaded', function () {
   btnFecharVerModal.addEventListener('click', () => fecharModal(modalVer));
   btnFecharVerRel.addEventListener('click',   () => fecharModal(modalVer));
 
-  // Fecha ao clicar fora
+  // Fecha ao clicar no fundo escuro (fora do conteúdo do modal)
   [modalNovo, modalVer].forEach(modal => {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) fecharModal(modal);
     });
   });
 
-  // Fecha com Escape
+  // Fecha qualquer modal aberto com a tecla Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       fecharModal(modalNovo);
@@ -234,15 +197,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // =============================================
-  // INICIALIZAÇÃO
-  // =============================================
   carregarDadosAluno();
   carregarHistorico();
 
 });
 
-// Logout
+// Remove a sessão do mentor e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     localStorage.clear();

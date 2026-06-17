@@ -1,29 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* Variáveis globais */
+/* Variáveis globais — usadas em toda a aplicação via var(--nome) */
 :root {
-  --color-primary: #003870;
-  --color-accent:  #25B057;
+  --color-primary: #003870; /* azul principal: fundo da sidebar, títulos, botões primários */
+  --color-accent:  #25B057; /* verde de destaque: botões de ação, badges ativos, barra lateral ativa */
 
-  --color-white:  #FFFFFF;
-  --color-gray:   #F5F5F5;
-  --color-border: #DDDDDD;
+  --color-white:  #FFFFFF;  /* fundo de cards e topbar */
+  --color-gray:   #F5F5F5;  /* fundo geral da página */
+  --color-border: #DDDDDD;  /* bordas de inputs e separadores */
 
-  --color-text:         #1E293B;
-  --color-text-support: #6B7280;
+  --color-text:         #1E293B; /* texto principal */
+  --color-text-support: #6B7280; /* texto secundário e placeholders */
 
-  --color-danger:  #DC2626;
-  --color-warning: #F59E0B;
+  --color-danger:  #DC2626; /* vermelho: erros, botão excluir, badge inativo */
+  --color-warning: #F59E0B; /* amarelo: alertas e badge pendente */
 
-  --sidebar-width: 240px;
+  --sidebar-width: 240px; /* largura fixa da sidebar; usada em main-content e page-topbar */
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 6px;  /* inputs, botões pequenos */
+  --radius-md: 10px; /* cards */
+  --radius-lg: 16px; /* modais */
 
-  --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.08); /* sombra padrão dos cards */
 
-  --color-success-text: #15803d;
+  --color-success-text: #15803d; /* texto de mensagens de sucesso */
 }
 
 /* Skip navigation — acessibilidade de teclado */
@@ -394,9 +394,7 @@ body {
   color: var(--color-primary);
 }
 
-/* =============================================
-   MODAIS (Corrigidos para aparecerem acima de tudo)
-   ============================================= */
+/* Modais — overlay com blur fixado sobre todos os outros elementos via z-index 9999 */
 .modal {
   position: fixed;
   inset: 0;

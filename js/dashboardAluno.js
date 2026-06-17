@@ -1,13 +1,10 @@
-/**
- * dashboardAluno.js — Dashboard de Desempenho do Aluno.
- *
- * Carrega dados reais do backend:
- *   GET /alunos/:id/perfil  → avaliações mapeadas como soft skills
- *   GET /atividades         → tabela de próximas atividades
- *
- * Depende de: auth.js, portalAluno.js (carregados antes)
- */
+// Dashboard de Desempenho do Aluno.
+// Carrega dados reais do backend:
+//   GET /alunos/:id/perfil  → avaliações mapeadas como soft skills
+//   GET /atividades         → tabela de próximas atividades
+// Depende de: auth.js, portalAluno.js (carregados antes)
 
+// Normaliza string para comparação: minúsculas e sem acentos
 function normalizar(str) {
   return String(str || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
@@ -22,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
   carregarPerfil(idAluno);
   carregarAtividades();
 
-  // Filtro em tempo real da tabela
+  // Filtra a tabela de atividades em tempo real pelo nome ou tipo
   const searchInput = document.getElementById('dashSearch');
   if (searchInput) {
     searchInput.addEventListener('input', function () {
@@ -36,8 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ── Soft skills (avaliações do aluno) ────────────────────────────────────────
-
+  // Busca as avaliações do aluno via GET /alunos/:id/perfil e renderiza as barras de soft skills
   async function carregarPerfil(id) {
     const container = document.getElementById('programaBars');
     if (!container) return;
@@ -65,8 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // ── Próximas atividades ───────────────────────────────────────────────────────
-
+  // Busca as próximas atividades via GET /atividades e popula a tabela
   async function carregarAtividades() {
     const tabela = document.getElementById('tabelaAtividades');
     if (!tabela) return;
@@ -90,8 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // ── Renderização: barras de soft skills ──────────────────────────────────────
-
+  // Renderiza as barras de progresso das soft skills normalizando a nota para escala 0-100%
   function renderProgramaBars(skills) {
     const container = document.getElementById('programaBars');
     if (!container) return;
@@ -115,8 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
   }
 
-  // ── Renderização: tabela de atividades ───────────────────────────────────────
-
+  // Renderiza as linhas da tabela de atividades com badge de status por cor
   function renderTabelaAtividades(atividades) {
     const tabela = document.getElementById('tabelaAtividades');
     if (!tabela) return;

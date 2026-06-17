@@ -1,11 +1,8 @@
-/*
- * Foto de perfil compartilhada entre as telas do ex-aluno.
- *
- * A foto é guardada em localStorage ('fotoUsuario') como data URL e aplicada
- * a todos os pontos onde a imagem aparece (avatar da sidebar e foto do perfil),
- * de forma que, ao editar a foto no perfil, ela apareça igual em todas as telas.
- */
+// Foto de perfil compartilhada entre as telas do ex-aluno.
+// A foto é salva em localStorage ('fotoUsuario') como data URL e aplicada
+// ao avatar da sidebar e à foto do perfil para manter consistência entre páginas.
 (function () {
+  // Aplica a foto salva a todos os elementos de avatar visíveis na página atual
   function aplicarFoto() {
     var foto = localStorage.getItem('fotoUsuario');
     if (!foto) return;
@@ -16,6 +13,6 @@
   if (document.readyState !== 'loading') aplicarFoto();
   else document.addEventListener('DOMContentLoaded', aplicarFoto);
 
-  // exposto para uso após o upload de uma nova foto
+  // Exposto globalmente para ser chamado após o upload de uma nova foto
   window.aplicarFotoUsuario = aplicarFoto;
 })();

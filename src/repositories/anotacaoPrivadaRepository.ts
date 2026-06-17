@@ -13,8 +13,10 @@ export interface CreateAnotacaoData {
   conteudo_texto: string;
 }
 
-// Retorna todas as anotações de um aluno feitas por um mentor específico
-// RN13: visível apenas para o coordenador e o mentor autor
+/**
+ * SELECT * FROM anotacao_privada WHERE id_aluno = id_aluno AND id_mentor = id_mentor ORDER BY data_registro DESC.
+ * RN13: visão do mentor — retorna apenas suas próprias anotações sobre o aluno.
+ */
 export async function findByAlunoAndMentor(
   id_aluno: number,
   id_mentor: number,
@@ -29,7 +31,10 @@ export async function findByAlunoAndMentor(
   return data ?? [];
 }
 
-// Retorna todas as anotações de um aluno (uso do coordenador — vê tudo)
+/**
+ * SELECT * FROM anotacao_privada WHERE id_aluno = id_aluno ORDER BY data_registro DESC.
+ * RN13: visão do coordenador — retorna anotações de todos os mentores sobre o aluno.
+ */
 export async function findByAluno(
   id_aluno: number,
 ): Promise<AnotacaoPrivadaRow[]> {
@@ -42,7 +47,7 @@ export async function findByAluno(
   return data ?? [];
 }
 
-// Retorna todas as anotações feitas por um mentor
+/** SELECT * FROM anotacao_privada WHERE id_mentor = id_mentor ORDER BY data_registro DESC. */
 export async function findByMentor(
   id_mentor: number,
 ): Promise<AnotacaoPrivadaRow[]> {
@@ -55,6 +60,7 @@ export async function findByMentor(
   return data ?? [];
 }
 
+/** INSERT INTO anotacao_privada. O banco define data_registro automaticamente. Retorna a linha criada. */
 export async function create(
   data: CreateAnotacaoData,
 ): Promise<AnotacaoPrivadaRow> {
@@ -67,7 +73,11 @@ export async function create(
   return result;
 }
 
-// Remove anotação pela chave composta (mentor + aluno + data)
+/**
+ * DELETE FROM anotacao_privada WHERE id_mentor = id_mentor AND id_aluno = id_aluno AND data_registro = data_registro.
+ * A chave composta garante que apenas o autor (mentor) de uma anotação específica seja removido.
+ * Retorna true se removida.
+ */
 export async function remove(
   id_mentor: number,
   id_aluno: number,

@@ -4,16 +4,25 @@ import { NotFoundError } from '../errors/AppError';
 import * as emailSvc from './emailService';
 import { findAllComUsuario } from '../repositories/alunoRepository';
 
+/** Lista todos os eventos sem filtro. */
 export async function listarEventos() {
   return repo.findAll();
 }
 
+/**
+ * Busca um evento pelo ID.
+ * @throws {NotFoundError} se não encontrado
+ */
 export async function buscarEvento(id: number) {
   const evento = await repo.findById(id);
   if (!evento) throw new NotFoundError(`Evento com id ${id} nao encontrado`);
   return evento;
 }
 
+/**
+ * Cria um novo evento e notifica todos os alunos ativos por e-mail (RF007).
+ * Falhas no envio de e-mail são capturadas e logadas sem interromper a resposta.
+ */
 export async function criarEvento(data: CreateEventoData) {
   const evento = await repo.create(data);
 
@@ -40,12 +49,20 @@ export async function criarEvento(data: CreateEventoData) {
   return evento;
 }
 
+/**
+ * Atualiza um evento existente.
+ * @throws {NotFoundError} se não encontrado
+ */
 export async function atualizarEvento(id: number, data: Parameters<typeof repo.update>[1]) {
   const evento = await repo.update(id, data);
   if (!evento) throw new NotFoundError(`Evento com id ${id} nao encontrado`);
   return evento;
 }
 
+/**
+ * Remove um evento.
+ * @throws {NotFoundError} se não encontrado
+ */
 export async function deletarEvento(id: number) {
   const removido = await repo.remove(id);
   if (!removido) throw new NotFoundError(`Evento com id ${id} nao encontrado`);

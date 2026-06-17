@@ -4,6 +4,10 @@ import { NotFoundError } from '../errors/AppError';
 import * as alunoRepo from '../repositories/alunoRepository';
 import * as repo from '../repositories/historicoProfissionalRepository';
 
+/**
+ * Valida que o aluno existe e está ativo antes de qualquer operação de histórico.
+ * Lança 404 se o aluno não existir ou estiver inativo.
+ */
 async function resolveAlunoAtivo(id: number) {
   const aluno = await alunoRepo.findById(id);
   if (!aluno || !aluno.ativo) {
@@ -12,12 +16,21 @@ async function resolveAlunoAtivo(id: number) {
   return aluno;
 }
 
+/**
+ * GET /alunos/:id/historico — lista o histórico profissional de um aluno, ordenado por data_inicio desc.
+ * Retorna 200 com array de HistoricoProfissional; 404 se aluno não encontrado ou inativo.
+ */
 export const listar = asyncHandler(async (req: Request, res: Response) => {
   const aluno = await resolveAlunoAtivo(Number(req.params.id));
   const historico = await repo.findAllByAluno(aluno.id_usuario);
   res.json(historico);
 });
 
+/**
+ * POST /alunos/:id/historico — adiciona um registro profissional ao histórico do aluno.
+ * Campos aceitos: cargo, empresa, data_inicio, data_fim (opcional).
+ * Retorna 201 com HistoricoProfissional; 404 se aluno não encontrado ou inativo.
+ */
 export const criar = asyncHandler(async (req: Request, res: Response) => {
   const aluno = await resolveAlunoAtivo(Number(req.params.id));
   const { cargo, empresa, data_inicio, data_fim } = req.body;
@@ -31,6 +44,11 @@ export const criar = asyncHandler(async (req: Request, res: Response) => {
   res.status(201).json(registro);
 });
 
+/**
+ * PUT /alunos/:id/historico/:id_hist — atualiza um registro do histórico profissional.
+ * Aceita atualização parcial: apenas os campos presentes no body são modificados.
+ * Retorna 200 com HistoricoProfissional; 404 se aluno ou registro não encontrados.
+ */
 export const atualizar = asyncHandler(async (req: Request, res: Response) => {
   const aluno = await resolveAlunoAtivo(Number(req.params.id));
   const idHist = Number(req.params.id_hist);
@@ -45,6 +63,10 @@ export const atualizar = asyncHandler(async (req: Request, res: Response) => {
   res.json(atualizado);
 });
 
+/**
+ * DELETE /alunos/:id/historico/:id_hist — remove um registro do histórico profissional.
+ * Retorna 204 sem corpo; 404 se aluno ou registro não encontrados.
+ */
 export const deletar = asyncHandler(async (req: Request, res: Response) => {
   const aluno = await resolveAlunoAtivo(Number(req.params.id));
   const idHist = Number(req.params.id_hist);

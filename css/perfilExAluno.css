@@ -1,9 +1,4 @@
-/* ==============================================
-   MEU PERFIL — EX-ALUNO
-   Mesmo layout do Perfil do Coordenador (perfil.css):
-   grid de 16 colunas com cartões .perfil-section e
-   alternância entre modo visualização e edição.
-   ============================================== */
+/* Perfil do ex-aluno: mesmo layout de perfilCoordenador.css, grid de 16 colunas com alternância entre visualização e edição */
 @import url('../css/perfil.css');
 
 /* Foto (avatar) da sidebar com bordas arredondadas — seção do Ex-Aluno */

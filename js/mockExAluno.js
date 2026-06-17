@@ -1,10 +1,7 @@
-/*
- * MOCK — Dados do Portal do Ex-Aluno (Fluxo Principal 3)
- *
- * Endpoints reais:
- *   GET/PUT /alunos/:id/portal   → dados editáveis do perfil
- *   GET     /alunos/:id/historico → histórico pós-formação
- */
+// Dados mockados do Portal do Ex-Aluno (Fluxo Principal 3).
+// Endpoints reais que substituirão este mock:
+//   GET/PUT /alunos/:id/portal    → dados editáveis do perfil
+//   GET     /alunos/:id/historico → histórico pós-formação
 
 const MOCK_EX_ALUNO = {
   id: '17',
@@ -22,7 +19,7 @@ const MOCK_EX_ALUNO = {
   areaInteresse: 'Desenvolvimento Web',
   disponibilidadeMentoria: 'Não',
 
-  // Campos somente leitura
+  // Campos somente leitura (controlados pela equipe Pulse Mais)
   programa: 'Capacitados',
   turma: 'Turma 2024.2',
   dataIngresso: '2024-02-01',
@@ -30,8 +27,7 @@ const MOCK_EX_ALUNO = {
   dataFormatura: '2024-11-30',
   statusAluno: 'Concluído',
 
-  // Jornada na Pulse Mais (linha do tempo horizontal)
-  // mentor: null → ex-aluno ainda não é mentor (não há alunos mentores)
+  // Linha do tempo da jornada; mentor: null indica que ainda não é mentor
   jornada: {
     conectado:    '2024-02-01',
     capacitado:   '2024-11-30',
@@ -46,7 +42,7 @@ const MOCK_EX_ALUNO = {
   eventos: 9,
   mentorias: 5,
 
-  // Conquistas e certificados
+  // Conquistas e certificados do ex-aluno
   conquistas: [
     {
       titulo: 'Certificado de Conclusão — Capacitados 2024.2',
@@ -74,7 +70,7 @@ const MOCK_EX_ALUNO = {
     }
   ],
 
-  // Histórico profissional
+  // Histórico profissional pós-formação
   historicoProfissional: [
     {
       cargo: 'Desenvolvedor Júnior',
@@ -93,6 +89,7 @@ const MOCK_EX_ALUNO = {
   ]
 };
 
+// Oportunidades mockadas exibidas enquanto GET /oportunidades não está disponível
 const MOCK_OPORTUNIDADES = [
   {
     id: 1,
@@ -140,10 +137,12 @@ const MOCK_OPORTUNIDADES = [
   }
 ];
 
+// Retorna os dados mockados do ex-aluno; substituir por fetch('/alunos/:id/portal')
 function getMockExAluno() {
   return Promise.resolve({ ...MOCK_EX_ALUNO });
 }
 
+// Simula a atualização dos campos permitidos do ex-aluno; substituir por fetch com PUT
 function putMockExAluno(dadosAtualizados) {
   const CAMPOS_PERMITIDOS = ['nome', 'email', 'telefone', 'cidade', 'estado', 'endereco',
                               'escolaridade', 'statusProfissional', 'empresaAtual', 'cargoAtual', 'salarioFaixa',
@@ -156,6 +155,7 @@ function putMockExAluno(dadosAtualizados) {
   return Promise.resolve({ ok: true, status: 200, data: { ...MOCK_EX_ALUNO } });
 }
 
+// Retorna as oportunidades mockadas; substituir por fetch('/oportunidades')
 function getMockOportunidades() {
   return Promise.resolve([...MOCK_OPORTUNIDADES]);
 }

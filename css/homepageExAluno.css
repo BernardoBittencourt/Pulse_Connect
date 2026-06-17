@@ -1,8 +1,4 @@
-/* ==============================================
-   HOMEPAGE DO EX-ALUNO
-   Reutiliza o layout da Homepage do Coordenador (homepage.css):
-   banner-boas-vindas, acao-card e page-grid.
-   ============================================== */
+/* Homepage do ex-aluno: reutiliza banner-boas-vindas, acao-card e page-grid de homepage.css */
 
 /* Chip de contexto do ex-aluno na topbar (cor âmbar) */
 .portal-badge--exaluno {

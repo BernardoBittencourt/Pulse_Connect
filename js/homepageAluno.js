@@ -1,12 +1,9 @@
-/**
- * homepageAluno.js — Homepage do Portal do Aluno.
- *
- * Carrega dados reais do backend:
- *   GET /alunos/:id/portal  → badge do programa
- *   GET /atividades         → lista de programas abertos
- *
- * Depende de: auth.js, portalAluno.js (carregados antes)
- */
+// Homepage do Portal do Aluno.
+// Carrega dados reais do backend:
+//   GET /alunos/:id/portal  → badge do programa na hero section
+//   GET /atividades         → lista de programas/atividades abertas
+// Depende de: auth.js, portalAluno.js (carregados antes)
+
 document.addEventListener('DOMContentLoaded', function () {
 
   const usuario      = Auth.getUsuario();
@@ -20,8 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
   carregarPortal(idAluno);
   carregarAtividades();
 
-  // ── Badge do programa ────────────────────────────────────────────────────────
-
+  // Busca o programa do aluno e exibe o badge na hero section
   async function carregarPortal(id) {
     if (!id) return;
     const badge = document.getElementById('heroBadge');
@@ -40,8 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // ── Programas abertos ────────────────────────────────────────────────────────
-
+  // Busca as atividades abertas via GET /atividades e renderiza até 6 itens na lista
   async function carregarAtividades() {
     const lista   = document.getElementById('programasLista');
     const loading = document.getElementById('loadingProgramas');
@@ -72,8 +67,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // ── Renderização ─────────────────────────────────────────────────────────────
-
+  // Ícones SVG por tipo de atividade usados em renderProgramas
   const TIPO_ICONE = {
     'Aula':
       '<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>',
@@ -89,6 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'Aula': 'aula', 'Workshop': 'workshop', 'Mentoria': 'mentoria', 'Evento': 'evento',
   };
 
+  // Renderiza os itens de atividade na lista da homepage do aluno
   function renderProgramas(atividades) {
     const lista = document.getElementById('programasLista');
     if (!lista) return;

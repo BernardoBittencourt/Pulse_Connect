@@ -22,12 +22,7 @@ export async function buscarAluno(id: number) {
 }
 
 export async function criarAluno(data: CreateAlunoData) {
-  // Normaliza CPF: remove pontuação (ex: "123.456.789-00" → "12345678900")
-  // para respeitar o limite de VARCHAR(11) da tabela usuario.
-  const dadosNormalizados: CreateAlunoData = {
-    ...data,
-    cpf: data.cpf ? data.cpf.replace(/\D/g, '') : data.cpf,
-  };
+  const dadosNormalizados: CreateAlunoData = { ...data };
 
   // RN: idade mínima de 15 anos (validação no backend — não pode ser contornada pela API)
   if (dadosNormalizados.data_nascimento) {
