@@ -13,6 +13,7 @@ export interface CreateProgramaData {
   fim: string;
 }
 
+/** SELECT * FROM programa ORDER BY id_programa. */
 export async function findAll(): Promise<Programa[]> {
   const { data, error } = await supabase
     .from('programa')
@@ -22,6 +23,7 @@ export async function findAll(): Promise<Programa[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM programa WHERE id_programa = id. Retorna null se não encontrado. */
 export async function findById(id: number): Promise<Programa | null> {
   const { data, error } = await supabase
     .from('programa')
@@ -32,6 +34,7 @@ export async function findById(id: number): Promise<Programa | null> {
   return data ?? null;
 }
 
+/** INSERT INTO programa. Retorna a linha criada. */
 export async function create(data: CreateProgramaData): Promise<Programa> {
   const { data: result, error } = await supabase
     .from('programa')
@@ -42,6 +45,7 @@ export async function create(data: CreateProgramaData): Promise<Programa> {
   return result;
 }
 
+/** UPDATE programa WHERE id_programa = id. Retorna null se não encontrado. */
 export async function update(
   id: number,
   data: Partial<Omit<Programa, 'id_programa'>>
@@ -56,6 +60,7 @@ export async function update(
   return result ?? null;
 }
 
+/** DELETE FROM programa WHERE id_programa = id. Retorna true se removido. */
 export async function remove(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from('programa')

@@ -40,7 +40,11 @@ interface MentorandoRow {
   programa: ProgramaJoin | ProgramaJoin[] | null;
 }
 
-// Verifica se já existe um vínculo idêntico (mentor, aluno, programa)
+/**
+ * SELECT * FROM acompanha WHERE id_mentor = ? AND id_aluno = ? AND id_programa = ? (chave composta exata).
+ * Usado para verificar duplicidade antes de criar um novo vínculo.
+ * Retorna null se não houver registro.
+ */
 export async function findExact(
   idMentor: number,
   idAluno: number,
@@ -57,7 +61,11 @@ export async function findExact(
   return data ?? null;
 }
 
-// Verifica se existe qualquer vínculo entre mentor e aluno (independente do programa)
+/**
+ * SELECT id_mentor FROM acompanha WHERE id_mentor = ? AND id_aluno = ? LIMIT 1.
+ * Ignora o programa — verifica apenas se existe algum vínculo mentor-aluno.
+ * Usado pela RN11 para validar pré-condição antes de criar mentoria.
+ */
 export async function existsVinculo(
   idMentor: number,
   idAluno: number,
@@ -72,6 +80,7 @@ export async function existsVinculo(
   return (data ?? []).length > 0;
 }
 
+/** INSERT INTO acompanha. Retorna a linha criada com a chave composta (id_mentor, id_aluno, id_programa). */
 export async function create(data: CreateAcompanhaData): Promise<Acompanha> {
   const { data: result, error } = await supabase
     .from("acompanha")
@@ -82,6 +91,10 @@ export async function create(data: CreateAcompanhaData): Promise<Acompanha> {
   return result as Acompanha;
 }
 
+/**
+ * DELETE FROM acompanha WHERE id_mentor = ? AND id_aluno = ? AND id_programa = ?.
+ * Retorna true se o vínculo existia e foi removido.
+ */
 export async function remove(
   idMentor: number,
   idAluno: number,
@@ -97,6 +110,7 @@ export async function remove(
   return (count ?? 0) > 0;
 }
 
+/** SELECT * FROM acompanha WHERE id_aluno = ? ORDER BY id_programa. Retorna todos os vínculos do aluno. */
 export async function findByAlunoId(idAluno: number): Promise<Acompanha[]> {
   const { data, error } = await supabase
     .from("acompanha")
@@ -107,6 +121,14 @@ export async function findByAlunoId(idAluno: number): Promise<Acompanha[]> {
   return (data ?? []) as Acompanha[];
 }
 
+/**
+ * SELECT acompanha JOIN aluno!inner JOIN usuario!inner(nome, email) JOIN programa!inner(titulo)
+ * WHERE id_mentor = ? ORDER BY id_aluno.
+ * Usa INNER JOIN (!) para garantir que só retorna vínculos com aluno e programa cadastrados.
+ * Os JOINs aninhados (aluno → usuario e programa) permitem retornar nome, e-mail e título
+ * do programa sem consultas adicionais. O mapeamento em memória normaliza arrays vs. objetos
+ * retornados pelo PostgREST dependendo do cardinalidade inferida.
+ */
 export async function findMentorandosByMentorId(
   idMentor: number,
 ): Promise<MentorandoResumo[]> {

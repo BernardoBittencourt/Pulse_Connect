@@ -2,12 +2,23 @@ import * as repo from '../repositories/frequenciaRepository';
 import * as alunoRepo from '../repositories/alunoRepository';
 import { NotFoundError, BadRequestError } from '../errors/AppError';
 
+/**
+ * Retorna os registros de presença de um aluno.
+ * Inclui inativos para permitir consulta histórica após formatura.
+ * @throws {NotFoundError} se o aluno não existir
+ */
 export async function buscarFrequencia(id_aluno: number) {
   const aluno = await alunoRepo.findByIdIncludeInactive(id_aluno);
   if (!aluno) throw new NotFoundError(`Aluno com id ${id_aluno} não encontrado`);
   return repo.findByAluno(id_aluno);
 }
 
+/**
+ * Salva (upsert) registros de presença de um aluno.
+ * Apenas registros com status 'presente' ou 'ausente' são persistidos; demais são descartados.
+ * @throws {NotFoundError} se o aluno não existir
+ * @throws {BadRequestError} se `registros` for vazio ou sem status válido
+ */
 export async function salvarFrequencia(
   id_aluno: number,
   registros: { id: number; status: string }[],

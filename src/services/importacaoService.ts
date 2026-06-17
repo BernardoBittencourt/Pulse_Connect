@@ -23,6 +23,12 @@ interface AlunoRow {
   cpf: string;
 }
 
+/**
+ * Valida a extensão e o MIME type do arquivo enviado (RN08).
+ * Aceita apenas .csv e .xlsx.
+ * @returns 'csv' | 'xlsx'
+ * @throws {BadRequestError} se o formato não for suportado
+ */
 function validarExtensao(mimetype: string, originalname: string): 'csv' | 'xlsx' {
   const nome = originalname.toLowerCase();
   if (nome.endsWith('.csv') || mimetype === 'text/csv') return 'csv';
@@ -30,6 +36,7 @@ function validarExtensao(mimetype: string, originalname: string): 'csv' | 'xlsx'
   throw new BadRequestError('Formato inválido. Envie um arquivo CSV ou XLSX (RN08)');
 }
 
+/** Parseia um buffer CSV em array de linhas usando stream. */
 async function parsearCsv(buffer: Buffer): Promise<AlunoRow[]> {
   return new Promise((resolve, reject) => {
     const rows: AlunoRow[] = [];
@@ -42,12 +49,19 @@ async function parsearCsv(buffer: Buffer): Promise<AlunoRow[]> {
   });
 }
 
+/** Parseia um buffer XLSX lendo apenas a primeira planilha. */
 function parsearXlsx(buffer: Buffer): AlunoRow[] {
   const workbook = XLSX.read(buffer, { type: 'buffer' });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   return XLSX.utils.sheet_to_json<AlunoRow>(sheet);
 }
 
+/**
+ * Importa alunos em lote a partir de um arquivo CSV ou XLSX.
+ * Para cada linha: cria usuário + registro de aluno.
+ * Linhas com CPF ou e-mail duplicados são registradas em `conflitos` sem interromper o processo.
+ * @returns { importados: número de sucessos, conflitos: linhas rejeitadas }
+ */
 export async function importarAlunos(
   buffer: Buffer,
   mimetype: string,

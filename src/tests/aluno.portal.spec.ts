@@ -289,7 +289,6 @@ describe('alunoService.atualizarPortalAluno — service (RF005)', () => {
   it('200 — ex-aluno (ativo=false) consegue atualizar o próprio perfil', async () => {
     mockedRepo.findByIdIncludeInactive.mockResolvedValue({
       id_usuario: 5,
-      id_mentor: null,
       ativo: false,
     });
     await expect(alunoSvc.atualizarPortalAluno(5, { nome: 'Nome' })).resolves.toEqual(

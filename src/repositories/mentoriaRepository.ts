@@ -25,6 +25,7 @@ export interface ParticipaMentoria {
   id_aluno: number;
 }
 
+/** SELECT * FROM mentoria ORDER BY id_mentoria. */
 export async function findAll(): Promise<Mentoria[]> {
   const { data, error } = await supabase
     .from("mentoria")
@@ -34,6 +35,7 @@ export async function findAll(): Promise<Mentoria[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM mentoria WHERE id_mentoria = id. Retorna null se não encontrada. */
 export async function findById(id: number): Promise<Mentoria | null> {
   const { data, error } = await supabase
     .from("mentoria")
@@ -44,6 +46,7 @@ export async function findById(id: number): Promise<Mentoria | null> {
   return data ?? null;
 }
 
+/** INSERT INTO mentoria. Retorna a linha criada. */
 export async function create(data: CreateMentoriaData): Promise<Mentoria> {
   const { data: result, error } = await supabase
     .from("mentoria")
@@ -54,6 +57,7 @@ export async function create(data: CreateMentoriaData): Promise<Mentoria> {
   return result;
 }
 
+/** UPDATE mentoria WHERE id_mentoria = id. Retorna null se não encontrada. */
 export async function update(
   id: number,
   data: Partial<Omit<Mentoria, "id_mentoria">>,
@@ -68,6 +72,7 @@ export async function update(
   return result ?? null;
 }
 
+/** DELETE FROM mentoria WHERE id_mentoria = id. Retorna true se removida. */
 export async function remove(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from("mentoria")
@@ -77,6 +82,7 @@ export async function remove(id: number): Promise<boolean> {
   return (count ?? 0) > 0;
 }
 
+/** INSERT INTO realiza (vincula mentor à mentoria). */
 export async function createRealiza(data: Realiza): Promise<Realiza> {
   const { data: result, error } = await supabase
     .from("realiza")
@@ -87,6 +93,13 @@ export async function createRealiza(data: Realiza): Promise<Realiza> {
   return result;
 }
 
+/**
+ * Retorna as mentorias de um mentor com dados do aluno participante.
+ * Estratégia em dois passos para evitar nesting excessivo no PostgREST:
+ * 1. SELECT id_mentoria FROM realiza WHERE id_mentor = idMentor
+ * 2. SELECT mentoria JOIN participa_mentoria JOIN aluno JOIN usuario WHERE id IN (ids)
+ * Filtro de mês opcional: aplica gte/lte no campo `data`.
+ */
 export async function findByMentor(
   idMentor: number,
   mes?: string,
@@ -133,6 +146,11 @@ export async function findByMentor(
   });
 }
 
+/**
+ * Retorna as mentorias de um aluno via JOIN com participa_mentoria.
+ * Estratégia em dois passos: busca os IDs em participa_mentoria, depois carrega as mentorias.
+ * Ordenado por data descendente.
+ */
 export async function findByAluno(idAluno: number): Promise<Mentoria[]> {
   const { data: participacoes, error: pError } = await supabase
     .from("participa_mentoria")
@@ -150,6 +168,7 @@ export async function findByAluno(idAluno: number): Promise<Mentoria[]> {
   return (data ?? []) as Mentoria[];
 }
 
+/** INSERT INTO participa_mentoria (vincula aluno à mentoria). */
 export async function createParticipaMentoria(
   data: ParticipaMentoria,
 ): Promise<ParticipaMentoria> {

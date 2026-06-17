@@ -10,12 +10,14 @@ export interface CreateGerenciaData {
   id_programa: number;
 }
 
+/** SELECT * FROM gerencia. */
 export async function findAll(): Promise<GerenciaRow[]> {
   const { data, error } = await supabase.from("gerencia").select("*");
   if (error) throw error;
   return data ?? [];
 }
 
+/** SELECT * FROM gerencia WHERE id_programa = id_programa. */
 export async function findByPrograma(
   id_programa: number,
 ): Promise<GerenciaRow[]> {
@@ -27,6 +29,7 @@ export async function findByPrograma(
   return data ?? [];
 }
 
+/** SELECT * FROM gerencia WHERE id_coordenador = id_coordenador. */
 export async function findByCoordenador(
   id_coordenador: number,
 ): Promise<GerenciaRow[]> {
@@ -38,6 +41,10 @@ export async function findByCoordenador(
   return data ?? [];
 }
 
+/**
+ * SELECT * FROM gerencia WHERE id_coordenador = id_coordenador AND id_programa = id_programa.
+ * Usado para verificar duplicata antes de criar. Retorna null se não encontrado.
+ */
 export async function findOne(
   id_coordenador: number,
   id_programa: number,
@@ -52,6 +59,7 @@ export async function findOne(
   return data ?? null;
 }
 
+/** INSERT INTO gerencia. Retorna a linha criada. */
 export async function create(data: CreateGerenciaData): Promise<GerenciaRow> {
   const { data: result, error } = await supabase
     .from("gerencia")
@@ -62,6 +70,10 @@ export async function create(data: CreateGerenciaData): Promise<GerenciaRow> {
   return result;
 }
 
+/**
+ * DELETE FROM gerencia WHERE id_coordenador = id_coordenador AND id_programa = id_programa.
+ * Retorna true se removido.
+ */
 export async function remove(
   id_coordenador: number,
   id_programa: number,

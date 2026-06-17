@@ -17,6 +17,12 @@ export interface OportunidadeFiltros {
   busca?: string;
 }
 
+/**
+ * SELECT campos FROM oportunidade WHERE ativo = true ORDER BY prazo ASC.
+ * Filtros opcionais:
+ * - `tipo`: match exato na coluna tipo (Vaga, Evento, Estágio, Bolsa de Estudo)
+ * - `busca`: busca parcial case-insensitive em titulo OR empresa (OR lógico do PostgREST)
+ */
 export async function findAll(filtros: OportunidadeFiltros = {}): Promise<Oportunidade[]> {
   let query = supabase
     .from('oportunidade')

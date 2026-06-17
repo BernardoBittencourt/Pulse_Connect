@@ -13,6 +13,7 @@ export interface CreateIndicadorData {
   id_programa: number;
 }
 
+/** SELECT * FROM indicador ORDER BY id_indicador. */
 export async function findAll(): Promise<Indicador[]> {
   const { data, error } = await supabase
     .from('indicador')
@@ -23,6 +24,7 @@ export async function findAll(): Promise<Indicador[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM indicador WHERE id_indicador = id. Retorna null se não encontrado. */
 export async function findById(id: number): Promise<Indicador | null> {
   const { data, error } = await supabase
     .from('indicador')
@@ -34,6 +36,7 @@ export async function findById(id: number): Promise<Indicador | null> {
   return data ?? null;
 }
 
+/** INSERT INTO indicador. Retorna a linha criada. */
 export async function create(data: CreateIndicadorData): Promise<Indicador> {
   const { data: result, error } = await supabase
     .from('indicador')
@@ -45,6 +48,7 @@ export async function create(data: CreateIndicadorData): Promise<Indicador> {
   return result;
 }
 
+/** UPDATE indicador WHERE id_indicador = id. Retorna null se não encontrado. */
 export async function update(
   id: number,
   data: Partial<Omit<Indicador, 'id_indicador'>>
@@ -60,6 +64,7 @@ export async function update(
   return result ?? null;
 }
 
+/** DELETE FROM indicador WHERE id_indicador = id. Retorna true se removido. */
 export async function remove(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from('indicador')

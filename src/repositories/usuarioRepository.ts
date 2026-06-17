@@ -27,6 +27,7 @@ export interface CreateUsuarioData {
   foto_url?: string;
 }
 
+/** SELECT * FROM usuario ORDER BY id_usuario. */
 export async function findAll(): Promise<Usuario[]> {
   const { data, error } = await supabase
     .from('usuario')
@@ -36,8 +37,14 @@ export async function findAll(): Promise<Usuario[]> {
   return data ?? [];
 }
 
+// Seleciona campos específicos de coordenador para não expor dados desnecessários
 const COORD_FIELDS = 'area, telefone, cargo, data_admissao, cidade_nascimento, estado_nascimento';
 
+/**
+ * SELECT usuario JOIN coordenador WHERE id_usuario = id.
+ * Inclui dados de coordenador se existirem (LEFT JOIN implícito do PostgREST).
+ * Retorna null se não encontrado.
+ */
 export async function findById(id: number): Promise<Usuario | null> {
   const { data, error } = await supabase
     .from('usuario')
@@ -45,9 +52,14 @@ export async function findById(id: number): Promise<Usuario | null> {
     .eq('id_usuario', id)
     .single();
   if (error && error.code !== 'PGRST116') throw error;
-  return data ?? null;
+  return (data as unknown as Usuario) ?? null;
 }
 
+/**
+ * SELECT usuario JOIN coordenador!inner WHERE email = email.
+ * Usa INNER JOIN (!) para garantir que só retorna usuários que também são coordenadores.
+ * Retorna null se não encontrado ou se o e-mail não pertencer a um coordenador.
+ */
 export async function findCoordByEmail(email: string): Promise<Usuario | null> {
   const { data, error } = await supabase
     .from('usuario')
@@ -55,9 +67,10 @@ export async function findCoordByEmail(email: string): Promise<Usuario | null> {
     .eq('email', email)
     .single();
   if (error && error.code !== 'PGRST116') throw error;
-  return data ?? null;
+  return (data as unknown as Usuario) ?? null;
 }
 
+/** UPDATE coordenador WHERE id_usuario = id. Persiste campos específicos do coordenador. */
 export async function updateCoord(id: number, fields: Partial<CoordData>): Promise<void> {
   const { error } = await supabase
     .from('coordenador')
@@ -66,6 +79,10 @@ export async function updateCoord(id: number, fields: Partial<CoordData>): Promi
   if (error) throw error;
 }
 
+/**
+ * SELECT * FROM usuario WHERE email ILIKE email (case-insensitive).
+ * Retorna null se não encontrado.
+ */
 export async function findByEmail(email: string): Promise<Usuario | null> {
   const { data, error } = await supabase
     .from('usuario')
@@ -76,6 +93,10 @@ export async function findByEmail(email: string): Promise<Usuario | null> {
   return data ?? null;
 }
 
+/**
+ * SELECT * FROM usuario WHERE cpf = cpf (match exato).
+ * Retorna null se não encontrado.
+ */
 export async function findByCpf(cpf: string): Promise<Usuario | null> {
   const { data, error } = await supabase
     .from('usuario')
@@ -86,6 +107,7 @@ export async function findByCpf(cpf: string): Promise<Usuario | null> {
   return data ?? null;
 }
 
+/** INSERT INTO usuario. Retorna a linha criada. */
 export async function create(data: CreateUsuarioData): Promise<Usuario> {
   const { data: result, error } = await supabase
     .from('usuario')
@@ -96,6 +118,7 @@ export async function create(data: CreateUsuarioData): Promise<Usuario> {
   return result;
 }
 
+/** UPDATE usuario WHERE id_usuario = id. Retorna null se não encontrado. */
 export async function update(
   id: number,
   data: Partial<Omit<Usuario, 'id_usuario'>>
@@ -110,6 +133,7 @@ export async function update(
   return result ?? null;
 }
 
+/** DELETE FROM usuario WHERE id_usuario = id. Retorna true se removido. */
 export async function remove(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from('usuario')

@@ -15,6 +15,7 @@ export interface CreateAvaliacaoData {
   id_aluno: number;
 }
 
+/** SELECT * FROM avaliacao ORDER BY id_avaliacao. */
 export async function findAll(): Promise<Avaliacao[]> {
   const { data, error } = await supabase
     .from('avaliacao')
@@ -25,6 +26,7 @@ export async function findAll(): Promise<Avaliacao[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM avaliacao WHERE id_avaliacao = id. Retorna null se não encontrada. */
 export async function findById(id: number): Promise<Avaliacao | null> {
   const { data, error } = await supabase
     .from('avaliacao')
@@ -36,6 +38,7 @@ export async function findById(id: number): Promise<Avaliacao | null> {
   return data ?? null;
 }
 
+/** INSERT INTO avaliacao. Retorna a linha criada. */
 export async function create(data: CreateAvaliacaoData): Promise<Avaliacao> {
   const { data: result, error } = await supabase
     .from('avaliacao')
@@ -47,6 +50,7 @@ export async function create(data: CreateAvaliacaoData): Promise<Avaliacao> {
   return result;
 }
 
+/** UPDATE avaliacao WHERE id_avaliacao = id. Retorna null se não encontrada. */
 export async function update(
   id: number,
   data: Partial<Omit<Avaliacao, 'id_avaliacao'>>
@@ -62,6 +66,7 @@ export async function update(
   return result ?? null;
 }
 
+/** DELETE FROM avaliacao WHERE id_avaliacao = id. Retorna true se removida. */
 export async function remove(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from('avaliacao')

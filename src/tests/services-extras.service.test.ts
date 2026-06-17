@@ -150,7 +150,7 @@ describe('Service — happy paths complementares (cobertura)', () => {
       mocked(dashboardRepo.countAlunosAtivos).mockResolvedValue(100);
       mocked(dashboardRepo.countAlunosComHistorico).mockResolvedValue(73);
       mocked(dashboardRepo.concluintesPorPrograma).mockResolvedValue([
-        { id_programa: 1, titulo: 'P', total: 12 },
+        { id_programa: 1, nome_programa: 'P', total_concluintes: 12 },
       ]);
 
       // Act

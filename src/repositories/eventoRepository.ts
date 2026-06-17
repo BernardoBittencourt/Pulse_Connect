@@ -13,6 +13,7 @@ export interface CreateEventoData {
   local: string;
 }
 
+/** SELECT * FROM evento ORDER BY id_evento. */
 export async function findAll(): Promise<Evento[]> {
   const { data, error } = await supabase
     .from('evento')
@@ -22,6 +23,7 @@ export async function findAll(): Promise<Evento[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM evento WHERE id_evento = id. Retorna null se não encontrado. */
 export async function findById(id: number): Promise<Evento | null> {
   const { data, error } = await supabase
     .from('evento')
@@ -32,6 +34,7 @@ export async function findById(id: number): Promise<Evento | null> {
   return data ?? null;
 }
 
+/** INSERT INTO evento. Retorna a linha criada. */
 export async function create(data: CreateEventoData): Promise<Evento> {
   const { data: result, error } = await supabase
     .from('evento')
@@ -42,6 +45,7 @@ export async function create(data: CreateEventoData): Promise<Evento> {
   return result;
 }
 
+/** UPDATE evento WHERE id_evento = id. Retorna null se não encontrado. */
 export async function update(
   id: number,
   data: Partial<Omit<Evento, 'id_evento'>>
@@ -56,6 +60,7 @@ export async function update(
   return result ?? null;
 }
 
+/** DELETE FROM evento WHERE id_evento = id. Retorna true se removido. */
 export async function remove(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from('evento')
