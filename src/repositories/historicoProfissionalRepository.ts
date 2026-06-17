@@ -20,6 +20,10 @@ export interface CreateHistoricoData {
 
 export type UpdateHistoricoData = Partial<Omit<HistoricoProfissional, 'id_historico' | 'id_aluno'>>;
 
+/**
+ * SELECT * FROM historico_profissional WHERE id_aluno = idAluno ORDER BY data_inicio DESC.
+ * Retorna o histórico do mais recente para o mais antigo.
+ */
 export async function findAllByAluno(idAluno: number): Promise<HistoricoProfissional[]> {
   const { data, error } = await supabase
     .from('historico_profissional')
@@ -30,6 +34,7 @@ export async function findAllByAluno(idAluno: number): Promise<HistoricoProfissi
   return data ?? [];
 }
 
+/** INSERT INTO historico_profissional. Retorna a linha criada. */
 export async function create(data: CreateHistoricoData): Promise<HistoricoProfissional> {
   const { data: result, error } = await supabase
     .from('historico_profissional')
@@ -40,6 +45,11 @@ export async function create(data: CreateHistoricoData): Promise<HistoricoProfis
   return result;
 }
 
+/**
+ * UPDATE historico_profissional WHERE id_historico = idHistorico AND id_aluno = idAluno.
+ * Filtra por id_aluno para impedir que um aluno edite o histórico de outro.
+ * Retorna null se não encontrado.
+ */
 export async function update(
   idHistorico: number,
   idAluno: number,
@@ -56,6 +66,11 @@ export async function update(
   return result ?? null;
 }
 
+/**
+ * DELETE FROM historico_profissional WHERE id_historico = idHistorico AND id_aluno = idAluno.
+ * Filtra por id_aluno para garantir que o registro pertence ao aluno correto.
+ * Retorna true se removido.
+ */
 export async function remove(idHistorico: number, idAluno: number): Promise<boolean> {
   const { error, count } = await supabase
     .from('historico_profissional')

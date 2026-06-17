@@ -4,6 +4,11 @@ import { BadRequestError, NotFoundError } from '../errors/AppError';
 import * as svc from '../services/alunoService';
 import { AlunoFiltros } from '../repositories/alunoRepository';
 
+/**
+ * GET /alunos/login?email=<e-mail> — autentica aluno ou ex-aluno por e-mail.
+ * Validação: e-mail obrigatório na query string.
+ * Retorna 200 com { id_usuario, ativo, nome, email }; 400 se e-mail ausente; 404 se não encontrado.
+ */
 export const loginPorEmail = asyncHandler(async (req: Request, res: Response) => {
   const email = (req.query.email as string || '').trim();
   if (!email) throw new BadRequestError('E-mail é obrigatório');
@@ -12,6 +17,11 @@ export const loginPorEmail = asyncHandler(async (req: Request, res: Response) =>
   res.json(aluno);
 });
 
+/**
+ * GET /alunos — lista alunos com filtros opcionais (nome, cpf, email, ativo).
+ * RF009: sem `ativo` explícito retorna apenas alunos ativos.
+ * Retorna 200 com array de AlunoComUsuario.
+ */
 export const listar = asyncHandler(async (req: Request, res: Response) => {
   const { nome, cpf, email, ativo } = req.query;
 
@@ -32,43 +42,81 @@ export const listar = asyncHandler(async (req: Request, res: Response) => {
   res.json(alunos);
 });
 
+/**
+ * GET /alunos/:id — retorna um aluno ativo pelo ID.
+ * Retorna 200 com Aluno; 404 se não encontrado ou inativo.
+ */
 export const buscar = asyncHandler(async (req: Request, res: Response) => {
   const aluno = await svc.buscarAluno(Number(req.params.id));
   res.json(aluno);
 });
 
+/**
+ * POST /alunos — cria um novo aluno.
+ * Validação: idade mínima de 15 anos, data de ingresso não futura, CPF/e-mail únicos.
+ * Retorna 201 com Aluno criado; 400 em falhas de validação; 409 se CPF ou e-mail duplicados.
+ */
 export const criar = asyncHandler(async (req: Request, res: Response) => {
   const aluno = await svc.criarAluno(req.body);
   res.status(201).json(aluno);
 });
 
+/**
+ * PUT /alunos/:id — atualiza dados de um aluno ativo.
+ * `nome` e `foto_url` são gravados na tabela `usuario`; demais campos em `aluno`.
+ * Retorna 200 com Aluno atualizado; 404 se não encontrado.
+ */
 export const atualizar = asyncHandler(async (req: Request, res: Response) => {
   const aluno = await svc.atualizarAluno(Number(req.params.id), req.body);
   res.json(aluno);
 });
 
+/**
+ * DELETE /alunos/:id — inativa logicamente o aluno (seta ativo=false).
+ * Retorna 204 sem corpo; 404 se não encontrado.
+ */
 export const deletar = asyncHandler(async (req: Request, res: Response) => {
   await svc.deletarAluno(Number(req.params.id));
   res.status(204).send();
 });
 
-// RF004 — Perfil Consolidado (somente-leitura — RN05)
+/**
+ * GET /alunos/:id/perfil — retorna o perfil consolidado do aluno (RF004, RN05).
+ * Agrega programas, eventos, avaliações, mentorias e histórico profissional.
+ * Retorna 200 com PerfilAluno; 404 se não encontrado.
+ */
 export const buscarPerfil = asyncHandler(async (req: Request, res: Response) => {
   const perfil = await svc.buscarPerfilAluno(Number(req.params.id));
   res.json(perfil);
 });
 
+/**
+ * GET /alunos/:id/conquistas — retorna conquistas derivadas de eventos, certificados e histórico.
+ * Retorna 200 com array de Conquista; 404 se não encontrado.
+ */
 export const buscarConquistas = asyncHandler(async (req: Request, res: Response) => {
   const conquistas = await svc.buscarConquistas(Number(req.params.id));
   res.json(conquistas);
 });
 
-// RF005 — Portal do Aluno: visualização dos próprios dados cadastrais (RN07, RN09)
+/**
+ * GET /alunos/:id/portal — retorna dados do Portal do Aluno/Ex-Aluno (RF005, RN07).
+ * Inclui inativos para atender ex-alunos (Fluxo Principal 3).
+ * Retorna 200; 404 se ID inexistente.
+ */
 export const buscarPortal = asyncHandler(async (req: Request, res: Response) => {
   const dados = await svc.buscarDadosPortal(Number(req.params.id));
   res.json(dados);
 });
 
+/**
+ * PUT /alunos/:id/portal — atualiza os campos editáveis pelo próprio aluno/ex-aluno (RF005, RN09).
+ * Campos aceitos: nome, email, senha, cpf, telefone, status_profissional,
+ * empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria.
+ * `data_formatura` é institucional e nunca aceita aqui.
+ * Retorna 200 com dados públicos (sem senha); 400 se ID inválido ou campos vazios;
+ * 404 se não encontrado; 409 se CPF ou e-mail já pertencem a outro cadastro.
+ */
 export const atualizarPortal = asyncHandler(async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   if (isNaN(id)) throw new BadRequestError('ID inválido');

@@ -2,16 +2,26 @@ import * as repo from '../repositories/usuarioRepository';
 import { CreateUsuarioData } from '../repositories/usuarioRepository';
 import { NotFoundError, BadRequestError, ConflictError } from '../errors/AppError';
 
+/** Lista todos os usuários sem filtro. */
 export async function listarUsuarios() {
   return repo.findAll();
 }
 
+/**
+ * Busca um usuário pelo ID, incluindo dados de coordenador se aplicável.
+ * @throws {NotFoundError} se não encontrado
+ */
 export async function buscarUsuario(id: number) {
   const usuario = await repo.findById(id);
   if (!usuario) throw new NotFoundError(`Usuário com id ${id} não encontrado`);
   return usuario;
 }
 
+/**
+ * Cria um novo usuário.
+ * RN01: CPF e e-mail devem ser únicos no sistema.
+ * @throws {ConflictError} se CPF ou e-mail já estiverem cadastrados
+ */
 export async function criarUsuario(data: CreateUsuarioData) {
   // RN01: CPF deve ser único
   const cpfExistente = await repo.findByCpf(data.cpf);
@@ -26,6 +36,13 @@ export async function criarUsuario(data: CreateUsuarioData) {
   return repo.create(data);
 }
 
+/**
+ * Atualiza dados de um usuário, incluindo opcionalmente campos específicos de coordenador.
+ * Campos de coordenador (area, telefone, cargo, data_admissao, cidade/estado_nascimento)
+ * são persistidos em tabela separada via repo.updateCoord().
+ * @throws {BadRequestError} se CPF ou e-mail já pertencerem a outro usuário
+ * @throws {NotFoundError} se não encontrado
+ */
 export async function atualizarUsuario(
   id: number,
   data: Parameters<typeof repo.update>[1] & {
@@ -66,25 +83,39 @@ export async function atualizarUsuario(
   return repo.findById(id);
 }
 
+/**
+ * Remove fisicamente um usuário.
+ * @throws {NotFoundError} se não encontrado
+ */
 export async function deletarUsuario(id: number) {
   const removido = await repo.remove(id);
   if (!removido) throw new NotFoundError(`Usuário com id ${id} não encontrado`);
 }
 
+/** Busca um usuário pelo e-mail (case-insensitive). Retorna null se não encontrado. */
 export async function buscarPorEmail(email: string) {
   return repo.findByEmail(email);
 }
 
+/**
+ * Autentica um coordenador pelo e-mail usando INNER JOIN com a tabela `coordenador`.
+ * Retorna null se o e-mail não existir ou não pertencer a um coordenador.
+ */
 export async function loginCoordenador(email: string) {
   const usuario = await repo.findCoordByEmail(email.toLowerCase().trim());
   return usuario;
 }
 
+/** Busca um usuário pelo CPF (match exato). Retorna null se não encontrado. */
 export async function buscarPorCpf(cpf: string) {
   return repo.findByCpf(cpf);
 }
 
-// unicidade de CPF/e-mail deve ser verificada pelo serviço chamador antes de invocar esta função
+/**
+ * Atualiza dados pessoais de um usuário (nome, email, cpf, senha).
+ * Unicidade de CPF/e-mail deve ser verificada pelo serviço chamador antes desta chamada.
+ * @throws {NotFoundError} se não encontrado
+ */
 export async function atualizarDadosPessoais(
   id: number,
   data: Parameters<typeof repo.update>[1],

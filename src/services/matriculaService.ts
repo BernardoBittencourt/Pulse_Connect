@@ -2,18 +2,25 @@ import * as repo from "../repositories/matriculaRepository";
 import { CreateMatriculaData } from "../repositories/matriculaRepository";
 import { NotFoundError, ConflictError } from "../errors/AppError";
 
+/** Lista todas as matrículas ordenadas por data de ingresso decrescente. */
 export async function listarMatriculas() {
   return repo.findAll();
 }
 
+/** Lista matrículas de um aluno específico. */
 export async function listarPorAluno(id_aluno: number) {
   return repo.findByAluno(id_aluno);
 }
 
+/** Lista matrículas de um programa específico. */
 export async function listarPorPrograma(id_programa: number) {
   return repo.findByPrograma(id_programa);
 }
 
+/**
+ * Busca uma matrícula pela chave composta (programa + aluno).
+ * @throws {NotFoundError} se não encontrada
+ */
 export async function buscarMatricula(id_programa: number, id_aluno: number) {
   const matricula = await repo.findOne(id_programa, id_aluno);
   if (!matricula)
@@ -23,6 +30,11 @@ export async function buscarMatricula(id_programa: number, id_aluno: number) {
   return matricula;
 }
 
+/**
+ * Cria uma matrícula de aluno em programa.
+ * Impede matrícula duplicada no mesmo programa.
+ * @throws {ConflictError} se o aluno já estiver matriculado no programa
+ */
 export async function criarMatricula(data: CreateMatriculaData) {
   // Impede matrícula duplicada no mesmo programa
   const existente = await repo.findOne(data.id_programa, data.id_aluno);
@@ -33,6 +45,10 @@ export async function criarMatricula(data: CreateMatriculaData) {
   return repo.create(data);
 }
 
+/**
+ * Atualiza status_conclusao ou data_ingresso de uma matrícula.
+ * @throws {NotFoundError} se não encontrada
+ */
 export async function atualizarMatricula(
   id_programa: number,
   id_aluno: number,
@@ -51,6 +67,10 @@ export async function atualizarMatricula(
   return atualizada;
 }
 
+/**
+ * Remove uma matrícula pela chave composta.
+ * @throws {NotFoundError} se não encontrada
+ */
 export async function deletarMatricula(id_programa: number, id_aluno: number) {
   const removida = await repo.remove(id_programa, id_aluno);
   if (!removida)

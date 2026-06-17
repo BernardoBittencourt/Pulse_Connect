@@ -18,6 +18,7 @@ export interface CreateMentorData {
   ativo?: boolean;
 }
 
+/** SELECT * FROM mentor WHERE ativo = true ORDER BY id_usuario. */
 export async function findAll(): Promise<MentorRow[]> {
   const { data, error } = await supabase
     .from("mentor")
@@ -28,6 +29,7 @@ export async function findAll(): Promise<MentorRow[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM mentor WHERE id_usuario = id AND ativo = true. Retorna null se não encontrado ou inativo. */
 export async function findById(id: number): Promise<MentorRow | null> {
   const { data, error } = await supabase
     .from("mentor")
@@ -39,6 +41,10 @@ export async function findById(id: number): Promise<MentorRow | null> {
   return data ?? null;
 }
 
+/**
+ * SELECT * FROM mentor WHERE id_usuario = id (sem filtro de ativo).
+ * Usado para validações que devem incluir mentores inativos, como histórico de mentorias.
+ */
 export async function findByIdIncludeInactive(
   id: number,
 ): Promise<MentorRow | null> {
@@ -51,6 +57,7 @@ export async function findByIdIncludeInactive(
   return data ?? null;
 }
 
+/** INSERT INTO mentor com ativo=true como padrão. Retorna a linha criada. */
 export async function create(data: CreateMentorData): Promise<MentorRow> {
   const { data: result, error } = await supabase
     .from("mentor")
@@ -61,6 +68,7 @@ export async function create(data: CreateMentorData): Promise<MentorRow> {
   return result;
 }
 
+/** UPDATE mentor WHERE id_usuario = id. Retorna null se não encontrado. */
 export async function update(
   id: number,
   data: Partial<Omit<MentorRow, "id_usuario">>,
@@ -75,7 +83,10 @@ export async function update(
   return result ?? null;
 }
 
-// RN13: inativação lógica — seta ativo para false
+/**
+ * UPDATE mentor SET ativo = false WHERE id_usuario = id (RN13 — inativação lógica).
+ * Retorna true se a linha foi afetada.
+ */
 export async function inactivate(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from("mentor")

@@ -12,6 +12,7 @@ export interface CreateParticipaEventoData {
   presenca?: boolean;
 }
 
+/** SELECT * FROM participa_evento. */
 export async function findAll(): Promise<ParticipaEventoRow[]> {
   const { data, error } = await supabase
     .from("participa_evento")
@@ -20,6 +21,7 @@ export async function findAll(): Promise<ParticipaEventoRow[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM participa_evento WHERE id_evento = id_evento. */
 export async function findByEvento(
   id_evento: number,
 ): Promise<ParticipaEventoRow[]> {
@@ -31,6 +33,7 @@ export async function findByEvento(
   return data ?? [];
 }
 
+/** SELECT * FROM participa_evento WHERE id_aluno = id_aluno. */
 export async function findByAluno(
   id_aluno: number,
 ): Promise<ParticipaEventoRow[]> {
@@ -42,6 +45,10 @@ export async function findByAluno(
   return data ?? [];
 }
 
+/**
+ * SELECT * FROM participa_evento WHERE id_evento = id_evento AND id_aluno = id_aluno.
+ * Usado para verificar duplicata e buscar por chave composta. Retorna null se não encontrada.
+ */
 export async function findOne(
   id_evento: number,
   id_aluno: number,
@@ -56,6 +63,7 @@ export async function findOne(
   return data ?? null;
 }
 
+/** INSERT INTO participa_evento com presenca=false como padrão. Retorna a linha criada. */
 export async function create(
   data: CreateParticipaEventoData,
 ): Promise<ParticipaEventoRow> {
@@ -68,6 +76,11 @@ export async function create(
   return result;
 }
 
+/**
+ * UPDATE participa_evento SET presenca = presenca WHERE id_evento = id_evento AND id_aluno = id_aluno.
+ * Usado pelo RF002 para registrar a presença efetiva no evento.
+ * Retorna null se não encontrada.
+ */
 export async function update(
   id_evento: number,
   id_aluno: number,
@@ -84,6 +97,10 @@ export async function update(
   return result ?? null;
 }
 
+/**
+ * DELETE FROM participa_evento WHERE id_evento = id_evento AND id_aluno = id_aluno.
+ * Retorna true se removida.
+ */
 export async function remove(
   id_evento: number,
   id_aluno: number,
