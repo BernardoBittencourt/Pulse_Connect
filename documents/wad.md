@@ -2399,9 +2399,13 @@ sequenceDiagram
   end
 ```
 
+### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
+
+Não se aplica.
+
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
-_Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP._
+Não se aplica.
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
@@ -4455,19 +4459,19 @@ Todos os erros seguem o formato padrão `{ "error": "mensagem descritiva" }`. Os
 
 ### 3.8.1. Autenticação
 
-_Descreva o fluxo de autenticação implementado: persistência de senha com hash bcrypt/argon2 (parâmetros de custo explícitos e justificados), validação de credenciais e criação de sessão. Senhas em texto plano no banco não são aceitas._
+Não se aplica.
 
 ### 3.8.2. Controle de sessão
 
-_Descreva o controle de sessão baseado em `session id` persistido em tabela própria, com expiração. Se optar por JWT, justifique a escolha explicando os trade-offs (stateless, não revogável, payload exposto)._
+Não se aplica.
 
 ### 3.8.3. Autorização
 
-_Descreva as regras de autorização por rota e por operação, baseadas no perfil do usuário autenticado. A verificação deve ocorrer no backend — o frontend nunca é fonte de verdade para autorização._
+Não se aplica.
 
 ### 3.8.4. Estratégias de Resiliência
 
-_Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.)._
+Não se aplica.
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
