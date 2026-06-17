@@ -1,72 +1,85 @@
-document.addEventListener('DOMContentLoaded', function() {
-
-  const fotoCoord = localStorage.getItem('fotoCoord');
+document.addEventListener("DOMContentLoaded", function () {
+  const fotoCoord = localStorage.getItem("fotoCoord");
   if (fotoCoord) {
-    const av = document.querySelector('.sidebar__avatar');
+    const av = document.querySelector(".sidebar__avatar");
     if (av) av.src = fotoCoord;
   }
 
   let todosAlunos = [];
   let frequenciasCache = {};
-  let categoriaSelecionada = 'todas';
-  let anoSelecionado = 'todos';
+  let categoriaSelecionada = "todas";
+  let anoSelecionado = "todos";
   let pizzaChart = null;
 
   // =============================================
   // INICIALIZAÇÃO
   // =============================================
   async function inicializar() {
-    await Promise.all([carregarAlunos(), carregarBarrasEstatico(), carregarMentores()]);
+    await Promise.all([
+      carregarAlunos(),
+      carregarBarrasEstatico(),
+      carregarMentores(),
+    ]);
   }
 
   async function carregarMentores() {
     try {
-      const res = await fetch('/mentores');
-      if (!res.ok) throw new Error('Erro ' + res.status);
+      const res = await fetch("/mentores");
+      if (!res.ok) throw new Error("Erro " + res.status);
       const mentores = await res.json();
-      const el = document.getElementById('valMentores');
+      const el = document.getElementById("valMentores");
       if (el) el.textContent = mentores.length;
     } catch (err) {
-      console.error('Erro ao carregar mentores:', err);
-      const el = document.getElementById('valMentores');
-      if (el) el.textContent = '—';
+      console.error("Erro ao carregar mentores:", err);
+      const el = document.getElementById("valMentores");
+      if (el) el.textContent = "—";
     }
   }
 
   async function carregarAlunos() {
     try {
-      const res = await fetch('/alunos');
-      if (!res.ok) throw new Error('Erro ' + res.status);
-      todosAlunos = await res.json();
+      const [resAtivos, resExAlunos] = await Promise.all([
+        fetch("/alunos"),
+        fetch("/alunos?ativo=false"),
+      ]);
+
+      const ativos = resAtivos.ok ? await resAtivos.json() : [];
+      const exAlunos = resExAlunos.ok ? await resExAlunos.json() : [];
+
+      todosAlunos = ativos; // tabela e filtros só mostram ativos
+      todosAlunos._exAlunos = exAlunos; // guarda ex-alunos para a contagem
 
       popularFiltroAno();
 
-      // Pré-carrega frequências de todos em paralelo
       const freqs = await Promise.all(
-        todosAlunos.map(function(a) {
-          return fetch('/frequencia?id_aluno=' + a.id_usuario)
-            .then(function(r) { return r.ok ? r.json() : []; })
-            .catch(function() { return []; });
-        })
+        todosAlunos.map(function (a) {
+          return fetch("/frequencia?id_aluno=" + a.id_usuario)
+            .then(function (r) {
+              return r.ok ? r.json() : [];
+            })
+            .catch(function () {
+              return [];
+            });
+        }),
       );
-      todosAlunos.forEach(function(a, i) {
+      todosAlunos.forEach(function (a, i) {
         frequenciasCache[a.id_usuario] = freqs[i];
       });
 
       aplicarFiltros();
     } catch (err) {
-      console.error('Erro ao carregar alunos:', err);
+      console.error("Erro ao carregar alunos:", err);
     }
   }
 
   async function carregarBarrasEstatico() {
     try {
-      const res = await fetch('/dashboard');
-      if (!res.ok) throw new Error('Erro ' + res.status);
+      const res = await fetch("/dashboard");
+      if (!res.ok) throw new Error("Erro " + res.status);
       const data = await res.json();
       renderizarBarras(data.concluintes_por_programa ?? []);
     } catch (err) {
-      console.error('Erro ao carregar dashboard:', err);
+      console.error("Erro ao carregar dashboard:", err);
     }
   }
 
@@ -74,16 +87,24 @@ document.addEventListener('DOMContentLoaded', function() {
   // FILTROS
   // =============================================
   function popularFiltroAno() {
-    const anos = [...new Set(
-      todosAlunos
-        .map(function(a) { return a.data_ingresso ? new Date(a.data_ingresso).getFullYear() : null; })
-        .filter(Boolean)
-    )].sort(function(a, b) { return b - a; });
+    const anos = [
+      ...new Set(
+        todosAlunos
+          .map(function (a) {
+            return a.data_ingresso
+              ? new Date(a.data_ingresso).getFullYear()
+              : null;
+          })
+          .filter(Boolean),
+      ),
+    ].sort(function (a, b) {
+      return b - a;
+    });
 
-    const select = document.getElementById('filtroAno');
+    const select = document.getElementById("filtroAno");
     if (!select) return;
-    anos.forEach(function(ano) {
-      const opt = document.createElement('option');
+    anos.forEach(function (ano) {
+      const opt = document.createElement("option");
       opt.value = String(ano);
       opt.textContent = String(ano);
       select.appendChild(opt);
@@ -91,12 +112,16 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function aplicarFiltros() {
-    const filtrados = todosAlunos.filter(function(a) {
-      const prog = (a.programa_ingresso || '').toLowerCase();
-      const matchCat = categoriaSelecionada === 'todas' || prog.includes(categoriaSelecionada);
+    const filtrados = todosAlunos.filter(function (a) {
+      const prog = (a.programa_ingresso || "").toLowerCase();
+      const matchCat =
+        categoriaSelecionada === "todas" || prog.includes(categoriaSelecionada);
 
-      const ano = a.data_ingresso ? new Date(a.data_ingresso).getFullYear() : null;
-      const matchAno = anoSelecionado === 'todos' || String(ano) === anoSelecionado;
+      const ano = a.data_ingresso
+        ? new Date(a.data_ingresso).getFullYear()
+        : null;
+      const matchAno =
+        anoSelecionado === "todos" || String(ano) === anoSelecionado;
 
       return matchCat && matchAno;
     });
@@ -109,23 +134,33 @@ document.addEventListener('DOMContentLoaded', function() {
   // INDICADORES
   // =============================================
   function renderizarIndicadores(alunos) {
-    const conectados    = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('conectado'); }).length;
-    const capacitados   = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('capacitado'); }).length;
-    const transformados = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('transformado'); }).length;
+    const exAlunos = todosAlunos._exAlunos || [];
 
-    var elC = document.getElementById('valConectados');
-    var elCap = document.getElementById('valCapacitados');
-    var elT = document.getElementById('valTransformados');
-    if (elC)   elC.textContent   = conectados;
+    const conectados = alunos.filter(function (a) {
+      return a.estagio_jornada === "conectado";
+    }).length;
+
+    const capacitados = alunos.filter(function (a) {
+      return a.estagio_jornada === "capacitado";
+    }).length;
+
+    const transformados = exAlunos.filter(function (a) {
+      return a.estagio_jornada === "transformado";
+    }).length;
+
+    var elC = document.getElementById("valConectados");
+    var elCap = document.getElementById("valCapacitados");
+    var elT = document.getElementById("valTransformados");
+    if (elC) elC.textContent = conectados;
     if (elCap) elCap.textContent = capacitados;
-    if (elT)   elT.textContent   = transformados;
+    if (elT) elT.textContent = transformados;
 
     renderizarPizza(conectados, capacitados, transformados);
   }
 
   function renderizarPizza(conectados, capacitados, transformados) {
-    const canvas   = document.getElementById('graficoPizza');
-    const semDados = document.getElementById('graficoPizzaSemDados');
+    const canvas = document.getElementById("graficoPizza");
+    const semDados = document.getElementById("graficoPizzaSemDados");
     if (!canvas) return;
 
     if (pizzaChart) {
@@ -134,69 +169,88 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (conectados + capacitados + transformados === 0) {
-      canvas.style.display = 'none';
-      if (semDados) semDados.style.display = 'block';
+      canvas.style.display = "none";
+      if (semDados) semDados.style.display = "block";
       return;
     }
 
-    canvas.style.display = 'block';
-    if (semDados) semDados.style.display = 'none';
+    canvas.style.display = "block";
+    if (semDados) semDados.style.display = "none";
 
-    pizzaChart = new Chart(canvas.getContext('2d'), {
-      type: 'pie',
+    pizzaChart = new Chart(canvas.getContext("2d"), {
+      type: "pie",
       data: {
-        labels: ['Conectados', 'Capacitados', 'Transformados'],
-        datasets: [{
-          data: [conectados, capacitados, transformados],
-          backgroundColor: ['#003870', '#25B057', '#F59E0B'],
-          borderWidth: 2,
-          borderColor: '#ffffff'
-        }]
+        labels: ["Conectados", "Capacitados", "Transformados"],
+        datasets: [
+          {
+            data: [conectados, capacitados, transformados],
+            backgroundColor: ["#003870", "#25B057", "#F59E0B"],
+            borderWidth: 2,
+            borderColor: "#ffffff",
+          },
+        ],
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
           legend: {
-            position: 'bottom',
-            labels: { font: { family: 'Poppins', size: 12, weight: '500' }, padding: 20 }
-          }
-        }
-      }
+            position: "bottom",
+            labels: {
+              font: { family: "Poppins", size: 12, weight: "500" },
+              padding: 20,
+            },
+          },
+        },
+      },
     });
   }
 
   function renderizarBarras(concluintes) {
-    const wrapper = document.getElementById('graficoBarrasWrapper');
-    const ctx     = document.getElementById('graficoBarras');
+    const wrapper = document.getElementById("graficoBarrasWrapper");
+    const ctx = document.getElementById("graficoBarras");
     if (!ctx || !wrapper) return;
 
     if (!concluintes || concluintes.length === 0) {
-      wrapper.innerHTML = '<p style="color:var(--color-text-support);font-size:14px;text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;">Nenhum programa concluído ainda.</p>';
+      wrapper.innerHTML =
+        '<p style="color:var(--color-text-support);font-size:14px;text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;">Nenhum programa concluído ainda.</p>';
       return;
     }
 
-    new Chart(ctx.getContext('2d'), {
-      type: 'bar',
+    new Chart(ctx.getContext("2d"), {
+      type: "bar",
       data: {
-        labels: concluintes.map(function(p) { return p.nome_programa; }),
-        datasets: [{
-          label: 'Alunos Concluintes',
-          data: concluintes.map(function(p) { return p.total_concluintes; }),
-          backgroundColor: '#25B057',
-          borderRadius: 4,
-          barThickness: 50
-        }]
+        labels: concluintes.map(function (p) {
+          return p.nome_programa;
+        }),
+        datasets: [
+          {
+            label: "Alunos Concluintes",
+            data: concluintes.map(function (p) {
+              return p.total_concluintes;
+            }),
+            backgroundColor: "#25B057",
+            borderRadius: 4,
+            barThickness: 50,
+          },
+        ],
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { family: 'Poppins', size: 11 } } },
-          x: { grid: { display: false }, ticks: { font: { family: 'Poppins', size: 11 } } }
-        }
-      }
+          y: {
+            beginAtZero: true,
+            grid: { color: "rgba(0,0,0,0.05)" },
+            ticks: { font: { family: "Poppins", size: 11 } },
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: "Poppins", size: 11 } },
+          },
+        },
+      },
     });
   }
 
@@ -204,91 +258,122 @@ document.addEventListener('DOMContentLoaded', function() {
   // TABELA DE EVASÃO
   // =============================================
   function renderizarTabelaEvasao(alunos) {
-    const tbody = document.getElementById('tabelaEvasao');
+    const tbody = document.getElementById("tabelaEvasao");
     if (!tbody) return;
 
     if (!alunos || alunos.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--color-text-support);padding:20px;">Nenhum aluno encontrado para os filtros selecionados.</td></tr>';
+      tbody.innerHTML =
+        '<tr><td colspan="4" style="text-align:center;color:var(--color-text-support);padding:20px;">Nenhum aluno encontrado para os filtros selecionados.</td></tr>';
       return;
     }
 
-    var linhas = alunos.map(function(a) {
-      var nome      = a.usuario ? a.usuario.nome : '—';
-      var prog      = a.programa_ingresso || '—';
-      var ini       = nome.split(' ').map(function(p) { return p[0]; }).slice(0, 2).join('').toUpperCase();
-      var registros = Array.isArray(frequenciasCache[a.id_usuario]) ? frequenciasCache[a.id_usuario] : [];
-      var total     = registros.length;
-      var presentes = registros.filter(function(r) { return r.status === 'presente'; }).length;
-      var pct       = total > 0 ? Math.round((presentes / total) * 100) : null;
+    var linhas = alunos.map(function (a) {
+      var nome = a.usuario ? a.usuario.nome : "—";
+      var prog = a.programa_ingresso || "—";
+      var ini = nome
+        .split(" ")
+        .map(function (p) {
+          return p[0];
+        })
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+      var registros = Array.isArray(frequenciasCache[a.id_usuario])
+        ? frequenciasCache[a.id_usuario]
+        : [];
+      var total = registros.length;
+      var presentes = registros.filter(function (r) {
+        return r.status === "presente";
+      }).length;
+      var pct = total > 0 ? Math.round((presentes / total) * 100) : null;
       return { nome: nome, prog: prog, ini: ini, pct: pct };
     });
 
-    linhas.sort(function(a, b) {
+    linhas.sort(function (a, b) {
       if (a.pct === null && b.pct === null) return 0;
       if (a.pct === null) return 1;
       if (b.pct === null) return -1;
       return a.pct - b.pct;
     });
 
-    tbody.innerHTML = linhas.map(function(l) {
-      var freqTexto, freqCor, priorizacao;
+    tbody.innerHTML = linhas
+      .map(function (l) {
+        var freqTexto, freqCor, priorizacao;
 
-      if (l.pct === null) {
-        freqTexto   = 'Sem registro';
-        freqCor     = 'var(--color-text-support)';
-        priorizacao = '<span class="badge badge--pendente">Em acompanhamento</span>';
-      } else if (l.pct < 50) {
-        freqTexto   = l.pct + '%';
-        freqCor     = 'var(--color-danger)';
-        priorizacao = '<span class="badge badge--inativo">Risco de evasão</span>';
-      } else if (l.pct < 75) {
-        freqTexto   = l.pct + '%';
-        freqCor     = 'var(--color-warning)';
-        priorizacao = '<span class="badge badge--pendente">Atenção</span>';
-      } else {
-        freqTexto   = l.pct + '%';
-        freqCor     = 'var(--color-accent)';
-        priorizacao = '<span class="badge badge--ativo">Regular</span>';
-      }
+        if (l.pct === null) {
+          freqTexto = "Sem registro";
+          freqCor = "var(--color-text-support)";
+          priorizacao =
+            '<span class="badge badge--pendente">Em acompanhamento</span>';
+        } else if (l.pct < 50) {
+          freqTexto = l.pct + "%";
+          freqCor = "var(--color-danger)";
+          priorizacao =
+            '<span class="badge badge--inativo">Risco de evasão</span>';
+        } else if (l.pct < 75) {
+          freqTexto = l.pct + "%";
+          freqCor = "var(--color-warning)";
+          priorizacao = '<span class="badge badge--pendente">Atenção</span>';
+        } else {
+          freqTexto = l.pct + "%";
+          freqCor = "var(--color-accent)";
+          priorizacao = '<span class="badge badge--ativo">Regular</span>';
+        }
 
-      return '<tr>' +
-        '<td><div class="aluno-info-cell"><div class="aluno-avatar-mini">' + l.ini + '</div><span>' + l.nome + '</span></div></td>' +
-        '<td>' + l.prog + '</td>' +
-        '<td><span class="freq-valor" style="color:' + freqCor + ';font-weight:600">' + freqTexto + '</span></td>' +
-        '<td>' + priorizacao + '</td>' +
-      '</tr>';
-    }).join('');
+        return (
+          "<tr>" +
+          '<td><div class="aluno-info-cell"><div class="aluno-avatar-mini">' +
+          l.ini +
+          "</div><span>" +
+          l.nome +
+          "</span></div></td>" +
+          "<td>" +
+          l.prog +
+          "</td>" +
+          '<td><span class="freq-valor" style="color:' +
+          freqCor +
+          ';font-weight:600">' +
+          freqTexto +
+          "</span></td>" +
+          "<td>" +
+          priorizacao +
+          "</td>" +
+          "</tr>"
+        );
+      })
+      .join("");
   }
 
   // =============================================
   // EVENT LISTENERS
   // =============================================
-  document.querySelectorAll('.dash-filter-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.dash-filter-btn').forEach(function(b) { b.classList.remove('active'); });
-      this.classList.add('active');
+  document.querySelectorAll(".dash-filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".dash-filter-btn").forEach(function (b) {
+        b.classList.remove("active");
+      });
+      this.classList.add("active");
       categoriaSelecionada = this.dataset.category;
       aplicarFiltros();
     });
   });
 
-  var selectAno = document.getElementById('filtroAno');
+  var selectAno = document.getElementById("filtroAno");
   if (selectAno) {
-    selectAno.addEventListener('change', function() {
+    selectAno.addEventListener("change", function () {
       anoSelecionado = this.value;
       aplicarFiltros();
     });
   }
 
   inicializar();
-
 });
 
 function logout() {
-  if (confirm('Deseja realmente sair?')) {
-    const foto = localStorage.getItem('fotoCoord');
+  if (confirm("Deseja realmente sair?")) {
+    const foto = localStorage.getItem("fotoCoord");
     localStorage.clear();
-    if (foto) localStorage.setItem('fotoCoord', foto);
-    window.location.href = '../index.html';
+    if (foto) localStorage.setItem("fotoCoord", foto);
+    window.location.href = "../index.html";
   }
 }

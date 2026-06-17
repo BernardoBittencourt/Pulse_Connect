@@ -7,3 +7,18 @@ export const listar = asyncHandler(async (req: Request, res: Response) => {
   const oportunidades = await svc.listarOportunidades({ tipo, busca });
   res.json(oportunidades);
 });
+
+export const criar = asyncHandler(async (req: Request, res: Response) => {
+  const dados = await svc.criarOportunidade(req.body);
+  res.status(201).json(dados);
+});
+
+export const atualizar = asyncHandler(async (req: Request, res: Response) => {
+  const dados = await svc.atualizarOportunidade(Number(req.params.id), req.body);
+  res.json(dados);
+});
+
+export const remover = asyncHandler(async (req: Request, res: Response) => {
+  await svc.removerOportunidade(Number(req.params.id));
+  res.status(204).send();
+});

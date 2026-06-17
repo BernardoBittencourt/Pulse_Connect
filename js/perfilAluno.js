@@ -1,24 +1,23 @@
-document.addEventListener('DOMContentLoaded', function() {
-
-  const fotoCoord = localStorage.getItem('fotoCoord');
+document.addEventListener("DOMContentLoaded", function () {
+  const fotoCoord = localStorage.getItem("fotoCoord");
   if (fotoCoord) {
-    const av = document.querySelector('.sidebar__avatar');
+    const av = document.querySelector(".sidebar__avatar");
     if (av) av.src = fotoCoord;
   }
 
   // Pega o ID da URL
   const urlParams = new URLSearchParams(window.location.search);
-  const alunoId = urlParams.get('id');
+  const alunoId = urlParams.get("id");
 
   if (!alunoId) {
-    alert('ID do aluno não informado');
-    window.location.href = 'alunos.html';
+    alert("ID do aluno não informado");
+    window.location.href = "alunos.html";
     return;
   }
 
   // Sidebar
-  const nomeUsuario = localStorage.getItem('nomeUsuario') || 'C';
-  const nomeCoord = document.getElementById('nomeCoord');
+  const nomeUsuario = localStorage.getItem("nomeUsuario") || "C";
+  const nomeCoord = document.getElementById("nomeCoord");
   if (nomeCoord) nomeCoord.textContent = nomeUsuario;
 
   let aluna = {};
@@ -32,31 +31,32 @@ document.addEventListener('DOMContentLoaded', function() {
   async function carregarPerfil() {
     try {
       const [perfilRes, freqRes] = await Promise.all([
-        fetch('/alunos/' + alunoId + '/perfil'),
-        fetch('/frequencia?id_aluno=' + alunoId)
+        fetch("/alunos/" + alunoId + "/perfil"),
+        fetch("/frequencia?id_aluno=" + alunoId),
       ]);
 
-      if (!perfilRes.ok) throw new Error('Aluno não encontrado');
+      if (!perfilRes.ok) throw new Error("Aluno não encontrado");
 
-      const data        = await perfilRes.json();
+      const data = await perfilRes.json();
       const frequencias = freqRes.ok ? await freqRes.json() : [];
 
       // Normaliza os dados para o objeto interno
       aluna = {
         id: data.id_usuario,
-        nome: data.usuario ? data.usuario.nome : '',
-        email: data.usuario ? data.usuario.email : '',
-        cpf: data.usuario ? data.usuario.cpf : '',
+        nome: data.usuario ? data.usuario.nome : "",
+        email: data.usuario ? data.usuario.email : "",
+        cpf: data.usuario ? data.usuario.cpf : "",
         foto_url: data.usuario ? data.usuario.foto_url : null,
-        telefone: data.telefone || 'Não informado',
-        dataNascimento: data.data_nascimento || '',
-        cidade: data.cidade_nascimento || '',
-        estado: data.estado_nascimento || '',
-        programa: data.programa_ingresso || 'Não informado',
-        dataIngresso: data.data_ingresso || '',
-        escolaridade: data.escolaridade || 'Não informado',
-        statusProfissional: data.status_profissional || 'Não informado',
-        observacoes: data.observacoes || 'Nenhuma observação registrada.'
+        telefone: data.telefone || "Não informado",
+        dataNascimento: data.data_nascimento || "",
+        cidade: data.cidade_nascimento || "",
+        estado: data.estado_nascimento || "",
+        programa: data.programa_ingresso || "Não informado",
+        estagioJornada: data.estagio_jornada || "conectado",
+        dataIngresso: data.data_ingresso || "",
+        escolaridade: data.escolaridade || "Não informado",
+        statusProfissional: data.status_profissional || "Não informado",
+        observacoes: data.observacoes || "Nenhuma observação registrada.",
       };
 
       preencherDados();
@@ -64,140 +64,160 @@ document.addEventListener('DOMContentLoaded', function() {
       preencherHistorico(data);
 
       // Corrige o href do botão "Registrar Frequência" com o ID real
-      const btnFrequencia = document.getElementById('btnFrequencia');
-      if (btnFrequencia) btnFrequencia.href = 'frequencia.html?id=' + alunoId;
-
+      const btnFrequencia = document.getElementById("btnFrequencia");
+      if (btnFrequencia) btnFrequencia.href = "frequencia.html?id=" + alunoId;
     } catch (error) {
       console.error(error);
-      alert('Erro ao carregar perfil do aluno');
-      window.location.href = 'alunos.html';
+      alert("Erro ao carregar perfil do aluno");
+      window.location.href = "alunos.html";
     }
   }
 
   function preencherIndicadores(data, frequencias) {
-    const elFrequencia = document.getElementById('indFrequencia');
-    const elProgramas  = document.getElementById('indProgramas');
-    const elEventos    = document.getElementById('indEventos');
-    const elMentorias  = document.getElementById('indMentorias');
+    const elFrequencia = document.getElementById("indFrequencia");
+    const elProgramas = document.getElementById("indProgramas");
+    const elEventos = document.getElementById("indEventos");
+    const elMentorias = document.getElementById("indMentorias");
 
     if (elFrequencia) {
       const registros = Array.isArray(frequencias) ? frequencias : [];
       if (registros.length === 0) {
-        elFrequencia.textContent = '—';
+        elFrequencia.textContent = "—";
       } else {
-        const presentes = registros.filter(function (r) { return r.status === 'presente'; }).length;
-        elFrequencia.textContent = Math.round((presentes / registros.length) * 100) + '%';
+        const presentes = registros.filter(function (r) {
+          return r.status === "presente";
+        }).length;
+        elFrequencia.textContent =
+          Math.round((presentes / registros.length) * 100) + "%";
       }
     }
 
-    if (elProgramas)  elProgramas.textContent  = (data.programas  || []).length;
-    if (elEventos)    elEventos.textContent    = (data.eventos    || []).length;
-    if (elMentorias)  elMentorias.textContent  = (data.mentorias  || []).length;
+    if (elProgramas) elProgramas.textContent = (data.programas || []).length;
+    if (elEventos) elEventos.textContent = (data.eventos || []).length;
+    if (elMentorias) elMentorias.textContent = (data.mentorias || []).length;
   }
 
   function preencherHistorico(data) {
-    const container = document.getElementById('historicoLista');
+    const container = document.getElementById("historicoLista");
     if (!container) return;
 
     const programas = data.programas || [];
-    const eventos   = data.eventos   || [];
+    const eventos = data.eventos || [];
 
     if (programas.length === 0 && eventos.length === 0) {
-      container.innerHTML = '<p style="color:var(--color-text-support);padding:16px 0;font-size:14px;">Nenhum programa ou evento registrado.</p>';
+      container.innerHTML =
+        '<p style="color:var(--color-text-support);padding:16px 0;font-size:14px;">Nenhum programa ou evento registrado.</p>';
       return;
     }
 
     const items = [];
 
     programas.forEach(function (prog) {
-      const badge = prog.status_conclusao === 1
-        ? '<span class="badge badge--ativo">Concluído</span>'
-        : '<span class="badge badge--pendente">Em andamento</span>';
+      const badge =
+        prog.status_conclusao === 1
+          ? '<span class="badge badge--ativo">Concluído</span>'
+          : '<span class="badge badge--pendente">Em andamento</span>';
 
-      let datas = '';
+      let datas = "";
       if (prog.inicio && prog.fim) {
-        datas = formatarMes(prog.inicio) + ' — ' + formatarMes(prog.fim);
+        datas = formatarMes(prog.inicio) + " — " + formatarMes(prog.fim);
       }
 
       items.push(
         '<div class="historico-item">' +
-          '<div>' +
-            '<p class="historico-item__nome">' + escapeHtml(prog.nome || '—') + '</p>' +
-            (datas ? '<p class="historico-item__data">' + datas + '</p>' : '') +
-          '</div>' +
+          "<div>" +
+          '<p class="historico-item__nome">' +
+          escapeHtml(prog.nome || "—") +
+          "</p>" +
+          (datas ? '<p class="historico-item__data">' + datas + "</p>" : "") +
+          "</div>" +
           badge +
-        '</div>'
+          "</div>",
       );
     });
 
     eventos.forEach(function (ev) {
-      const dataStr = ev.data ? formatarMes(ev.data) : '';
+      const dataStr = ev.data ? formatarMes(ev.data) : "";
       items.push(
         '<div class="historico-item">' +
-          '<div>' +
-            '<p class="historico-item__nome">' + escapeHtml(ev.nome || '—') + '</p>' +
-            (dataStr ? '<p class="historico-item__data">' + dataStr + '</p>' : '') +
-          '</div>' +
+          "<div>" +
+          '<p class="historico-item__nome">' +
+          escapeHtml(ev.nome || "—") +
+          "</p>" +
+          (dataStr
+            ? '<p class="historico-item__data">' + dataStr + "</p>"
+            : "") +
+          "</div>" +
           '<span class="badge badge--ativo">Participou</span>' +
-        '</div>'
+          "</div>",
       );
     });
 
-    container.innerHTML = items.join('');
+    container.innerHTML = items.join("");
   }
 
   function formatarMes(isoDate) {
-    if (!isoDate) return '';
+    if (!isoDate) return "";
     const str = String(isoDate).slice(0, 10);
-    const d = new Date(str + 'T00:00:00');
-    return d.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+    const d = new Date(str + "T00:00:00");
+    return d.toLocaleDateString("pt-BR", { month: "short", year: "numeric" });
   }
 
   function escapeHtml(str) {
     return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function formatarData(dataStr) {
-    if (!dataStr) return 'Não informada';
-    const partes = dataStr.split('T')[0].split('-'); // Lida com formatos ISO e YYYY-MM-DD
+    if (!dataStr) return "Não informada";
+    const partes = dataStr.split("T")[0].split("-"); // Lida com formatos ISO e YYYY-MM-DD
     if (partes.length !== 3) return dataStr;
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
   }
 
   function preencherDados() {
-    document.getElementById('perfilNome').textContent        = aluna.nome;
-    document.getElementById('perfilCpf').textContent         = aluna.cpf;
-    document.getElementById('perfilEmail').textContent       = aluna.email;
-    document.getElementById('perfilTelefone').textContent    = aluna.telefone;
-    document.getElementById('perfilDataNascimento').textContent = formatarData(aluna.dataNascimento);
-    document.getElementById('perfilCidade').textContent      = aluna.cidade;
-    document.getElementById('perfilEstado').textContent      = aluna.estado;
-    
-    document.getElementById('perfilPrograma').textContent    = aluna.programa;
-    document.getElementById('perfilDataIngresso').textContent = formatarData(aluna.dataIngresso);
-    document.getElementById('perfilEscolaridade').textContent = aluna.escolaridade;
-    document.getElementById('perfilStatusProfissional').textContent = aluna.statusProfissional;
-    
-    document.getElementById('perfilObservacoes').textContent = aluna.observacoes;
-    document.getElementById('nomeExcluir').textContent       = aluna.nome;
+    document.getElementById("perfilNome").textContent = aluna.nome;
+    document.getElementById("perfilCpf").textContent = aluna.cpf;
+    document.getElementById("perfilEmail").textContent = aluna.email;
+    document.getElementById("perfilTelefone").textContent = aluna.telefone;
+    document.getElementById("perfilDataNascimento").textContent = formatarData(
+      aluna.dataNascimento,
+    );
+    document.getElementById("perfilCidade").textContent = aluna.cidade;
+    document.getElementById("perfilEstado").textContent = aluna.estado;
+
+    document.getElementById("perfilPrograma").textContent = aluna.programa;
+    document.getElementById("perfilDataIngresso").textContent = formatarData(
+      aluna.dataIngresso,
+    );
+    document.getElementById("perfilEscolaridade").textContent =
+      aluna.escolaridade;
+    document.getElementById("perfilStatusProfissional").textContent =
+      aluna.statusProfissional;
+
+    document.getElementById("perfilObservacoes").textContent =
+      aluna.observacoes;
+    document.getElementById("nomeExcluir").textContent = aluna.nome;
 
     // Atualiza a foto se houver
     if (aluna.foto_url) {
-      const img = document.getElementById('perfilFoto');
-      if (img) { img.src = aluna.foto_url; img.style.objectFit = 'cover'; }
+      const img = document.getElementById("perfilFoto");
+      if (img) {
+        img.src = aluna.foto_url;
+        img.style.objectFit = "cover";
+      }
     }
   }
 
   // =============================================
   // LÓGICA DE EDIÇÃO
   // =============================================
-  const btnEditar = document.getElementById('btnEditar');
+  const btnEditar = document.getElementById("btnEditar");
 
-  btnEditar.addEventListener('click', function() {
+  btnEditar.addEventListener("click", function () {
     if (!modoEdicao) {
       entrarModoEdicao();
     } else {
@@ -208,28 +228,33 @@ document.addEventListener('DOMContentLoaded', function() {
   // =============================================
   // EDIÇÃO DE FOTO
   // =============================================
-  const fotoEditAcoes   = document.getElementById('fotoEditAcoes');
-  const inputFotoPerfil = document.getElementById('inputFotoPerfil');
-  const btnRemoverFoto  = document.getElementById('btnRemoverFotoPerfil');
+  const fotoEditAcoes = document.getElementById("fotoEditAcoes");
+  const inputFotoPerfil = document.getElementById("inputFotoPerfil");
+  const btnRemoverFoto = document.getElementById("btnRemoverFotoPerfil");
 
   if (inputFotoPerfil) {
-    inputFotoPerfil.addEventListener('change', function() {
+    inputFotoPerfil.addEventListener("change", function () {
       const file = this.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = function (e) {
         const img = new Image();
-        img.onload = function() {
+        img.onload = function () {
           const MAX = 400;
           const ratio = Math.min(MAX / img.width, MAX / img.height, 1);
-          const canvas = document.createElement('canvas');
-          canvas.width  = Math.round(img.width  * ratio);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * ratio);
           canvas.height = Math.round(img.height * ratio);
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          novaFotoBase64 = canvas.toDataURL('image/jpeg', 0.85);
+          canvas
+            .getContext("2d")
+            .drawImage(img, 0, 0, canvas.width, canvas.height);
+          novaFotoBase64 = canvas.toDataURL("image/jpeg", 0.85);
           fotoAlterada = true;
-          const perfilFoto = document.getElementById('perfilFoto');
-          if (perfilFoto) { perfilFoto.src = novaFotoBase64; perfilFoto.style.objectFit = 'cover'; }
+          const perfilFoto = document.getElementById("perfilFoto");
+          if (perfilFoto) {
+            perfilFoto.src = novaFotoBase64;
+            perfilFoto.style.objectFit = "cover";
+          }
         };
         img.src = e.target.result;
       };
@@ -238,12 +263,15 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   if (btnRemoverFoto) {
-    btnRemoverFoto.addEventListener('click', function() {
+    btnRemoverFoto.addEventListener("click", function () {
       novaFotoBase64 = null;
       fotoAlterada = true;
-      const perfilFoto = document.getElementById('perfilFoto');
-      if (perfilFoto) { perfilFoto.src = '../assets/images/avatar.png'; perfilFoto.style.objectFit = ''; }
-      if (inputFotoPerfil) inputFotoPerfil.value = '';
+      const perfilFoto = document.getElementById("perfilFoto");
+      if (perfilFoto) {
+        perfilFoto.src = "../assets/images/avatar.png";
+        perfilFoto.style.objectFit = "";
+      }
+      if (inputFotoPerfil) inputFotoPerfil.value = "";
     });
   }
 
@@ -251,45 +279,75 @@ document.addEventListener('DOMContentLoaded', function() {
     modoEdicao = true;
     fotoAlterada = false;
     novaFotoBase64 = undefined;
-    btnEditar.textContent = 'Salvar Alterações';
-    btnEditar.classList.remove('btn--outline');
-    btnEditar.classList.add('btn--accent');
-    if (fotoEditAcoes) fotoEditAcoes.style.display = 'flex';
+    btnEditar.textContent = "Salvar Alterações";
+    btnEditar.classList.remove("btn--outline");
+    btnEditar.classList.add("btn--accent");
+    if (fotoEditAcoes) fotoEditAcoes.style.display = "flex";
 
     // Transforma campos em inputs (somente os editáveis pela API de Aluno)
-    document.getElementById('perfilNome').innerHTML = `<input type="text" id="editNome" value="${aluna.nome}" class="form-input-edit">`;
-    document.getElementById('perfilTelefone').innerHTML = `<input type="text" id="editTelefone" value="${aluna.telefone}" class="form-input-edit">`;
-    document.getElementById('perfilDataNascimento').innerHTML = `<input type="date" id="editDataNascimento" value="${aluna.dataNascimento ? aluna.dataNascimento.split('T')[0] : ''}" class="form-input-edit">`;
-    document.getElementById('perfilCidade').innerHTML = `<input type="text" id="editCidade" value="${aluna.cidade}" class="form-input-edit">`;
-    document.getElementById('perfilEstado').innerHTML = `<input type="text" id="editEstado" value="${aluna.estado}" class="form-input-edit">`;
-    
-    const progAtual = (aluna.programa || '').toLowerCase();
-    document.getElementById('perfilPrograma').innerHTML =
-      '<select id="editPrograma" class="form-input-edit">' +
-        '<option value="Conectado"'  + (progAtual.includes('conectado')  ? ' selected' : '') + '>Conectado</option>'  +
-        '<option value="Capacitado"' + (progAtual.includes('capacitado') ? ' selected' : '') + '>Capacitado</option>' +
-        '<option value="Transformado"' + (progAtual.includes('transformado') ? ' selected' : '') + '>Transformado</option>' +
-      '</select>';
+    document.getElementById("perfilNome").innerHTML =
+      `<input type="text" id="editNome" value="${aluna.nome}" class="form-input-edit">`;
+    document.getElementById("perfilTelefone").innerHTML =
+      `<input type="text" id="editTelefone" value="${aluna.telefone}" class="form-input-edit">`;
+    document.getElementById("perfilDataNascimento").innerHTML =
+      `<input type="date" id="editDataNascimento" value="${aluna.dataNascimento ? aluna.dataNascimento.split("T")[0] : ""}" class="form-input-edit">`;
+    document.getElementById("perfilCidade").innerHTML =
+      `<input type="text" id="editCidade" value="${aluna.cidade}" class="form-input-edit">`;
+    document.getElementById("perfilEstado").innerHTML =
+      `<input type="text" id="editEstado" value="${aluna.estado}" class="form-input-edit">`;
 
-    document.getElementById('perfilDataIngresso').innerHTML = `<input type="date" id="editDataIngresso" value="${aluna.dataIngresso ? aluna.dataIngresso.split('T')[0] : ''}" class="form-input-edit">`;
-    document.getElementById('perfilEscolaridade').innerHTML = `<input type="text" id="editEscolaridade" value="${aluna.escolaridade}" class="form-input-edit">`;
-    document.getElementById('perfilStatusProfissional').innerHTML = `<input type="text" id="editStatusProfissional" value="${aluna.statusProfissional}" class="form-input-edit">`;
-    
-    document.getElementById('perfilObservacoes').innerHTML = `<textarea id="editObservacoes" class="form-input-edit" style="height:200px;">${aluna.observacoes}</textarea>`;
+    const progAtual = (aluna.programa || "").toLowerCase();
+    document.getElementById("perfilPrograma").innerHTML =
+      '<input type="text" id="editPrograma" value="' +
+      aluna.programa +
+      '" class="form-input-edit" placeholder="Nome da turma (ex: Conectadas 2025.1)">';
+    var divEstagio = document.createElement("div");
+    divEstagio.innerHTML =
+      '<select id="editEstagio" class="form-input-edit">' +
+      '<option value="conectado"' +
+      (aluna.estagioJornada === "conectado" ? " selected" : "") +
+      ">Conectado</option>" +
+      '<option value="capacitado"' +
+      (aluna.estagioJornada === "capacitado" ? " selected" : "") +
+      ">Capacitado</option>" +
+      '<option value="transformado"' +
+      (aluna.estagioJornada === "transformado" ? " selected" : "") +
+      ">Transformado</option>" +
+      '<option value="mentor"' +
+      (aluna.estagioJornada === "mentor" ? " selected" : "") +
+      ">Mentor</option>" +
+      "</select>";
+    document
+      .getElementById("perfilEstagioJornada")
+      .replaceWith(divEstagio.firstChild);
+
+    document.getElementById("perfilDataIngresso").innerHTML =
+      `<input type="date" id="editDataIngresso" value="${aluna.dataIngresso ? aluna.dataIngresso.split("T")[0] : ""}" class="form-input-edit">`;
+    document.getElementById("perfilEscolaridade").innerHTML =
+      `<input type="text" id="editEscolaridade" value="${aluna.escolaridade}" class="form-input-edit">`;
+    document.getElementById("perfilStatusProfissional").innerHTML =
+      `<input type="text" id="editStatusProfissional" value="${aluna.statusProfissional}" class="form-input-edit">`;
+
+    document.getElementById("perfilObservacoes").innerHTML =
+      `<textarea id="editObservacoes" class="form-input-edit" style="height:200px;">${aluna.observacoes}</textarea>`;
   }
 
   async function salvarAlteracoes() {
     const dadosAtualizados = {
-      nome: document.getElementById('editNome').value,
-      telefone: document.getElementById('editTelefone').value,
-      data_nascimento: document.getElementById('editDataNascimento').value,
-      cidade_nascimento: document.getElementById('editCidade').value,
-      estado_nascimento: document.getElementById('editEstado').value,
-      programa_ingresso: document.getElementById('editPrograma').value,
-      data_ingresso: document.getElementById('editDataIngresso').value,
-      escolaridade: document.getElementById('editEscolaridade').value,
-      status_profissional: document.getElementById('editStatusProfissional').value,
-      observacoes: document.getElementById('editObservacoes').value
+      nome: document.getElementById("editNome").value,
+      telefone: document.getElementById("editTelefone").value,
+      data_nascimento: document.getElementById("editDataNascimento").value,
+      cidade_nascimento: document.getElementById("editCidade").value,
+      estado_nascimento: document.getElementById("editEstado").value,
+      programa_ingresso: document.getElementById("editPrograma").value,
+      estagio_jornada: document.getElementById("editEstagio")
+        ? document.getElementById("editEstagio").value
+        : aluna.estagioJornada,
+      data_ingresso: document.getElementById("editDataIngresso").value,
+      escolaridade: document.getElementById("editEscolaridade").value,
+      status_profissional: document.getElementById("editStatusProfissional")
+        .value,
+      observacoes: document.getElementById("editObservacoes").value,
     };
 
     // Inclui foto_url apenas se foi alterada (null = remover, string = nova foto)
@@ -297,17 +355,17 @@ document.addEventListener('DOMContentLoaded', function() {
       dadosAtualizados.foto_url = novaFotoBase64;
     }
 
-    btnEditar.textContent = 'Salvando no Banco...';
+    btnEditar.textContent = "Salvando no Banco...";
     btnEditar.disabled = true;
 
     try {
       const response = await fetch(`/alunos/${alunoId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(dadosAtualizados)
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dadosAtualizados),
       });
 
-      if (!response.ok) throw new Error('Erro ao atualizar dados');
+      if (!response.ok) throw new Error("Erro ao atualizar dados");
 
       // Atualiza objeto local e UI
       Object.assign(aluna, {
@@ -320,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
         dataIngresso: dadosAtualizados.data_ingresso,
         escolaridade: dadosAtualizados.escolaridade,
         statusProfissional: dadosAtualizados.status_profissional,
-        observacoes: dadosAtualizados.observacoes
+        observacoes: dadosAtualizados.observacoes,
       });
 
       if (fotoAlterada) aluna.foto_url = novaFotoBase64;
@@ -329,102 +387,110 @@ document.addEventListener('DOMContentLoaded', function() {
       fotoAlterada = false;
       novaFotoBase64 = undefined;
       btnEditar.disabled = false;
-      btnEditar.textContent = 'Editar Dados';
-      btnEditar.classList.remove('btn--accent');
-      btnEditar.classList.add('btn--outline');
-      if (fotoEditAcoes) fotoEditAcoes.style.display = 'none';
+      btnEditar.textContent = "Editar Dados";
+      btnEditar.classList.remove("btn--accent");
+      btnEditar.classList.add("btn--outline");
+      if (fotoEditAcoes) fotoEditAcoes.style.display = "none";
 
       preencherDados();
-      alert('Alterações sincronizadas com o banco de dados!');
-
+      alert("Alterações sincronizadas com o banco de dados!");
     } catch (error) {
       console.error(error);
-      alert('Erro ao salvar no banco de dados. Tente novamente.');
+      alert("Erro ao salvar no banco de dados. Tente novamente.");
       btnEditar.disabled = false;
-      btnEditar.textContent = 'Salvar Alterações';
+      btnEditar.textContent = "Salvar Alterações";
     }
   }
 
   // =============================================
   // MODAL DE EXCLUSÃO (Soft Delete)
   // =============================================
-  const modal              = document.getElementById('modalExclusao');
-  const modalFeedback      = document.getElementById('modalFeedbackExclusao');
-  const btnExcluir         = document.getElementById('btnExcluir');
-  const btnCancelar        = document.getElementById('btnCancelarExclusao');
-  const btnConfirmar       = document.getElementById('btnConfirmarExclusao');
+  const modal = document.getElementById("modalExclusao");
+  const modalFeedback = document.getElementById("modalFeedbackExclusao");
+  const btnExcluir = document.getElementById("btnExcluir");
+  const btnCancelar = document.getElementById("btnCancelarExclusao");
+  const btnConfirmar = document.getElementById("btnConfirmarExclusao");
 
-  btnExcluir.addEventListener('click', function () { modal.classList.add('aberto'); });
-  btnCancelar.addEventListener('click', function () { modal.classList.remove('aberto'); });
+  btnExcluir.addEventListener("click", function () {
+    modal.classList.add("aberto");
+  });
+  btnCancelar.addEventListener("click", function () {
+    modal.classList.remove("aberto");
+  });
 
-  btnConfirmar.addEventListener('click', async function () {
-    btnConfirmar.textContent = 'Desativando...';
+  btnConfirmar.addEventListener("click", async function () {
+    btnConfirmar.textContent = "Desativando...";
     btnConfirmar.disabled = true;
 
     try {
-      const response = await fetch('/alunos/' + alunoId, { method: 'DELETE' });
-      if (!response.ok) throw new Error('Erro ' + response.status);
+      const response = await fetch("/alunos/" + alunoId, { method: "DELETE" });
+      if (!response.ok) throw new Error("Erro " + response.status);
 
-      modal.classList.remove('aberto');
+      modal.classList.remove("aberto");
       mostrarFeedbackExclusao(
-        'sucesso',
-        'Perfil desativado!',
-        'O perfil de ' + aluna.nome + ' foi desativado com sucesso na plataforma.'
+        "sucesso",
+        "Perfil desativado!",
+        "O perfil de " +
+          aluna.nome +
+          " foi desativado com sucesso na plataforma.",
       );
     } catch (error) {
       console.error(error);
-      modal.classList.remove('aberto');
+      modal.classList.remove("aberto");
       mostrarFeedbackExclusao(
-        'erro',
-        'Falha na exclusão',
-        'Não foi possível desativar o perfil. Tente novamente ou contate o suporte.'
+        "erro",
+        "Falha na exclusão",
+        "Não foi possível desativar o perfil. Tente novamente ou contate o suporte.",
       );
       btnConfirmar.disabled = false;
-      btnConfirmar.textContent = 'Sim, excluir';
+      btnConfirmar.textContent = "Sim, excluir";
     }
   });
 
   function mostrarFeedbackExclusao(tipo, titulo, mensagem) {
-    const iconEl  = document.getElementById('excFeedbackIcon');
-    const titleEl = document.getElementById('excFeedbackTitle');
-    const msgEl   = document.getElementById('excFeedbackMessage');
-    const btnEl   = document.getElementById('btnFeedbackExclusao');
+    const iconEl = document.getElementById("excFeedbackIcon");
+    const titleEl = document.getElementById("excFeedbackTitle");
+    const msgEl = document.getElementById("excFeedbackMessage");
+    const btnEl = document.getElementById("btnFeedbackExclusao");
 
-    if (tipo === 'sucesso') {
-      iconEl.style.background = 'rgba(37, 176, 87, 0.1)';
+    if (tipo === "sucesso") {
+      iconEl.style.background = "rgba(37, 176, 87, 0.1)";
       iconEl.innerHTML =
         '<svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="var(--color-accent)" stroke-width="3">' +
-          '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>' +
-        '</svg>';
-      btnEl.className = 'btn btn--accent';
-      btnEl.textContent = 'Ir para lista de alunos';
-      btnEl.onclick = function () { window.location.href = 'alunos.html'; };
+        '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>' +
+        "</svg>";
+      btnEl.className = "btn btn--accent";
+      btnEl.textContent = "Ir para lista de alunos";
+      btnEl.onclick = function () {
+        window.location.href = "alunos.html";
+      };
     } else {
-      iconEl.style.background = 'rgba(220, 38, 38, 0.1)';
+      iconEl.style.background = "rgba(220, 38, 38, 0.1)";
       iconEl.innerHTML =
         '<svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="var(--color-danger)" stroke-width="2.5">' +
-          '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>' +
-        '</svg>';
-      btnEl.className = 'btn btn--danger';
-      btnEl.textContent = 'Entendido';
-      btnEl.onclick = function () { modalFeedback.classList.remove('aberto'); };
+        '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>' +
+        "</svg>";
+      btnEl.className = "btn btn--danger";
+      btnEl.textContent = "Entendido";
+      btnEl.onclick = function () {
+        modalFeedback.classList.remove("aberto");
+      };
     }
 
     titleEl.textContent = titulo;
-    msgEl.textContent   = mensagem;
-    modalFeedback.classList.add('aberto');
+    msgEl.textContent = mensagem;
+    modalFeedback.classList.add("aberto");
   }
 
   // Inicialização
   carregarPerfil();
-
 });
 
 function logout() {
-  if (confirm('Deseja realmente sair?')) {
-    const foto = localStorage.getItem('fotoCoord');
+  if (confirm("Deseja realmente sair?")) {
+    const foto = localStorage.getItem("fotoCoord");
     localStorage.clear();
-    if (foto) localStorage.setItem('fotoCoord', foto);
-    window.location.href = '../index.html';
+    if (foto) localStorage.setItem("fotoCoord", foto);
+    window.location.href = "../index.html";
   }
 }
