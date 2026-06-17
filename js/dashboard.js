@@ -92,8 +92,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Filtra os alunos pelo programa e ano selecionados e atualiza os indicadores e a tabela
   function aplicarFiltros() {
     const filtrados = todosAlunos.filter(function(a) {
-      const prog = (a.programa_ingresso || '').toLowerCase();
-      const matchCat = categoriaSelecionada === 'todas' || prog.includes(categoriaSelecionada);
+      const matchCat = categoriaSelecionada === 'todas' || a.estagio_jornada === categoriaSelecionada;
 
       const ano = a.data_ingresso ? new Date(a.data_ingresso).getFullYear() : null;
       const matchAno = anoSelecionado === 'todos' || String(ano) === anoSelecionado;
@@ -107,9 +106,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Conta os alunos por programa e atualiza os cards de KPI e o gráfico de pizza
   function renderizarIndicadores(alunos) {
-    const conectados    = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('conectado'); }).length;
-    const capacitados   = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('capacitado'); }).length;
-    const transformados = alunos.filter(function(a) { return (a.programa_ingresso || '').toLowerCase().includes('transformado'); }).length;
+    const conectados    = alunos.filter(function(a) { return a.estagio_jornada === 'conectado'; }).length;
+    const capacitados   = alunos.filter(function(a) { return a.estagio_jornada === 'capacitado'; }).length;
+    const transformados = alunos.filter(function(a) { return a.estagio_jornada === 'transformado'; }).length;
 
     var elC = document.getElementById('valConectados');
     var elCap = document.getElementById('valCapacitados');
