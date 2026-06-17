@@ -6,6 +6,7 @@ export interface ConcluintePorPrograma {
   total_concluintes: number;
 }
 
+/** SELECT COUNT(*) FROM aluno WHERE ativo = true. */
 export async function countAlunosAtivos(): Promise<number> {
   const { count, error } = await supabase
     .from('aluno')
@@ -15,6 +16,10 @@ export async function countAlunosAtivos(): Promise<number> {
   return count ?? 0;
 }
 
+/**
+ * SELECT COUNT(*) FROM aluno WHERE ativo = true AND programa_ingresso ILIKE '%keyword%'.
+ * Usado para contar alunos por categoria de ingresso (conectado, capacitado, transformado).
+ */
 export async function countByCategoria(keyword: string): Promise<number> {
   const { count, error } = await supabase
     .from('aluno')
@@ -25,6 +30,11 @@ export async function countByCategoria(keyword: string): Promise<number> {
   return count ?? 0;
 }
 
+/**
+ * Conta alunos ativos que possuem pelo menos um registro em historico_profissional.
+ * Estratégia em dois passos: busca ids distintos em historico_profissional,
+ * depois conta alunos ativos com esses ids. Base da taxa de empregabilidade.
+ */
 export async function countAlunosComHistorico(): Promise<number> {
   const { data, error: histError } = await supabase
     .from('historico_profissional')
@@ -43,6 +53,10 @@ export async function countAlunosComHistorico(): Promise<number> {
   return count ?? 0;
 }
 
+/**
+ * SELECT matricula JOIN programa WHERE status_conclusao = 1.
+ * Agrupa os resultados em memória por programa e retorna a contagem de concluintes por programa.
+ */
 export async function concluintesPorPrograma(): Promise<ConcluintePorPrograma[]> {
   const { data, error } = await supabase
     .from('matricula')

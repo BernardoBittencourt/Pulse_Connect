@@ -34,13 +34,11 @@ const barraFreq = document.getElementById("barraFreq");
 const totalRegistradas = document.getElementById("totalRegistradas");
 const totalAulas = document.getElementById("totalAulas");
 
-// Lê o ID do aluno da URL (?id=X)
+// Lê o ID do aluno da URL (?id=X) para carregar e salvar frequências corretas
 const urlParams = new URLSearchParams(window.location.search);
 const idAluno = urlParams.get("id");
 
-// =============================================
-// FUNÇÃO: Calcula e atualiza o percentual
-// =============================================
+// Recalcula e exibe o percentual de presença com base nos status atuais das aulas
 function atualizarPercentual() {
   const registradas = aulas.filter(function (a) {
     return a.status !== null;
@@ -63,9 +61,7 @@ function atualizarPercentual() {
   }
 }
 
-// =============================================
-// FUNÇÃO: Renderiza a lista de aulas
-// =============================================
+// Renderiza a lista de aulas com os botões de presença/ausência e chama atualizarPercentual
 function renderizarAulas() {
   if (!listaAulas) return;
   listaAulas.innerHTML = "";
@@ -106,9 +102,7 @@ function renderizarAulas() {
   atualizarPercentual();
 }
 
-// =============================================
-// FUNÇÃO: Registra presença ou ausência (local)
-// =============================================
+// Alterna o status de presença de uma aula; clicar no mesmo botão novamente limpa o status
 function registrar(idAula, novoStatus) {
   const aula = aulas.find(function (a) {
     return a.id === idAula;
@@ -216,9 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
   configurarBtnSalvar();
 });
 
-// =============================================
-// BOTÃO SALVAR — persiste no banco via API
-// =============================================
+// Configura o botão "Salvar Frequência" para persistir os registros no banco via POST /frequencia
 function configurarBtnSalvar() {
   const btn = document.getElementById("btnSalvar");
   if (!btn) return;
@@ -270,6 +262,7 @@ function configurarBtnSalvar() {
   });
 }
 
+// Remove a sessão do coordenador e redireciona para o login; preserva a foto local
 function logout() {
   if (confirm("Deseja realmente sair?")) {
     const foto = localStorage.getItem("fotoCoord");

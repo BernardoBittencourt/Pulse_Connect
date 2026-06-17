@@ -5,6 +5,13 @@ import { findByIdIncludeInactive as findMentorById } from "../repositories/mento
 import { findById as findAlunoById } from "../repositories/alunoRepository";
 import { findById as findProgramaById } from "../repositories/programaRepository";
 
+/**
+ * Cria o vínculo de acompanhamento entre mentor, aluno e programa.
+ * Pré-condições: mentor ativo, aluno ativo, programa existente e sem duplicata.
+ * @throws {NotFoundError} se mentor, aluno ou programa não forem encontrados
+ * @throws {BadRequestError} se mentor ou aluno estiverem inativos
+ * @throws {ConflictError} se o vínculo exato já existir
+ */
 export async function criarAcompanha(data: CreateAcompanhaData) {
   const mentor = await findMentorById(data.id_mentor);
   if (!mentor) {
@@ -44,6 +51,10 @@ export async function criarAcompanha(data: CreateAcompanhaData) {
   return repo.create(data);
 }
 
+/**
+ * Remove o vínculo de acompanhamento pela chave composta.
+ * @throws {NotFoundError} se não encontrado
+ */
 export async function removerAcompanha(
   idMentor: number,
   idAluno: number,
@@ -55,10 +66,12 @@ export async function removerAcompanha(
   }
 }
 
+/** Lista todos os vínculos de acompanhamento de um aluno. */
 export async function listarPorAluno(idAluno: number) {
   return repo.findByAlunoId(idAluno);
 }
 
+/** Lista todos os mentorandos de um mentor (com nome, e-mail e programa). */
 export async function listarMentorandos(idMentor: number) {
   return repo.findMentorandosByMentorId(idMentor);
 }

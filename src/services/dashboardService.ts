@@ -9,6 +9,15 @@ export interface DashboardData {
   concluintes_por_programa: repo.ConcluintePorPrograma[];
 }
 
+/**
+ * Agrega as métricas do dashboard em 6 consultas paralelas:
+ * - Contagem de alunos ativos
+ * - Contagem de alunos com histórico profissional (base da taxa de empregabilidade)
+ * - Concluintes agrupados por programa
+ * - Contagem por categoria de ingresso (conectado, capacitado, transformado)
+ *
+ * Taxa de empregabilidade = (alunos com histórico / alunos ativos) × 100.
+ */
 export async function getDashboard(): Promise<DashboardData> {
   const [totalAtivos, comHistorico, concluintes, conectados, capacitados, transformados] =
     await Promise.all([

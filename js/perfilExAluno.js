@@ -1,19 +1,18 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // ID do ex-aluno logado (gravado no login). Sem ID não há como buscar dados reais.
+  // ID do ex-aluno logado (gravado no login); sem ID não há como buscar dados reais
   const idAluno = localStorage.getItem('idAluno');
 
-  // Cache local dos campos profissionais. Funciona como fallback enquanto a
-  // migration 002 (colunas do Portal na tabela `aluno`) não estiver aplicada:
-  // assim as edições já aparecem e persistem no navegador. Quando as colunas
-  // existirem, o valor do banco tem precedência (ver normalizar()).
+  // Cache local dos campos profissionais: fallback enquanto a migration 002 não estiver aplicada,
+  // para que edições já apareçam e persistam no navegador. Quando as colunas existirem,
+  // o valor do banco tem precedência (ver normalizar()).
   const CACHE_KEY = 'perfilExtra_' + idAluno;
 
-  let exAluno = {};        // estado atual exibido
+  let exAluno = {};
   let modoEdicao = false;
 
   const btnEditar = document.getElementById('btnEditarEx');
-  const feedback = document.getElementById('feedbackPerfil');
+  const feedback  = document.getElementById('feedbackPerfil');
 
   if (!idAluno) {
     erro('Sessão não identificada. Faça login novamente.');
@@ -22,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
     carregarPerfil();
   }
 
-  // ---- GET: carrega dados reais do banco (/alunos/:id/portal) ----
+  // Busca os dados do perfil do ex-aluno via GET /alunos/:id/portal
   function carregarPerfil() {
     fetch('/alunos/' + idAluno + '/portal')
       .then(function (r) {
@@ -40,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Achata a resposta { ...aluno, usuario:{...} } em um objeto único de exibição.
-  // Para os campos profissionais, o valor do banco tem precedência; se a coluna
+  // Para campos profissionais, o valor do banco tem precedência; se a coluna
   // ainda não existir (migration pendente), usa o cache local.
   function normalizar(d) {
     const u = d.usuario || {};
@@ -65,15 +64,18 @@ document.addEventListener('DOMContentLoaded', function () {
     };
   }
 
+  // Lê o cache local de campos profissionais
   function lerCache() {
     try { return JSON.parse(localStorage.getItem(CACHE_KEY)) || {}; }
     catch (e) { return {}; }
   }
 
+  // Salva os campos profissionais no cache local para exibição imediata antes da migration
   function salvarCache(obj) {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(obj)); } catch (e) { /* ignora */ }
   }
 
+  // Preenche os campos de texto da tela com os dados do objeto exAluno
   function preencherDados() {
     setText('exNome', exAluno.nome);
     setText('exEmail', exAluno.email);
@@ -87,12 +89,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (exAluno.nome) localStorage.setItem('nomeUsuario', exAluno.nome.split(' ')[0]);
   }
 
-  // ---- Alternância visualização / edição ----
+  // Alterna entre modo de visualização e modo de edição ao clicar no botão
   btnEditar.addEventListener('click', function () {
     if (!modoEdicao) entrarModoEdicao();
     else salvarAlteracoes();
   });
 
+  // Substitui os textos estáticos por inputs editáveis com os valores atuais
   function entrarModoEdicao() {
     modoEdicao = true;
     limparFeedback();
@@ -115,7 +118,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // data_formatura permanece somente leitura (dado institucional)
   }
 
-  // ---- PUT: grava no banco (/alunos/:id/portal) ----
+  // Valida, envia via PUT /alunos/:id/portal e salva no cache local ao concluir
   function salvarAlteracoes() {
     const dados = {
       nome: valOf('editNome'),
@@ -145,8 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
         modoEdicao = false;
         btnEditar.textContent = 'Editar Perfil';
         if (resp.ok) {
-          // guarda os campos profissionais no cache local (fallback enquanto a
-          // migration não está aplicada); o GET seguinte dá precedência ao banco.
+          // Guarda os campos profissionais no cache local como fallback antes da migration
           salvarCache({
             telefone: dados.telefone,
             empresa_atual: dados.empresa_atual,
@@ -154,7 +156,7 @@ document.addEventListener('DOMContentLoaded', function () {
             area_interesse: dados.area_interesse,
             disponibilidade_mentoria: dados.disponibilidade_mentoria ? 'Sim' : 'Não'
           });
-          carregarPerfil();   // recarrega → a tela reflete exatamente o que foi gravado
+          carregarPerfil(); // recarrega para refletir exatamente o que foi gravado no banco
           ok('Perfil atualizado com sucesso!');
         } else {
           preencherDados();
@@ -172,26 +174,30 @@ document.addEventListener('DOMContentLoaded', function () {
       });
   }
 
-  // ---- Helpers ----
+  // Define o textContent de um elemento; exibe '—' quando o valor está vazio
   function setText(id, val) {
     const el = document.getElementById(id);
     if (el) el.textContent = (val === '' || val == null) ? '—' : val;
   }
 
+  // Substitui o conteúdo de uma célula por um input com o valor atual
   function setInput(idCell, idInput, val, tipo) {
     const el = document.getElementById(idCell);
     if (el) el.innerHTML = '<input type="' + tipo + '" id="' + idInput + '" class="form-input-edit" value="' + escAttr(val || '') + '">';
   }
 
+  // Retorna o valor trimado de um input pelo ID
   function valOf(id) {
     const el = document.getElementById(id);
     return el ? el.value.trim() : '';
   }
 
+  // Escapa caracteres especiais para uso seguro em atributos HTML
   function escAttr(s) {
     return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   }
 
+  // Exibe mensagem de sucesso em verde e a remove após 4 segundos
   function ok(msg) {
     if (!feedback) return;
     feedback.textContent = msg;
@@ -199,16 +205,19 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(limparFeedback, 4000);
   }
 
+  // Exibe mensagem de erro em vermelho
   function erro(msg) {
     if (!feedback) return;
     feedback.textContent = msg;
     feedback.className = 'perfil-feedback perfil-feedback--erro';
   }
 
+  // Remove a mensagem de feedback da tela
   function limparFeedback() {
     if (feedback) { feedback.textContent = ''; feedback.className = 'perfil-feedback'; }
   }
 
+  // Formata data ISO para o padrão brasileiro DD/MM/YYYY
   function formatarData(isoDate) {
     if (!isoDate) return '—';
     const p = String(isoDate).split('T')[0].split('-');
@@ -217,11 +226,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+// Pré-visualiza a foto selecionada e salva no localStorage para sincronizar com avatarShared.js
 function previewFoto(input) {
   if (input.files && input.files[0]) {
     const reader = new FileReader();
     reader.onload = function (e) {
-      // persiste a foto e aplica em todos os pontos (foto do perfil + avatar da sidebar)
       try { localStorage.setItem('fotoUsuario', e.target.result); } catch (err) { /* ignora */ }
       if (typeof window.aplicarFotoUsuario === 'function') {
         window.aplicarFotoUsuario();
@@ -234,6 +243,7 @@ function previewFoto(input) {
   }
 }
 
+// Remove a sessão do usuário e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     ['pulsemais_token', 'pulsemais_usuario', 'nomeUsuario', 'perfilUsuario', 'idAluno', 'usuarioId', 'emailUsuario']

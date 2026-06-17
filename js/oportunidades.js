@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let todasOportunidades = [];
   let filtroAtivo = '';
 
+  // Busca oportunidades via GET /oportunidades com os filtros ativos e renderiza os cards
   function carregarOportunidades() {
     const params = new URLSearchParams();
     if (filtroAtivo) params.set('tipo', filtroAtivo);
@@ -28,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   carregarOportunidades();
 
-  // Filtros de tipo
+  // Atualiza o filtro de tipo ativo e recarrega as oportunidades ao clicar em um botão de filtro
   document.querySelectorAll('.oport-filtro').forEach(function (btn) {
     btn.addEventListener('click', function () {
       document.querySelectorAll('.oport-filtro').forEach(function (b) { b.classList.remove('ativo'); });
@@ -38,18 +39,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Busca por texto
+  // Recarrega as oportunidades a cada caractere digitado no campo de busca por texto
   const campoBusca = document.getElementById('buscaOport');
   if (campoBusca) {
     campoBusca.addEventListener('input', function () { carregarOportunidades(); });
   }
 
-  function aplicarFiltros() {
-    carregarOportunidades();
-  }
-
+  // Renderiza os cards de oportunidades no grid; exibe estado vazio se a lista estiver vazia
   function renderOportunidades(lista) {
-    const grid = document.getElementById('oportunidadesGrid');
+    const grid  = document.getElementById('oportunidadesGrid');
     const vazio = document.getElementById('estadoVazioOport');
     if (!grid) return;
 
@@ -61,10 +59,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (vazio) vazio.style.display = 'none';
 
+    // Cores de fundo e texto por tipo de oportunidade
     const TIPO_COR = {
-      'Vaga':          { bg: 'rgba(0,56,112,0.08)',   cor: 'var(--color-primary)' },
-      'Evento':        { bg: 'rgba(37,176,87,0.08)',  cor: 'var(--color-accent)' },
-      'Estágio':       { bg: 'rgba(245,158,11,0.08)', cor: 'var(--color-warning)' },
+      'Vaga':            { bg: 'rgba(0,56,112,0.08)',   cor: 'var(--color-primary)' },
+      'Evento':          { bg: 'rgba(37,176,87,0.08)',  cor: 'var(--color-accent)' },
+      'Estágio':         { bg: 'rgba(245,158,11,0.08)', cor: 'var(--color-warning)' },
       'Bolsa de Estudo': { bg: 'rgba(139,92,246,0.08)', cor: '#7c3aed' }
     };
 
@@ -101,11 +100,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
   }
 
+  // Atualiza o texto do contador de resultados exibidos
   function atualizarContador(filtrado, total) {
     const el = document.getElementById('contadorOport');
     if (el) el.textContent = `${filtrado} de ${total} oportunidades`;
   }
 
+  // Formata data ISO para o padrão brasileiro (ex.: "20/jun./2026")
   function formatarData(isoDate) {
     if (!isoDate) return '';
     const d = new Date(isoDate + 'T00:00:00');
@@ -113,6 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+// Remove a sessão do usuário e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     ['pulsemais_token', 'pulsemais_usuario', 'nomeUsuario', 'perfilUsuario', 'idAluno', 'usuarioId', 'emailUsuario']

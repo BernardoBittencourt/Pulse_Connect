@@ -14,6 +14,10 @@ export interface CreateEntregaData {
   nota?: number | null;
 }
 
+/**
+ * SELECT * FROM realiza_entrega WHERE id_aluno = id ORDER BY id_atividade.
+ * Tabela de associação entre aluno e atividade (chave composta).
+ */
 export async function findAllByAluno(id_aluno: number): Promise<Entrega[]> {
   const { data, error } = await supabase
     .from('realiza_entrega')
@@ -24,6 +28,7 @@ export async function findAllByAluno(id_aluno: number): Promise<Entrega[]> {
   return data ?? [];
 }
 
+/** INSERT INTO realiza_entrega. Retorna a linha criada. */
 export async function create(data: CreateEntregaData): Promise<Entrega> {
   const { data: result, error } = await supabase
     .from('realiza_entrega')
@@ -34,6 +39,10 @@ export async function create(data: CreateEntregaData): Promise<Entrega> {
   return result;
 }
 
+/**
+ * UPDATE realiza_entrega WHERE id_aluno = id_aluno AND id_atividade = id_atividade.
+ * Retorna null se a entrega não existir.
+ */
 export async function update(
   id_aluno: number,
   id_atividade: number,
@@ -50,6 +59,10 @@ export async function update(
   return result ?? null;
 }
 
+/**
+ * DELETE FROM realiza_entrega WHERE id_aluno = id_aluno AND id_atividade = id_atividade.
+ * Retorna true se removida.
+ */
 export async function remove(
   id_aluno: number,
   id_atividade: number

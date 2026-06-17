@@ -17,23 +17,24 @@ document.addEventListener('DOMContentLoaded', function() {
   let categoriaFiltro = 'todas';
   let anoFiltro = 'todos';
 
-  let todosAlunosRaw = [];
+  let todosAlunosRaw = []; // cópia original da resposta da API para verificar se o banco está vazio
 
+  // Busca todos os alunos via GET /alunos, normaliza os dados e popula o filtro de ano
   async function carregarAlunos() {
     try {
       contador.textContent = 'Carregando alunos...';
       const response = await fetch('/alunos');
-      
+
       if (!response.ok) {
         const errorText = await response.text();
         console.error('Erro na resposta da API:', response.status, errorText);
         throw new Error(`Erro ${response.status}: Falha ao buscar alunos no servidor.`);
       }
-      
+
       const data = await response.json();
-      console.log('Dados carregados:', data); // Log para debug no console do navegador
+      console.log('Dados carregados:', data); // log para debug no console do navegador
       todosAlunosRaw = data;
-      
+
       alunos = data.map(item => {
         const nome = item.usuario ? item.usuario.nome : 'Sem Nome';
         const programa = item.programa_ingresso || 'Não informado';
@@ -67,13 +68,14 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  // Renderiza os cards de alunos; distingue banco vazio de resultado vazio por filtro
   function renderizarAlunos(lista) {
     listaAlunos.innerHTML = '';
     const estadoVazio = document.getElementById('estadoVazio');
     const msgVazia   = document.getElementById('estadoVazioMensagem');
     const btnVazio   = document.getElementById('btnEstadoVazio');
 
-    // Caso 1: Banco de dados totalmente vazio
+    // Banco de dados sem nenhum aluno cadastrado
     if (todosAlunosRaw.length === 0) {
       estadoVazio.style.display = 'flex';
       msgVazia.textContent = 'Não há alunos a ser carregados ainda. Que tal cadastrar o primeiro e começar a gerenciar sua turma?';
@@ -82,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    // Caso 2: Existem alunos, mas o filtro atual não retornou nada
+    // Filtro aplicado não encontrou nenhum aluno
     if (lista.length === 0) {
       estadoVazio.style.display = 'flex';
       msgVazia.textContent = 'Nenhum aluno encontrado para os critérios de busca selecionados.';
@@ -91,7 +93,6 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    // Caso 3: Existem alunos a serem exibidos
     estadoVazio.style.display = 'none';
     contador.textContent = `${lista.length} aluno(s) encontrado(s)`;
 
@@ -99,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const card = document.createElement('a');
       card.href = `perfilAluno.html?id=${aluno.id}`;
       card.className = 'aluno-card';
-      
+
       const conteudoFoto = aluno.foto
         ? `<img src="${aluno.foto}" alt="Avatar de ${aluno.nome}" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">`
         : `<svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="color: var(--color-accent); opacity: 0.8;">
@@ -119,6 +120,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // Popula dinamicamente os botões de filtro por ano com os anos únicos de ingresso dos alunos
   function popularAnosFiltro() {
     const anos = [...new Set(alunos.map(a => a.anoIngresso).filter(Boolean))].sort((a, b) => b - a);
     const container = document.getElementById('anoFiltroContainer');
@@ -144,6 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
     anos.forEach(ano => container.appendChild(criarBtn(String(ano), String(ano), false)));
   }
 
+  // Filtra os alunos em memória combinando busca por texto, categoria e ano de ingresso
   function filtrarAlunos() {
     const termo = campoBusca.value.toLowerCase();
 
@@ -167,16 +170,19 @@ document.addEventListener('DOMContentLoaded', function() {
     renderizarAlunos(filtrados);
   }
 
-  // Eventos
+  // Executa o filtro a cada caractere digitado no campo de busca
   campoBusca.addEventListener('input', filtrarAlunos);
 
+  // Abre e fecha o menu dropdown de filtros
   filterToggle.addEventListener('click', (e) => {
     e.stopPropagation();
     filterMenu.classList.toggle('active');
   });
 
+  // Fecha o dropdown ao clicar fora dele
   document.addEventListener('click', () => filterMenu.classList.remove('active'));
 
+  // Atualiza a categoria selecionada ao clicar em um item do dropdown de filtro
   filterItems.forEach(item => {
     item.addEventListener('click', function() {
       filterItems.forEach(i => i.classList.remove('active'));
@@ -186,11 +192,11 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Inicialização
   carregarAlunos();
 
 });
 
+// Remove a sessão do coordenador e redireciona para o login; preserva a foto local
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     const foto = localStorage.getItem('fotoCoord');

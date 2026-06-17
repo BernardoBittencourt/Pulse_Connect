@@ -138,9 +138,7 @@
   word-break: break-all;
 }
 
-/* =============================================
-   RESPONSIVIDADE (Mobile) — Sem afetar Desktop
-   ============================================= */
+/* Responsivo */
 
 @media (max-width: 768px) {
   .page-header,

@@ -15,9 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nomeMentor;
 
-  // =============================================
-  // CARREGAR ALUNOS
-  // =============================================
+  // Busca os alunos vinculados ao mentor logado via GET /mentores/:id/mentorandos
   async function carregarAlunos() {
     contadorEl.textContent = 'Carregando alunos...';
 
@@ -39,11 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     try {
       const endpoint = `/mentores/${idMentor}/mentorandos`;
-      const res = await fetch(endpoint);
-
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-
-      const dados = await res.json();
+      const dados = await Auth.fetch(endpoint);
 
       alunos = dados.map(item => ({
         id:       item.id_usuario,
@@ -74,9 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // =============================================
-  // RENDERIZAR LINHAS DA TABELA
-  // =============================================
+  // Popula a tabela com as linhas dos alunos; exibe estado vazio se a lista estiver vazia
   function renderizarAlunos(lista) {
     listaEl.innerHTML = '';
 
@@ -102,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <td>${aluno.programa}</td>
         <td><span class="badge badge--ativo">Ativo</span></td>
       `;
-      // Linha inteira clicável
+      // Torna a linha inteira clicável como alternativa ao link do nome
       tr.style.cursor = 'pointer';
       tr.addEventListener('click', (e) => {
         if (e.target.tagName !== 'A') {
@@ -113,9 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // =============================================
-  // FILTRO DE BUSCA
-  // =============================================
+  // Filtra os alunos em memória pelo termo digitado (nome, email ou programa)
   function filtrarAlunos() {
     const termo = campoBusca.value.toLowerCase().trim();
     if (!termo) {
@@ -130,19 +120,14 @@ document.addEventListener('DOMContentLoaded', function () {
     renderizarAlunos(filtrados);
   }
 
-  // =============================================
-  // EVENTOS
-  // =============================================
+  // Executa o filtro a cada caractere digitado no campo de busca
   campoBusca.addEventListener('input', filtrarAlunos);
 
-  // =============================================
-  // INICIALIZAÇÃO
-  // =============================================
   carregarAlunos();
 
 });
 
-// Logout
+// Remove a sessão do mentor e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     localStorage.clear();

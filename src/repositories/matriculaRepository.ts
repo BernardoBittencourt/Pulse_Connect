@@ -14,6 +14,7 @@ export interface CreateMatriculaData {
   data_ingresso: string;
 }
 
+/** SELECT * FROM matricula ORDER BY data_ingresso DESC. */
 export async function findAll(): Promise<MatriculaRow[]> {
   const { data, error } = await supabase
     .from("matricula")
@@ -23,6 +24,7 @@ export async function findAll(): Promise<MatriculaRow[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM matricula WHERE id_aluno = id_aluno ORDER BY data_ingresso DESC. */
 export async function findByAluno(id_aluno: number): Promise<MatriculaRow[]> {
   const { data, error } = await supabase
     .from("matricula")
@@ -33,6 +35,7 @@ export async function findByAluno(id_aluno: number): Promise<MatriculaRow[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM matricula WHERE id_programa = id_programa. */
 export async function findByPrograma(
   id_programa: number,
 ): Promise<MatriculaRow[]> {
@@ -44,6 +47,10 @@ export async function findByPrograma(
   return data ?? [];
 }
 
+/**
+ * SELECT * FROM matricula WHERE id_programa = id_programa AND id_aluno = id_aluno.
+ * Usado para verificar duplicata e buscar por chave composta. Retorna null se não encontrada.
+ */
 export async function findOne(
   id_programa: number,
   id_aluno: number,
@@ -58,6 +65,7 @@ export async function findOne(
   return data ?? null;
 }
 
+/** INSERT INTO matricula. Retorna a linha criada. */
 export async function create(data: CreateMatriculaData): Promise<MatriculaRow> {
   const { data: result, error } = await supabase
     .from("matricula")
@@ -68,6 +76,10 @@ export async function create(data: CreateMatriculaData): Promise<MatriculaRow> {
   return result;
 }
 
+/**
+ * UPDATE matricula WHERE id_programa = id_programa AND id_aluno = id_aluno.
+ * Aceita apenas status_conclusao e data_ingresso. Retorna null se não encontrada.
+ */
 export async function update(
   id_programa: number,
   id_aluno: number,
@@ -84,6 +96,10 @@ export async function update(
   return result ?? null;
 }
 
+/**
+ * DELETE FROM matricula WHERE id_programa = id_programa AND id_aluno = id_aluno.
+ * Retorna true se removida.
+ */
 export async function remove(
   id_programa: number,
   id_aluno: number,

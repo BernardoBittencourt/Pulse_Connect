@@ -1,8 +1,6 @@
-/* ==============================================
-   DASHBOARD DE DESEMPENHO — ALUNO ATIVO
-   ============================================== */
+﻿/* Dashboard de desempenho do aluno */
 
-/* ---- Search bar ---- */
+/* Barra de busca */
 .dash-search {
   display: flex;
   align-items: center;
@@ -36,7 +34,7 @@
   color: var(--color-text-support);
 }
 
-/* ---- Dashboard card ---- */
+/* Dashboard card */
 .dash-card {
   padding: 0;
   overflow: hidden;
@@ -61,7 +59,7 @@
   opacity: 0.8;
 }
 
-/* ---- Barras de programas ---- */
+/* Barras de programas */
 .programa-bars {
   padding: 24px 28px;
   display: flex;
@@ -128,7 +126,7 @@
   transition: color 0.18s;
 }
 
-/* ---- Próximas atividades ---- */
+/* Próximas atividades */
 .proximas-card {
   grid-column: 2 / 16;
 }
@@ -213,7 +211,7 @@
   font-size: 14px;
 }
 
-/* ---- Responsividade ---- */
+/* Responsividade */
 @media (max-width: 1200px) {
   .dash-search,
   .dash-card,

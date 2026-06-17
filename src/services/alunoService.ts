@@ -21,6 +21,7 @@ export async function buscarAluno(id: number) {
   return aluno;
 }
 
+<<<<<<< HEAD
 // Dados enviados pelo formulário de cadastro manual (coordenador).
 // `id_usuario` NÃO vem do formulário — é gerado ao criar o registro `usuario` primeiro.
 export interface CreateAlunoFormData {
@@ -43,6 +44,10 @@ export interface CreateAlunoFormData {
 export async function criarAluno(data: CreateAlunoFormData) {
   // Normaliza CPF: remove pontuação (ex: "123.456.789-00" → "12345678900")
   const cpfNorm = data.cpf ? data.cpf.replace(/\D/g, '') : data.cpf;
+=======
+export async function criarAluno(data: CreateAlunoData) {
+  const dadosNormalizados: CreateAlunoData = { ...data };
+>>>>>>> dev
 
   // RN: idade mínima de 15 anos (validação no backend — não pode ser contornada pela API)
   if (data.data_nascimento) {

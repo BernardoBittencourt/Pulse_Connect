@@ -15,6 +15,7 @@ export interface CreateAtividadeData {
   id_programa: number;
 }
 
+/** SELECT * FROM atividade ORDER BY id_atividade. */
 export async function findAll(): Promise<Atividade[]> {
   const { data, error } = await supabase
     .from('atividade')
@@ -24,6 +25,7 @@ export async function findAll(): Promise<Atividade[]> {
   return data ?? [];
 }
 
+/** SELECT * FROM atividade WHERE id_atividade = id. Retorna null se não encontrada. */
 export async function findById(id: number): Promise<Atividade | null> {
   const { data, error } = await supabase
     .from('atividade')
@@ -34,6 +36,7 @@ export async function findById(id: number): Promise<Atividade | null> {
   return data ?? null;
 }
 
+/** INSERT INTO atividade. Retorna a linha criada. */
 export async function create(data: CreateAtividadeData): Promise<Atividade> {
   const { data: result, error } = await supabase
     .from('atividade')
@@ -44,6 +47,7 @@ export async function create(data: CreateAtividadeData): Promise<Atividade> {
   return result;
 }
 
+/** UPDATE atividade WHERE id_atividade = id. Retorna null se não encontrada. */
 export async function update(
   id: number,
   data: Partial<Omit<Atividade, 'id_atividade'>>
@@ -58,6 +62,7 @@ export async function update(
   return result ?? null;
 }
 
+/** DELETE FROM atividade WHERE id_atividade = id. Retorna true se removida. */
 export async function remove(id: number): Promise<boolean> {
   const { error, count } = await supabase
     .from('atividade')

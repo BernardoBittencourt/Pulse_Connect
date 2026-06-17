@@ -1,6 +1,6 @@
-@import url('../css/global.css');
+﻿@import url('../css/global.css');
 
-/* ===== BANNER DE BOAS-VINDAS ===== */
+/* Banner de boas-vindas */
 .banner-boas-vindas {
   position: relative;
   border-radius: var(--radius-lg);
@@ -55,7 +55,7 @@
   min-height: 260px;
 }
 
-/* ===== KPI CARDS ===== */
+/* KPI cards */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -97,7 +97,7 @@
   line-height: 1;
 }
 
-/* ===== CABEÇALHO DE SEÇÃO ===== */
+/* Cabeçalho de seção */
 .secao-header {
   display: flex;
   justify-content: space-between;
@@ -114,7 +114,7 @@
   margin: 0;
 }
 
-/* ===== TABELA DE ALUNOS MENTORADOS ===== */
+/* Tabela de alunos mentorados */
 .tabela-wrapper {
   margin-left: 48px;
   margin-right: 48px;
@@ -178,7 +178,7 @@
   padding-bottom: 8px;
 }
 
-/* ===== RESPONSIVO ===== */
+/* Responsivo */
 @media (max-width: 1024px) {
   .kpi-grid {
     grid-template-columns: repeat(2, 1fr);

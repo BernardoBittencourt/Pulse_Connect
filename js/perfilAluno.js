@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (av) av.src = fotoCoord;
   }
 
-  // Pega o ID da URL
+  // Lê o ID do aluno da URL (?id=X) — obrigatório para carregar os dados corretos
   const urlParams = new URLSearchParams(window.location.search);
   const alunoId = urlParams.get("id");
 
@@ -15,9 +15,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
-  // Sidebar
-  const nomeUsuario = localStorage.getItem("nomeUsuario") || "C";
-  const nomeCoord = document.getElementById("nomeCoord");
+  const nomeUsuario = localStorage.getItem('nomeUsuario') || 'C';
+  const nomeCoord = document.getElementById('nomeCoord');
   if (nomeCoord) nomeCoord.textContent = nomeUsuario;
 
   let aluna = {};
@@ -25,9 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let fotoAlterada = false;
   let novaFotoBase64 = undefined; // undefined = não tocada; null = removida; string = nova foto
 
-  // =============================================
-  // BUSCAR DADOS DO BANCO (API)
-  // =============================================
+  // Busca o perfil completo do aluno e suas frequências em paralelo via API
   async function carregarPerfil() {
     try {
       const [perfilRes, freqRes] = await Promise.all([
@@ -40,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const data = await perfilRes.json();
       const frequencias = freqRes.ok ? await freqRes.json() : [];
 
-      // Normaliza os dados para o objeto interno
+      // Normaliza a resposta para o objeto interno de exibição
       aluna = {
         id: data.id_usuario,
         nome: data.usuario ? data.usuario.nome : "",
@@ -73,6 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Calcula o percentual de frequência e atualiza os indicadores de programas, eventos e mentorias
   function preencherIndicadores(data, frequencias) {
     const elFrequencia = document.getElementById("indFrequencia");
     const elProgramas = document.getElementById("indProgramas");
@@ -97,6 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (elMentorias) elMentorias.textContent = (data.mentorias || []).length;
   }
 
+  // Renderiza a lista de programas e eventos do histórico do aluno com badges de status
   function preencherHistorico(data) {
     const container = document.getElementById("historicoLista");
     if (!container) return;
@@ -156,6 +155,7 @@ document.addEventListener("DOMContentLoaded", function () {
     container.innerHTML = items.join("");
   }
 
+  // Formata data ISO para "mês abreviado ano" (ex.: "jan. 2025")
   function formatarMes(isoDate) {
     if (!isoDate) return "";
     const str = String(isoDate).slice(0, 10);
@@ -163,6 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return d.toLocaleDateString("pt-BR", { month: "short", year: "numeric" });
   }
 
+  // Escapa caracteres HTML antes de inserir em innerHTML para prevenir XSS
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -171,6 +172,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .replace(/"/g, "&quot;");
   }
 
+  // Formata data ISO ou YYYY-MM-DD para o padrão brasileiro DD/MM/YYYY
   function formatarData(dataStr) {
     if (!dataStr) return "Não informada";
     const partes = dataStr.split("T")[0].split("-"); // Lida com formatos ISO e YYYY-MM-DD
@@ -178,6 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
   }
 
+  // Preenche todos os campos de texto com os dados do objeto aluna
   function preencherDados() {
     document.getElementById("perfilNome").textContent = aluna.nome;
     document.getElementById("perfilCpf").textContent = aluna.cpf;
@@ -202,7 +205,6 @@ document.addEventListener("DOMContentLoaded", function () {
       aluna.observacoes;
     document.getElementById("nomeExcluir").textContent = aluna.nome;
 
-    // Atualiza a foto se houver
     if (aluna.foto_url) {
       const img = document.getElementById("perfilFoto");
       if (img) {
@@ -232,6 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const inputFotoPerfil = document.getElementById("inputFotoPerfil");
   const btnRemoverFoto = document.getElementById("btnRemoverFotoPerfil");
 
+  // Comprime a nova foto selecionada (máx. 400px, JPEG 85%) e pré-visualiza na tela
   if (inputFotoPerfil) {
     inputFotoPerfil.addEventListener("change", function () {
       const file = this.files[0];
@@ -262,6 +265,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Marca a foto para remoção e exibe o avatar padrão imediatamente
   if (btnRemoverFoto) {
     btnRemoverFoto.addEventListener("click", function () {
       novaFotoBase64 = null;
@@ -275,6 +279,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Substitui os textos estáticos por inputs editáveis com os valores atuais do aluno
   function entrarModoEdicao() {
     modoEdicao = true;
     fotoAlterada = false;
@@ -332,6 +337,7 @@ document.addEventListener("DOMContentLoaded", function () {
       `<textarea id="editObservacoes" class="form-input-edit" style="height:200px;">${aluna.observacoes}</textarea>`;
   }
 
+  // Coleta os dados dos inputs e envia via PUT /alunos/:id; atualiza a tela em caso de sucesso
   async function salvarAlteracoes() {
     const dadosAtualizados = {
       nome: document.getElementById("editNome").value,
@@ -367,7 +373,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (!response.ok) throw new Error("Erro ao atualizar dados");
 
-      // Atualiza objeto local e UI
+      // Atualiza o objeto local e re-preenche a tela sem nova requisição
       Object.assign(aluna, {
         nome: dadosAtualizados.nome,
         telefone: dadosAtualizados.telefone,
@@ -402,24 +408,19 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // =============================================
-  // MODAL DE EXCLUSÃO (Soft Delete)
-  // =============================================
-  const modal = document.getElementById("modalExclusao");
-  const modalFeedback = document.getElementById("modalFeedbackExclusao");
-  const btnExcluir = document.getElementById("btnExcluir");
-  const btnCancelar = document.getElementById("btnCancelarExclusao");
-  const btnConfirmar = document.getElementById("btnConfirmarExclusao");
+  const modal              = document.getElementById('modalExclusao');
+  const modalFeedback      = document.getElementById('modalFeedbackExclusao');
+  const btnExcluir         = document.getElementById('btnExcluir');
+  const btnCancelar        = document.getElementById('btnCancelarExclusao');
+  const btnConfirmar       = document.getElementById('btnConfirmarExclusao');
 
-  btnExcluir.addEventListener("click", function () {
-    modal.classList.add("aberto");
-  });
-  btnCancelar.addEventListener("click", function () {
-    modal.classList.remove("aberto");
-  });
+  // Abre e fecha o modal de confirmação de exclusão (soft delete)
+  btnExcluir.addEventListener('click', function () { modal.classList.add('aberto'); });
+  btnCancelar.addEventListener('click', function () { modal.classList.remove('aberto'); });
 
-  btnConfirmar.addEventListener("click", async function () {
-    btnConfirmar.textContent = "Desativando...";
+  // Executa o soft delete via DELETE /alunos/:id e exibe o modal de feedback com o resultado
+  btnConfirmar.addEventListener('click', async function () {
+    btnConfirmar.textContent = 'Desativando...';
     btnConfirmar.disabled = true;
 
     try {
@@ -447,6 +448,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // Configura e exibe o modal de feedback após tentativa de exclusão (sucesso ou erro)
   function mostrarFeedbackExclusao(tipo, titulo, mensagem) {
     const iconEl = document.getElementById("excFeedbackIcon");
     const titleEl = document.getElementById("excFeedbackTitle");
@@ -482,10 +484,10 @@ document.addEventListener("DOMContentLoaded", function () {
     modalFeedback.classList.add("aberto");
   }
 
-  // Inicialização
   carregarPerfil();
 });
 
+// Remove a sessão do coordenador e redireciona para o login; preserva a foto local
 function logout() {
   if (confirm("Deseja realmente sair?")) {
     const foto = localStorage.getItem("fotoCoord");

@@ -144,7 +144,7 @@ describe('avaliacaoRepository', () => {
 
 describe('matriculaRepository', () => {
   const item = { id_aluno: 1, id_programa: 1, status_conclusao: 0 };
-  const createData = { id_aluno: 1, id_programa: 1 };
+  const createData = { id_aluno: 1, id_programa: 1, status_conclusao: 0, data_ingresso: '2024-01-01' };
 
   it('findAll, findByAluno, findByPrograma', async () => {
     supabase.__setResult({ data: null, error: dbErr });
@@ -328,8 +328,8 @@ describe('historicoProfissionalRepository', () => {
 
   it('findAllByAluno', () => testaLista(() => histProf.findAllByAluno(1), item));
   it('create', () => testaCria(() => histProf.create(createData), item));
-  it('update', () => testaAtualiza(() => histProf.update(1, {}), item));
-  it('remove', () => testaRemove(() => histProf.remove(1)));
+  it('update', () => testaAtualiza(() => histProf.update(1, 1, {}), item));
+  it('remove', () => testaRemove(() => histProf.remove(1, 1)));
 });
 
 // ── acompanhaRepository ───────────────────────────────────────────────────────
