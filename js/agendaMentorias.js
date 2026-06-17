@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let tipoBuscaAtivo = 'nome';
 
   const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
-  const idMentor = sessao ? String(sessao.id_usuario) : (localStorage.getItem('idUsuario') || null);
+  const idMentor = sessao ? String(sessao.id_usuario) : (localStorage.getItem('idAluno') || null);
   const nomeMentor = sessao ? sessao.nome : (localStorage.getItem('nomeUsuario') || 'Mentor');
 
   const sidebarNome = document.getElementById('sidebarNome');
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // Remove a sessão do mentor e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
-    localStorage.clear();
+    Auth.clearSession();
     window.location.href = '../index.html';
   }
 }
