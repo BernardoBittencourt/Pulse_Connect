@@ -1,14 +1,55 @@
-// Lista de aulas fixas — fonte local até existir tabela de aulas no banco
-const aulas = [
-  { id: 1, nome: 'Aula 01 — Introdução à Tecnologia',  data: '05/02/2025', status: null },
-  { id: 2, nome: 'Aula 02 — Lógica de Programação',    data: '12/02/2025', status: null },
-  { id: 3, nome: 'Aula 03 — HTML e CSS Básico',        data: '19/02/2025', status: null },
-  { id: 4, nome: 'Aula 04 — JavaScript Fundamentos',   data: '26/02/2025', status: null },
-  { id: 5, nome: 'Aula 05 — Projeto Prático I',        data: '05/03/2025', status: null },
-  { id: 6, nome: 'Aula 06 — Banco de Dados',           data: '12/03/2025', status: null },
-  { id: 7, nome: 'Aula 07 — APIs e Integração',        data: '19/03/2025', status: null },
-  { id: 8, nome: 'Aula 08 — Projeto Final',            data: '26/03/2025', status: null },
+// Lista de aulas carregada da API (GET /programas/:id/aulas) no carregamento da página.
+// Começa vazia e é preenchida por carregarAulas(); nenhuma lista fixa permanece no código.
+let aulas = [];
+
+// Fallback usado apenas quando a API de aulas falha ou não retorna dados,
+// para que a tela de frequência continue funcional sem quebrar (critério 4).
+const AULAS_FALLBACK = [
+  { id: 1, nome: 'Aula 01', data: '', status: null },
+  { id: 2, nome: 'Aula 02', data: '', status: null },
+  { id: 3, nome: 'Aula 03', data: '', status: null },
+  { id: 4, nome: 'Aula 04', data: '', status: null },
+  { id: 5, nome: 'Aula 05', data: '', status: null },
+  { id: 6, nome: 'Aula 06', data: '', status: null },
+  { id: 7, nome: 'Aula 07', data: '', status: null },
+  { id: 8, nome: 'Aula 08', data: '', status: null },
 ];
+
+// Formata uma data ISO/YYYY-MM-DD para DD/MM/YYYY; devolve '' se vazia ou inválida.
+function formatarDataAula(valor) {
+  if (!valor) return '';
+  const partes = String(valor).split('T')[0].split('-');
+  if (partes.length !== 3) return String(valor);
+  return partes[2] + '/' + partes[1] + '/' + partes[0];
+}
+
+// Busca as aulas do programa via GET /programas/:id/aulas e normaliza cada item
+// para o formato interno { id, nome, data, status }. Em qualquer erro (rede,
+// HTTP, resposta vazia ou idPrograma ausente) cai no fallback de 8 aulas genéricas.
+async function carregarAulas(idPrograma) {
+  if (!idPrograma) return AULAS_FALLBACK.map(function (a) { return Object.assign({}, a); });
+
+  try {
+    const resposta = await fetch('/programas/' + idPrograma + '/aulas');
+    if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+
+    const dados = await resposta.json();
+    const lista = Array.isArray(dados) ? dados : (Array.isArray(dados.aulas) ? dados.aulas : []);
+    if (lista.length === 0) throw new Error('Sem aulas retornadas');
+
+    return lista.map(function (a, i) {
+      return {
+        id: a.id_aula != null ? a.id_aula : (a.id != null ? a.id : i + 1),
+        nome: a.nome || a.titulo || ('Aula ' + String(i + 1).padStart(2, '0')),
+        data: formatarDataAula(a.data || a.data_aula),
+        status: null,
+      };
+    });
+  } catch (err) {
+    // API indisponível ou resposta inesperada — usa o fallback para não quebrar a página.
+    return AULAS_FALLBACK.map(function (a) { return Object.assign({}, a); });
+  }
+}
 
 const listaAulas       = document.getElementById('listaAulas');
 const percentualFreq   = document.getElementById('percentualFreq');
@@ -92,47 +133,93 @@ document.addEventListener('DOMContentLoaded', function () {
     linkVoltar.href = 'perfilAluno.html?id=' + idAluno;
   }
 
+  configurarBtnSalvar();
+
+  // Sem ID de aluno na URL não há como carregar/salvar frequências reais:
+  // carrega as aulas (fallback) apenas para a tela não ficar vazia.
   if (!idAluno) {
-    renderizarAulas();
-    configurarBtnSalvar();
+    carregarAulas(null).then(function (lista) {
+      aulas = lista;
+      renderizarAulas();
+    });
     return;
   }
 
-  // Busca o nome do aluno para exibir no subtítulo via GET /alunos/:id/portal
-  fetch('/alunos/' + idAluno + '/portal')
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (dados) {
-      if (!dados) return;
-      const subtitulo = document.getElementById('subtituloFrequencia');
-      if (subtitulo) {
-        const nome = dados.usuario ? dados.usuario.nome : 'Aluno(a)';
-        const prog = dados.programa_ingresso ? ' — ' + dados.programa_ingresso : '';
-        subtitulo.textContent = 'Aluno(a): ' + nome + prog;
-      }
-    })
-    .catch(function () {});
+  // Fluxo principal: descobre o programa do aluno, carrega as aulas desse
+  // programa via API e aplica os registros de frequência já salvos.
+  inicializarFrequencia();
+});
 
-  // Carrega os registros de frequência já salvos no banco via GET /frequencia?id_aluno=:id
-  fetch('/frequencia?id_aluno=' + idAluno)
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(function (registros) {
+// Orquestra o carregamento da tela de frequência para um aluno:
+// 1) busca o aluno (nome + programa_ingresso) para o subtítulo e o id do programa;
+// 2) resolve o id do programa; 3) carrega as aulas via API (com fallback);
+// 4) aplica os registros de frequência já salvos antes de renderizar.
+async function inicializarFrequencia() {
+  let nomeAluno = 'Aluno(a)';
+  let programaNome = '';
+
+  // 1) Dados do aluno via GET /alunos/:id/portal
+  try {
+    const r = await fetch('/alunos/' + idAluno + '/portal');
+    if (r.ok) {
+      const dados = await r.json();
+      if (dados) {
+        nomeAluno = dados.usuario ? dados.usuario.nome : nomeAluno;
+        programaNome = dados.programa_ingresso || '';
+      }
+    }
+  } catch (e) { /* segue com valores padrão */ }
+
+  const subtitulo = document.getElementById('subtituloFrequencia');
+  if (subtitulo) {
+    subtitulo.textContent = 'Aluno(a): ' + nomeAluno + (programaNome ? ' — ' + programaNome : '');
+  }
+
+  // 2) Resolve o id do programa do aluno a partir do nome (programa_ingresso)
+  const idPrograma = await descobrirIdPrograma(programaNome);
+
+  // 3) Carrega as aulas do programa (carregarAulas já trata erros com fallback)
+  aulas = await carregarAulas(idPrograma);
+
+  // 4) Aplica os registros de frequência já salvos no banco
+  try {
+    const r = await fetch('/frequencia?id_aluno=' + idAluno);
+    if (r.ok) {
+      const registros = await r.json();
       // registros = [{ id_aula: N, status: 'presente'|'ausente' }, ...]
       registros.forEach(function (reg) {
         const aula = aulas.find(function (a) { return a.id === reg.id_aula; });
         if (aula) aula.status = reg.status;
       });
-      renderizarAulas();
-    })
-    .catch(function () {
-      // Tabela ainda não existe ou outro erro — renderiza sem dados salvos
-      renderizarAulas();
-    });
+    }
+  } catch (e) { /* sem registros salvos — renderiza mesmo assim */ }
 
-  configurarBtnSalvar();
-});
+  renderizarAulas();
+}
+
+// Busca GET /programas e retorna o id do programa cujo título/nome casa com
+// programaNome (programa_ingresso do aluno). Retorna null se não encontrar —
+// nesse caso carregarAulas usa o fallback de 8 aulas genéricas.
+async function descobrirIdPrograma(programaNome) {
+  if (!programaNome) return null;
+  try {
+    const r = await fetch('/programas');
+    if (!r.ok) return null;
+    const programas = await r.json();
+    if (!Array.isArray(programas)) return null;
+
+    const alvo = programaNome.trim().toLowerCase();
+    const achado = programas.find(function (p) {
+      const nome = String(p.titulo || p.nome || '').trim().toLowerCase();
+      return nome && (nome === alvo || nome.includes(alvo) || alvo.includes(nome));
+    });
+    if (!achado) return null;
+    return achado.id_programa != null ? achado.id_programa
+         : (achado.id != null ? achado.id : null);
+  } catch (e) {
+    return null;
+  }
+}
 
 // Configura o botão "Salvar Frequência" para persistir os registros no banco via POST /frequencia
 function configurarBtnSalvar() {
