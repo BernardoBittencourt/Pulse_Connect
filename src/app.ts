@@ -21,6 +21,7 @@ import { anotacaoPrivadaRoutes } from './routes/anotacaoPrivadaRoutes';
 import { oportunidadeRoutes } from './routes/oportunidadeRoutes';
 import { frequenciaRoutes } from './routes/frequenciaRoutes';
 import { authRoutes } from './routes/authRoutes';
+import { localidadeRoutes } from './routes/localidadeRoutes';
 import { apiDocsHtml } from './docs/apiDocs';
 
 const app = express();
@@ -64,6 +65,7 @@ app.use('/gerencias', gerenciaRoutes);
 app.use('/anotacoes', anotacaoPrivadaRoutes);
 app.use('/oportunidades', oportunidadeRoutes);
 app.use('/frequencia', frequenciaRoutes);
+app.use('/localidades', localidadeRoutes);
 
 app.get('/docs', (_req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

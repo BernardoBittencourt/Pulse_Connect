@@ -26,17 +26,32 @@ export async function buscarAluno(id: number) {
   return aluno;
 }
 
-/**
- * Cria um novo aluno com ativo=true (RF009).
- * Validações: idade mínima de 15 anos; data de ingresso não pode ser futura (RN04).
- * Lança ConflictError se CPF ou e-mail já existirem (violação de unique constraint 23505).
- */
-export async function criarAluno(data: CreateAlunoData) {
-  const dadosNormalizados: CreateAlunoData = { ...data };
+// Dados enviados pelo formulário de cadastro manual (coordenador).
+// `id_usuario` NÃO vem do formulário — é gerado ao criar o registro `usuario` primeiro.
+export interface CreateAlunoFormData {
+  nome: string;
+  email: string;
+  cpf: string;
+  senha?: string;
+  foto_url?: string;
+  telefone?: string;
+  data_nascimento?: string;
+  cidade_nascimento?: string;
+  estado_nascimento?: string;
+  programa_ingresso?: string;
+  data_ingresso?: string;
+  escolaridade?: string;
+  status_profissional?: string;
+  observacoes?: string;
+}
+
+export async function criarAluno(data: CreateAlunoFormData) {
+  // Normaliza CPF: remove pontuação (ex: "123.456.789-00" → "12345678900")
+  const cpfNorm = data.cpf ? data.cpf.replace(/\D/g, '') : data.cpf;
 
   // RN: idade mínima de 15 anos (validação no backend — não pode ser contornada pela API)
-  if (dadosNormalizados.data_nascimento) {
-    const nasc = new Date(dadosNormalizados.data_nascimento);
+  if (data.data_nascimento) {
+    const nasc = new Date(data.data_nascimento);
     const hoje = new Date();
     let idade = hoje.getFullYear() - nasc.getFullYear();
     const m = hoje.getMonth() - nasc.getMonth();
@@ -47,8 +62,8 @@ export async function criarAluno(data: CreateAlunoData) {
   }
 
   // RN: data de ingresso não pode ser futura
-  if (dadosNormalizados.data_ingresso) {
-    const dIng = new Date(dadosNormalizados.data_ingresso + 'T00:00:00');
+  if (data.data_ingresso) {
+    const dIng = new Date(data.data_ingresso + 'T00:00:00');
     const hoje = new Date();
     hoje.setHours(0, 0, 0, 0);
     if (dIng > hoje) {
@@ -57,7 +72,30 @@ export async function criarAluno(data: CreateAlunoData) {
   }
 
   try {
-    return await repo.create(dadosNormalizados);
+    // 1. Cria o registro `usuario` e obtém o id gerado pelo banco.
+    //    Senha inicial = CPF (dígitos) quando não fornecida pelo formulário.
+    const usuario = await usuarioSvc.criarUsuario({
+      nome: data.nome,
+      email: data.email,
+      cpf: cpfNorm,
+      senha: data.senha ?? cpfNorm,
+      foto_url: data.foto_url,
+    });
+
+    // 2. Cria o registro `aluno` vinculado ao usuario recém-criado.
+    const alunoData: CreateAlunoData = {
+      id_usuario: usuario.id_usuario,
+      telefone: data.telefone,
+      data_nascimento: data.data_nascimento,
+      cidade_nascimento: data.cidade_nascimento,
+      estado_nascimento: data.estado_nascimento,
+      programa_ingresso: data.programa_ingresso,
+      data_ingresso: data.data_ingresso,
+      escolaridade: data.escolaridade,
+      status_profissional: data.status_profissional,
+      observacoes: data.observacoes,
+    };
+    return await repo.create(alunoData);
   } catch (err: any) {
     // Violação de unique constraint (email ou CPF duplicados)
     if (err?.code === '23505') {

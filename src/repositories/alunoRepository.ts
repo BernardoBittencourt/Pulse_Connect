@@ -12,6 +12,7 @@ export interface Aluno {
   escolaridade?: string;
   status_profissional?: string;
   observacoes?: string;
+  estagio_jornada?: 'conectado' | 'capacitado' | 'transformado' | 'mentor';
   // Campos do Portal do Ex-Aluno (RF005 / Fluxo Principal 3)
   empresa_atual?: string | null;
   cargo_atual?: string | null;

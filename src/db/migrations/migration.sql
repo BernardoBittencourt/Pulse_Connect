@@ -238,6 +238,19 @@ CREATE TABLE avaliacao (
   CONSTRAINT chk_avaliacao_nota CHECK (nota BETWEEN 1 AND 5)
 );
 
+CREATE TABLE IF NOT EXISTS aula (
+  id_aula     SERIAL        PRIMARY KEY,
+  id_programa INT           NOT NULL,
+  numero      INT           NOT NULL,
+  titulo      VARCHAR(200),
+  data_aula   DATE,
+  CONSTRAINT fk_aula_programa
+    FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa)
+    ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_aula_id_programa ON aula (id_programa);
+
 
 -- INDICES: aceleram consultas em campos usados nos filtros
 
@@ -283,6 +296,14 @@ ALTER TABLE aluno ADD COLUMN IF NOT EXISTS cargo_atual              VARCHAR(100)
 ALTER TABLE aluno ADD COLUMN IF NOT EXISTS area_interesse           TEXT;
 ALTER TABLE aluno ADD COLUMN IF NOT EXISTS disponibilidade_mentoria BOOLEAN;
 ALTER TABLE aluno ADD COLUMN IF NOT EXISTS data_formatura           DATE;
+ALTER TABLE aluno
+ADD COLUMN IF NOT EXISTS estagio_jornada VARCHAR(20)
+    DEFAULT 'conectado'
+    CHECK (estagio_jornada IN ('conectado', 'capacitado', 'transformado', 'mentor'));
+ALTER TABLE atividade
+  ADD COLUMN IF NOT EXISTS nome         VARCHAR(200),
+  ADD COLUMN IF NOT EXISTS descricao    TEXT,
+  ADD COLUMN IF NOT EXISTS data_entrega DATE;
 
 -- Tabela oportunidade: vagas, eventos e bolsas para ex-alunos
 CREATE TABLE oportunidade (
