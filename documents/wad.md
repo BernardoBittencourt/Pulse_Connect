@@ -3840,7 +3840,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - email é UNIQUE
 - cpf é UNIQUE
 
-**coordenador** (<u>id_usuario</u>, area)
+**coordenador** (<u>id_usuario</u>, area, telefone, cargo, data_admissao, cidade_nascimento, estado_nascimento)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 
@@ -3865,7 +3865,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_indicador → indicador(id_indicador)
 - id_aluno → aluno(id_usuario)
 
-**atividade** (<u>id_atividade</u>, status, id_programa)
+**atividade** (<u>id_atividade</u>, nome, descricao, data_entrega, id_programa)
 
 - id_programa → programa(id_programa)
 
@@ -3976,9 +3976,11 @@ CREATE TABLE indicador (
 
 -- Tabela atividade: atividades vinculadas ao programa
 CREATE TABLE atividade (
-  id_atividade SERIAL      PRIMARY KEY,
-  status       VARCHAR(20) NOT NULL,
-  id_programa  INT         NOT NULL,
+  id_atividade  SERIAL        PRIMARY KEY,
+  nome          VARCHAR(100)  NOT NULL,
+  descricao     TEXT,
+  data_entrega  DATE          NOT NULL,
+  id_programa   INT           NOT NULL,
   CONSTRAINT fk_atividade_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE
 );
@@ -4007,8 +4009,13 @@ CREATE TABLE mentoria (
 
 -- Tabela coordenador: perfil de coordenador ligado ao usuario
 CREATE TABLE coordenador (
-  id_usuario INT           PRIMARY KEY,
-  area       VARCHAR(100)  NOT NULL,
+  id_usuario          INT           PRIMARY KEY,
+  area                VARCHAR(100)  NOT NULL,
+  telefone            VARCHAR(20),
+  cargo               VARCHAR(100),
+  data_admissao       DATE,
+  cidade_nascimento   VARCHAR(100),
+  estado_nascimento   VARCHAR(2),
   CONSTRAINT fk_coordenador_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT
 );

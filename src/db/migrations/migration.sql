@@ -38,9 +38,11 @@ CREATE TABLE indicador (
 
 -- Tabela atividade: atividades vinculadas ao programa
 CREATE TABLE atividade (
-  id_atividade SERIAL      PRIMARY KEY,
-  status       VARCHAR(20) NOT NULL,
-  id_programa  INT         NOT NULL,
+  id_atividade  SERIAL        PRIMARY KEY,
+  nome          VARCHAR(100)  NOT NULL,
+  descricao     TEXT,
+  data_entrega  DATE          NOT NULL,
+  id_programa   INT           NOT NULL,
   CONSTRAINT fk_atividade_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE
 );
@@ -67,8 +69,13 @@ CREATE TABLE mentoria (
 
 -- Tabela coordenador: perfil de coordenador ligado ao usuario
 CREATE TABLE coordenador (
-  id_usuario INT           PRIMARY KEY,
-  area       VARCHAR(100)  NOT NULL,
+  id_usuario          INT           PRIMARY KEY,
+  area                VARCHAR(100)  NOT NULL,
+  telefone            VARCHAR(20),
+  cargo               VARCHAR(100),
+  data_admissao       DATE,
+  cidade_nascimento   VARCHAR(100),
+  estado_nascimento   VARCHAR(2),
   CONSTRAINT fk_coordenador_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT
 );
@@ -341,4 +348,18 @@ CREATE TABLE presenca (
 );
 
 CREATE INDEX idx_presenca_id_aluno ON presenca (id_aluno);
+
+-- MIGRATION 004: corrige schema da tabela atividade (substitui coluna status
+-- por nome, descricao e data_entrega, refletindo o estado real do banco)
+ALTER TABLE atividade DROP COLUMN IF EXISTS status;
+ALTER TABLE atividade ADD COLUMN IF NOT EXISTS nome          VARCHAR(100) NOT NULL DEFAULT '';
+ALTER TABLE atividade ADD COLUMN IF NOT EXISTS descricao     TEXT;
+ALTER TABLE atividade ADD COLUMN IF NOT EXISTS data_entrega  DATE NOT NULL DEFAULT CURRENT_DATE;
+
+-- MIGRATION 005: colunas de perfil do coordenador usadas no frontend
+ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS telefone            VARCHAR(20);
+ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS cargo               VARCHAR(100);
+ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS data_admissao       DATE;
+ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS cidade_nascimento   VARCHAR(100);
+ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS estado_nascimento   VARCHAR(2);
 
