@@ -381,6 +381,7 @@ document.addEventListener("DOMContentLoaded", function () {
         cidade: dadosAtualizados.cidade_nascimento,
         estado: dadosAtualizados.estado_nascimento,
         programa: dadosAtualizados.programa_ingresso,
+        estagioJornada: dadosAtualizados.estagio_jornada,
         dataIngresso: dadosAtualizados.data_ingresso,
         escolaridade: dadosAtualizados.escolaridade,
         statusProfissional: dadosAtualizados.status_profissional,

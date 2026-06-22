@@ -4,6 +4,10 @@ import { CreateAlunoData, AlunoFiltros, PerfilAluno, Conquista } from '../reposi
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
+/**
+ * RF009: sem o parâmetro `ativo`, retorna apenas alunos ativos (default = true).
+ * Para incluir ex-alunos o chamador deve passar explicitamente ativo=false.
+ */
 export async function listarAlunos(filtros: AlunoFiltros = {}) {
   // Regra de negócio RF009: sem o parâmetro `ativo`, retornar apenas alunos
   // ativos (default = true). Para ver ex-alunos, o cliente precisa passar
@@ -15,13 +19,13 @@ export async function listarAlunos(filtros: AlunoFiltros = {}) {
   return repo.findAllComUsuario(filtrosNormalizados);
 }
 
+/** Retorna o aluno ativo pelo id. Lança NotFoundError se não existir ou estiver inativo. */
 export async function buscarAluno(id: number) {
   const aluno = await repo.findById(id);
   if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return aluno;
 }
 
-<<<<<<< HEAD
 // Dados enviados pelo formulário de cadastro manual (coordenador).
 // `id_usuario` NÃO vem do formulário — é gerado ao criar o registro `usuario` primeiro.
 export interface CreateAlunoFormData {
@@ -44,10 +48,6 @@ export interface CreateAlunoFormData {
 export async function criarAluno(data: CreateAlunoFormData) {
   // Normaliza CPF: remove pontuação (ex: "123.456.789-00" → "12345678900")
   const cpfNorm = data.cpf ? data.cpf.replace(/\D/g, '') : data.cpf;
-=======
-export async function criarAluno(data: CreateAlunoData) {
-  const dadosNormalizados: CreateAlunoData = { ...data };
->>>>>>> dev
 
   // RN: idade mínima de 15 anos (validação no backend — não pode ser contornada pela API)
   if (data.data_nascimento) {
@@ -105,6 +105,11 @@ export async function criarAluno(data: CreateAlunoData) {
   }
 }
 
+/**
+ * Atualiza dados do aluno pelo coordenador.
+ * Campos `nome` e `foto_url` pertencem à tabela `usuario` e são persistidos via usuarioService;
+ * os demais campos vão para a tabela `aluno`. Lança NotFoundError se o aluno não existir ou estiver inativo.
+ */
 export async function atualizarAluno(
   id: number,
   data: Parameters<typeof repo.update>[1] & { nome?: string; foto_url?: string | null },
@@ -126,7 +131,7 @@ export async function atualizarAluno(
   return aluno;
 }
 
-// função que inativa um aluno e lança NotFoundError se o aluno não existir
+/** Inativação lógica do aluno (RN13 por analogia: nunca exclui fisicamente). Lança NotFoundError se não existir ou já estiver inativo. */
 export async function deletarAluno(id: number) {
   const inativado = await repo.inactivate(id);
   if (!inativado) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
@@ -148,6 +153,15 @@ export interface UpdatePortalData {
   disponibilidade_mentoria?: boolean | null;
 }
 
+/**
+ * RF005 / RN09: atualiza os campos editáveis pelo próprio aluno ou ex-aluno.
+ * Campos aceitos: nome, email, senha, cpf (tabela usuario) + telefone, status_profissional,
+ * empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria (tabela aluno).
+ * `data_formatura` é institucional e nunca aceita aqui (RN09).
+ * Inclui ex-alunos (ativo=false) — RF005 cobre egressos.
+ * Verifica unicidade de CPF e e-mail antes de persistir (RN01).
+ * Lança BadRequestError se nenhum campo enviado; ConflictError se CPF/e-mail duplicados.
+ */
 export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // TODO(auth): verificar que o solicitante é o próprio aluno antes de prosseguir
 
@@ -223,21 +237,21 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   return usuarioSvc.buscarUsuario(id);
 }
 
-// RF004 — Perfil Consolidado (somente-leitura — RN05)
+/** RF004 / RN05: retorna o perfil consolidado do aluno (somente-leitura). Lança NotFoundError se não encontrado ou inativo. */
 export async function buscarPerfilAluno(id: number): Promise<PerfilAluno> {
   const perfil = await repo.findPerfilById(id);
   if (!perfil) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return perfil;
 }
 
-// Conquistas do Ex-Aluno: derivadas de eventos, matrículas concluídas e histórico profissional
+/** Retorna conquistas do aluno derivadas de eventos, matrículas concluídas e histórico profissional. Lança NotFoundError se o aluno não existir. */
 export async function buscarConquistas(id: number): Promise<Conquista[]> {
   const conquistas = await repo.findConquistasById(id);
   if (conquistas === null) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return conquistas;
 }
 
-// Login do aluno/ex-aluno: busca por e-mail e retorna id + status ativo
+/** Autentica aluno ou ex-aluno pelo e-mail. Retorna id, ativo, nome e e-mail; null se não encontrado. */
 export async function loginAluno(email: string): Promise<{ id_usuario: number; ativo: boolean; nome: string; email: string } | null> {
   const usuario = await usuarioSvc.buscarPorEmail(email.toLowerCase().trim());
   if (!usuario) return null;
@@ -246,8 +260,10 @@ export async function loginAluno(email: string): Promise<{ id_usuario: number; a
   return { id_usuario: usuario.id_usuario, ativo: aluno.ativo, nome: usuario.nome, email: usuario.email };
 }
 
-// RF005 — Portal do Aluno: visualização dos próprios dados cadastrais (RN07, RN09)
-// Retorna apenas os dados cadastrais básicos do aluno (sem histórico institucional)
+/**
+ * RF005 / RN07 / RN09: retorna os dados do Portal do Aluno (sem senha, sem histórico institucional).
+ * Inclui ex-alunos (ativo=false). Lança NotFoundError se o aluno não existir.
+ */
 export async function buscarDadosPortal(id: number) {
   // RF005 / Fluxo Principal 3: inclui inativos para atender também o ex-aluno.
   const aluno = await repo.findByIdIncludeInactive(id);

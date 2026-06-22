@@ -133,6 +133,10 @@ document.addEventListener("DOMContentLoaded", function () {
     linkVoltar.href = "perfilAluno.html?id=" + idAluno;
   }
 
+  configurarBtnSalvar();
+
+  // Sem ID de aluno na URL não há como carregar/salvar frequências reais:
+  // carrega as aulas (fallback) apenas para a tela não ficar vazia.
   if (!idAluno) {
     fetch("/alunos/" + idAluno + "/portal")
       .then(function (r) {
@@ -207,8 +211,32 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-  configurarBtnSalvar();
+  renderizarAulas();
 });
+
+// Busca GET /programas e retorna o id do programa cujo título/nome casa com
+// programaNome (programa_ingresso do aluno). Retorna null se não encontrar —
+// nesse caso carregarAulas usa o fallback de 8 aulas genéricas.
+async function descobrirIdPrograma(programaNome) {
+  if (!programaNome) return null;
+  try {
+    const r = await fetch('/programas');
+    if (!r.ok) return null;
+    const programas = await r.json();
+    if (!Array.isArray(programas)) return null;
+
+    const alvo = programaNome.trim().toLowerCase();
+    const achado = programas.find(function (p) {
+      const nome = String(p.titulo || p.nome || '').trim().toLowerCase();
+      return nome && (nome === alvo || nome.includes(alvo) || alvo.includes(nome));
+    });
+    if (!achado) return null;
+    return achado.id_programa != null ? achado.id_programa
+         : (achado.id != null ? achado.id : null);
+  } catch (e) {
+    return null;
+  }
+}
 
 // Configura o botão "Salvar Frequência" para persistir os registros no banco via POST /frequencia
 function configurarBtnSalvar() {
