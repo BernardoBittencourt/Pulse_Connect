@@ -63,6 +63,8 @@ document.addEventListener("DOMContentLoaded", function () {
       // Corrige o href do botão "Registrar Frequência" com o ID real
       const btnFrequencia = document.getElementById("btnFrequencia");
       if (btnFrequencia) btnFrequencia.href = "frequencia.html?id=" + alunoId;
+
+      carregarMentorVinculado(alunoId);
     } catch (error) {
       console.error(error);
       alert("Erro ao carregar perfil do aluno");
@@ -70,12 +72,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Calcula o percentual de frequência e atualiza os indicadores de programas, eventos e mentorias
+  // Calcula o percentual de frequência e atualiza os indicadores de eventos
   function preencherIndicadores(data, frequencias) {
     const elFrequencia = document.getElementById("indFrequencia");
-    const elProgramas = document.getElementById("indProgramas");
     const elEventos = document.getElementById("indEventos");
-    const elMentorias = document.getElementById("indMentorias");
 
     if (elFrequencia) {
       const registros = Array.isArray(frequencias) ? frequencias : [];
@@ -90,9 +90,54 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    if (elProgramas) elProgramas.textContent = (data.programas || []).length;
     if (elEventos) elEventos.textContent = (data.eventos || []).length;
-    if (elMentorias) elMentorias.textContent = (data.mentorias || []).length;
+  }
+
+  // Encadeia GET /acompanha/aluno/:id → GET /mentores/:id → GET /usuarios/:id para
+  // exibir o mentor vinculado ao aluno. Se não houver vínculo ou alguma chamada
+  // falhar, a seção permanece oculta e a página não quebra.
+  async function carregarMentorVinculado(id) {
+    const secao = document.getElementById("secaoMentorPerfil");
+    if (!secao) return;
+
+    try {
+      const acompanhaRes = await fetch("/acompanha/aluno/" + id);
+      if (!acompanhaRes.ok) return;
+
+      const vinculos = await acompanhaRes.json();
+      if (!Array.isArray(vinculos) || vinculos.length === 0) return;
+
+      const idMentor = vinculos[0].id_mentor;
+      if (!idMentor) return;
+
+      // Mentor (especialidade, disponibilidade) e usuário (nome, foto) em paralelo
+      const [mentorRes, usuarioRes] = await Promise.all([
+        fetch("/mentores/" + idMentor),
+        fetch("/usuarios/" + idMentor),
+      ]);
+
+      if (!mentorRes.ok || !usuarioRes.ok) return;
+
+      const mentor = await mentorRes.json();
+      const usuario = await usuarioRes.json();
+
+      const elNome = document.getElementById("mentorPerfilNome");
+      const elEsp = document.getElementById("mentorPerfilEspecialidade");
+      const elDisp = document.getElementById("mentorPerfilDisponibilidade");
+      const elFoto = document.getElementById("mentorPerfilFoto");
+
+      if (elNome) elNome.textContent = usuario.nome || "Não informado";
+      if (elEsp) elEsp.textContent = mentor.especialidade || "Não informada";
+      if (elDisp) elDisp.textContent = mentor.disponibilidade || "Não informada";
+      if (elFoto && usuario.foto_url) {
+        elFoto.src = usuario.foto_url;
+      }
+
+      secao.style.display = "";
+    } catch (error) {
+      console.error("Erro ao carregar mentor vinculado:", error);
+      // Mantém a seção oculta; a página continua funcional.
+    }
   }
 
   // Renderiza a lista de programas e eventos do histórico do aluno com badges de status
@@ -193,6 +238,8 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("perfilEstado").textContent = aluna.estado;
 
     document.getElementById("perfilPrograma").textContent = aluna.programa;
+    const elProgramaAtual = document.getElementById("perfilProgramaAtual");
+    if (elProgramaAtual) elProgramaAtual.textContent = aluna.programa;
     document.getElementById("perfilDataIngresso").textContent = formatarData(
       aluna.dataIngresso,
     );
