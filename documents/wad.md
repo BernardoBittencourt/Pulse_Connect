@@ -56,7 +56,7 @@ Figura 1: 5 Forças de Porter
 
 A análise a seguir aplica o modelo das 5 Forças de Porter ao contexto da Pulse Mais, identificando como cada força incide sobre a sustentabilidade da instituição e como a plataforma web em desenvolvimento atua na mitigação das pressões competitivas mapeadas.
 
-A rivalidade entre concorrentes é média. O segmento apresenta crescimento e intensificação competitiva, com organizações como Reprograma, Instituto PROA, Laboratória e PrograMaria disputando financiadores, mentores e visibilidade. A Pulse Mais se diferencia por seu método próprio que integra aulas interativas, mentorias executivas e bolsas, além de histórico comprovado de empregabilidade, diferencial que a plataforma web torna visível por meio de dashboards de impacto auditáveis, reforçando a vantagem competitiva da instituição em disputas por aporte (ABSTARTUPS, 2023).
+A rivalidade entre concorrentes é média. O segmento apresenta crescimento e intensificação competitiva, com organizações como Reprograma, Instituto PROA, Laboratória e PrograMaria disputando financiadores, mentores e visibilidade. A Pulse Mais se diferencia por seu método próprio que integra aulas interativas, mentorias executivas e bolsas, além de histórico comprovado de empregabilidade, diferencial que a plataforma web torna visível por meio de dashboards de impacto auditáveis, reforçando a vantagem competitiva da instituição em disputas por aporte (ABSTARTUPS, 2022; McKinsey, 2020).
 
 A ameaça de novos entrantes é média. Apesar da baixa barreira operacional para criação de programas educacionais, fatores como reputação institucional, rede de mentores, parcerias com empresas e validação pedagógica funcionam como barreiras relevantes. O avanço de iniciativas ESG financiadas por grandes empresas tende a elevar essa ameaça (PORTER, 2008).
 
@@ -3842,7 +3842,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - email é UNIQUE
 - cpf é UNIQUE
 
-**coordenador** (<u>id_usuario</u>, area)
+**coordenador** (<u>id_usuario</u>, area, telefone, cargo, data_admissao, cidade_nascimento, estado_nascimento)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 
@@ -3867,7 +3867,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_indicador → indicador(id_indicador)
 - id_aluno → aluno(id_usuario)
 
-**atividade** (<u>id_atividade</u>, status, id_programa)
+**atividade** (<u>id_atividade</u>, nome, descricao, data_entrega, id_programa)
 
 - id_programa → programa(id_programa)
 
@@ -3978,9 +3978,11 @@ CREATE TABLE indicador (
 
 -- Tabela atividade: atividades vinculadas ao programa
 CREATE TABLE atividade (
-  id_atividade SERIAL      PRIMARY KEY,
-  status       VARCHAR(20) NOT NULL,
-  id_programa  INT         NOT NULL,
+  id_atividade  SERIAL        PRIMARY KEY,
+  nome          VARCHAR(100)  NOT NULL,
+  descricao     TEXT,
+  data_entrega  DATE          NOT NULL,
+  id_programa   INT           NOT NULL,
   CONSTRAINT fk_atividade_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE
 );
@@ -4009,8 +4011,13 @@ CREATE TABLE mentoria (
 
 -- Tabela coordenador: perfil de coordenador ligado ao usuario
 CREATE TABLE coordenador (
-  id_usuario INT           PRIMARY KEY,
-  area       VARCHAR(100)  NOT NULL,
+  id_usuario          INT           PRIMARY KEY,
+  area                VARCHAR(100)  NOT NULL,
+  telefone            VARCHAR(20),
+  cargo               VARCHAR(100),
+  data_admissao       DATE,
+  cidade_nascimento   VARCHAR(100),
+  estado_nascimento   VARCHAR(2),
   CONSTRAINT fk_coordenador_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT
 );
@@ -4356,7 +4363,7 @@ Em síntese, as consultas 1 a 14 cobrem: prevenção de duplicidades em cadastro
 
 A documentação completa e navegável de todos os endpoints da API está disponível de duas formas:
 
-- **Versão estática (para leitura rápida):** [`api-docs.html`](api-docs.html) — cópia HTML pronta para ser baixada ou aberta direto no navegador, sem precisar rodar o servidor. Após o clone do repositório, basta abrir o arquivo localmente (`open documents/api-docs.html` no macOS ou duplo-clique no Finder/Explorer).
+- **Versão estática (para leitura rápida):** [`api-docs.html`](others/api-docs.html) — cópia HTML pronta para ser baixada ou aberta direto no navegador, sem precisar rodar o servidor. Após o clone do repositório, basta abrir o arquivo localmente (`open documents/others/api-docs.html` no macOS ou duplo-clique no Finder/Explorer).
 - **Versão dinâmica (servida pelo Express):** rota **`GET /docs`** da própria aplicação. Para acessar, rode `npm run dev` e abra `http://localhost:3000/docs` no navegador.
 
 Ambas as versões são renderizadas a partir do arquivo [`src/docs/apiDocs.ts`](../src/docs/apiDocs.ts) e exibem, para cada endpoint: método HTTP, endereço, headers relevantes, parâmetros (path/query), formato do body de request, formato do body de resposta, todos os status codes possíveis e os RF/RN vinculados. A versão estática deve ser regenerada manualmente após mudanças no `apiDocs.ts` rodando o comando:
@@ -5650,7 +5657,7 @@ Embora distintos em modelo de atuação e origem de financiamento, os dois segme
 
 O público-alvo da aplicação é composto por dois grupos com perfis distintos e necessidades complementares. O grupo de usuários primários reúne profissionais da equipe gestora da Pulse Mais, como coordenadores de projetos, residentes em São Paulo, com familiaridade básica com sistemas digitais e rotina centrada em planilhas e conversas de WhatsApp. Sem sistema centralizado, o registro de alunos se fragmenta entre fontes desconexas, gerando retrabalho constante, perda de rastreabilidade das trajetórias e dificuldade na identificação precoce de evasão. Esses usuários esperam uma plataforma que centralize cadastros, consolide indicadores de impacto e disponibilize filtros avançados de busca por perfil.
 
-O grupo de usuários secundários compreende estudantes e ex-alunos, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, contexto em que, segundo a Agência IBGE de Notícias (IBGE, 2023), um em cada cinco jovens de 15 a 29 anos não estudava nem estava ocupado, índice mais elevado entre os de menor renda. Sem acesso direto às próprias informações, esses usuários dependem de terceiros para acompanhar sua trajetória, desconhecem seu histórico de atividades e carecem de visibilidade sobre sua evolução no programa. Esperam um portal próprio para consultar seu histórico, acompanhar seu progresso e manter registro autônomo de sua trajetória. A combinação desses perfis torna imperativo que o sistema opere como única fonte de verdade institucional, respondendo à demanda operacional da gestão e restituindo ao participante controle sobre seu próprio desenvolvimento.
+O grupo de usuários secundários compreende estudantes e ex-alunos, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, contexto em que, segundo a Agência IBGE de Notícias (IBGE, 2022), um em cada cinco jovens de 15 a 29 anos não estudava nem estava ocupado, índice mais elevado entre os de menor renda. Sem acesso direto às próprias informações, esses usuários dependem de terceiros para acompanhar sua trajetória, desconhecem seu histórico de atividades e carecem de visibilidade sobre sua evolução no programa. Esperam um portal próprio para consultar seu histórico, acompanhar seu progresso e manter registro autônomo de sua trajetória. A combinação desses perfis torna imperativo que o sistema opere como única fonte de verdade institucional, respondendo à demanda operacional da gestão e restituindo ao participante controle sobre seu próprio desenvolvimento.
 
 ## 6.4 Posicionamento
 
@@ -5795,9 +5802,9 @@ GIFE — GRUPO DE INSTITUTOS, FUNDAÇÕES E EMPRESAS. **Censo GIFE 2025**. São 
 
 HOLONIQ. **2025 Latin America EdTech 100**. [s.l.: s.n.], 2025. Disponível em: https://www.holoniq.com/notes/2025-latin-america-edtech-100. Acesso em: 2 jun. 2026.
 
-IBGE — INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. **Um em cada cinco brasileiros com 15 a 29 anos não estudava e nem estava ocupado em 2023**. Rio de Janeiro: Agência IBGE de Notícias, 2023. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/38542-um-em-cada-cinco-brasileiros-com-15-a-29-anos-nao-estudava-e-nem-estava-ocupado-em-2022. Acesso em: 2 jun. 2026.
-
 IBGE — INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. **Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua): desocupação**. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html. Acesso em: 2 jun. 2026.
+
+IBGE — INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. **Um em cada cinco brasileiros com 15 a 29 anos não estudava e nem estava ocupado em 2022**. Rio de Janeiro: Agência IBGE de Notícias, 2022. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/38542-um-em-cada-cinco-brasileiros-com-15-a-29-anos-nao-estudava-e-nem-estava-ocupado-em-2022. Acesso em: 2 jun. 2026.
 
 IMARC GROUP. **Brazil EdTech Market Size, Share, Trends and Forecast by Segment and Region, 2026-2034**. [s.l.: s.n.], 2025. Disponível em: https://www.imarcgroup.com/brazil-edtech-market. Acesso em: 2 jun. 2026.
 

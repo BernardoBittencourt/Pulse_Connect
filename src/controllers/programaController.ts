@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { asyncHandler } from '../helpers/asyncHandler';
 import * as svc from '../services/programaService';
+import { supabase } from '../db/supabaseClient';
 
 /**
  * GET /programas — lista todos os programas.
@@ -47,4 +48,27 @@ export const atualizar = asyncHandler(async (req: Request, res: Response) => {
 export const deletar = asyncHandler(async (req: Request, res: Response) => {
   await svc.deletarPrograma(Number(req.params.id));
   res.status(204).send();
+});
+
+export const listarAulas = asyncHandler(async (req: Request, res: Response) => {
+  const idPrograma = Number(req.params.id);
+  const { data, error } = await supabase
+    .from('aula')
+    .select('*')
+    .eq('id_programa', idPrograma)
+    .order('numero');
+  if (error) throw error;
+  res.json(data ?? []);
+});
+
+export const criarAula = asyncHandler(async (req: Request, res: Response) => {
+  const idPrograma = Number(req.params.id);
+  const { numero, titulo, data_aula } = req.body;
+  const { data, error } = await supabase
+    .from('aula')
+    .insert({ id_programa: idPrograma, numero, titulo, data_aula })
+    .select()
+    .single();
+  if (error) throw error;
+  res.status(201).json(data);
 });
