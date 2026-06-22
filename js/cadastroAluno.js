@@ -63,6 +63,45 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // ---- Seção condicional de Mentoria ----
+  const selectPrograma   = document.getElementById('programa');
+  const secaoMentoria    = document.getElementById('secaoMentoria');
+  const selectMentor     = document.getElementById('mentorVinculado');
+  let mentoresCarregados = false;
+
+  // Busca os mentores ativos na API e popula o select (apenas uma vez).
+  async function carregarMentores() {
+    if (mentoresCarregados) return;
+    try {
+      const response = await fetch('/mentores');
+      if (!response.ok) throw new Error('Falha ao carregar mentores');
+      const mentores = await response.json();
+
+      mentores.forEach(function(mentor) {
+        const option = document.createElement('option');
+        option.value = mentor.id_usuario;
+        option.textContent = mentor.nome || `Mentor #${mentor.id_usuario}`;
+        selectMentor.appendChild(option);
+      });
+      mentoresCarregados = true;
+    } catch (error) {
+      console.error('Erro ao carregar mentores:', error);
+    }
+  }
+
+  // Exibe/oculta a seção de mentor conforme o programa selecionado.
+  if (selectPrograma) {
+    selectPrograma.addEventListener('change', function() {
+      if (this.value === 'Programa de Mentoria') {
+        secaoMentoria.style.display = '';
+        carregarMentores();
+      } else {
+        secaoMentoria.style.display = 'none';
+        if (selectMentor) selectMentor.value = '';
+      }
+    });
+  }
+
   // Configura o ícone, as cores e o texto do botão do modal conforme o tipo (sucesso ou erro)
   function mostrarFeedback(tipo, titulo, mensagem) {
     sucessoNoCadastro = (tipo === 'sucesso');
@@ -143,7 +182,8 @@ document.addEventListener('DOMContentLoaded', function() {
       escolaridade:         formData.get('escolaridade'),
       status_profissional:  formData.get('statusProfissional'),
       observacoes:          formData.get('observacoes'),
-      foto_url:             base64Foto
+      foto_url:             base64Foto,
+      id_mentor_vinculado:  formData.get('mentorVinculado') || null
     };
 
     try {
