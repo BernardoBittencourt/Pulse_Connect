@@ -1,6 +1,4 @@
-﻿@import url('../css/global.css');
-
-/* Cabeçalho da página */
+﻿/* Cabeçalho da página */
 .page-header {
   margin-left: 48px;
   margin-right: 48px;
@@ -201,91 +199,6 @@
   margin-top: 24px;
   display: flex;
   gap: 12px;
-}
-
-/* Modal com header azul */
-.modal-azul {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.modal-azul.aberto {
-  opacity: 1;
-  pointer-events: all;
-}
-
-.modal-azul__content {
-  background: var(--color-white);
-  border-radius: var(--radius-lg);
-  max-width: 520px;
-  width: 90%;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
-  transform: translateY(20px);
-  transition: transform 0.3s ease;
-  overflow: hidden;
-}
-
-.modal-azul.aberto .modal-azul__content {
-  transform: translateY(0);
-}
-
-.modal-azul__header {
-  background: var(--color-primary);
-  padding: 20px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.modal-azul__header h3 {
-  color: var(--color-white);
-  font-size: 16px;
-  font-weight: 700;
-  margin: 0;
-}
-
-.modal-azul__fechar {
-  background: rgba(255, 255, 255, 0.18);
-  border: none;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  cursor: pointer;
-  color: var(--color-white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s;
-  flex-shrink: 0;
-}
-
-.modal-azul__fechar:hover {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.modal-azul__fechar svg {
-  width: 16px;
-  height: 16px;
-}
-
-.modal-azul__body {
-  padding: 24px 24px 28px;
-}
-
-.modal-azul__actions {
-  display: flex;
-  gap: 12px;
-  justify-content: flex-end;
-  margin-top: 20px;
 }
 
 /* Responsivo */
