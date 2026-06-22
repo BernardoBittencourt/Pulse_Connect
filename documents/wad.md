@@ -2,8 +2,6 @@
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
-
 ## Nome do Grupo
 
 #### Nomes dos integrantes do grupo
@@ -104,7 +102,7 @@ Considera-se a solução bem-sucedida quando: (i) o tempo médio de consulta ao 
 
 Aplicado ao contexto da Pulse Mais, o Value Proposition Canvas conecta cada funcionalidade da aplicação web às dores concretas dos dois perfis de usuários envolvidos: a equipe gestora (usuário primário) e o jovem participante (usuário secundário). A análise a seguir parte da equipe gestora, núcleo operacional do sistema, e em seguida amplia a perspectiva para o jovem, cuja participação ativa sustenta a saúde do ecossistema da SSOT.
 
-### Proposta de Valor:
+#### Proposta de Valor:
 
 <figure style="text-align: center; margin: 1.5rem auto;">
   <p style="margin: 0 0 0.5rem;">
@@ -146,7 +144,7 @@ Relatórios de impacto fáceis: Relatórios que trazem impacto e que se montam a
 
 Decisões por dados: Dados históricos reais para embasar decisões, como, por exemplo, qual turma teve mais evasão, qual tipo de mentoria se correlaciona com empregabilidade ou onde vale investir mais atenção.
 
-### Perfil do Cliente:
+#### Perfil do Cliente:
 
 **Tarefas do Cliente:**
 
@@ -284,7 +282,7 @@ Portanto, baseado na matriz de riscos apresentada, é possível concluir que a a
 
 ## 2.2. Personas (sprint 1)
 
-#### Persona 1:
+### Persona 1:
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -303,13 +301,13 @@ Portanto, baseado na matriz de riscos apresentada, é possível concluir que a a
 
 ---
 
-### Contexto
+#### Contexto
 
 Camila é coordenadora de projetos e relacionamento e acompanha a jornada dos alunos desde a seleção até a empregabilidade. No dia a dia, gerencia frequência, eventos e históricos consolidando dados manualmente em planilhas. É organizada e orientada a resultados, mas enfrenta dificuldades recorrentes com informações dispersas e retrabalho operacional que comprometem a eficiência do seu trabalho.
 
 ---
 
-### Dores
+#### Dores
 
 As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
 
@@ -322,7 +320,7 @@ As dores se tratam das principais dificuldades, frustrações e obstáculos enfr
 
 ---
 
-### Objetivos
+#### Objetivos
 
 Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
 
@@ -334,7 +332,7 @@ Os objetivos representam os resultados que a persona deseja alcançar e as metas
 
 ---
 
-### Necessidades
+#### Necessidades
 
 As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
 
@@ -346,7 +344,7 @@ As necessidades dizem respeito aos requisitos práticos e funcionais esperados d
 
 ---
 
-### Sobre o Usuário
+#### Sobre o Usuário
 
 O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
 
@@ -360,7 +358,7 @@ Camila representa uma profissional comprometida com o sucesso dos alunos e com a
 
 ---
 
-#### Persona 2: Luana (Aluna ativa)
+### Persona 2: Luana (Aluna ativa)
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -379,13 +377,13 @@ Camila representa uma profissional comprometida com o sucesso dos alunos e com a
 
 ---
 
-### Contexto
+#### Contexto
 
 Luana é uma estudante engajada que está em busca da sua primeira oportunidade na área de tecnologia. Atualmente, enfrenta dificuldades por não ter suas informações de trajetória centralizadas, o que torna o acompanhamento do seu progresso mais complexo e cansativo.
 
 ---
 
-### Dores
+#### Dores
 
 As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
 
@@ -396,7 +394,7 @@ As dores se tratam das principais dificuldades, frustrações e obstáculos enfr
 
 ---
 
-### Objetivos
+#### Objetivos
 
 Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
 
@@ -407,7 +405,7 @@ Os objetivos representam os resultados que a persona deseja alcançar e as metas
 
 ---
 
-### Necessidades
+#### Necessidades
 
 As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
 
@@ -419,7 +417,7 @@ As necessidades dizem respeito aos requisitos práticos e funcionais esperados d
 
 ---
 
-### Sobre o Usuário
+#### Sobre o Usuário
 
 O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
 
@@ -433,7 +431,7 @@ Luana representa uma jovem em início de carreira que busca clareza, direção e
 
 ---
 
-#### Persona 3: Pedro (Ex-Aluno)
+### Persona 3: Pedro (Ex-Aluno)
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption> 
@@ -452,13 +450,13 @@ Figura 8: Persona 3 - Ex-Aluno
 
 ---
 
-### Contexto
+#### Contexto
 
 Pedro é um desenvolvedor júnior que concluiu o programa da Pulse Mais há cerca de um ano. Foi o primeiro da família a ingressar no mercado de tecnologia e atualmente trabalha em uma startup de logística na Zona Leste. Busca continuar crescendo na carreira e sonha em cursar uma faculdade de Análise e Desenvolvimento de Sistemas.
 
 ---
 
-### Dores
+#### Dores
 
 As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
 
@@ -469,7 +467,7 @@ As dores se tratam das principais dificuldades, frustrações e obstáculos enfr
 
 ---
 
-### Objetivos
+#### Objetivos
 
 Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
 
@@ -480,7 +478,7 @@ Os objetivos representam os resultados que a persona deseja alcançar e as metas
 
 ---
 
-### Necessidades
+#### Necessidades
 
 As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
 
@@ -492,7 +490,7 @@ As necessidades dizem respeito aos requisitos práticos e funcionais esperados d
 
 ---
 
-### Sobre o Usuário
+#### Sobre o Usuário
 
 O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
 
@@ -504,7 +502,7 @@ O perfil do usuário apresenta características comportamentais e traços de per
 
 Pedro representa um jovem profissional em ascensão que, mesmo após concluir o programa, busca manter-se conectado à instituição que apoiou seu ingresso no mercado de tecnologia. Seu perfil evidencia a necessidade de soluções móveis, ágeis e centralizadas, que respeitem sua rotina intensa de trabalho e estudos extras e que permitam a continuidade do vínculo com a Pulse. Sua jornada é marcada pela superação e pelo desejo de crescimento contínuo, mas enfrenta desafios práticos como a conciliação entre trabalho, estudos e responsabilidades financeiras em casa, que podem ser amenizados com ferramentas mais conectadas e acessíveis.
 
-#### Persona 4: Fabrício (Mentor)
+### Persona 4: Fabrício (Mentor)
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -523,13 +521,13 @@ Pedro representa um jovem profissional em ascensão que, mesmo após concluir o 
 
 ---
 
-### Contexto
+#### Contexto
 
 Fabrício acompanha individualmente os alunos durante os projetos práticos do programa. Antes de cada sessão, busca informações sobre o jovem em planilhas ou com a coordenação, e frequentemente entra nas reuniões sem contexto suficiente. Suas observações pós-sessão ficam em anotações pessoais e raramente chegam à equipe de forma organizada, gerando perda de continuidade entre as mentorias realizadas.
 
 ---
 
-### Dores
+#### Dores
 
 As dores se tratam das principais dificuldades, frustrações e obstáculos enfrentados no dia a dia. Esses pontos evidenciam onde estão os problemas mais críticos e indicam oportunidades de melhoria. São elas:
 
@@ -541,7 +539,7 @@ As dores se tratam das principais dificuldades, frustrações e obstáculos enfr
 
 ---
 
-### Objetivos
+#### Objetivos
 
 Os objetivos representam os resultados que a persona deseja alcançar e as metas que orientam suas ações. Eles ajudam a direcionar soluções que realmente gerem valor. São eles:
 
@@ -553,7 +551,7 @@ Os objetivos representam os resultados que a persona deseja alcançar e as metas
 
 ---
 
-### Necessidades
+#### Necessidades
 
 As necessidades dizem respeito aos requisitos práticos e funcionais esperados de uma solução. Estão diretamente ligados às dores e indicam o que precisa ser atendido para melhorar a experiência. São elas:
 
@@ -565,7 +563,7 @@ As necessidades dizem respeito aos requisitos práticos e funcionais esperados d
 
 ---
 
-### Sobre o Usuário
+#### Sobre o Usuário
 
 O perfil do usuário apresenta características comportamentais e traços de personalidade que influenciam a forma como a persona interage com produtos e serviços. São elas:
 
@@ -710,7 +708,7 @@ As User Stories prioritárias (US01 a US05) foram analisadas segundo o critério
 
 ## 3.1. Requisitos do Sistema (sprints 1 a 5)
 
-# Minimundo — Sistema Pulse Mais
+### Minimundo — Sistema Pulse Mais
 
 A Pulse Mais é uma organização sem fins lucrativos que forma jovens de baixa renda para carreiras em tecnologia. Hoje, a gestão dos alunos é feita por meio de planilhas isoladas por projeto e ano, complementadas por conversas de WhatsApp, o que gera fragmentação dos dados, dependência da memória individual da equipe e dificulta a análise de impacto a longo prazo. Para resolver esse cenário, propõe-se o desenvolvimento de uma aplicação web que centralize todas as informações dos alunos e ex-alunos em um único banco de dados estruturado, atuando como a Single Source of Truth (SSOT) da instituição.
 
@@ -881,9 +879,9 @@ O diagrama de arquitetura está apresentado a seguir:
   </figcaption>
 </figure>
 
-### Descrição das camadas
+#### Descrição das camadas
 
-#### Controller
+##### Controller
 
 A camada **Controller** é responsável por receber as requisições enviadas pelo cliente, interpretar os parâmetros recebidos e encaminhar as solicitações para os serviços adequados. Além disso, atua no tratamento das respostas e retorno dos dados para a aplicação.
 
@@ -917,7 +915,7 @@ Suas principais responsabilidades incluem:
 
 ---
 
-#### Service
+##### Service
 
 A camada **Service** concentra as regras de negócio da aplicação, realizando o processamento das operações antes do acesso aos dados. Nessa camada são implementadas validações, regras específicas do domínio e processamento das funcionalidades do sistema.
 
@@ -951,7 +949,7 @@ Suas responsabilidades incluem:
 
 ---
 
-#### Repository
+##### Repository
 
 A camada **Repository** atua como intermediária entre a aplicação e o banco de dados, encapsulando operações de acesso e manipulação dos dados.
 
@@ -984,7 +982,7 @@ Suas principais responsabilidades incluem:
 
 ---
 
-#### Model
+##### Model
 
 A camada **Model** representa as entidades do domínio da aplicação, definindo a estrutura lógica dos dados utilizados pelo sistema.
 
@@ -1013,7 +1011,7 @@ Essas entidades são responsáveis por representar os objetos de negócio e seus
 
 ---
 
-### Justificativa da arquitetura adotada
+##### Justificativa da arquitetura adotada
 
 A utilização da arquitetura em camadas permite separar responsabilidades específicas dentro do sistema, tornando o desenvolvimento mais organizado e reduzindo o acoplamento entre componentes. Essa organização facilita a manutenção do código, a implementação de novas funcionalidades e futuras expansões da aplicação.
 
@@ -1168,7 +1166,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Fluxo principal    | O coordenador seleciona os destinatários, redige a mensagem ou convite e realiza o disparo diretamente pela plataforma |
 | Pós-condições      | O e-mail é enviado aos destinatários selecionados e o envio fica registrado no histórico da plataforma                 |
 
-#### UC11 — Consultar Perfil de Mentorando (RF013)
+### UC11 — Consultar Perfil de Mentorando (RF013)
 
 | Campo              | Descrição                                                                                                                                                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1179,7 +1177,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Restrição          | A visualização é estritamente somente leitura (RN16). Observações qualitativas de outros mentores não são exibidas ao perfil Mentor (RN14). Mentores não podem consultar perfis de alunos não vinculados a eles (RN15) |
 | Pós-condições      | Nenhuma alteração de dados é realizada. O caso de uso contempla apenas consulta                                                                                                                                        |
 
-#### UC12 — Cadastrar / Editar Mentor (RF011)
+### UC12 — Cadastrar / Editar Mentor (RF011)
 
 | Campo              | Descrição                                                                                                                                               |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1190,7 +1188,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 | Restrição          | A inativação de um mentor não remove seus dados do banco. O registro é marcado como inativo, preservando o histórico de mentorias oferecidas (RN12)     |
 | Pós-condições      | O mentor é registrado no banco e fica disponível para vinculação em mentorias e atribuição como responsável por mentorandos                             |
 
-#### UC13 — Importar Relatório de Mentoria (RF012)
+### UC13 — Importar Relatório de Mentoria (RF012)
 
 | Campo              | Descrição                                                                                                                                                                           |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1204,7 +1202,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-#### UC14 — Gerenciar Programas
+### UC14 — Gerenciar Programas
 
 | Campo              | Descrição                                                                                                                                       |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1217,7 +1215,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-#### UC15 — Gerenciar Eventos
+### UC15 — Gerenciar Eventos
 
 | Campo              | Descrição                                                                                                                                       |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1229,7 +1227,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-#### UC16 — Registrar Presença em Evento (RF002)
+### UC16 — Registrar Presença em Evento (RF002)
 
 | Campo              | Descrição                                                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -1242,7 +1240,7 @@ O diagrama representa os casos de uso do Sistema Pulse Mais, organizados por ato
 
 ---
 
-#### UC17 — Registrar Anotação Privada (RF012)
+### UC17 — Registrar Anotação Privada (RF012)
 
 | Campo              | Descrição                                                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -1580,7 +1578,7 @@ classDiagram
 > Por fim, a classe `Presenca` registra a frequência do aluno por aula, armazenando `id_aula`, `status` (`presente` ou `ausente`) e `registrado_em`. O relacionamento entre `Aluno` e `Presenca` é modelado como composição (`Aluno *-- Presenca`), pois cada registro de presença pertence exclusivamente ao aluno e não possui significado isoladamente. A combinação de aluno e aula é única, impedindo registros duplicados de frequência.
 
 
-### 3.2.3.1. Diagrama de Classes Arquitetural (sprint 3)
+#### 3.2.3.1. Diagrama de Classes Arquitetural (sprint 3)
 
 
 O Diagrama de Classes Arquitetural representa os componentes centrais das camadas **Controller**, **Service**, **Repository** e **Model/Entity** do backend, ilustrando as responsabilidades de cada camada e os vínculos de dependência entre elas. O diagrama apresenta cinco módulos principais — Aluno, Evento, Mentor, Mentoria e Programa — como representativos do padrão aplicado aos demais módulos do sistema.
@@ -2405,13 +2403,13 @@ _Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comun
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
-### Repository Pattern
+#### Repository Pattern
 
-#### Descrição
+##### Descrição
 
 O Repository Pattern é utilizado para separar a lógica de acesso aos dados das regras de negócio da aplicação. Esse padrão cria uma camada responsável exclusivamente pela comunicação com o banco de dados.
 
-#### Onde foi aplicado no projeto
+##### Onde foi aplicado no projeto
 
 No projeto, esse padrão foi aplicado na pasta `repositories`, composta por arquivos responsáveis pelas operações de persistência de cada entidade do sistema.
 
@@ -2437,19 +2435,19 @@ Exemplo:
 
 No arquivo `alunoRepository.ts`, funções como `findAll`, `findById`, `create`, `update` e `inactivate` realizam operações diretamente no banco de dados utilizando o Supabase.
 
-#### Justificativa
+##### Justificativa
 
 A adoção desse padrão foi necessária para evitar que Controllers e Services realizassem acesso direto ao banco de dados. Dessa forma, houve redução do acoplamento entre as camadas da aplicação, além de maior organização, reutilização de código e facilidade de manutenção.
 
 ---
 
-### Service Layer Pattern
+#### Service Layer Pattern
 
-#### Descrição
+##### Descrição
 
 O Service Layer Pattern é utilizado para centralizar as regras de negócio da aplicação em uma camada intermediária entre Controllers e Repositories.
 
-#### Onde foi aplicado no projeto
+##### Onde foi aplicado no projeto
 
 Esse padrão foi implementado na pasta `services`, responsável pelo processamento das regras de negócio.
 
@@ -2476,19 +2474,19 @@ Exemplo:
 
 No arquivo `alunoService.ts`, funções como `buscarAluno`, `criarAluno` e `deletarAluno` realizam validações e intermediam a comunicação com o repositório.
 
-#### Justificativa
+##### Justificativa
 
 A utilização da camada de serviços permitiu separar as regras de negócio do tratamento das requisições HTTP e do acesso aos dados. Isso tornou o sistema mais modular, organizado e reutilizável, além de facilitar futuras manutenções e testes.
 
 ---
 
-### asyncHandler (Higher-Order Function / Factory Pattern)
+#### asyncHandler (Higher-Order Function / Factory Pattern)
 
-#### Descrição
+##### Descrição
 
 O `asyncHandler` é utilizado para encapsular funções assíncronas dos Controllers e centralizar o tratamento de erros da aplicação.
 
-#### Onde foi aplicado no projeto
+##### Onde foi aplicado no projeto
 
 Esse padrão foi aplicado nos Controllers da aplicação.
 
@@ -2503,19 +2501,19 @@ export const listar = asyncHandler(async (_req: Request, res: Response) => {
 
 O `asyncHandler` recebe uma função assíncrona como parâmetro e retorna uma nova função já preparada para tratamento automático de exceções.
 
-#### Justificativa
+##### Justificativa
 
 A adoção desse padrão evitou repetição de blocos do tipo `try/catch` em todos os Controllers da aplicação. Com isso, o código ficou mais limpo, padronizado e de mais fácil manutenção.
 
 ---
 
-### Tratamento Centralizado de Erros (AppError)
+#### Tratamento Centralizado de Erros (AppError)
 
-#### Descrição
+##### Descrição
 
 Foi utilizada uma estrutura de erros personalizados para padronizar o tratamento de exceções da aplicação.
 
-#### Onde foi aplicado no projeto
+##### Onde foi aplicado no projeto
 
 No arquivo `alunoService.ts`, o sistema utiliza a classe `NotFoundError`, derivada de `AppError`, para lançar exceções quando um aluno não é encontrado.
 
@@ -2525,19 +2523,19 @@ Exemplo:
 if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
 ```
 
-#### Justificativa
+##### Justificativa
 
 Esse padrão foi adotado para centralizar o tratamento de erros da API, tornando as mensagens mais padronizadas e facilitando manutenção e depuração do sistema.
 
 ---
 
-### Princípios SOLID Aplicados
+#### Princípios SOLID Aplicados
 
-#### Single Responsibility Principle (SRP)
+##### Single Responsibility Principle (SRP)
 
 O princípio da Responsabilidade Única estabelece que cada módulo deve possuir apenas uma responsabilidade dentro do sistema.
 
-#### Aplicação no projeto
+##### Aplicação no projeto
 
 Esse princípio pode ser observado na divisão da arquitetura em camadas:
 
@@ -2551,7 +2549,7 @@ Por exemplo:
 - o `alunoService.ts` processa regras de negócio e validações;
 - o `alunoRepository.ts` executa operações no banco utilizando o Supabase.
 
-#### Benefícios
+##### Benefícios
 
 A aplicação do SRP reduziu o acoplamento entre as camadas e tornou o sistema mais organizado, reutilizável e de fácil manutenção.
 
@@ -2794,7 +2792,7 @@ Esta seção apresenta os fluxos de ação dos wireframes de baixa fidelidade de
 
 ---
 
-### Wireframe Usuário Primário (Coordenadora)
+#### Wireframe Usuário Primário (Coordenadora)
 
 O Usuário Primário do sistema é a Coordenadora de Projetos, representada pela persona Camila Rocha, responsável principalmente pela gestão e cadastro dos alunos da Pulse Mais.
 
@@ -2817,7 +2815,7 @@ Após a conclusão das ações de cadastrar ou deletar, o fluxo retorna automati
 
 ---
 
-### Wireframe Aluno Ativo
+#### Wireframe Aluno Ativo
 
 O perfil de Aluno Ativo representa o jovem matriculado e em participação corrente nos programas da Pulse Mais, conforme descrito pela persona Luana.
 
@@ -2840,7 +2838,7 @@ A tela **Perfil do Aluno** permite que o Aluno Ativo mantenha seus dados cadastr
 
 ---
 
-### Wireframe Ex-Aluno
+#### Wireframe Ex-Aluno
 
 O perfil de Ex-Aluno representa o jovem que concluiu o programa Pulse Mais e mantém vínculo com a instituição por meio da rede de talentos, conforme descrito pela persona Pedro.
 
@@ -2885,7 +2883,7 @@ A paleta da plataforma é dividida em três grupos: cores primárias (identidade
 
 
 
-### Cores Primárias
+#### Cores Primárias
 
 As cores primárias derivam diretamente da identidade visual da Pulse Mais e estruturam toda a hierarquia cromática da interface.
 
@@ -2894,7 +2892,7 @@ As cores primárias derivam diretamente da identidade visual da Pulse Mais e est
 | `color-primary` | `#003870` | Cor institucional principal. Usada em cabeçalhos, títulos de seção, botões primários, sidebar, logotipo e elementos de destaque de alta prioridade. Transmite seriedade, confiança e profissionalismo.                                         |
 | `color-accent`  | `#25B057` | Verde institucional da Pulse Mais. Usada em botões de confirmação/sucesso, indicadores de presença, badges de status ativo, barras de progresso, gráficos e chamadas de ação secundárias. Transmite progresso, impacto positivo e crescimento. |
 
-### Cores de Superfície
+#### Cores de Superfície
 
 Definem o fundo e a estrutura visual das telas, criando as camadas de profundidade da interface.
 
@@ -2904,14 +2902,14 @@ Definem o fundo e a estrutura visual das telas, criando as camadas de profundida
 | `color-surface-gray`  | `#F5F5F5` | Fundo geral das páginas internas (área de trabalho). Cria separação visual entre o fundo e os cards brancos sobrepostos. |
 | `color-border`        | `#DDDDDD` | Bordas de campos de formulário, divisores de seção, separadores entre sidebar e conteúdo, linhas de tabela.              |
 
-### Cores de Texto
+#### Cores de Texto
 
 | Token                  | Hex       | Aplicação                                                                                                                                              |
 | ---------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `color-text-primary`   | `#1E293B` | Texto principal em todo o corpo da aplicação: labels de formulário, conteúdo de cards, linhas de tabela, descrições. Alto contraste para legibilidade. |
 | `color-text-secondary` | `#6B7280` | Texto de suporte: placeholders, legendas, metadados, datas, rótulos secundários. Hierarquia visual de informação.                                      |
 
-### Cores Semânticas
+#### Cores Semânticas
 
 Usadas exclusivamente para comunicar estados do sistema, feedback ao usuário e níveis de alerta. Não devem ser reutilizadas para fins decorativos.
 
@@ -2921,7 +2919,7 @@ Usadas exclusivamente para comunicar estados do sistema, feedback ao usuário e 
 | `color-danger`    | `#DC2626` | Ações destrutivas (botão "Remover", "Excluir"), badges de ausência na frequência, alertas críticos, estado de erro em formulários. Sempre acompanhada de texto explicativo, nunca sozinha. |
 | `color-warning`   | `#F59E0B` | Badge de status "Pendente", alertas moderados, indicadores de atenção que não chegam a ser críticos.                                                                                       |
 
-### Regras de aplicação de cor
+#### Regras de aplicação de cor
 
 - **Sobre fundo `#003870`:** usar texto branco (`#FFFFFF`) para garantir contraste adequado.
 - **Sobre fundo `#25B057`:** usar texto branco (`#FFFFFF`) para garantir legibilidade.
@@ -2937,7 +2935,7 @@ Usadas exclusivamente para comunicar estados do sistema, feedback ao usuário e 
 
 ### 3.4.2. Tipografia
 
-A plataforma utiliza exclusivamente a família tipográfica Inter em toda a interface, com `system-ui` e `sans-serif` como fallbacks para garantir renderização em qualquer ambiente.
+A plataforma utiliza exclusivamente a família tipográfica Poppins em toda a interface, com `system-ui` e `sans-serif` como fallbacks para garantir renderização em qualquer ambiente.
 
 ```css
 font-family: "Poppins", system-ui, sans-serif;
@@ -2945,7 +2943,7 @@ font-family: "Poppins", system-ui, sans-serif;
 
 Poppins foi escolhida por sua excelente legibilidade em telas de baixa e alta resolução, ampla variedade de pesos disponíveis e presença consolidada em interfaces de produtos digitais. Seu design neutro e geométrico é compatível com a seriedade institucional da Pulse Mais e com a clareza necessária em uma plataforma de gestão de dados.
 
-### Escala tipográfica
+#### Escala tipográfica
 
 A escala foi definida a partir dos padrões observados nas telas e organiza os textos em seis níveis hierárquicos:
 
@@ -2958,7 +2956,7 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 | **Body**    | 13–14px | 500–600    | `#1E293B`  | Texto principal de interface: conteúdo de cards, linhas de tabela, descrições, labels de formulário. Peso 600 para labels; 500 para conteúdo. |
 | **Caption** | 11–12px | 500–600    | `#6B7280`  | Metadados, legendas, texto de suporte, badges de status. Nunca abaixo de 11px para manter legibilidade.                                       |
 
-### Pesos utilizados
+#### Pesos utilizados
 
 | Peso      | Valor numérico | Uso                                                                      |
 | --------- | -------------- | ------------------------------------------------------------------------ |
@@ -2969,7 +2967,7 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 
 > **Nota:** a plataforma não utiliza peso Regular (400) isolado para conteúdo de alta importância. O mínimo para texto de interface é Medium (500), o que aumenta a legibilidade em telas de menor resolução e em contextos de baixa luminosidade.
 
-### Aplicações tipográficas por contexto
+#### Aplicações tipográficas por contexto
 
 **Tela de login:**
 
@@ -2991,7 +2989,7 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 - Conteúdo de célula de tabela → 13–14px / 500 / `#1E293B`
 - Badge de status → 11px / 600 / cor semântica correspondente
 
-### Hierarquia visual em prática
+#### Hierarquia visual em prática
 
 ```
 32px Bold  → Display (telas de entrada)
@@ -3005,7 +3003,7 @@ A escala foi definida a partir dos padrões observados nas telas e organiza os t
 
 A progressão de tamanhos cria uma hierarquia visual onde o olho do usuário percorre a tela do maior para o menor, encontrando naturalmente o ponto de entrada certo em cada contexto.
 
-### Aplicações práticas dos tokens em componentes
+#### Aplicações práticas dos tokens em componentes
 
 Esta subseção materializa as regras acima em componentes concretos, funcionando como referência rápida para implementação.
 
@@ -3191,7 +3189,7 @@ Login
 
 ---
 
-## 3.5.1 Protótipo de Alta Fidelidade Coordenador
+### 3.5.1 Protótipo de Alta Fidelidade Coordenador
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
@@ -3237,7 +3235,7 @@ Tela dedicada ao acompanhamento de frequência de um aluno específico, exibindo
 **9. Tela: Modal de Exclusão de Perfil**
 Modal de confirmação exibido quando o coordenador aciona a exclusão de um aluno, com mensagem de alerta e botões de cancelar e deletar. Garante que a ação seja intencional e evita exclusões acidentais de registros.
 
-## 3.5.2 Protótipo de Alta Fidelidade Ex-Aluno
+### 3.5.2 Protótipo de Alta Fidelidade Ex-Aluno
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -3269,13 +3267,13 @@ Página que reúne vagas de emprego, novos programas e oportunidades do ecossist
 **5. Tela: Conquistas e Certificados**
 Página que exibe a trajetória completa do ex-aluno na Pulse Mais por meio de uma linha do tempo (Conectado, Capacitado, Transformado, Monitoria) e lista os certificados obtidos em cada etapa, com descrição e botão para baixar o PDF de cada um. Permite que o ex-aluno acesse e compartilhe suas conquistas de forma centralizada.
 
-## 3.5.3 Protótipo de Alta Fidelidade Aluno Ativo
+### 3.5.3 Protótipo de Alta Fidelidade Aluno Ativo
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-   Wireframe Desktop Alta Fidelidade (Ex-Aluno)
+   Wireframe Desktop Alta Fidelidade (Aluno Ativo)
  </figcaption>
- <img src="../documents/others/assets/primeira-versao/paAlunoAtivo.png" alt="Wireframe Ex-Aluno" width="620">
+ <img src="../documents/others/assets/primeira-versao/paAlunoAtivo.png" alt="Wireframe Aluno Ativo" width="620">
  <figcaption>
    Fonte: Produção dos Autores (2026)
  </figcaption>
@@ -3298,11 +3296,11 @@ Exibe os dados cadastrais do aluno — nome completo, e-mail, telefone, endereç
 **4. Tela: Dashboard de Desempenho**
 Painel individual do aluno exibindo seu progresso ao longo da jornada na Pulse Mais. Apresenta barras de evolução para soft skills (Comunicação, Liderança, Trabalho em equipe, Resolução de problemas, Adaptabilidade) e hard skills com gráfico de barras por evento. Exibe também uma tabela de próximas atividades com nome, data, tipo e status de cada uma. Permite que o aluno acompanhe sua evolução de forma visual e se organize para as próximas etapas do programa
 
-## 3.5.4 Funcionalidades Não Prototipadas — Backlog de Design
+### 3.5.4 Funcionalidades Não Prototipadas — Backlog de Design
 
 Durante o desenvolvimento do protótipo de alta fidelidade, duas funcionalidades previstas no escopo da coordenadora não foram incluídas no fluxo navegável do Figma. Ambas estão documentadas abaixo como backlog de design, com escopo funcional definido para orientar a implementação visual em iterações futuras.
 
-### Gestão de Mentores
+#### Gestão de Mentores
 
 A Gestão de Mentores é uma funcionalidade voltada exclusivamente para o perfil da Coordenadora (Camila), responsável por cadastrar, editar e acompanhar os mentores vinculados à plataforma. Sua ausência no protótipo atual foi reconhecida pelo grupo e representa uma lacuna na jornada completa da coordenadora.
 
@@ -3317,7 +3315,7 @@ Listagem paginada dos mentores cadastrados, exibindo nome, especialidade, númer
 Formulário de registro de novo mentor ou edição de mentor existente, com campos de dados pessoais (nome, e-mail, telefone), dados profissionais (empresa, cargo, área de atuação) e configuração de disponibilidade para mentorias. Permite também a inserção de observações privadas visíveis apenas à coordenação.
 
 **3. Tela: Perfil do Mentor**
-## 3.5.4 Protótipo de Alta Fidelidade Mentor
+### 3.5.5 Protótipo de Alta Fidelidade Mentor
 
 <figure style="text-align: center; margin: 1.5rem auto;">
   <figcaption>
@@ -3502,7 +3500,7 @@ A modelagem apresentada é o que permite que o sistema deixe de ser apenas um re
 
 O Diagrama ER é como a "planta baixa" visual do nosso sistema. Ele mostra, através de tabelas e linhas, como todas as informações serão organizadas e conectadas no banco de dados. Ter esse mapeamento visual garante que o sistema funcione de forma rápida, sem erros e que a equipe de tecnologia saiba exatamente o que precisa ser construído, evitando falhas de comunicação
 
-### Diagrama
+#### Diagrama
 
 ```mermaid
 erDiagram
@@ -3721,102 +3719,102 @@ erDiagram
 
 ---
 
-### Domínio de Pessoas
+#### Domínio de Pessoas
 
-#### `usuario`
+##### `usuario`
 Ponto de entrada de todos no sistema. Qualquer pessoa — seja aluno, mentor ou coordenador — começa com um cadastro de `usuario`, que armazena as credenciais de acesso (`email`, `senha`) e dados de identificação pessoal (`nome`, `cpf`). O campo `id_usuario` é a chave primária que liga essa tabela às tabelas especializadas.
 
-#### `coordenador`
+##### `coordenador`
 Especialização de `usuario` para quem coordena programas. Além do vínculo com `usuario` via `id_usuario` (FK), armazena a `area` de atuação do coordenador dentro da ONG. Um coordenador pode gerenciar múltiplos programas e supervisionar múltiplos mentores.
 
-#### `mentor`
+##### `mentor`
 Especialização de `usuario` para quem realiza mentorias. O campo `id_usuario` é simultaneamente PK e FK, garantindo que cada mentor tenha exatamente um perfil de usuário. Armazena o `tipo_vinculo` (ex: voluntário, contratado), a `disponibilidade` de horários para facilitar agendamentos e o `id_coordenador` que indica qual coordenador supervisiona esse mentor.
 
-#### `aluno`
+##### `aluno`
 Especialização de `usuario` para os jovens atendidos pela ONG. Vincula-se a `usuario` via `id_usuario` (PK e FK simultâneos). O vínculo aluno-mentor não é mais um elo direto na tabela `aluno`: ele é resolvido pela tabela associativa `acompanha` (mentor + aluno + programa), permitindo que o acompanhamento ocorra no contexto de um programa específico. A tabela guarda ainda os atributos de perfil socioeconômico e, para o Portal do Ex-Aluno (RF005), os campos `empresa_atual`, `cargo_atual`, `area_interesse`, `disponibilidade_mentoria` e `data_formatura`.
 
 ---
 
-### Domínio de Educação
+#### Domínio de Educação
 
-#### `programa`
+##### `programa`
 É o curso principal oferecido pela ONG. Armazena o `titulo` e as datas de `inicio` e `fim`. O vínculo com indicadores e atividades é 1:N e fica registrado nas tabelas filhas (`indicador.id_programa` e `atividade.id_programa`), não em FKs de volta no próprio `programa`. Um programa é a estrutura-mãe que organiza atividades, eventos e mentorias.
 
-#### `atividade`
+##### `atividade`
 Representa as tarefas que compõem um programa. Cada atividade tem um `status` (ex: aberta, encerrada) e pertence a um programa via `id_programa` (FK). As atividades são o elemento mais granular de avaliação do esforço do aluno no dia a dia.
 
-#### `indicador`
+##### `indicador`
 Define os critérios de avaliação de qualidade de um programa. O campo `nome` descreve o que está sendo medido (ex: taxa de presença, nota média), `descricao` detalha o critério e `id_programa` vincula o indicador ao seu programa. Os indicadores são a base sobre a qual as avaliações são construídas.
 
-#### `mentoria`
+##### `mentoria`
 Representa uma sessão de mentoria. Armazena o `formato` (ex: online, presencial), o `tema` abordado, a `duracao` em minutos, a `data` da sessão e o `id_mentoria` como chave primária. Uma mesma mentoria pode ter múltiplos alunos participando.
 
-#### `evento`
+##### `evento`
 Representa aulas coletivas ou encontros do programa. Armazena o `nome` do evento, a `data`, o `local` e o `id_evento` como chave primária. Eventos são diferentes de mentorias por serem coletivos e não terem um mentor designado individualmente.
 
 ---
 
-### Domínio de Acompanhamento
+#### Domínio de Acompanhamento
 
-#### `anotacao_privada`
+##### `anotacao_privada`
 Espaço seguro para que mentores registrem observações sobre seus alunos. Os campos `conteudo_texto` e `data_registro` guardam o conteúdo e a data da anotação, enquanto `id_mentor` e `id_aluno` (ambos FK) identificam quem escreveu e sobre quem. Essas anotações são privadas e servem para monitorar a evolução técnica e emocional do jovem.
 
 ---
 
-### Domínio de Mercado de Trabalho
+#### Domínio de Mercado de Trabalho
 
-#### `historico_profissional`
+##### `historico_profissional`
 Tabela fundamental para medir o impacto real da ONG. Vinculada ao aluno via `id_aluno` (FK), registra cada experiência profissional com `data_inicio`, `data_fim`, `renda`, `cargo` e `empresa`. É com esses dados que a Pulse Mais prova, com números, que os jovens formados estão entrando no mercado de trabalho e aumentando sua renda.
 
-#### `oportunidade`
+##### `oportunidade`
 Catálogo de vagas, eventos, estágios e bolsas de estudo divulgados aos ex-alunos no Portal do Ex-Aluno (RF005). Armazena `titulo`, `empresa`, `tipo` (restrito a `Vaga`, `Evento`, `Estágio` ou `Bolsa de Estudo`), `modalidade`, `cidade`, `descricao`, `nivel`, `prazo`, `ativo` e `criado_em`. É uma entidade independente, sem chaves estrangeiras para as demais tabelas: funciona como mural de oportunidades consultado pelos egressos.
 
 ---
 
-### Domínio de Acompanhamento Acadêmico
+#### Domínio de Acompanhamento Acadêmico
 
-#### `presenca`
+##### `presenca`
 Registra a frequência do aluno por aula. Vinculada ao aluno via `id_aluno` (FK), guarda `id_aula` (identificador da aula), `status` (`presente` ou `ausente`) e `registrado_em`. A restrição de unicidade sobre o par `id_aluno` + `id_aula` impede registros duplicados de frequência para a mesma aula, viabilizando relatórios confiáveis de assiduidade.
 
 ---
 
-### Domínio de Controle
+#### Domínio de Controle
 
-#### `avaliacao`
+##### `avaliacao`
 Registra a avaliação de um aluno em um determinado indicador. O campo `nota` guarda a pontuação (validada na escala de 1 a 5 pela constraint `chk_avaliacao_nota`) e `data_avaliacao` registra o momento da avaliação. A tabela cruza duas entidades — `indicador` e `aluno` — via `id_indicador` e `id_aluno`, permitindo relatórios detalhados de desempenho e qualidade pedagógica.
 
 ---
 
-### Tabelas de Relacionamento (Laranjas — N:N com dados próprios)
+#### Tabelas de Relacionamento (Laranjas — N:N com dados próprios)
 
-#### `gerencia`
+##### `gerencia`
 Resolve o relacionamento muitos-para-muitos entre `coordenador` e `programa`: um coordenador pode gerenciar vários programas, e um programa pode ter mais de um coordenador responsável. A chave primária composta é formada por `id_coordenador` + `id_programa`.
 
-#### `matricula`
+##### `matricula`
 Relaciona alunos e programas, registrando o momento em que um jovem entra em um curso. Além da chave composta (`id_programa` + `id_aluno`), armazena o `status_conclusao` (ex: em andamento, concluído, evadido) e a `data_ingresso`. É com esses dados que a equipe detecta risco de evasão.
 
-#### `realiza_entrega`
+##### `realiza_entrega`
 Registra a entrega de uma atividade por um aluno. A chave composta (`id_atividade` + `id_aluno`) garante unicidade, e `data_entrega` permite acompanhar a pontualidade e o engajamento de cada jovem ao longo do programa.
 
-#### `participa_evento`
+##### `participa_evento`
 Relaciona alunos e eventos, registrando presença. O campo `presenca` (booleano) permite gerar relatórios de frequência que ajudam a identificar alunos com risco de abandono.
 
 ---
 
-### Tabelas de Relacionamento (Verdes — N:N simples)
+#### Tabelas de Relacionamento (Verdes — N:N simples)
 
-#### `acompanha`
+##### `acompanha`
 Liga cada mentor ao(s) aluno(s) que ele acompanha dentro de um programa específico. A chave composta (`id_mentor` + `id_aluno` + `id_programa`) permite que a coordenação saiba exatamente quem está apoiando quem e em qual contexto, viabilizando uma gestão clara da rede de mentoria.
 
-#### `realiza`
+##### `realiza`
 Associa mentores às sessões de mentoria que eles conduziram. A chave composta (`id_mentor` + `id_mentoria`) permite rastrear a produtividade e o histórico de cada mentor dentro do sistema.
 
-#### `participa_mentoria`
+##### `participa_mentoria`
 Registra quais alunos participaram de cada sessão de mentoria. A chave composta (`id_mentoria` + `id_aluno`) permite acompanhar a jornada do aluno nas mentorias ao longo do tempo.
 
 ---
 
-### Como tudo se conecta
+#### Como tudo se conecta
 
 O núcleo do sistema é o aluno. A tabela `aluno` se conecta a praticamente todas as outras: ela é matriculada em programas (`matricula`), entrega atividades (`realiza_entrega`), participa de mentorias (`participa_mentoria`) e eventos (`participa_evento`), é avaliada (`avaliacao`), recebe acompanhamento de um mentor (`acompanha`) e acumula um histórico profissional (`historico_profissional`). Esse hub central é o que permite à ONG ver a jornada completa de cada jovem em um único lugar.
 
@@ -3829,7 +3827,7 @@ O segundo eixo de conexão é o `programa`, que organiza as atividades, define o
 
 O modelo relacional é a representação lógica das tabelas do banco de dados, mostrando as colunas, chaves primárias, chaves estrangeiras e relacionamentos entre as entidades. Ele é a ponte entre o diagrama entidade-relacionamento (modelo conceitual) e o SQL real (modelo físico), traduzindo as entidades em tabelas e os relacionamentos em chaves estrangeiras e tabelas de junção.
 
-### Modelo Relacional:
+#### Modelo Relacional:
 
 **usuario** (<u>id_usuario</u>, nome, email\*, senha, cpf\*, foto_url)
 
@@ -3927,7 +3925,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - tipo ∈ {Vaga, Evento, Estágio, Bolsa de Estudo}
 - entidade independente, sem chaves estrangeiras
 
-### Modelo Físico:
+#### Modelo Físico:
 
 O modelo físico traduz o modelo relacional em DDL (Data Definition Language) PostgreSQL, especificando tipos de dados, restrições de integridade, chaves primárias compostas nas tabelas de junção e índices para as consultas mais frequentes.
 
@@ -5669,7 +5667,7 @@ A diferenciação apoia-se ainda em três ativos intangíveis que concorrentes g
 ## 6.5 Business Model Canvas
 
 <div style="text-align: center;">
-  <p><strong>Figura 34: Ameaças – Matriz de Risco</strong></p>
+  <p><strong>Figura 34: Business Model Canvas</strong></p>
 
   <img src="others/assets/bmc.png" alt="Matriz de Ameaças">
 
