@@ -50,6 +50,7 @@ document.addEventListener('DOMContentLoaded', function() {
         cidade: data.cidade_nascimento || '',
         estado: data.estado_nascimento || '',
         programa: data.programa_ingresso || 'Não informado',
+        estagioJornada: data.estagio_jornada || 'Conectado',
         dataIngresso: data.data_ingresso || '',
         escolaridade: data.escolaridade || 'Não informado',
         statusProfissional: data.status_profissional || 'Não informado',
@@ -181,6 +182,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('perfilEstado').textContent      = aluna.estado;
 
     document.getElementById('perfilPrograma').textContent    = aluna.programa;
+    document.getElementById('perfilEstagioJornada').textContent = aluna.estagioJornada;
     document.getElementById('perfilDataIngresso').textContent = formatarData(aluna.dataIngresso);
     document.getElementById('perfilEscolaridade').textContent = aluna.escolaridade;
     document.getElementById('perfilStatusProfissional').textContent = aluna.statusProfissional;
@@ -263,12 +265,17 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('perfilCidade').innerHTML = `<input type="text" id="editCidade" value="${aluna.cidade}" class="form-input-edit">`;
     document.getElementById('perfilEstado').innerHTML = `<input type="text" id="editEstado" value="${aluna.estado}" class="form-input-edit">`;
 
-    const progAtual = (aluna.programa || '').toLowerCase();
-    document.getElementById('perfilPrograma').innerHTML =
-      '<select id="editPrograma" class="form-input-edit">' +
-        '<option value="Conectado"'  + (progAtual.includes('conectado')  ? ' selected' : '') + '>Conectado</option>'  +
-        '<option value="Capacitado"' + (progAtual.includes('capacitado') ? ' selected' : '') + '>Capacitado</option>' +
-        '<option value="Transformado"' + (progAtual.includes('transformado') ? ' selected' : '') + '>Transformado</option>' +
+    // Programa de ingresso agora é texto livre (não mais restrito às 3 opções fixas)
+    document.getElementById('perfilPrograma').innerHTML = `<input type="text" id="editPrograma" value="${aluna.programa}" class="form-input-edit">`;
+
+    // Estágio na jornada é um dropdown separado com as 4 etapas do aluno
+    const estagioAtual = aluna.estagioJornada || 'Conectado';
+    const estagios = ['Conectado', 'Capacitado', 'Transformado', 'Mentor'];
+    document.getElementById('perfilEstagioJornada').innerHTML =
+      '<select id="editEstagioJornada" class="form-input-edit">' +
+        estagios.map(function (e) {
+          return '<option value="' + e + '"' + (estagioAtual === e ? ' selected' : '') + '>' + e + '</option>';
+        }).join('') +
       '</select>';
 
     document.getElementById('perfilDataIngresso').innerHTML = `<input type="date" id="editDataIngresso" value="${aluna.dataIngresso ? aluna.dataIngresso.split('T')[0] : ''}" class="form-input-edit">`;
@@ -287,6 +294,7 @@ document.addEventListener('DOMContentLoaded', function() {
       cidade_nascimento: document.getElementById('editCidade').value,
       estado_nascimento: document.getElementById('editEstado').value,
       programa_ingresso: document.getElementById('editPrograma').value,
+      estagio_jornada: document.getElementById('editEstagioJornada').value,
       data_ingresso: document.getElementById('editDataIngresso').value,
       escolaridade: document.getElementById('editEscolaridade').value,
       status_profissional: document.getElementById('editStatusProfissional').value,
@@ -318,6 +326,7 @@ document.addEventListener('DOMContentLoaded', function() {
         cidade: dadosAtualizados.cidade_nascimento,
         estado: dadosAtualizados.estado_nascimento,
         programa: dadosAtualizados.programa_ingresso,
+        estagioJornada: dadosAtualizados.estagio_jornada,
         dataIngresso: dadosAtualizados.data_ingresso,
         escolaridade: dadosAtualizados.escolaridade,
         statusProfissional: dadosAtualizados.status_profissional,
