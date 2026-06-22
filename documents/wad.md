@@ -3199,9 +3199,9 @@ Login
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Wireframe Desktop Alta Fidelidade (Coordenador)
+    Figura 18: Wireframe Desktop Alta Fidelidade (Coordenador)
   </figcaption>
-  <img src="../documents/others/assets/primeira-versao/paCoordenador.png" alt="Wireframe Coordenador" width="620">
+  <img src="../documents/others/assets/primeira-versao/paCoordenador.png" alt="Figura 18: Wireframe Desktop Alta Fidelidade (Coordenador)" width="620">
   <figcaption>
     Fonte: Produção dos Autores (2026)
   </figcaption>
@@ -3245,9 +3245,9 @@ Modal de confirmação exibido quando o coordenador aciona a exclusão de um alu
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-   Wireframe Desktop Alta Fidelidade (Ex-Aluno)
+   Figura 19: Wireframe Desktop Alta Fidelidade (Ex-Aluno)
  </figcaption>
- <img src="../documents/others/assets/primeira-versao/paExAluno.png" alt="Wireframe Ex-Aluno" width="620">
+ <img src="../documents/others/assets/primeira-versao/paExAluno.png" alt="Figura 19: Wireframe Desktop Alta Fidelidade (Ex-Aluno)" width="620">
  <figcaption>
    Fonte: Produção dos Autores (2026)
  </figcaption>
@@ -3277,9 +3277,9 @@ Página que exibe a trajetória completa do ex-aluno na Pulse Mais por meio de u
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-   Wireframe Desktop Alta Fidelidade (Ex-Aluno)
+   Figura 20: Wireframe Desktop Alta Fidelidade (Aluno Ativo)
  </figcaption>
- <img src="../documents/others/assets/primeira-versao/paAlunoAtivo.png" alt="Wireframe Ex-Aluno" width="620">
+ <img src="../documents/others/assets/primeira-versao/paAlunoAtivo.png" alt="Figura 20: Wireframe Desktop Alta Fidelidade (Aluno Ativo)" width="620">
  <figcaption>
    Fonte: Produção dos Autores (2026)
  </figcaption>
@@ -3325,9 +3325,9 @@ Formulário de registro de novo mentor ou edição de mentor existente, com camp
 
 <figure style="text-align: center; margin: 1.5rem auto;">
   <figcaption>
-    Wireframe Desktop Alta Fidelidade (Mentor)
+    Figura 21: Wireframe Desktop Alta Fidelidade (Mentor)
   </figcaption>
-  <img src="../documents/others/assets/primeira-versao/paMentor.png" alt="Wireframe Mentor" width="620">
+  <img src="../documents/others/assets/primeira-versao/paMentor.png" alt="Figura 21: Wireframe Desktop Alta Fidelidade (Mentor)" width="620">
   <figcaption>
     Fonte: Produção dos Autores (2026)
   </figcaption>
@@ -3395,7 +3395,9 @@ O Modelo ER é a representação conceitual da estrutura do banco de dados. Ele 
 No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fonte da Verdade" (SSOT). Sua função principal é eliminar a fragmentação de dados atualmente dispersos em planilhas e mensagens de WhatsApp , permitindo que a instituição tenha uma visão consolidada da jornada do jovem, desde o primeiro contato até a sua inserção no mercado de trabalho.
 
 <div align="center">
-  <img src="others/assets/modeloER_chen.png" alt="Modelo Entidade-Relacionamento — Notação Chen">
+  <p><strong>Figura 22: Modelo Entidade-Relacionamento — Notação Chen</strong></p>
+
+  <img src="others/assets/modeloER_chen.png" alt="Figura 22: Modelo Entidade-Relacionamento — Notação Chen">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
@@ -4586,7 +4588,7 @@ Antes do desenvolvimento das telas, foi definido o Guia de Estilos da aplicaçã
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 18: Guia de Estilos — Paleta de Cores e Tipografia
+Figura 23: Guia de Estilos — Paleta de Cores e Tipografia
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/guia-estilos.png" alt="Guia de Estilos da aplicação" width="620">
 <figcaption>
@@ -4644,7 +4646,7 @@ A tela de entrada da plataforma apresenta o formulário de autenticação com ca
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 19: Tela de Login
+Figura 24: Tela de Login
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/tela-login.png" alt="Tela de Login do PulseConnect" width="620">
 <figcaption>
@@ -4662,7 +4664,7 @@ A homepage do aluno apresenta uma saudação personalizada, um banner do program
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 20: Homepage — Aluno Ativo
+Figura 25: Homepage — Aluno Ativo
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/home-aluno.png" alt="Homepage do aluno ativo" width="620">
 <figcaption>
@@ -4679,7 +4681,7 @@ O dashboard de desempenho permite ao aluno acompanhar sua evolução ao longo do
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 21: Dashboard de Desempenho — Aluno Ativo
+Figura 26: Dashboard de Desempenho — Aluno Ativo
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/dashboard-aluno.png" alt="Dashboard do aluno ativo" width="620">
 <figcaption>
@@ -4693,7 +4695,7 @@ Tela de edição do perfil do aluno com campos para nome, e-mail, telefone, ende
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 22: Meu Perfil — Aluno Ativo
+Figura 27: Meu Perfil — Aluno Ativo
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/perfil-aluno.png" alt="Tela de perfil do aluno ativo" width="620">
 <figcaption>
@@ -4711,7 +4713,7 @@ A homepage do coordenador apresenta um panorama geral do desempenho e engajament
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 23: Homepage — Coordenador
+Figura 28: Homepage — Coordenador
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/home-coordenador.png" alt="Homepage do coordenador" width="620">
 <figcaption>
@@ -4725,7 +4727,7 @@ Tela de edição do perfil do coordenador com campos para nome completo, e-mail,
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 24: Meu Perfil — Coordenador
+Figura 29: Meu Perfil — Coordenador
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/perfil-coordenador.png" alt="Tela de perfil do coordenador" width="620">
 <figcaption>
@@ -4739,7 +4741,7 @@ O dashboard do coordenador exibe indicadores de impacto consolidados da platafor
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 25: Dashboard Geral dos Alunos — Coordenador
+Figura 30: Dashboard Geral dos Alunos — Coordenador
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/dashboard-coordenador.png" alt="Dashboard geral dos alunos" width="620">
 <figcaption>
@@ -4753,7 +4755,7 @@ Tela de gestão dos alunos com visualização em cards, filtros de busca e botã
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 26: Listagem de Alunos — Coordenador
+Figura 31: Listagem de Alunos — Coordenador
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/listagem-alunos.png" alt="Listagem de alunos" width="620">
 <figcaption>
@@ -4767,7 +4769,7 @@ Formulário de cadastro de novo aluno dividido entre dados pessoais e dados acad
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 27: Cadastro de Novo Aluno
+Figura 32: Cadastro de Novo Aluno
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/cadastro-aluno.png" alt="Tela de cadastro de novo aluno" width="620">
 <figcaption>
@@ -4781,7 +4783,7 @@ Tela de acompanhamento de presença por turma, exibindo frequência média e sta
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 28: Registro de Frequência
+Figura 33: Registro de Frequência
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/frequencia.png" alt="Tela de registro de frequência" width="620">
 <figcaption>
@@ -4795,7 +4797,7 @@ Modal de confirmação para exclusão irreversível do perfil de um aluno.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 29: Modal de Exclusão de Perfil
+Figura 34: Modal de Exclusão de Perfil
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/exclusao-aluno.png" alt="Modal de exclusão de perfil de aluno" width="620">
 <figcaption>
@@ -4813,7 +4815,7 @@ A homepage do ex-aluno apresenta um panorama de suas oportunidades, histórico e
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 30: Homepage — Ex-Aluno
+Figura 35: Homepage — Ex-Aluno
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/home-ex-aluno.png" alt="Homepage do ex-aluno" width="620">
 <figcaption>
@@ -4827,7 +4829,7 @@ Tela de edição do perfil do ex-aluno com campos equivalentes ao perfil de alun
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 31: Meu Perfil — Ex-Aluno
+Figura 36: Meu Perfil — Ex-Aluno
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/perfil-ex-aluno.png" alt="Tela de perfil do ex-aluno" width="620">
 <figcaption>
@@ -4841,7 +4843,7 @@ Tela de listagem de oportunidades no ecossistema Pulse Mais.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 32: Oportunidades — Ex-Aluno
+Figura 37: Oportunidades — Ex-Aluno
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/oportunidades.png" alt="Tela de oportunidades do ex-aluno" width="620">
 <figcaption>
@@ -4855,7 +4857,7 @@ Tela que exibe o histórico completo do ex-aluno e a listagem dos certificados o
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 33: Conquistas e Certificados
+Figura 38: Conquistas e Certificados
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/certificados.png" alt="Tela de conquistas e certificados" width="620">
 <figcaption>
@@ -4953,7 +4955,7 @@ As telas que na Sprint 3 eram apenas protótipos passaram, nesta sprint, a opera
 
 #### Homepage do Coordenador
 
-Homepage do coordenador na versão funcional, exibindo o panorama de gestão com navegação ativa entre os módulos do sistema. Compare com o protótipo da Figura 23.
+Homepage do coordenador na versão funcional, exibindo o panorama de gestão com navegação ativa entre os módulos do sistema. Compare com o protótipo da Figura 28.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -4967,7 +4969,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Listagem de Alunos
 
-Tela de listagem de alunos consumindo o endpoint `GET /alunos`, exibindo os registros efetivamente persistidos no banco de dados (e não mais dados fictícios do layout). Compare com o protótipo da Figura 26.
+Tela de listagem de alunos consumindo o endpoint `GET /alunos`, exibindo os registros efetivamente persistidos no banco de dados (e não mais dados fictícios do layout). Compare com o protótipo da Figura 31.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -4981,7 +4983,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Cadastro de Novo Aluno
 
-Formulário de cadastro acionando o endpoint `POST /alunos`, com persistência real no banco e validação de CPF duplicado (HTTP 409). Compare com o protótipo da Figura 27.
+Formulário de cadastro acionando o endpoint `POST /alunos`, com persistência real no banco e validação de CPF duplicado (HTTP 409). Compare com o protótipo da Figura 32.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -4995,7 +4997,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Perfil do Aluno
 
-Tela de perfil consolidado do aluno alimentada pelo endpoint `GET /alunos/:id/perfil`, reunindo dados cadastrais, histórico e indicadores. Compare com o protótipo da Figura 22.
+Tela de perfil consolidado do aluno alimentada pelo endpoint `GET /alunos/:id/perfil`, reunindo dados cadastrais, histórico e indicadores. Compare com o protótipo da Figura 27.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -5009,7 +5011,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Dashboard Institucional
 
-Dashboard alimentado pelo endpoint `GET /dashboard`, com os indicadores de impacto calculados dinamicamente a partir dos dados persistidos. Compare com o protótipo da Figura 25.
+Dashboard alimentado pelo endpoint `GET /dashboard`, com os indicadores de impacto calculados dinamicamente a partir dos dados persistidos. Compare com o protótipo da Figura 30.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -5023,7 +5025,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Registro de Frequência
 
-Tela de registro de frequência integrada aos endpoints de indicadores, avaliações e participações em evento. Compare com o protótipo da Figura 28.
+Tela de registro de frequência integrada aos endpoints de indicadores, avaliações e participações em evento. Compare com o protótipo da Figura 33.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -5673,9 +5675,9 @@ A diferenciação apoia-se ainda em três ativos intangíveis que concorrentes g
 ## 6.5 Business Model Canvas
 
 <div style="text-align: center;">
-  <p><strong>Figura 34: Ameaças – Matriz de Risco</strong></p>
+  <p><strong>Figura 39: Business Model Canvas</strong></p>
 
-  <img src="others/assets/bmc.png" alt="Matriz de Ameaças">
+  <img src="others/assets/bmc.png" alt="Figura 39: Business Model Canvas">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
