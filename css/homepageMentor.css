@@ -1,6 +1,4 @@
-﻿@import url('../css/global.css');
-
-/* Banner de boas-vindas */
+﻿/* Banner de boas-vindas */
 .banner-boas-vindas {
   position: relative;
   border-radius: var(--radius-lg);
@@ -112,70 +110,6 @@
   font-weight: 700;
   color: var(--color-primary);
   margin: 0;
-}
-
-/* Tabela de alunos mentorados */
-.tabela-wrapper {
-  margin-left: 48px;
-  margin-right: 48px;
-  background: var(--color-white);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-
-.tabela-mentor {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.tabela-mentor thead tr {
-  background: var(--color-primary);
-}
-
-.tabela-mentor th {
-  color: var(--color-white);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 14px 20px;
-  text-align: left;
-}
-
-.tabela-mentor td {
-  padding: 14px 20px;
-  font-size: 14px;
-  color: var(--color-text);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.tabela-mentor tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.tabela-mentor tbody tr:hover td {
-  background: var(--color-gray);
-  cursor: pointer;
-}
-
-.tabela-mentor .nome-link {
-  color: var(--color-primary);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.tabela-mentor .nome-link:hover {
-  text-decoration: underline;
-}
-
-.tabela-dica {
-  font-size: 12px;
-  color: var(--color-text-support);
-  margin-top: 10px;
-  margin-left: 48px;
-  margin-right: 48px;
-  padding-bottom: 8px;
 }
 
 /* Responsivo */
