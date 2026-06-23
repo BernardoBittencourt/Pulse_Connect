@@ -54,7 +54,7 @@ Figura 1: 5 Forças de Porter
 
 A análise a seguir aplica o modelo das 5 Forças de Porter ao contexto da Pulse Mais, identificando como cada força incide sobre a sustentabilidade da instituição e como a plataforma web em desenvolvimento atua na mitigação das pressões competitivas mapeadas.
 
-A rivalidade entre concorrentes é média. O segmento apresenta crescimento e intensificação competitiva, com organizações como Reprograma, Instituto PROA, Laboratória e PrograMaria disputando financiadores, mentores e visibilidade. A Pulse Mais se diferencia por seu método próprio que integra aulas interativas, mentorias executivas e bolsas, além de histórico comprovado de empregabilidade, diferencial que a plataforma web torna visível por meio de dashboards de impacto auditáveis, reforçando a vantagem competitiva da instituição em disputas por aporte (ABSTARTUPS, 2023).
+A rivalidade entre concorrentes é média. O segmento apresenta crescimento e intensificação competitiva, com organizações como Reprograma, Instituto PROA, Laboratória e PrograMaria disputando financiadores, mentores e visibilidade. A Pulse Mais se diferencia por seu método próprio que integra aulas interativas, mentorias executivas e bolsas, além de histórico comprovado de empregabilidade, diferencial que a plataforma web torna visível por meio de dashboards de impacto auditáveis, reforçando a vantagem competitiva da instituição em disputas por aporte (ABSTARTUPS, 2022; McKinsey, 2020).
 
 A ameaça de novos entrantes é média. Apesar da baixa barreira operacional para criação de programas educacionais, fatores como reputação institucional, rede de mentores, parcerias com empresas e validação pedagógica funcionam como barreiras relevantes. O avanço de iniciativas ESG financiadas por grandes empresas tende a elevar essa ameaça (PORTER, 2008).
 
@@ -768,14 +768,14 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 
 | Eixo                        | Requisito                                                                                                                                                                                                     | Métrica / Critério                                                                                                                                                                                                                                                                             | Como atendido                                                                                                                                                                                                                                                |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| USAB — Usabilidade          | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio                                                       | Todas as ações principais (cadastro de aluno, registro de indicadores, consulta de perfil) devem ser concluídas em no máximo 3 cliques a partir do menu principal. Verificável por inspeção de navegação e testes funcionais com usuários reais da equipe Pulse Mais                           | Navegação estruturada em menus claros, formulários com rótulos descritivos e feedback visual imediato de sucesso ou erro em cada ação                                                                                                                        |
-| CONF — Confiabilidade       | O sistema deve garantir que exclusões não destruam dados históricos e que o comportamento dos endpoints seja verificável de forma automatizada                                                                 | 0 registros removidos fisicamente do banco em operações de deleção de alunos e mentores; 100% dos testes de integração passando antes de qualquer merge na branch principal. Verificável pelo campo `ativo` no banco após operações de exclusão e pela suíte Supertest executada em cada merge | Soft-delete implementado para alunos (RN02) e mentores (RN12), preservando integridade histórica; constraints do PostgreSQL/Supabase garantem consistência referencial; suíte de testes cobre os principais fluxos dos controllers: CRUD de alunos, mentores, mentorias, atividades, avaliações, dashboard, participações em eventos, anotações privadas, matrículas e gerências, com cobertura tanto em camada de serviço (unit tests com mocks) quanto em camada HTTP (Supertest) |
-| DES — Desempenho            | As consultas e o dashboard devem responder em tempo aceitável para uso cotidiano da equipe interna                                                                                                            | p95 < 3s para carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante testes funcionais                                                 | Queries otimizadas no banco, cálculos de indicadores feitos sob demanda no servidor sem processamento desnecessário no front-end                                                                                                                             |
-| SUP — Suportabilidade       | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software adicional além do navegador                                                                 | Compatível com as duas versões mais recentes do Chrome e Firefox em desktop e mobile, interface responsiva a partir de 360px de largura, sem perda de funcionalidade, verificável por inspeção no DevTools                                                                                     | Aplicação web acessada via navegador; back-end desenvolvido em TypeScript e compilado para JavaScript via `tsc`, sem dependências de instalação local; layout responsivo implementado em CSS, front-end em HTML, CSS e JavaScript                            |
-| SEG — Segurança             | O sistema deve proteger dados sensíveis armazenados e separar as áreas administrativa e pública por convenção de rotas, com avisos claros sobre o caráter acadêmico da plataforma                             | Senhas de usuário armazenadas exclusivamente como hash bcrypt (fator de custo 10), nunca em texto plano; rotas administrativas e do Portal do Aluno servidas em caminhos distintos no servidor Node.js; dados pessoais identificáveis não armazenados no banco de desenvolvimento sem anonimização | Hash de senha via `bcryptjs` (fator de custo 10) aplicado exclusivamente na atualização de senha do Portal do Aluno (`alunoService.atualizarPortalAluno`); criação de usuário via importação CSV não aplica hash — limitação conhecida do escopo acadêmico atual; separação de rotas implementada no Express; dados de teste anonimizados no ambiente acadêmico; aviso no rodapé identifica a plataforma como ambiente de aprendizado |
-| CAP — Capacidade            | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação de desempenho perceptível                                                                                      | Suportar até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais — verificável por seed de dados e análise de queries com `EXPLAIN` no Supabase                                                                                              | Estrutura relacional no PostgreSQL (via Supabase) com índices criados nas colunas de busca mais frequentes (e-mail e CPF em `usuario`, `ativo` em `aluno`, além das chaves estrangeiras `id_aluno`/`id_programa`/`id_mentor` das tabelas de relacionamento)                                                                                                        |
-| REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos                                                                    | Ausência de qualquer dependência paga ou fora da stack definida (TypeScript/JavaScript, Node.js, PostgreSQL via Supabase free tier). Verificável pelo `package.json` e estrutura de pastas do repositório                                                                                      | Arquitetura de três camadas (cliente, servidor, banco) implementada com TypeScript no back-end, Node.js/Express como servidor, PostgreSQL hospedado via Supabase (plano gratuito), HTML/CSS/JavaScript no front-end, sem dependências externas pagas         |
-| ORG — Organizacionais       | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável pela equipe Pulse Mais validada pelos pontos focais da instituição ao final de cada sprint | Validação aprovada pelo parceiro em 100% das sprints; ao menos uma funcionalidade do MVP em uso real pela equipe ao final da Sprint 3; code review realizado entre membros do grupo antes de todo merge na branch principal                                                                     | Ciclo de desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais da Pulse Mais                                                                                                                                |
+| USAB — Usabilidade | A interface deve permitir que qualquer membro da equipe Pulse Mais execute as ações principais do sistema sem necessidade de treinamento técnico prévio | Ações principais (cadastro de aluno, registro de indicadores e consulta de perfil) alcançáveis em no máximo 3 cliques a partir do menu principal. Verificável por inspeção da navegação nas telas em `pages/` | Navegação organizada por perfil de usuário (telas `homepage`, `homepageAluno`, `homepageExAluno` e `homepageMentor`), formulários com rótulos descritivos e feedback visual de sucesso ou erro exibido na própria tela a cada ação |
+| CONF — Confiabilidade | O sistema deve garantir que exclusões não destruam dados históricos e que o comportamento dos endpoints seja verificável de forma automatizada | 0 registros de alunos e mentores removidos fisicamente do banco em operações de exclusão (inativação lógica pelo campo `ativo`); suíte de testes passando antes de cada merge na branch de integração. Verificável pelo valor de `ativo` após a exclusão e pela execução de `npm test` (Jest/Supertest) | Soft-delete implementado nas tabelas `aluno` (RN02) e `mentor` (RN12) — `UPDATE ... SET ativo = false`, sem DELETE físico —, preservando o histórico; constraints e chaves estrangeiras do PostgreSQL/Supabase garantem consistência referencial; a suíte cobre os principais fluxos em camada de serviço (testes unitários com mocks do Supabase) e em camada HTTP (Supertest), abrangendo CRUD de alunos, mentores, mentorias, atividades, avaliações, dashboard, participações em eventos, anotações privadas, matrículas e gerências |
+| DES — Desempenho | As consultas e o dashboard devem responder em tempo aceitável para o uso cotidiano da equipe interna | p95 < 3s para o carregamento da página individual do aluno e do dashboard com até 200 registros. Verificável pela aba Network do DevTools durante os testes funcionais | Cálculo dos indicadores agregado no servidor (camadas `repository`/`service` do dashboard), sob demanda, evitando processamento redundante no front-end; consultas apoiadas pelos índices descritos no eixo CAP |
+| SUP — Suportabilidade | O sistema deve ser acessível em qualquer dispositivo da equipe Pulse Mais e dos alunos sem instalação de software além do navegador | Compatível com as duas versões mais recentes de Chrome e Firefox (desktop e mobile); layout responsivo com breakpoints em 1200px, 1024px e 768px e comportamento fluido nas larguras menores, sem perda de funcionalidade. Verificável pelas media queries em `css/` e por inspeção no modo responsivo do DevTools | Aplicação web acessada via navegador, sem instalação local; back-end em TypeScript compilado para JavaScript via `tsc`; front-end em HTML, CSS e JavaScript puro, com responsividade implementada por media queries no CSS |
+| SEG — Segurança | O sistema deve controlar o acesso por autenticação, proteger as senhas definidas pelos usuários e manter as áreas da aplicação separadas por convenção de rotas | Acesso mediante JWT (validade de 7 dias) emitido após a verificação de e-mail previamente cadastrado; senhas definidas pelo usuário no Portal armazenadas como hash bcrypt (fator de custo 10), nunca em texto plano; rotas servidas em caminhos distintos no Express. Verificável em `authService.login`, `alunoService.atualizarPortalAluno` e `src/routes/` | Autenticação passwordless (magic-link simplificado): `authService.login` localiza o e-mail cadastrado e emite um JWT de 7 dias, sem verificação de senha — o acesso fica restrito a e-mails previamente cadastrados pela coordenação. Hash bcrypt (fator 10) aplicado **somente** na atualização de senha pelo Portal do Aluno (`alunoService.atualizarPortalAluno`); a criação de usuário, **incluindo a importação CSV** (via `usuarioService.criarUsuario`), **não** aplica hash — limitação conhecida do escopo acadêmico. Separação de rotas por caminho no Express. Por decisão de escopo acordada com o cliente (acesso de baixa fricção para a equipe interna), o controle de acesso por perfil não é aplicado nas rotas de recurso nesta entrega; o middleware de autorização (`authMiddleware`/`autenticar`) já existe e está aplicado em `/auth/me`, podendo ser estendido às demais rotas caso requerido. As RNs de controle de acesso por perfil (RN09, RN14–RN16) refletem essa decisão (registrada também na 3.1.4). Dados de desenvolvimento provenientes de seed (`seedExAluno.ts`), não de dados pessoais reais |
+| CAP — Capacidade | O banco de dados deve suportar o volume atual e projetado de alunos e registros sem degradação perceptível | Capacidade-alvo de até 500 alunos cadastrados e 10.000 registros de jornada sem queda de desempenho nas consultas principais. Verificável por seed de dados e pela análise do plano de execução (`EXPLAIN`) no Supabase | Estrutura relacional no PostgreSQL (via Supabase) com índices nas colunas de busca mais frequentes — `usuario(email)`, `usuario(cpf)` e `aluno(ativo)` — e nas chaves estrangeiras das tabelas de relacionamento (`id_aluno`, `id_programa`, `id_mentor`), conforme `src/db/migrations/migration.sql` |
+| REST — Restrições de Design | A plataforma deve ser construída exclusivamente com a stack definida pelo TAPI, sem uso de frameworks front-end ou serviços externos pagos | Ausência de qualquer dependência paga ou fora da stack definida (TypeScript/JavaScript, Node.js, PostgreSQL via Supabase free tier). Verificável pelo `package.json` e pela estrutura de pastas do repositório | Arquitetura em três camadas (cliente, servidor, banco): TypeScript no back-end, Node.js/Express como servidor, PostgreSQL hospedado no Supabase (plano gratuito) e HTML/CSS/JavaScript puro no front-end, sem frameworks front-end nem dependências externas pagas |
+| ORG — Organizacionais | O sistema deve ser entregue em incrementos funcionais a cada 2 semanas, com ao menos uma funcionalidade utilizável validada pelos pontos focais da instituição ao final de cada sprint | Ao menos uma funcionalidade do MVP validada pelos pontos focais da Pulse Mais ao final de cada sprint; code review por outro membro em 100% dos merges para a branch de integração (via Merge Requests no GitLab); convenção de commits validada automaticamente. Verificável pelo histórico de MRs no GitLab e pelo hook `commit-msg` (commitlint) | Desenvolvimento organizado em 5 sprints com reuniões periódicas de acompanhamento com os pontos focais; integração de código via Merge Requests no GitLab com revisão por par antes do merge em `dev`; padrão Conventional Commits garantido pelo hook `commit-msg` com commitlint |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
@@ -2397,9 +2397,13 @@ sequenceDiagram
   end
 ```
 
+### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
+
+Não se aplica.
+
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
-_Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP._
+Não se aplica.
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
@@ -3193,9 +3197,9 @@ Login
 
 <figure style="text-align: center; margin: 1.5rem auto;">
  <figcaption>
-    Wireframe Desktop Alta Fidelidade (Coordenador)
+    Figura 18: Wireframe Desktop Alta Fidelidade (Coordenador)
   </figcaption>
-  <img src="../documents/others/assets/primeira-versao/paCoordenador.png" alt="Wireframe Coordenador" width="620">
+  <img src="../documents/others/assets/primeira-versao/paCoordenador.png" alt="Figura 18: Wireframe Desktop Alta Fidelidade (Coordenador)" width="620">
   <figcaption>
     Fonte: Produção dos Autores (2026)
   </figcaption>
@@ -3239,9 +3243,9 @@ Modal de confirmação exibido quando o coordenador aciona a exclusão de um alu
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-   Wireframe Desktop Alta Fidelidade (Ex-Aluno)
+   Figura 19: Wireframe Desktop Alta Fidelidade (Ex-Aluno)
  </figcaption>
- <img src="../documents/others/assets/primeira-versao/paExAluno.png" alt="Wireframe Ex-Aluno" width="620">
+ <img src="../documents/others/assets/primeira-versao/paExAluno.png" alt="Figura 19: Wireframe Desktop Alta Fidelidade (Ex-Aluno)" width="620">
  <figcaption>
    Fonte: Produção dos Autores (2026)
  </figcaption>
@@ -3271,9 +3275,9 @@ Página que exibe a trajetória completa do ex-aluno na Pulse Mais por meio de u
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-   Wireframe Desktop Alta Fidelidade (Aluno Ativo)
+   Figura 20: Wireframe Desktop Alta Fidelidade (Aluno Ativo)
  </figcaption>
- <img src="../documents/others/assets/primeira-versao/paAlunoAtivo.png" alt="Wireframe Aluno Ativo" width="620">
+ <img src="../documents/others/assets/primeira-versao/paAlunoAtivo.png" alt="Figura 20: Wireframe Desktop Alta Fidelidade (Aluno Ativo)" width="620">
  <figcaption>
    Fonte: Produção dos Autores (2026)
  </figcaption>
@@ -3319,9 +3323,9 @@ Formulário de registro de novo mentor ou edição de mentor existente, com camp
 
 <figure style="text-align: center; margin: 1.5rem auto;">
   <figcaption>
-    Wireframe Desktop Alta Fidelidade (Mentor)
+    Figura 21: Wireframe Desktop Alta Fidelidade (Mentor)
   </figcaption>
-  <img src="../documents/others/assets/primeira-versao/paMentor.png" alt="Wireframe Mentor" width="620">
+  <img src="../documents/others/assets/primeira-versao/paMentor.png" alt="Figura 21: Wireframe Desktop Alta Fidelidade (Mentor)" width="620">
   <figcaption>
     Fonte: Produção dos Autores (2026)
   </figcaption>
@@ -3389,7 +3393,9 @@ O Modelo ER é a representação conceitual da estrutura do banco de dados. Ele 
 No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fonte da Verdade" (SSOT). Sua função principal é eliminar a fragmentação de dados atualmente dispersos em planilhas e mensagens de WhatsApp , permitindo que a instituição tenha uma visão consolidada da jornada do jovem, desde o primeiro contato até a sua inserção no mercado de trabalho.
 
 <div align="center">
-  <img src="others/assets/modeloER_chen.png" alt="Modelo Entidade-Relacionamento — Notação Chen">
+  <p><strong>Figura 22: Modelo Entidade-Relacionamento — Notação Chen</strong></p>
+
+  <img src="others/assets/modeloER_chen.png" alt="Figura 22: Modelo Entidade-Relacionamento — Notação Chen">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
@@ -3834,7 +3840,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - email é UNIQUE
 - cpf é UNIQUE
 
-**coordenador** (<u>id_usuario</u>, area)
+**coordenador** (<u>id_usuario</u>, area, telefone, cargo, data_admissao, cidade_nascimento, estado_nascimento)
 
 - id_usuario → usuario(id_usuario) [PK e FK simultaneos]
 
@@ -3859,7 +3865,7 @@ O modelo relacional é a representação lógica das tabelas do banco de dados, 
 - id_indicador → indicador(id_indicador)
 - id_aluno → aluno(id_usuario)
 
-**atividade** (<u>id_atividade</u>, status, id_programa)
+**atividade** (<u>id_atividade</u>, nome, descricao, data_entrega, id_programa)
 
 - id_programa → programa(id_programa)
 
@@ -3970,9 +3976,11 @@ CREATE TABLE indicador (
 
 -- Tabela atividade: atividades vinculadas ao programa
 CREATE TABLE atividade (
-  id_atividade SERIAL      PRIMARY KEY,
-  status       VARCHAR(20) NOT NULL,
-  id_programa  INT         NOT NULL,
+  id_atividade  SERIAL        PRIMARY KEY,
+  nome          VARCHAR(100)  NOT NULL,
+  descricao     TEXT,
+  data_entrega  DATE          NOT NULL,
+  id_programa   INT           NOT NULL,
   CONSTRAINT fk_atividade_programa FOREIGN KEY (id_programa)
     REFERENCES programa (id_programa) ON DELETE CASCADE
 );
@@ -4001,8 +4009,13 @@ CREATE TABLE mentoria (
 
 -- Tabela coordenador: perfil de coordenador ligado ao usuario
 CREATE TABLE coordenador (
-  id_usuario INT           PRIMARY KEY,
-  area       VARCHAR(100)  NOT NULL,
+  id_usuario          INT           PRIMARY KEY,
+  area                VARCHAR(100)  NOT NULL,
+  telefone            VARCHAR(20),
+  cargo               VARCHAR(100),
+  data_admissao       DATE,
+  cidade_nascimento   VARCHAR(100),
+  estado_nascimento   VARCHAR(2),
   CONSTRAINT fk_coordenador_usuario FOREIGN KEY (id_usuario)
     REFERENCES usuario (id_usuario) ON DELETE RESTRICT
 );
@@ -4348,7 +4361,7 @@ Em síntese, as consultas 1 a 14 cobrem: prevenção de duplicidades em cadastro
 
 A documentação completa e navegável de todos os endpoints da API está disponível de duas formas:
 
-- **Versão estática (para leitura rápida):** [`api-docs.html`](api-docs.html) — cópia HTML pronta para ser baixada ou aberta direto no navegador, sem precisar rodar o servidor. Após o clone do repositório, basta abrir o arquivo localmente (`open documents/api-docs.html` no macOS ou duplo-clique no Finder/Explorer).
+- **Versão estática (para leitura rápida):** [`api-docs.html`](others/api-docs.html) — cópia HTML pronta para ser baixada ou aberta direto no navegador, sem precisar rodar o servidor. Após o clone do repositório, basta abrir o arquivo localmente (`open documents/others/api-docs.html` no macOS ou duplo-clique no Finder/Explorer).
 - **Versão dinâmica (servida pelo Express):** rota **`GET /docs`** da própria aplicação. Para acessar, rode `npm run dev` e abra `http://localhost:3000/docs` no navegador.
 
 Ambas as versões são renderizadas a partir do arquivo [`src/docs/apiDocs.ts`](../src/docs/apiDocs.ts) e exibem, para cada endpoint: método HTTP, endereço, headers relevantes, parâmetros (path/query), formato do body de request, formato do body de resposta, todos os status codes possíveis e os RF/RN vinculados. A versão estática deve ser regenerada manualmente após mudanças no `apiDocs.ts` rodando o comando:
@@ -4453,19 +4466,19 @@ Todos os erros seguem o formato padrão `{ "error": "mensagem descritiva" }`. Os
 
 ### 3.8.1. Autenticação
 
-_Descreva o fluxo de autenticação implementado: persistência de senha com hash bcrypt/argon2 (parâmetros de custo explícitos e justificados), validação de credenciais e criação de sessão. Senhas em texto plano no banco não são aceitas._
+Não se aplica.
 
 ### 3.8.2. Controle de sessão
 
-_Descreva o controle de sessão baseado em `session id` persistido em tabela própria, com expiração. Se optar por JWT, justifique a escolha explicando os trade-offs (stateless, não revogável, payload exposto)._
+Não se aplica.
 
 ### 3.8.3. Autorização
 
-_Descreva as regras de autorização por rota e por operação, baseadas no perfil do usuário autenticado. A verificação deve ocorrer no backend — o frontend nunca é fonte de verdade para autorização._
+Não se aplica.
 
 ### 3.8.4. Estratégias de Resiliência
 
-_Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.)._
+Não se aplica.
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
@@ -4580,7 +4593,7 @@ Antes do desenvolvimento das telas, foi definido o Guia de Estilos da aplicaçã
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 18: Guia de Estilos — Paleta de Cores e Tipografia
+Figura 23: Guia de Estilos — Paleta de Cores e Tipografia
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/guia-estilos.png" alt="Guia de Estilos da aplicação" width="620">
 <figcaption>
@@ -4638,7 +4651,7 @@ A tela de entrada da plataforma apresenta o formulário de autenticação com ca
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 19: Tela de Login
+Figura 24: Tela de Login
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/tela-login.png" alt="Tela de Login do PulseConnect" width="620">
 <figcaption>
@@ -4656,7 +4669,7 @@ A homepage do aluno apresenta uma saudação personalizada, um banner do program
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 20: Homepage — Aluno Ativo
+Figura 25: Homepage — Aluno Ativo
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/home-aluno.png" alt="Homepage do aluno ativo" width="620">
 <figcaption>
@@ -4673,7 +4686,7 @@ O dashboard de desempenho permite ao aluno acompanhar sua evolução ao longo do
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 21: Dashboard de Desempenho — Aluno Ativo
+Figura 26: Dashboard de Desempenho — Aluno Ativo
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/dashboard-aluno.png" alt="Dashboard do aluno ativo" width="620">
 <figcaption>
@@ -4687,7 +4700,7 @@ Tela de edição do perfil do aluno com campos para nome, e-mail, telefone, ende
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 22: Meu Perfil — Aluno Ativo
+Figura 27: Meu Perfil — Aluno Ativo
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/perfil-aluno.png" alt="Tela de perfil do aluno ativo" width="620">
 <figcaption>
@@ -4705,7 +4718,7 @@ A homepage do coordenador apresenta um panorama geral do desempenho e engajament
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 23: Homepage — Coordenador
+Figura 28: Homepage — Coordenador
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/home-coordenador.png" alt="Homepage do coordenador" width="620">
 <figcaption>
@@ -4719,7 +4732,7 @@ Tela de edição do perfil do coordenador com campos para nome completo, e-mail,
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 24: Meu Perfil — Coordenador
+Figura 29: Meu Perfil — Coordenador
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/perfil-coordenador.png" alt="Tela de perfil do coordenador" width="620">
 <figcaption>
@@ -4733,7 +4746,7 @@ O dashboard do coordenador exibe indicadores de impacto consolidados da platafor
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 25: Dashboard Geral dos Alunos — Coordenador
+Figura 30: Dashboard Geral dos Alunos — Coordenador
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/dashboard-coordenador.png" alt="Dashboard geral dos alunos" width="620">
 <figcaption>
@@ -4747,7 +4760,7 @@ Tela de gestão dos alunos com visualização em cards, filtros de busca e botã
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 26: Listagem de Alunos — Coordenador
+Figura 31: Listagem de Alunos — Coordenador
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/listagem-alunos.png" alt="Listagem de alunos" width="620">
 <figcaption>
@@ -4761,7 +4774,7 @@ Formulário de cadastro de novo aluno dividido entre dados pessoais e dados acad
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 27: Cadastro de Novo Aluno
+Figura 32: Cadastro de Novo Aluno
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/cadastro-aluno.png" alt="Tela de cadastro de novo aluno" width="620">
 <figcaption>
@@ -4775,7 +4788,7 @@ Tela de acompanhamento de presença por turma, exibindo frequência média e sta
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 28: Registro de Frequência
+Figura 33: Registro de Frequência
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/frequencia.png" alt="Tela de registro de frequência" width="620">
 <figcaption>
@@ -4789,7 +4802,7 @@ Modal de confirmação para exclusão irreversível do perfil de um aluno.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 29: Modal de Exclusão de Perfil
+Figura 34: Modal de Exclusão de Perfil
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/exclusao-aluno.png" alt="Modal de exclusão de perfil de aluno" width="620">
 <figcaption>
@@ -4807,7 +4820,7 @@ A homepage do ex-aluno apresenta um panorama de suas oportunidades, histórico e
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 30: Homepage — Ex-Aluno
+Figura 35: Homepage — Ex-Aluno
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/home-ex-aluno.png" alt="Homepage do ex-aluno" width="620">
 <figcaption>
@@ -4821,7 +4834,7 @@ Tela de edição do perfil do ex-aluno com campos equivalentes ao perfil de alun
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 31: Meu Perfil — Ex-Aluno
+Figura 36: Meu Perfil — Ex-Aluno
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/perfil-ex-aluno.png" alt="Tela de perfil do ex-aluno" width="620">
 <figcaption>
@@ -4835,7 +4848,7 @@ Tela de listagem de oportunidades no ecossistema Pulse Mais.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 32: Oportunidades — Ex-Aluno
+Figura 37: Oportunidades — Ex-Aluno
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/oportunidades.png" alt="Tela de oportunidades do ex-aluno" width="620">
 <figcaption>
@@ -4849,7 +4862,7 @@ Tela que exibe o histórico completo do ex-aluno e a listagem dos certificados o
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
-Figura 33: Conquistas e Certificados
+Figura 38: Conquistas e Certificados
 </figcaption>
 <img src="../documents/others/assets/primeira-versao/certificados.png" alt="Tela de conquistas e certificados" width="620">
 <figcaption>
@@ -4947,7 +4960,7 @@ As telas que na Sprint 3 eram apenas protótipos passaram, nesta sprint, a opera
 
 #### Homepage do Coordenador
 
-Homepage do coordenador na versão funcional, exibindo o panorama de gestão com navegação ativa entre os módulos do sistema. Compare com o protótipo da Figura 23.
+Homepage do coordenador na versão funcional, exibindo o panorama de gestão com navegação ativa entre os módulos do sistema. Compare com o protótipo da Figura 28.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -4961,7 +4974,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Listagem de Alunos
 
-Tela de listagem de alunos consumindo o endpoint `GET /alunos`, exibindo os registros efetivamente persistidos no banco de dados (e não mais dados fictícios do layout). Compare com o protótipo da Figura 26.
+Tela de listagem de alunos consumindo o endpoint `GET /alunos`, exibindo os registros efetivamente persistidos no banco de dados (e não mais dados fictícios do layout). Compare com o protótipo da Figura 31.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -4975,7 +4988,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Cadastro de Novo Aluno
 
-Formulário de cadastro acionando o endpoint `POST /alunos`, com persistência real no banco e validação de CPF duplicado (HTTP 409). Compare com o protótipo da Figura 27.
+Formulário de cadastro acionando o endpoint `POST /alunos`, com persistência real no banco e validação de CPF duplicado (HTTP 409). Compare com o protótipo da Figura 32.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -4989,7 +5002,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Perfil do Aluno
 
-Tela de perfil consolidado do aluno alimentada pelo endpoint `GET /alunos/:id/perfil`, reunindo dados cadastrais, histórico e indicadores. Compare com o protótipo da Figura 22.
+Tela de perfil consolidado do aluno alimentada pelo endpoint `GET /alunos/:id/perfil`, reunindo dados cadastrais, histórico e indicadores. Compare com o protótipo da Figura 27.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -5003,7 +5016,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Dashboard Institucional
 
-Dashboard alimentado pelo endpoint `GET /dashboard`, com os indicadores de impacto calculados dinamicamente a partir dos dados persistidos. Compare com o protótipo da Figura 25.
+Dashboard alimentado pelo endpoint `GET /dashboard`, com os indicadores de impacto calculados dinamicamente a partir dos dados persistidos. Compare com o protótipo da Figura 30.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -5017,7 +5030,7 @@ Fonte: Produção dos Autores (2026)
 
 #### Registro de Frequência
 
-Tela de registro de frequência integrada aos endpoints de indicadores, avaliações e participações em evento. Compare com o protótipo da Figura 28.
+Tela de registro de frequência integrada aos endpoints de indicadores, avaliações e participações em evento. Compare com o protótipo da Figura 33.
 
 <figure style="text-align: center; margin: 1.5rem auto;">
 <figcaption>
@@ -5642,7 +5655,7 @@ Embora distintos em modelo de atuação e origem de financiamento, os dois segme
 
 O público-alvo da aplicação é composto por dois grupos com perfis distintos e necessidades complementares. O grupo de usuários primários reúne profissionais da equipe gestora da Pulse Mais, como coordenadores de projetos, residentes em São Paulo, com familiaridade básica com sistemas digitais e rotina centrada em planilhas e conversas de WhatsApp. Sem sistema centralizado, o registro de alunos se fragmenta entre fontes desconexas, gerando retrabalho constante, perda de rastreabilidade das trajetórias e dificuldade na identificação precoce de evasão. Esses usuários esperam uma plataforma que centralize cadastros, consolide indicadores de impacto e disponibilize filtros avançados de busca por perfil.
 
-O grupo de usuários secundários compreende estudantes e ex-alunos, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, contexto em que, segundo a Agência IBGE de Notícias (IBGE, 2023), um em cada cinco jovens de 15 a 29 anos não estudava nem estava ocupado, índice mais elevado entre os de menor renda. Sem acesso direto às próprias informações, esses usuários dependem de terceiros para acompanhar sua trajetória, desconhecem seu histórico de atividades e carecem de visibilidade sobre sua evolução no programa. Esperam um portal próprio para consultar seu histórico, acompanhar seu progresso e manter registro autônomo de sua trajetória. A combinação desses perfis torna imperativo que o sistema opere como única fonte de verdade institucional, respondendo à demanda operacional da gestão e restituindo ao participante controle sobre seu próprio desenvolvimento.
+O grupo de usuários secundários compreende estudantes e ex-alunos, jovens de baixa renda entre 17 e 26 anos, oriundos de escolas públicas e regiões periféricas de São Paulo, contexto em que, segundo a Agência IBGE de Notícias (IBGE, 2022), um em cada cinco jovens de 15 a 29 anos não estudava nem estava ocupado, índice mais elevado entre os de menor renda. Sem acesso direto às próprias informações, esses usuários dependem de terceiros para acompanhar sua trajetória, desconhecem seu histórico de atividades e carecem de visibilidade sobre sua evolução no programa. Esperam um portal próprio para consultar seu histórico, acompanhar seu progresso e manter registro autônomo de sua trajetória. A combinação desses perfis torna imperativo que o sistema opere como única fonte de verdade institucional, respondendo à demanda operacional da gestão e restituindo ao participante controle sobre seu próprio desenvolvimento.
 
 ## 6.4 Posicionamento
 
@@ -5667,9 +5680,9 @@ A diferenciação apoia-se ainda em três ativos intangíveis que concorrentes g
 ## 6.5 Business Model Canvas
 
 <div style="text-align: center;">
-  <p><strong>Figura 34: Business Model Canvas</strong></p>
+  <p><strong>Figura 39: Business Model Canvas</strong></p>
 
-  <img src="others/assets/bmc.png" alt="Matriz de Ameaças">
+  <img src="others/assets/bmc.png" alt="Figura 39: Business Model Canvas">
 
   <p>Fonte: Produção dos autores (2026) </p>
 </div>
@@ -5787,9 +5800,9 @@ GIFE — GRUPO DE INSTITUTOS, FUNDAÇÕES E EMPRESAS. **Censo GIFE 2025**. São 
 
 HOLONIQ. **2025 Latin America EdTech 100**. [s.l.: s.n.], 2025. Disponível em: https://www.holoniq.com/notes/2025-latin-america-edtech-100. Acesso em: 2 jun. 2026.
 
-IBGE — INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. **Um em cada cinco brasileiros com 15 a 29 anos não estudava e nem estava ocupado em 2023**. Rio de Janeiro: Agência IBGE de Notícias, 2023. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/38542-um-em-cada-cinco-brasileiros-com-15-a-29-anos-nao-estudava-e-nem-estava-ocupado-em-2022. Acesso em: 2 jun. 2026.
-
 IBGE — INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. **Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua): desocupação**. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html. Acesso em: 2 jun. 2026.
+
+IBGE — INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. **Um em cada cinco brasileiros com 15 a 29 anos não estudava e nem estava ocupado em 2022**. Rio de Janeiro: Agência IBGE de Notícias, 2022. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/38542-um-em-cada-cinco-brasileiros-com-15-a-29-anos-nao-estudava-e-nem-estava-ocupado-em-2022. Acesso em: 2 jun. 2026.
 
 IMARC GROUP. **Brazil EdTech Market Size, Share, Trends and Forecast by Segment and Region, 2026-2034**. [s.l.: s.n.], 2025. Disponível em: https://www.imarcgroup.com/brazil-edtech-market. Acesso em: 2 jun. 2026.
 

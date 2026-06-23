@@ -7,6 +7,9 @@ export interface MentorRow {
   especialidade: string | null;
   ativo: boolean;
   id_coordenador: number;
+  // Preenchido apenas por `findAll` (JOIN com a tabela `usuario`); opcional para
+  // não quebrar os demais métodos que selecionam apenas a tabela `mentor`.
+  nome?: string;
 }
 
 export interface CreateMentorData {
@@ -18,15 +21,26 @@ export interface CreateMentorData {
   ativo?: boolean;
 }
 
-/** SELECT * FROM mentor WHERE ativo = true ORDER BY id_usuario. */
+/**
+ * SELECT mentor.*, usuario(nome) FROM mentor WHERE ativo = true ORDER BY id_usuario.
+ * Faz JOIN com `usuario` para incluir o nome do mentor (usado, por exemplo, no
+ * dropdown de vínculo de mentor no cadastro de aluno). O campo `nome` é achatado
+ * no objeto retornado; o aninhamento `usuario` é removido.
+ */
 export async function findAll(): Promise<MentorRow[]> {
   const { data, error } = await supabase
     .from("mentor")
-    .select("*")
+    .select("*, usuario(nome)")
     .eq("ativo", true)
     .order("id_usuario");
   if (error) throw error;
-  return data ?? [];
+  return (data ?? []).map((row: any) => {
+    // PostgREST pode devolver a relação como objeto ou array, dependendo da
+    // cardinalidade inferida; normalizamos ambos os casos.
+    const usuario = Array.isArray(row.usuario) ? row.usuario[0] : row.usuario;
+    const { usuario: _omit, ...mentor } = row;
+    return { ...mentor, nome: usuario?.nome };
+  });
 }
 
 /** SELECT * FROM mentor WHERE id_usuario = id AND ativo = true. Retorna null se não encontrado ou inativo. */

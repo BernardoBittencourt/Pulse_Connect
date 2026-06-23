@@ -80,6 +80,7 @@
             </div>
 
             <p class="perfil-card__programa" id="perfilPrograma" style="margin-top: 16px;"></p>
+            <p class="perfil-card__estagio" style="margin-top: 8px; font-size: 13px; color: var(--color-text-support);">Estágio na jornada: <span id="perfilEstagioJornada"></span></p>
           </aside>
 
           <!-- COLUNA 2: DADOS (8 colunas) -->
@@ -125,6 +126,10 @@
               </div>
               <div class="perfil-info-grid-3">
                 <article class="perfil-section">
+                  <h3>Programa atual</h3>
+                  <p id="perfilProgramaAtual"></p>
+                </article>
+                <article class="perfil-section">
                   <h3>Data de Ingresso</h3>
                   <p id="perfilDataIngresso"></p>
                 </article>
@@ -160,21 +165,31 @@
               <span class="indicador-card__valor" id="indFrequencia">—</span>
               <span class="indicador-card__label">Frequência</span>
             </article>
-            <article class="indicador-card indicador-card--green">
-              <span class="indicador-card__valor" id="indProgramas">—</span>
-              <span class="indicador-card__label">Programas</span>
-            </article>
             <article class="indicador-card indicador-card--blue">
               <span class="indicador-card__valor" id="indEventos">—</span>
               <span class="indicador-card__label">Eventos</span>
             </article>
-            <article class="indicador-card indicador-card--green">
-              <span class="indicador-card__valor" id="indMentorias">—</span>
-              <span class="indicador-card__label">Mentorias</span>
-            </article>
             <article class="indicador-card indicador-card--button">
               <a id="btnFrequencia" href="frequencia.html" class="btn btn--primary">Registrar Frequência</a>
             </article>
+          </div>
+        </div>
+
+        <!-- Seção do mentor vinculado — exibida apenas quando há registro em `acompanha` -->
+        <div id="secaoMentorPerfil" style="display:none;">
+          <h3>Mentor vinculado</h3>
+          <div class="card" style="display:flex; align-items:center; gap:16px; padding:16px;">
+            <img id="mentorPerfilFoto" src="../assets/images/avatar.png" alt="Foto do mentor"
+                 style="width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0;">
+            <div>
+              <p id="mentorPerfilNome" style="font-weight:600; margin:0;"></p>
+              <p style="margin:4px 0 0; font-size:13px; color:var(--color-text-support);">
+                Especialidade: <span id="mentorPerfilEspecialidade"></span>
+              </p>
+              <p style="margin:2px 0 0; font-size:13px; color:var(--color-text-support);">
+                Disponibilidade: <span id="mentorPerfilDisponibilidade"></span>
+              </p>
+            </div>
           </div>
         </div>
 

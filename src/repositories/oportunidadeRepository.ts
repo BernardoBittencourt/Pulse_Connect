@@ -42,3 +42,33 @@ export async function findAll(filtros: OportunidadeFiltros = {}): Promise<Oportu
   if (error) throw error;
   return data ?? [];
 }
+
+export async function create(data: Omit<Oportunidade, 'id_oportunidade'>): Promise<Oportunidade> {
+  const { data: result, error } = await supabase
+    .from('oportunidade')
+    .insert({ ...data, ativo: true })
+    .select()
+    .single();
+  if (error) throw error;
+  return result;
+}
+
+export async function update(id: number, data: Partial<Oportunidade>): Promise<Oportunidade | null> {
+  const { data: result, error } = await supabase
+    .from('oportunidade')
+    .update(data)
+    .eq('id_oportunidade', id)
+    .select()
+    .single();
+  if (error && error.code !== 'PGRST116') throw error;
+  return result ?? null;
+}
+
+export async function remove(id: number): Promise<boolean> {
+  const { error, count } = await supabase
+    .from('oportunidade')
+    .update({ ativo: false })
+    .eq('id_oportunidade', id);
+  if (error) throw error;
+  return (count ?? 0) > 0;
+}
