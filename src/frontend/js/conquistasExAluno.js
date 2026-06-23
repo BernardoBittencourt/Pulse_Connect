@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const ordenadas = [...conquistas].sort(function (a, b) { return b.data.localeCompare(a.data); });
 
-    lista.innerHTML = ordenadas.map(function (c) {
+    lista.innerHTML = ordenadas.map(function (c, idx) {
       const ehCertificado = c.categoria === 'Certificado';
       const botaoPdf = ehCertificado
         ? `<button type="button" class="btn btn--outline cert-item__pdf" onclick="baixarCertificado('${c.titulo.replace(/'/g, "\\'")}')">
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function () {
         : '';
 
       return `
-        <div class="cert-item">
+        <div class="cert-item" data-indice="${idx}">
           <div class="cert-item__icone">
             <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
           </div>
@@ -131,6 +131,16 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       `;
     }).join('');
+
+    // Abre o modal de detalhes ao clicar no item; o índice isola os dados de cada conquista
+    lista.querySelectorAll('.cert-item').forEach(function (item) {
+      item.style.cursor = 'pointer';
+      item.addEventListener('click', function (e) {
+        // Evita reabrir o modal quando o clique foi no botão de baixar PDF do card
+        if (e.target.closest('.cert-item__pdf')) return;
+        abrirModalConquista(ordenadas[Number(item.dataset.indice)]);
+      });
+    });
   }
 
   // Formata data ISO para o padrão brasileiro (ex.: "15 jun. 2025")
@@ -142,7 +152,70 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Expõe o nome do ex-aluno para o gerador de PDF no escopo global
   window.__nomeExAluno = function () { return nomeExAluno; };
+
+  // ===== MODAL DE DETALHES DA CONQUISTA =====
+  const modalConquista = document.getElementById('modalConquista');
+  const btnFechar1     = document.getElementById('btnFecharModalConquista');
+  const btnFechar2     = document.getElementById('btnFecharModalConquista2');
+
+  if (btnFechar1) btnFechar1.addEventListener('click', fecharModalConquista);
+  if (btnFechar2) btnFechar2.addEventListener('click', fecharModalConquista);
+
+  if (modalConquista) {
+    modalConquista.addEventListener('click', function (e) {
+      if (e.target === modalConquista) fecharModalConquista();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') fecharModalConquista();
+  });
 });
+
+// Preenche o modal com os dados da conquista clicada e o exibe;
+// o botão de PDF só aparece para a categoria "Certificado"
+function abrirModalConquista(conquista) {
+  const modal = document.getElementById('modalConquista');
+  if (!modal || !conquista) return;
+
+  document.getElementById('modalConquistaCategoria').textContent = conquista.categoria || '';
+  document.getElementById('modalConquistaTitulo').textContent    = conquista.titulo || '';
+  document.getElementById('modalConquistaDescricao').textContent = conquista.descricao || 'Sem descrição disponível.';
+
+  const dataEl = document.getElementById('modalConquistaData');
+  if (dataEl) {
+    const d = conquista.data ? new Date(conquista.data + 'T00:00:00') : null;
+    dataEl.textContent = d ? d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+  }
+
+  const fotoEl  = document.getElementById('modalConquistaFoto');
+  const iconeEl = document.getElementById('modalConquistaIcone');
+  if (conquista.foto_url) {
+    fotoEl.src = conquista.foto_url;
+    fotoEl.style.display  = 'block';
+    iconeEl.style.display = 'none';
+  } else {
+    fotoEl.style.display  = 'none';
+    iconeEl.style.display = '';
+  }
+
+  const btnPdf = document.getElementById('btnBaixarCertificadoModal');
+  if (conquista.categoria === 'Certificado') {
+    btnPdf.style.display = '';
+    btnPdf.onclick = function () { baixarCertificado(conquista.titulo); };
+  } else {
+    btnPdf.style.display = 'none';
+    btnPdf.onclick = null;
+  }
+
+  modal.classList.add('aberto');
+}
+
+// Fecha o modal de detalhes da conquista
+function fecharModalConquista() {
+  const modal = document.getElementById('modalConquista');
+  if (modal) modal.classList.remove('aberto');
+}
 
 // Gera e baixa um certificado em PDF minimal client-side (mock).
 // Substituir por download do arquivo real quando a API estiver disponível.

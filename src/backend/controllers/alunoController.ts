@@ -100,6 +100,16 @@ export const buscarConquistas = asyncHandler(async (req: Request, res: Response)
 });
 
 /**
+ * POST /alunos/:id/conquistas-manuais — coordenador cadastra uma conquista manual
+ * (ex.: certificado com PDF/imagem anexado em base64). Inclui ex-alunos.
+ * Retorna 201 com a conquista criada; 400 se título/data ausentes; 404 se aluno não encontrado.
+ */
+export const criarConquistaManual = asyncHandler(async (req: Request, res: Response) => {
+  const conquista = await svc.criarConquistaManual(Number(req.params.id), req.body);
+  res.status(201).json(conquista);
+});
+
+/**
  * GET /alunos/:id/portal — retorna dados do Portal do Aluno/Ex-Aluno (RF005, RN07).
  * Inclui inativos para atender ex-alunos (Fluxo Principal 3).
  * Retorna 200; 404 se ID inexistente.
@@ -123,13 +133,13 @@ export const atualizarPortal = asyncHandler(async (req: Request, res: Response) 
 
   // extrai apenas os campos permitidos para evitar sobrescrita de campos não autorizados
   const {
-    nome, email, senha, cpf,
+    nome, email, senha, cpf, foto_url,
     telefone, status_profissional,
     empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria,
   } = req.body as svc.UpdatePortalData;
 
   const resultado = await svc.atualizarPortalAluno(id, {
-    nome, email, senha, cpf,
+    nome, email, senha, cpf, foto_url,
     telefone, status_profissional,
     empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria,
   });

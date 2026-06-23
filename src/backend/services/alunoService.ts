@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import * as repo from '../repositories/alunoRepository';
 import { CreateAlunoData, AlunoFiltros, PerfilAluno, Conquista } from '../repositories/alunoRepository';
+import * as conquistaManualRepo from '../repositories/conquistaManualRepository';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
@@ -145,6 +146,7 @@ export interface UpdatePortalData {
   email?: string;
   senha?: string;
   cpf?: string;
+  foto_url?: string;
   telefone?: string;
   status_profissional?: string;
   empresa_atual?: string | null;
@@ -165,7 +167,7 @@ export interface UpdatePortalData {
 export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // TODO(auth): verificar que o solicitante é o próprio aluno antes de prosseguir
 
-  const { nome, email, cpf, senha } = data;
+  const { nome, email, cpf, senha, foto_url } = data;
   const { telefone, status_profissional, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria } = data;
 
   const algumCampoAluno =
@@ -179,7 +181,7 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // rejeita requisição sem nenhum campo antes de consultar o banco
   if (
     nome === undefined && email === undefined && cpf === undefined &&
-    senha === undefined && !algumCampoAluno
+    senha === undefined && foto_url === undefined && !algumCampoAluno
   ) {
     throw new BadRequestError('Nenhum campo para atualizar foi informado');
   }
@@ -225,11 +227,12 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // 2) Dados pessoais (tabela `usuario`) — senha criptografada antes de persistir.
   // Retorna o `usuario` (contrato existente); o front-end recarrega o perfil
   // completo via GET após salvar, refletindo o estado real do banco.
-  const usuarioPayload: { nome?: string; email?: string; cpf?: string; senha?: string } = {};
+  const usuarioPayload: { nome?: string; email?: string; cpf?: string; senha?: string; foto_url?: string } = {};
   if (nome !== undefined) usuarioPayload.nome = nome;
   if (email !== undefined) usuarioPayload.email = email;
   if (cpf !== undefined) usuarioPayload.cpf = cpf;
   if (senha !== undefined) usuarioPayload.senha = await bcrypt.hash(senha, 10);
+  if (foto_url !== undefined) usuarioPayload.foto_url = foto_url;
 
   if (Object.keys(usuarioPayload).length > 0) {
     return usuarioSvc.atualizarDadosPessoais(id, usuarioPayload);
@@ -244,11 +247,44 @@ export async function buscarPerfilAluno(id: number): Promise<PerfilAluno> {
   return perfil;
 }
 
-/** Retorna conquistas do aluno derivadas de eventos, matrículas concluídas e histórico profissional. Lança NotFoundError se o aluno não existir. */
+/** Retorna conquistas do aluno derivadas de eventos, matrículas concluídas, histórico profissional e conquistas manuais. Lança NotFoundError se o aluno não existir. */
 export async function buscarConquistas(id: number): Promise<Conquista[]> {
   const conquistas = await repo.findConquistasById(id);
   if (conquistas === null) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   return conquistas;
+}
+
+export interface CreateConquistaManualForm {
+  titulo: string;
+  categoria?: string;
+  data: string;
+  descricao?: string | null;
+  arquivo_url?: string | null;
+}
+
+/**
+ * Cadastra uma conquista manual (ex.: certificado com arquivo anexado) para um aluno ou ex-aluno.
+ * Inclui inativos: o coordenador deve poder registrar certificados na trajetória de egressos.
+ * O arquivo (PDF ou imagem em base64) é obrigatório — sem ele a conquista não tem como
+ * ser distinguida de um certificado derivado automaticamente (sem arquivo real).
+ * Lança BadRequestError se título, data ou arquivo não forem informados; NotFoundError se o aluno não existir.
+ */
+export async function criarConquistaManual(id: number, data: CreateConquistaManualForm) {
+  if (!data.titulo) throw new BadRequestError('Título é obrigatório');
+  if (!data.data) throw new BadRequestError('Data é obrigatória');
+  if (!data.arquivo_url) throw new BadRequestError('Arquivo do certificado (PDF ou imagem) é obrigatório');
+
+  const aluno = await repo.findByIdIncludeInactive(id);
+  if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+
+  return conquistaManualRepo.create({
+    id_aluno: id,
+    titulo: data.titulo,
+    categoria: data.categoria || 'Certificado',
+    data: data.data,
+    descricao: data.descricao ?? null,
+    arquivo_url: data.arquivo_url ?? null,
+  });
 }
 
 /** Autentica aluno ou ex-aluno pelo e-mail. Retorna id, ativo, nome e e-mail; null se não encontrado. */

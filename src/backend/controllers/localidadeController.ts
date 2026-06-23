@@ -46,7 +46,7 @@ export const listarEslagios = asyncHandler(async (_req: Request, res: Response) 
 });
 
 export const listarCidades = asyncHandler(async (req: Request, res: Response) => {
-  const uf = (req.params.uf || '').toUpperCase();
+  const uf = String(req.params.uf || '').toUpperCase();
 
   const estadoValido = ESTADOS.some((e) => e.uf === uf);
   if (!estadoValido) {
