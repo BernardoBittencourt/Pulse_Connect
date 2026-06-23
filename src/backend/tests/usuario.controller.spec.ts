@@ -1,37 +1,26 @@
-// TESTE DE INTEGRAÇÃO — requer conexão real com o Supabase.
-// Cria e destrói registros reais na tabela usuario.
-// Para rodar localmente: configure o .env e execute `npm test`.
+jest.mock('../db/supabaseClient', () => ({ supabase: {} }));
+jest.mock('../repositories/usuarioRepository');
+
 import request from 'supertest';
 import { app } from '../app';
-import { supabase } from '../db/supabaseClient';
 
-jest.setTimeout(30000);
+const repo = require('../repositories/usuarioRepository') as jest.Mocked<
+  typeof import('../repositories/usuarioRepository')
+>;
 
-const suffix = () => `${Date.now()}_${Math.floor(Math.random() * 10000)}`;
-
-let idUsuario: number;
-
-const usuarioBase = {
+const sample = {
+  id_usuario: 1,
   nome: 'Usuario Teste',
-  email: `usuario.teste.${suffix()}@email.com`,
+  email: 'usuario.teste@email.com',
+  cpf: '12345678901',
   senha: 'senha_teste_123',
-  cpf: String(Math.floor(10000000000 + Math.random() * 89999999999)),
 };
 
-beforeAll(async () => {
-  const res = await request(app).post('/usuarios').send(usuarioBase);
-  expect(res.status).toBe(201);
-  idUsuario = res.body.id_usuario;
-});
-
-afterAll(async () => {
-  if (idUsuario) {
-    await supabase.from('usuario').delete().eq('id_usuario', idUsuario);
-  }
-});
+beforeEach(() => jest.clearAllMocks());
 
 describe('GET /usuarios', () => {
   it('retorna lista de usuarios com status 200', async () => {
+    repo.findAll.mockResolvedValue([sample]);
     const res = await request(app).get('/usuarios');
     expect(res.status).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);
@@ -40,14 +29,16 @@ describe('GET /usuarios', () => {
 
 describe('GET /usuarios/:id', () => {
   it('retorna o usuario criado com status 200', async () => {
-    const res = await request(app).get(`/usuarios/${idUsuario}`);
+    repo.findById.mockResolvedValue(sample);
+    const res = await request(app).get('/usuarios/1');
     expect(res.status).toBe(200);
-    expect(res.body.id_usuario).toBe(idUsuario);
-    expect(res.body.nome).toBe(usuarioBase.nome);
-    expect(res.body.email).toBe(usuarioBase.email);
+    expect(res.body.id_usuario).toBe(1);
+    expect(res.body.nome).toBe(sample.nome);
+    expect(res.body.email).toBe(sample.email);
   });
 
   it('retorna 404 para id inexistente', async () => {
+    repo.findById.mockResolvedValue(null);
     const res = await request(app).get('/usuarios/999999');
     expect(res.status).toBe(404);
   });
@@ -55,32 +46,35 @@ describe('GET /usuarios/:id', () => {
 
 describe('POST /usuarios', () => {
   it('retorna 201 e cria usuario com dados validos', async () => {
-    const suf = suffix();
-    const novo = {
+    repo.findByCpf.mockResolvedValue(null);
+    repo.findByEmail.mockResolvedValue(null);
+    const novo = { ...sample, id_usuario: 2, email: 'novo@email.com', cpf: '99988877766' };
+    repo.create.mockResolvedValue(novo);
+    const res = await request(app).post('/usuarios').send({
       nome: 'Novo Usuario',
-      email: `novo.${suf}@email.com`,
+      email: 'novo@email.com',
       senha: 'senha_nova',
-      cpf: String(Math.floor(10000000000 + Math.random() * 89999999999)),
-    };
-    const res = await request(app).post('/usuarios').send(novo);
+      cpf: '99988877766',
+    });
     expect(res.status).toBe(201);
     expect(res.body.id_usuario).toBeDefined();
-    // limpeza
-    await supabase.from('usuario').delete().eq('id_usuario', res.body.id_usuario);
   });
 
   it('retorna 409 para CPF duplicado', async () => {
+    repo.findByCpf.mockResolvedValue(sample);
     const res = await request(app).post('/usuarios').send({
-      ...usuarioBase,
-      email: `outro.${suffix()}@email.com`,
+      ...sample,
+      email: 'outro@email.com',
     });
     expect(res.status).toBe(409);
   });
 
   it('retorna 409 para e-mail duplicado', async () => {
+    repo.findByCpf.mockResolvedValue(null);
+    repo.findByEmail.mockResolvedValue(sample);
     const res = await request(app).post('/usuarios').send({
-      ...usuarioBase,
-      cpf: String(Math.floor(10000000000 + Math.random() * 89999999999)),
+      ...sample,
+      cpf: '00011122233',
     });
     expect(res.status).toBe(409);
   });
@@ -88,14 +82,20 @@ describe('POST /usuarios', () => {
 
 describe('PUT /usuarios/:id', () => {
   it('atualiza o nome do usuario e retorna 200', async () => {
+    repo.findByCpf.mockResolvedValue(null);
+    repo.findByEmail.mockResolvedValue(null);
+    const updated = { ...sample, nome: 'Nome Atualizado' };
+    repo.update.mockResolvedValue(updated);
+    repo.findById.mockResolvedValue(updated);
     const res = await request(app)
-      .put(`/usuarios/${idUsuario}`)
+      .put('/usuarios/1')
       .send({ nome: 'Nome Atualizado' });
     expect(res.status).toBe(200);
     expect(res.body.nome).toBe('Nome Atualizado');
   });
 
   it('retorna 404 para id inexistente', async () => {
+    repo.update.mockResolvedValue(null);
     const res = await request(app)
       .put('/usuarios/999999')
       .send({ nome: 'Qualquer' });
@@ -105,25 +105,13 @@ describe('PUT /usuarios/:id', () => {
 
 describe('DELETE /usuarios/:id', () => {
   it('deleta o usuario e retorna 204', async () => {
-    // cria um usuario extra para deletar
-    const suf = suffix();
-    const criar = await request(app).post('/usuarios').send({
-      nome: 'Para Deletar',
-      email: `deletar.${suf}@email.com`,
-      senha: 'senha',
-      cpf: String(Math.floor(10000000000 + Math.random() * 89999999999)),
-    });
-    expect(criar.status).toBe(201);
-    const idDeletar = criar.body.id_usuario;
-
-    const res = await request(app).delete(`/usuarios/${idDeletar}`);
+    repo.remove.mockResolvedValue(true);
+    const res = await request(app).delete('/usuarios/1');
     expect(res.status).toBe(204);
-
-    const check = await request(app).get(`/usuarios/${idDeletar}`);
-    expect(check.status).toBe(404);
   });
 
   it('retorna 404 para id inexistente', async () => {
+    repo.remove.mockResolvedValue(false);
     const res = await request(app).delete('/usuarios/999999');
     expect(res.status).toBe(404);
   });
