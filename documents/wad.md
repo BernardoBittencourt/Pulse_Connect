@@ -5081,7 +5081,35 @@ Com a conclusão da Sprint 4, os próximos passos previstos para a Sprint 5 (ver
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
-_Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas._
+A sprint 5 concentrou os esforços da equipe em três frentes complementares: refatoração estrutural do código-fonte, correções de funcionalidade e UX em todos os perfis da aplicação, e fortalecimento da camada de autenticação e autorização. Ao todo, foram realizados mais de 84 commits de trabalho (excluindo merges) durante o período, distribuídos entre alterações de código, ajustes de estilo e revisão de documentação.
+
+# Reorganização da estrutura do projeto
+
+A alteração mais abrangente da sprint foi a reestruturação do repositório, que migrou os arquivos de frontend e backend — anteriormente distribuídos em pastas de nível raiz (css/, js/, pages/, src/controllers/) — para uma organização modular dentro de src/frontend/ e src/backend/. Essa reorganização separou as responsabilidades de cada camada, facilitando a navegação no código e a manutenção futura. O commit de referência (refactor: centraliza código-fonte em módulos frontend e backend dentro de src) consolidou essa mudança em uma única operação, e um commit complementar vinculou a reorganização à task correspondente no board do projeto.
+
+# Integração com Supabase e autenticação JWT
+
+A integração do frontend com o banco de dados Supabase via autenticação JWT foi uma das entregas centrais da sprint. O fluxo do aluno foi integrado ao backend autenticado, permitindo que o portal do aluno consumisse dados reais do banco com token JWT. Paralelamente, os perfis de ex-aluno e coordenador também foram integrados ao backend, completando a cobertura de todos os perfis da aplicação. O sistema de login recebeu correções que incluíram a adição do campo de senha ausente no formulário, a restauração de chaves legadas do coordenador ao revalidar a sessão JWT e ajustes nas credenciais e máscara de telefone. Tentativas de simplificar o login para autenticação por email sem senha foram implementadas e posteriormente revertidas, mantendo o fluxo com senha como padrão.
+
+# Revisão das telas do mentor
+
+As telas do mentor passaram por uma revisão sistemática ao longo de cinco dias, com um commit granular por dia. No primeiro dia, todas as chamadas fetch() cruas nos quatro arquivos JavaScript do mentor (homepageMentor.js, agendaMentorias.js, alunosAssociados.js e dadosAluno.js) foram substituídas por Auth.fetch(), centralizando a injeção do token JWT, o tratamento de timeout e a resposta a erros 401. No segundo dia, a função logout() foi corrigida para utilizar Auth.clearSession() em vez de localStorage.clear(), e o fallback de identificação do mentor foi ajustado de idUsuario (chave nunca gravada) para idAluno, alinhando-se ao comportamento real de Auth.setSession(). No terceiro dia, os estilos CSS duplicados entre os arquivos individuais das telas do mentor foram extraídos e centralizados em global.css, incluindo as classes .tabela-wrapper, .tabela-mentor, .tabela-dica e .modal-azul, e os @import redundantes foram removidos. No quarto dia, foram corrigidos problemas de HTML e UX: o título <h1> duplicado na página de agenda foi removido, o calendário passou a exibir os números dos dias de meses adjacentes (antes em branco), o KPI "Próxima Mentoria" passou a mostrar a data completa com dia, mês e ano, e o status dos alunos nas tabelas foi tornado dinâmico, consumindo o campo status retornado pela API em vez de exibir "Ativo" de forma fixa. No quinto dia, foi adicionada uma função sanitize() em cada arquivo JavaScript para escapar caracteres HTML antes de inseri-los via innerHTML, prevenindo ataques XSS em nomes, emails e temas vindos da API. Além disso, um guard de autenticação foi inserido no início do DOMContentLoaded de todas as quatro telas, verificando Auth.isAuthenticated() e confirmando que o perfil do usuário logado é "mentor" antes de permitir o carregamento da página.
+
+# Correções de funcionalidade e UX nos demais perfis
+
+Além da revisão do mentor, a sprint incluiu correções significativas nos demais perfis. O perfil do aluno recebeu ajustes na exibição de indicadores, com a remoção de indicadores de programas que não se aplicavam à visualização individual, e a correção da métrica estagio_jornada no frontend. O sistema de cadastro de alunos foi corrigido, e o perfil do aluno via API passou por ajustes para retornar os dados corretamente. O portal do aluno recebeu melhorias de acessibilidade e tokens de design, além de correções na navegação mobile e na topbar. O dashboard do aluno ganhou animações de hover e foi alinhado a um grid de 16 colunas. Novos endpoints de localidade e o campo estagio_jornada foram adicionados à API de alunos. O frontend do coordenador foi ajustado e integrado ao backend. Uma revisão ampla corrigiu os principais bugs da aplicação, melhorou a UX e validou o fluxo completo de todos os perfis.
+
+# Testes e qualidade de código
+
+A suíte de testes foi expandida para 439 testes, atingindo cobertura de 92,32% em statements e 92,74% em lines. Foram adicionados testes unitários de service vinculados às regras de negócio, testes de cenário de sucesso e evidências de execução para documentação. A equipe também investiu em comentários descritivos nas camadas de view, service e no alunoService, melhorando a legibilidade e a manutenibilidade do código.
+
+# Pendências remanescentes
+
+Permanecem como pendências a sincronização completa das telas do mentor com o banco de dados Supabase (as rotas do backend existem, mas a integração end-to-end com dados reais ainda precisa ser validada em todas as operações), a aplicação do middleware de autenticação às rotas de recurso do backend (o authMiddleware existe no código, mas ainda não está aplicado a todas as rotas), e o preenchimento da seção 4.3 do WAD com prints de tela ilustrativos das alterações realizadas.
+
+# Dificuldades técnicas enfrentadas
+
+A principal dificuldade técnica foi a reestruturação de pastas no meio da sprint, que exigiu rebase e resolução de conflitos em branches que já estavam em andamento. A tentativa de implementar login por email sem senha foi revertida após testes revelarem incompatibilidade com o fluxo existente de autenticação JWT. A integração do frontend do aluno com o Supabase também precisou ser revertida e reimplementada devido a conflitos de merge com a branch de desenvolvimento principal. Por fim, a correção do fallback de idUsuario para idAluno nas telas do mentor revelou uma inconsistência na nomenclatura de chaves do localStorage que se propagava por múltiplos arquivos, exigindo rastreamento cuidadoso do fluxo de Auth.setSession() para identificar a chave correta.
 
 # <a name="c5"></a>5. Testes
 
