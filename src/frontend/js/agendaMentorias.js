@@ -1,4 +1,16 @@
+// Escapa caracteres HTML para prevenir XSS
+function sanitize(str) {
+  const el = document.createElement('span');
+  el.textContent = str;
+  return el.innerHTML;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+
+  // Guard: redireciona se não autenticado ou se não for mentor
+  if (!Auth.isAuthenticated()) { window.location.replace('../index.html'); return; }
+  const sessao = Auth.getUsuario();
+  if (!sessao || sessao.perfil !== 'mentor') { window.location.replace('../index.html'); return; }
 
   const hoje = new Date();
   let mesAtual  = hoje.getMonth();      // 0-11
@@ -9,14 +21,13 @@ document.addEventListener('DOMContentLoaded', function () {
     'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
   ];
 
-  let mentoriasDoMes = [];   // cache das mentorias do mês atual para o calendário
-  let mentorandosLista = []; // cache dos mentorandos para busca no modal de agendamento
+  let mentoriasDoMes = [];
+  let mentorandosLista = [];
   let idAlunoSelecionado = null;
   let tipoBuscaAtivo = 'nome';
 
-  const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
-  const idMentor = sessao ? String(sessao.id_usuario) : (localStorage.getItem('idAluno') || null);
-  const nomeMentor = sessao ? sessao.nome : (localStorage.getItem('nomeUsuario') || 'Mentor');
+  const idMentor = String(sessao.id_usuario);
+  const nomeMentor = sessao.nome || 'Mentor';
 
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nomeMentor;
@@ -95,14 +106,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (evento) {
         div.classList.add('calendario-celula--evento');
-        const nomeAluno = evento.nome_aluno || evento.aluno || '';
+        const nomeAluno = sanitize(evento.nome_aluno || evento.aluno || '');
         div.innerHTML = `
           <span class="calendario-celula__dia">${celula.dia}</span>
           <span class="evento-label">Mentoria</span>
           ${nomeAluno ? `<span class="evento-aluno">${nomeAluno}</span>` : ''}
         `;
       } else {
-        div.innerHTML = `<span class="calendario-celula__dia">${celula.outroMes ? '' : celula.dia}</span>`;
+        div.innerHTML = `<span class="calendario-celula__dia">${celula.dia}</span>`;
       }
 
       calendarioGrid.appendChild(div);
@@ -172,9 +183,9 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>`;
     } else {
       resultadosBusca.innerHTML = filtrados.map(a => `
-        <div class="resultado-item" data-id="${a.id_usuario}" data-nome="${a.nome || ''}">
-          <span class="resultado-item__nome">${a.nome || '—'}</span>
-          <span class="resultado-item__detalhe">${a.email || ''}</span>
+        <div class="resultado-item" data-id="${a.id_usuario}" data-nome="${sanitize(a.nome || '')}">
+          <span class="resultado-item__nome">${sanitize(a.nome || '—')}</span>
+          <span class="resultado-item__detalhe">${sanitize(a.email || '')}</span>
         </div>
       `).join('');
 

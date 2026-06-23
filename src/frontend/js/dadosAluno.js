@@ -1,7 +1,18 @@
+// Escapa caracteres HTML para prevenir XSS
+function sanitize(str) {
+  const el = document.createElement('span');
+  el.textContent = str;
+  return el.innerHTML;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 
-  const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
-  const nomeMentor = sessao ? sessao.nome : (localStorage.getItem('nomeUsuario') || 'Mentor');
+  // Guard: redireciona se não autenticado ou se não for mentor
+  if (!Auth.isAuthenticated()) { window.location.replace('../index.html'); return; }
+  const sessao = Auth.getUsuario();
+  if (!sessao || sessao.perfil !== 'mentor') { window.location.replace('../index.html'); return; }
+
+  const nomeMentor = sessao.nome || 'Mentor';
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nomeMentor;
 
@@ -84,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     listaHistorico.innerHTML = lista.map(m => {
       const data  = m.data ? new Date(m.data).toLocaleDateString('pt-BR') : '—';
-      const tema  = m.tema || '—';
+      const tema  = sanitize(m.tema || '—');
       const id    = m.id_mentoria;
       return `
         <tr>
