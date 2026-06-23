@@ -4,10 +4,10 @@
 <a href="https://www.inteli.edu.br/"><img src="documents/others/assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
 </p>
 
-<h1 align="center">Pulse Mais — SSOT (Single Source of Truth)</h1>
+<h1 align="center">PulseConnect</h1>
 
 <p align="center">
-<img src="assets/logoPulse.png" alt="Pulse Mais" height="90">
+<img src="assets/logoPulseConnect.jpg" alt="Pulse Mais" height="90">
 </p>
 
 ## Grupo 01
@@ -39,23 +39,21 @@
 
 ---
 
-## 📝 Visão geral do sistema
+## 📝 Descrição
 
-A **Pulse Mais** é uma organização sem fins lucrativos que forma jovens de baixa renda para carreiras em tecnologia. Hoje seus dados ficam fragmentados em planilhas e conversas de WhatsApp, o que dificulta acompanhar a jornada dos alunos e medir o impacto da organização.
+A **PulseConnect** é uma aplicação web desenvolvida para a **Pulse Mais**, organização sem fins lucrativos que atua na formação de jovens de baixa renda para carreiras em tecnologia. Atualmente, grande parte das informações da instituição encontra-se distribuída entre planilhas, documentos e conversas em aplicativos de mensagens, dificultando o acompanhamento da trajetória dos participantes e a mensuração do impacto gerado pelos programas oferecidos.
 
-Esta aplicação web atua como a **Única Fonte da Verdade (Single Source of Truth — SSOT)** da Pulse Mais. Ela centraliza, em um só lugar:
+A solução proposta atua como uma **Única Fonte da Verdade (Single Source of Truth – SSOT)**, centralizando e organizando os dados da organização em uma única plataforma segura e acessível. O sistema permite o gerenciamento de informações de alunos, ex-alunos, mentores, coordenadores e demais participantes dos programas, possibilitando o acompanhamento completo da jornada de cada jovem desde sua entrada na instituição até sua inserção no mercado de trabalho.
 
-- **Perfis de alunos e ex-alunos**, com histórico acadêmico e profissional;
-- **Registros da jornada** (frequência, atividades, entregas, avaliações e mentorias);
-- **Indicadores de impacto** consolidados em dashboards para a coordenação;
-- **Importação de dados** em massa via planilhas (CSV/XLSX);
-- **Portal de acesso restrito** em que o próprio jovem visualiza seus dados e conquistas.
+A plataforma oferece funcionalidades como cadastro e consulta de perfis, registro de frequência, acompanhamento de atividades e mentorias, histórico acadêmico e profissional, além de dashboards com indicadores estratégicos que auxiliam a coordenação na tomada de decisões e na avaliação dos resultados alcançados. O sistema também conta com mecanismos de importação de dados por planilhas, reduzindo o trabalho manual e facilitando a atualização das informações.
 
-A arquitetura segue o padrão em camadas **Rotas → Controllers → Services → Repositories**, com o back-end em Node.js/Express + TypeScript e persistência no PostgreSQL gerenciado pelo Supabase.
+Por ser uma aplicação web, a PulseConnect pode ser acessada por diferentes perfis de usuários em dispositivos desktop e móveis, proporcionando praticidade e flexibilidade no uso da ferramenta. Sua arquitetura foi desenvolvida seguindo o padrão em camadas, utilizando tecnologias modernas como Node.js, Express, TypeScript, PostgreSQL e Supabase, garantindo segurança, escalabilidade e facilidade de manutenção.
 
-> 📄 Documentação completa do produto e da arquitetura: **[Web Application Document (WAD)](documents/wad.md)**.
+O desenvolvimento do projeto ocorre ao longo de 10 semanas e é realizado por uma equipe multidisciplinar de estudantes do Inteli, em parceria com a Pulse Mais. O principal diferencial da solução está na capacidade de consolidar informações dispersas em um ambiente único e confiável, permitindo uma visão longitudinal da trajetória dos jovens atendidos e fortalecendo a gestão baseada em dados. Dessa forma, a PulseConnect contribui diretamente para ampliar a eficiência operacional da organização e potencializar seu impacto social.
 
 ### 🏗 Diagrama de arquitetura
+
+A arquitetura segue o padrão em camadas **Rotas → Controllers → Services → Repositories**, com o back-end em Node.js/Express + TypeScript e persistência no PostgreSQL gerenciado pelo Supabase.
 
 <p align="center">
 <img src="documents/others/assets/diagramaArquitetura.png" alt="Diagrama de arquitetura da aplicação Pulse Mais" width="720">
@@ -73,7 +71,7 @@ A arquitetura segue o padrão em camadas **Rotas → Controllers → Services �
 | Camada | Tecnologias |
 | --- | --- |
 | **Linguagem** | TypeScript |
-| **Runtime** | Node.js (18+) |
+| **Runtime** | Node.js (v18+) |
 | **Servidor web** | Express 4 |
 | **Banco de dados** | PostgreSQL (gerenciado via Supabase) |
 | **Acesso a dados** | `pg` (Pool) e cliente `@supabase/supabase-js` |
@@ -97,8 +95,6 @@ Antes de começar, verifique se você tem instalado:
 
 ## 💻 Configuração e execução
 
-Os passos abaixo levam, do zero, alguém que acabou de clonar o repositório até ter (i) o back-end rodando, (ii) as migrações aplicadas no banco e (iii) a suíte de **439 testes** executada localmente.
-
 ### Passo a passo
 
 **1. Clone o repositório**
@@ -114,11 +110,11 @@ cd g01
 npm install
 ```
 
-Aguarde terminar — vai aparecer algo como `added 123 packages`. Esse passo só precisa ser repetido quando alguém adicionar uma nova dependência (`package.json` mudar).
+Aguarde terminar — vai aparecer algo como `added 123 packages`. Esse passo só precisa ser repetido quando alguém adicionar uma nova dependência.
 
 **3. Configure o arquivo `.env`**
 
-O projeto precisa de um arquivo `.env` na raiz do repositório. Ele **não é versionado** (já está no `.gitignore`) — cada pessoa cria o seu a partir do modelo `.env.example`:
+O projeto precisa de um arquivo `.env` na raiz com as credenciais do Supabase. Esse arquivo **não está versionado** (já está no `.gitignore`) — cada pessoa cria o seu a partir do modelo `.env.example`:
 
 ```sh
 # Mac/Linux
@@ -128,33 +124,11 @@ cp .env.example .env
 copy .env.example .env
 ```
 
-Abra o `.env` recém-criado e preencha os valores conforme a seção [**🔑 Variáveis de ambiente**](#-variáveis-de-ambiente) abaixo. As três variáveis **obrigatórias** para subir o servidor são:
+Em seguida, preencha os valores conforme a seção **🔑 Variáveis de ambiente** abaixo.
 
-- `SUPABASE_URL` + uma chave do Supabase (`SUPABASE_SERVICE_ROLE_KEY` recomendado);
-- `DATABASE_URL` (necessária para rodar migrações e o `npm run test:connection`);
-- `JWT_SECRET` (necessário para o fluxo de autenticação do Portal — gere com `openssl rand -base64 48`).
+> ⚠️ Os valores reais (chaves do Supabase, SMTP) **não ficam no repositório**. Peça-os a um membro do time que já tem acesso. Nunca faça commit do arquivo `.env`.
 
-> ⚠️ Os valores reais (chaves do Supabase, JWT, SMTP) **não ficam no repositório**. Peça-os ao Bernardo ou ao Matteus no grupo do WhatsApp. Nunca faça commit do `.env` preenchido.
-
-**4. Rode as migrações do banco**
-
-Aplique o schema (tabelas, foreign keys e índices) ao Postgres apontado por `DATABASE_URL`:
-
-```sh
-npm run migrate
-```
-
-A migração lê `src/db/migrations/migration.sql` e cria todas as tabelas do sistema (`aluno`, `mentor`, `programa`, `avaliacao`, etc.). Em produção (`NODE_ENV=production`) a conexão usa SSL automaticamente.
-
-> Esse passo só é necessário **uma vez** por banco. Quando um novo `.sql` for adicionado em `src/db/migrations/`, rode o comando de novo.
-
-Para validar que a conexão com o Postgres está OK antes de rodar a migração inteira:
-
-```sh
-npm run test:connection
-```
-
-**5. Suba o servidor (modo desenvolvimento)**
+**4. Suba o servidor (modo desenvolvimento)**
 
 ```sh
 npm run dev
@@ -169,7 +143,7 @@ Se tudo estiver certo, o terminal mostra:
 
 O servidor precisa ficar rodando neste terminal enquanto você usa a aplicação. `Ctrl+C` encerra; rode `npm run dev` de novo para subir.
 
-**6. Verifique se está funcionando**
+**5. Verifique se está funcionando**
 
 Com o servidor no ar, acesse no navegador:
 
@@ -178,29 +152,25 @@ Com o servidor no ar, acesse no navegador:
 - `http://localhost:3000/docs` → documentação navegável de todos os endpoints da API
 - `http://localhost:3000/` → front-end (páginas estáticas em `pages/`)
 
-**7. Rode a suíte de testes**
+### Execução com o banco de dados
+
+A aplicação se conecta ao **PostgreSQL** de duas formas, dependendo do que está em uso:
+
+- **Cliente Supabase** (`@supabase/supabase-js`) — usado pela maior parte das consultas; precisa de `SUPABASE_URL` + uma chave (`SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_KEY` ou `SUPABASE_ANON_KEY`).
+- **Pool `pg`** (conexão direta) — usado por migrações e alguns testes de integração; precisa de `DATABASE_URL`.
+
+**Rodar as migrações** (cria/atualiza a estrutura de tabelas a partir de `src/db/migrations/migration.sql`):
 
 ```sh
-npm test
+npm run migrate
 ```
 
-Resultado esperado quando o `.env` está apontando para um Supabase de testes real:
+> O script de migração lê a `DATABASE_URL`. Em produção (`NODE_ENV=production`) a conexão usa SSL automaticamente.
 
-```
-Test Suites: 31 passed, 31 total
-Tests:       439 passed, 439 total
-```
-
-Se quiser executar **apenas a parte determinística** (que não precisa de banco nem internet — útil em CI/máquinas novas):
+Para testar apenas a conexão com o banco:
 
 ```sh
-npx jest --testMatch='**/tests/**/*.test.ts'
-```
-
-Para o relatório completo de cobertura:
-
-```sh
-npm run test:coverage
+npm run test:connection
 ```
 
 ### Comandos disponíveis
@@ -210,22 +180,22 @@ npm run test:coverage
 | `npm run dev` | Sobe o servidor em modo desenvolvimento (reinicia ao salvar) |
 | `npm run build` | Compila o TypeScript (`src/`) para JavaScript (`dist/`) |
 | `npm start` | Roda a versão compilada (`dist/server.js`) — use após `npm run build` |
-| `npm run migrate` | Executa as migrações do banco de dados (lê `DATABASE_URL`) |
-| `npm test` | Roda toda a suíte de testes (439 testes) |
+| `npm run migrate` | Executa as migrações do banco de dados |
+| `npm test` | Roda toda a suíte de testes |
 | `npm run test:connection` | Testa apenas a conexão com o PostgreSQL |
 | `npm run test:watch` | Roda os testes observando mudanças |
-| `npm run test:coverage` | Roda os testes e mostra o relatório de cobertura |
+| `npm run test:coverage` | Roda os testes e mostra a cobertura de código |
 
 ## 🧪 Testes
 
-A suíte é executada com **Jest + ts-jest + Supertest** e cobre as três camadas (services, controllers e integração end-to-end). A execução completa de `npm test` com o `.env` apontando para o Supabase de testes resulta em:
+A suíte é executada com **Jest + ts-jest + Supertest** e cobre as três camadas (services, controllers e integração end-to-end). A execução completa de `npm test` (com o `.env` apontando para o Supabase de testes) resulta em:
 
 ```
 Test Suites: 31 passed, 31 total
 Tests:       439 passed, 439 total
 ```
 
-- **Testes determinísticos** (`*.test.ts`) — repositórios e cliente Supabase mockados; rodam sem rede nem banco, em poucos segundos. Para executá-los isoladamente: `npx jest --testMatch='**/tests/**/*.test.ts'`.
+- **Testes determinísticos** (`*.test.ts`) — 14 arquivos / 309 testes, com repositórios e cliente Supabase mockados; rodam sem rede nem banco. Para executá-los isoladamente: `npx jest --testMatch='**/tests/**/*.test.ts'`.
 - **Testes black-box / integração** (`*.spec.ts`, `integration/*.spec.ts`) — exercitam os endpoints via Supertest contra um Supabase de testes real; exigem o `.env` configurado.
 
 A cobertura da camada Service fica em ~85 % de statements. O detalhamento por caso de teste (CT01–CT32), o mapeamento CT → RN → RF e o relatório de cobertura estão na seção **5.1 do [WAD](documents/wad.md)** e na **Matriz de Rastreabilidade (seção 3.9)**.
@@ -241,7 +211,6 @@ Todas as variáveis ficam no arquivo `.env` na raiz do projeto. Use o `.env.exam
 | `SUPABASE_SERVICE_ROLE_KEY` | Recomendada | Chave secreta (service_role). **Somente back-end — nunca expor no front-end.** Recomendada para testes com escrita | `eyJhbGciOiJIUz...` |
 | `SUPABASE_KEY` | Opcional | Alternativa a `SUPABASE_ANON_KEY` (mesma função) | `eyJhbGciOiJIUz...` |
 | `DATABASE_URL` | Sim (migrações/testes) | String de conexão direta ao PostgreSQL, usada pelo pool `pg` e pelas migrações | `postgresql://postgres:senha@db.abcdefgh.supabase.co:5432/postgres` |
-| `JWT_SECRET` | Sim (autenticação) | Segredo usado para assinar/validar tokens JWT do login passwordless. Mínimo recomendado: 32 caracteres aleatórios. Veja como gerar abaixo | `K7rH3+xZv9Q...` (48 bytes base64) |
 | `PORT` | Não (padrão `3000`) | Porta em que o servidor Express roda | `3000` |
 | `SMTP_HOST` | Não | Servidor SMTP para envio de e-mails. Em branco no dev → e-mails só são logados no console | `smtp.exemplo.com` |
 | `SMTP_PORT` | Não | Porta do servidor SMTP | `587` |
@@ -251,23 +220,7 @@ Todas as variáveis ficam no arquivo `.env` na raiz do projeto. Use o `.env.exam
 
 > \* É necessário ao menos **uma** chave do Supabase. A aplicação tenta, nesta ordem: `SUPABASE_SERVICE_ROLE_KEY` → `SUPABASE_KEY` → `SUPABASE_ANON_KEY`.
 
-**Onde encontrar as chaves do Supabase:** acesse [supabase.com](https://supabase.com) → abra o projeto → **Settings** (engrenagem) → **API Keys** → seção **Legacy anon, service_role API keys**. Copie a `URL`, o `anon`/`publishable` e o `service_role`. A `DATABASE_URL` fica em **Settings → Database → Connection string**.
-
-### Gerando o `JWT_SECRET`
-
-O `JWT_SECRET` faz na Pulse Mais o papel de uma `SESSION_SECRET` — é a chave simétrica que o back-end usa para assinar os tokens do login passwordless (`POST /auth/login`) e para validar os tokens recebidos nas requisições autenticadas. **Cada ambiente (dev, staging, produção) deve ter um valor próprio**, e o valor de produção **nunca** deve ser commitado nem compartilhado fora do canal seguro do time.
-
-Para gerar um segredo forte (48 bytes em base64), use um destes comandos:
-
-```sh
-# macOS / Linux (recomendado)
-openssl rand -base64 48
-
-# Node.js (cross-platform)
-node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
-```
-
-Cole o valor gerado em `JWT_SECRET` no `.env`. Em desenvolvimento local, qualquer string aleatória de 32+ caracteres funciona — só não use valores triviais como `secret` ou `123`.
+**Onde encontrar as chaves do Supabase:** Acesse [supabase.com](https://supabase.com) → abra o projeto → **Settings** (engrenagem) → **API Keys** → seção **Legacy anon, service_role API keys**. Copie a `URL`, o `anon`/`publishable` e o `service_role`. A `DATABASE_URL` fica em **Settings → Database → Connection string**.
 
 ## 📁 Estrutura de pastas
 
@@ -310,20 +263,11 @@ g01/
 **`db: disconnected` no `/health`**
 → Verifique se o `.env` existe na raiz e se `SUPABASE_URL` e a chave do Supabase estão corretas (sem espaços nem aspas extras).
 
-**`DATABASE_URL is not defined in the environment variables` ao rodar `npm run migrate`**
-→ Adicione `DATABASE_URL` ao `.env` com a string de conexão do Supabase (`Settings → Database → Connection string`).
-
-**`JWT_SECRET não configurado nas variáveis de ambiente` ao tentar login**
-→ Adicione `JWT_SECRET` ao `.env`. Gere um valor com `openssl rand -base64 48` (veja a seção [Gerando o JWT_SECRET](#gerando-o-jwt_secret)).
-
 **Porta 3000 já em uso**
 → Mude o valor de `PORT` no `.env` para `3001` (ou outro número).
 
 **`tsx: command not found`**
 → Rode `npm install` novamente.
-
-**`npm test` falha com erro de conexão com Supabase**
-→ A suíte completa exige `.env` apontando para um Supabase **de testes** (não o de produção). Se quiser rodar só os testes que não dependem de banco/rede, use `npx jest --testMatch='**/tests/**/*.test.ts'`.
 
 ## 🗃 Histórico de lançamentos
 
