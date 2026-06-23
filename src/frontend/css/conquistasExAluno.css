@@ -202,6 +202,51 @@
   font-size: 14px;
 }
 
+.cert-item { cursor: pointer; }
+
+/* Modal de detalhes da conquista */
+.conquista-modal__icone-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(37, 176, 87, 0.1);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  overflow: hidden;
+}
+
+.conquista-modal__icone-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.conquista-modal__titulo {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.conquista-modal__data {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-support);
+  margin-bottom: 16px;
+}
+
+.conquista-modal__desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
   .jornada {

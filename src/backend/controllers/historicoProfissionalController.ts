@@ -5,34 +5,37 @@ import * as alunoRepo from '../repositories/alunoRepository';
 import * as repo from '../repositories/historicoProfissionalRepository';
 
 /**
- * Valida que o aluno existe e está ativo antes de qualquer operação de histórico.
- * Lança 404 se o aluno não existir ou estiver inativo.
+ * Valida que o aluno existe antes de qualquer operação de histórico.
+ * Inclui ex-alunos (ativo = false): o histórico profissional é uma das fontes de
+ * conquistas (ver findConquistasById) e o coordenador precisa registrar marcos
+ * profissionais também após a formatura. Lança 404 se o aluno não existir.
  */
-async function resolveAlunoAtivo(id: number) {
-  const aluno = await alunoRepo.findById(id);
-  if (!aluno || !aluno.ativo) {
-    throw new NotFoundError(`Aluno com id ${id} não encontrado ou inativo`);
+async function resolveAluno(id: number) {
+  const aluno = await alunoRepo.findByIdIncludeInactive(id);
+  if (!aluno) {
+    throw new NotFoundError(`Aluno com id ${id} não encontrado`);
   }
   return aluno;
 }
 
 /**
  * GET /alunos/:id/historico — lista o histórico profissional de um aluno, ordenado por data_inicio desc.
- * Retorna 200 com array de HistoricoProfissional; 404 se aluno não encontrado ou inativo.
+ * Retorna 200 com array de HistoricoProfissional; 404 se aluno não encontrado.
  */
 export const listar = asyncHandler(async (req: Request, res: Response) => {
-  const aluno = await resolveAlunoAtivo(Number(req.params.id));
+  const aluno = await resolveAluno(Number(req.params.id));
   const historico = await repo.findAllByAluno(aluno.id_usuario);
   res.json(historico);
 });
 
 /**
- * POST /alunos/:id/historico — adiciona um registro profissional ao histórico do aluno.
+ * POST /alunos/:id/historico — adiciona um registro profissional ao histórico do aluno
+ * (inclui ex-alunos, já que isso alimenta a categoria "Conquista Profissional" das conquistas).
  * Campos aceitos: cargo, empresa, data_inicio, data_fim (opcional).
- * Retorna 201 com HistoricoProfissional; 404 se aluno não encontrado ou inativo.
+ * Retorna 201 com HistoricoProfissional; 404 se aluno não encontrado.
  */
 export const criar = asyncHandler(async (req: Request, res: Response) => {
-  const aluno = await resolveAlunoAtivo(Number(req.params.id));
+  const aluno = await resolveAluno(Number(req.params.id));
   const { cargo, empresa, data_inicio, data_fim } = req.body;
   const registro = await repo.create({
     cargo,
@@ -50,7 +53,7 @@ export const criar = asyncHandler(async (req: Request, res: Response) => {
  * Retorna 200 com HistoricoProfissional; 404 se aluno ou registro não encontrados.
  */
 export const atualizar = asyncHandler(async (req: Request, res: Response) => {
-  const aluno = await resolveAlunoAtivo(Number(req.params.id));
+  const aluno = await resolveAluno(Number(req.params.id));
   const idHist = Number(req.params.id_hist);
   const { cargo, empresa, data_inicio, data_fim } = req.body;
   const payload: repo.UpdateHistoricoData = {};
@@ -68,7 +71,7 @@ export const atualizar = asyncHandler(async (req: Request, res: Response) => {
  * Retorna 204 sem corpo; 404 se aluno ou registro não encontrados.
  */
 export const deletar = asyncHandler(async (req: Request, res: Response) => {
-  const aluno = await resolveAlunoAtivo(Number(req.params.id));
+  const aluno = await resolveAluno(Number(req.params.id));
   const idHist = Number(req.params.id_hist);
   const removido = await repo.remove(idHist, aluno.id_usuario);
   if (!removido) throw new NotFoundError(`Histórico com id ${idHist} não encontrado`);

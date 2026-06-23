@@ -363,3 +363,22 @@ ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS data_admissao       DATE;
 ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS cidade_nascimento   VARCHAR(100);
 ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS estado_nascimento   VARCHAR(2);
 
+-- MIGRATION 006: conquistas cadastradas manualmente pelo coordenador (certificados
+-- com arquivo anexado), somadas às conquistas derivadas de evento/matricula/historico
+-- em findConquistasById. arquivo_url guarda o PDF/imagem em base64 (mesmo padrão de
+-- usuario.foto_url), já que o projeto não usa um serviço de storage externo.
+CREATE TABLE IF NOT EXISTS conquista_manual (
+  id_conquista SERIAL        PRIMARY KEY,
+  id_aluno     INT           NOT NULL,
+  titulo       VARCHAR(200)  NOT NULL,
+  categoria    VARCHAR(50)   NOT NULL DEFAULT 'Certificado',
+  data         DATE          NOT NULL,
+  descricao    TEXT,
+  arquivo_url  TEXT,
+  criado_em    TIMESTAMP              DEFAULT NOW(),
+  CONSTRAINT fk_conquista_manual_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_conquista_manual_id_aluno ON conquista_manual (id_aluno);
+

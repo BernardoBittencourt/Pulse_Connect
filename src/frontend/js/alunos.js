@@ -12,18 +12,24 @@ document.addEventListener('DOMContentLoaded', function() {
   const listaAlunos  = document.getElementById('listaAlunos');
   const contador     = document.getElementById('contador');
   const filterItems  = document.querySelectorAll('.filter-dropdown__item');
+  const tabAtivos    = document.getElementById('tabAlunosAtivos');
+  const tabExAlunos  = document.getElementById('tabExAlunos');
+  const filterDropdownWrapper = document.getElementById('filterDropdownWrapper');
+  const btnNovoAluno = document.getElementById('btnNovoAluno');
 
   let alunos = [];
   let categoriaFiltro = 'todas';
   let anoFiltro = 'todos';
+  let statusAtual = 'ativos'; // 'ativos' | 'exalunos'
 
   let todosAlunosRaw = []; // cópia original da resposta da API para verificar se o banco está vazio
 
-  // Busca todos os alunos via GET /alunos, normaliza os dados e popula o filtro de ano
+  // Busca alunos via GET /alunos?ativo=, normaliza os dados e popula o filtro de ano
   async function carregarAlunos() {
     try {
       contador.textContent = 'Carregando alunos...';
-      const response = await fetch('/alunos');
+      const ativoParam = statusAtual === 'exalunos' ? 'false' : 'true';
+      const response = await fetch('/alunos?ativo=' + ativoParam);
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -75,30 +81,40 @@ document.addEventListener('DOMContentLoaded', function() {
     const msgVazia   = document.getElementById('estadoVazioMensagem');
     const btnVazio   = document.getElementById('btnEstadoVazio');
 
-    // Banco de dados sem nenhum aluno cadastrado
+    const ehExAlunos = statusAtual === 'exalunos';
+
+    // Banco de dados sem nenhum aluno/ex-aluno cadastrado nesta aba
     if (todosAlunosRaw.length === 0) {
       estadoVazio.style.display = 'flex';
-      msgVazia.textContent = 'Não há alunos a ser carregados ainda. Que tal cadastrar o primeiro e começar a gerenciar sua turma?';
-      btnVazio.style.display = 'inline-flex';
-      contador.textContent = '0 alunos no sistema';
+      msgVazia.textContent = ehExAlunos
+        ? 'Nenhum ex-aluno encontrado. Alunos inativados pelo coordenador aparecem aqui automaticamente.'
+        : 'Não há alunos a ser carregados ainda. Que tal cadastrar o primeiro e começar a gerenciar sua turma?';
+      btnVazio.style.display = ehExAlunos ? 'none' : 'inline-flex';
+      contador.textContent = ehExAlunos ? '0 ex-alunos no sistema' : '0 alunos no sistema';
       return;
     }
 
-    // Filtro aplicado não encontrou nenhum aluno
+    // Filtro aplicado não encontrou nenhum resultado
     if (lista.length === 0) {
       estadoVazio.style.display = 'flex';
-      msgVazia.textContent = 'Nenhum aluno encontrado para os critérios de busca selecionados.';
+      msgVazia.textContent = ehExAlunos
+        ? 'Nenhum ex-aluno encontrado para os critérios de busca selecionados.'
+        : 'Nenhum aluno encontrado para os critérios de busca selecionados.';
       btnVazio.style.display = 'none';
-      contador.textContent = '0 alunos encontrados';
+      contador.textContent = ehExAlunos ? '0 ex-alunos encontrados' : '0 alunos encontrados';
       return;
     }
 
     estadoVazio.style.display = 'none';
-    contador.textContent = `${lista.length} aluno(s) encontrado(s)`;
+    contador.textContent = ehExAlunos
+      ? `${lista.length} ex-aluno(s) encontrado(s)`
+      : `${lista.length} aluno(s) encontrado(s)`;
 
     lista.forEach(aluno => {
       const card = document.createElement('a');
-      card.href = `perfilAluno.html?id=${aluno.id}`;
+      card.href = ehExAlunos
+        ? `perfilExAlunoCoordenador.html?id=${aluno.id}`
+        : `perfilAluno.html?id=${aluno.id}`;
       card.className = 'aluno-card';
 
       const conteudoFoto = aluno.foto
@@ -191,6 +207,28 @@ document.addEventListener('DOMContentLoaded', function() {
       filtrarAlunos();
     });
   });
+
+  // Alterna entre as abas "Alunos Ativos" e "Ex-Alunos", recarregando a lista do status escolhido
+  function selecionarAba(status) {
+    if (statusAtual === status) return;
+    statusAtual = status;
+
+    if (tabAtivos) tabAtivos.classList.toggle('ativo', status === 'ativos');
+    if (tabExAlunos) tabExAlunos.classList.toggle('ativo', status === 'exalunos');
+
+    // Filtro por categoria de programa e botão de cadastro não se aplicam a ex-alunos
+    if (filterDropdownWrapper) filterDropdownWrapper.style.display = status === 'exalunos' ? 'none' : '';
+    if (btnNovoAluno) btnNovoAluno.style.display = status === 'exalunos' ? 'none' : '';
+
+    categoriaFiltro = 'todas';
+    anoFiltro = 'todos';
+    campoBusca.value = '';
+
+    carregarAlunos();
+  }
+
+  if (tabAtivos)   tabAtivos.addEventListener('click', function () { selecionarAba('ativos'); });
+  if (tabExAlunos) tabExAlunos.addEventListener('click', function () { selecionarAba('exalunos'); });
 
   carregarAlunos();
 

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { listar, buscar, criar, atualizar, deletar, buscarPerfil, buscarPortal, atualizarPortal, buscarConquistas, loginPorEmail } from '../controllers/alunoController';
+import { listar, buscar, criar, atualizar, deletar, buscarPerfil, buscarPortal, atualizarPortal, buscarConquistas, criarConquistaManual, loginPorEmail } from '../controllers/alunoController';
 import {
   listar as listarHistorico,
   criar as criarHistorico,
@@ -22,6 +22,7 @@ alunoRoutes.get('/login', loginPorEmail);
 alunoRoutes.get('/:id/perfil', buscarPerfil);
 alunoRoutes.get('/:id/portal', buscarPortal);
 alunoRoutes.get('/:id/conquistas', buscarConquistas);
+alunoRoutes.post('/:id/conquistas-manuais', criarConquistaManual);
 alunoRoutes.get('/:id', buscar);
 alunoRoutes.post('/', criar);
 alunoRoutes.put('/:id/portal', atualizarPortal);
