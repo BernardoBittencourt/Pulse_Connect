@@ -2,10 +2,10 @@
   "name": "pulse-mais-g01",
   "version": "1.0.0",
   "description": "Aplicação web da Pulse Mais — Single Source of Truth",
-  "main": "src/server.ts",
+  "main": "src/backend/server.ts",
   "scripts": {
     "prepare": "husky",
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch src/backend/server.ts",
     "start": "node dist/server.js",
     "build": "tsc",
     "test": "cross-env NODE_ENV=test jest --runInBand",
