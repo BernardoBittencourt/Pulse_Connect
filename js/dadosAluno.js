@@ -130,10 +130,11 @@ document.addEventListener('DOMContentLoaded', function () {
     btnSalvar.disabled = true;
     btnSalvar.textContent = 'Salvando...';
 
-    const idMentor = localStorage.getItem('idUsuario') || null;
+    const sessaoMentor = Auth.getUsuario();
+    const idMentor = sessaoMentor ? String(sessaoMentor.id_usuario) : null;
 
     if (!idMentor) {
-      alert('Sessao expirada. Faca login novamente.');
+      alert('Sessão expirada. Faça login novamente.');
       btnSalvar.disabled = false;
       btnSalvar.textContent = 'Salvar';
       return;
@@ -205,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // Remove a sessão do mentor e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
-    localStorage.clear();
+    Auth.clearSession();
     window.location.href = '../index.html';
   }
 }

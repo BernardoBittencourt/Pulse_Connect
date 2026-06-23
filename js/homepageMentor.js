@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
   const idMentor = sessao
     ? String(sessao.id_usuario)
-    : (localStorage.getItem('idUsuario') || null);
+    : (localStorage.getItem('idAluno') || null);
 
   // Busca os alunos vinculados ao mentor e exibe a tabela e o KPI de alunos ativos
   async function carregarMentorandos() {
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // Remove a sessão do mentor e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {
-    localStorage.clear();
+    Auth.clearSession();
     window.location.href = '../index.html';
   }
 }
