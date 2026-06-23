@@ -29,7 +29,7 @@ const app = express();
 app.use(express.json({ limit: '5mb' }));
 
 // Servir arquivos estáticos (Frontend)
-app.use(express.static(path.join(__dirname, '../')));
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 app.get("/health", async (_req, res) => {
   try {
