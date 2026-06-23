@@ -363,3 +363,10 @@ ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS data_admissao       DATE;
 ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS cidade_nascimento   VARCHAR(100);
 ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS estado_nascimento   VARCHAR(2);
 
+-- MIGRATION 006: campos de relatório de mentoria usados pelas telas do mentor
+-- (Agenda de Mentorias envia `observacoes`; Dados do Aluno envia `relatorio` e
+-- `encaminhamentos`). Sem estas colunas o POST /mentorias falha no PostgREST.
+ALTER TABLE mentoria ADD COLUMN IF NOT EXISTS relatorio       TEXT;
+ALTER TABLE mentoria ADD COLUMN IF NOT EXISTS encaminhamentos TEXT;
+ALTER TABLE mentoria ADD COLUMN IF NOT EXISTS observacoes     TEXT;
+

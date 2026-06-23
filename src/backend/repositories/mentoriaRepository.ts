@@ -6,6 +6,11 @@ export interface Mentoria {
   tema: string;
   duracao: number;
   data: string;
+  // Campos do relatório de mentoria, preenchidos pelas telas do mentor.
+  // Opcionais: agendamentos sem relatório os deixam nulos.
+  relatorio?: string | null;
+  encaminhamentos?: string | null;
+  observacoes?: string | null;
 }
 
 export interface CreateMentoriaData {
@@ -13,6 +18,9 @@ export interface CreateMentoriaData {
   tema: string;
   duracao: number;
   data: string;
+  relatorio?: string | null;
+  encaminhamentos?: string | null;
+  observacoes?: string | null;
 }
 
 export interface Realiza {
