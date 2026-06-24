@@ -7,9 +7,9 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  const form      = document.getElementById('perfilPortalForm');
   const btnSalvar = document.getElementById('btnSalvar');
   const btnCancel = document.getElementById('btnCancelar');
+  const btnEditar = document.getElementById('btnEditarPerfil');
 
   const usuario = Auth.getUsuario();
   const idAluno = usuario ? usuario.id_usuario : localStorage.getItem('idAluno');
@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   let dadosOriginais = {};
 
-  // Aplica máscara progressiva ao campo de telefone enquanto o usuário digita
   const inputTel = document.getElementById('portalInputTelefone');
   if (inputTel) {
     inputTel.addEventListener('input', function () {
@@ -29,31 +28,48 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Busca os dados do portal do aluno via GET /alunos/:id/portal e preenche o formulário
   Auth.fetch('/alunos/' + idAluno + '/portal')
     .then(function (dados) {
       if (!dados) return;
       const u = dados.usuario || {};
       const aluno = {
-        nome:                u.nome                     || '',
-        email:               u.email                    || '',
-        telefone:            dados.telefone             || '',
-        status_profissional: dados.status_profissional  || '',
-        programa_ingresso:   dados.programa_ingresso    || '',
-        data_ingresso:       dados.data_ingresso        || '',
+        nome:                u.nome                    || '',
+        email:               u.email                   || '',
+        telefone:            dados.telefone            || '',
+        endereco:            dados.endereco            || '',
+        status_profissional: dados.status_profissional || '',
+        programa_ingresso:   dados.programa_ingresso   || '',
+        data_ingresso:       dados.data_ingresso       || '',
       };
       dadosOriginais = Object.assign({}, aluno);
+      preencherView(aluno);
       preencherFormulario(aluno);
-      preencherIdentidade(aluno);
+
+      if (u.foto_url) {
+        const foto = document.getElementById('portalFoto');
+        if (foto) foto.src = u.foto_url;
+        document.querySelectorAll('.sidebar__avatar').forEach(function (el) { el.src = u.foto_url; });
+        const btnRemover = document.getElementById('btnRemoverFoto');
+        if (btnRemover) btnRemover.style.display = '';
+        try { localStorage.setItem('fotoPerfil', u.foto_url); } catch (_) {}
+      }
     })
     .catch(function (err) {
       console.error('Erro ao carregar perfil:', err);
       mostrarFeedback('erro', 'Não foi possível carregar seus dados. Tente novamente.');
     });
 
-  // Valida o formulário e envia as alterações via PUT /alunos/:id/portal
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  btnEditar.addEventListener('click', function () {
+    preencherFormulario(dadosOriginais);
+    entrarModoEdicao();
+  });
+
+  btnCancel.addEventListener('click', function () {
+    sairModoEdicao();
+    ocultarFeedbacks();
+  });
+
+  btnSalvar.addEventListener('click', function () {
     if (!validarFormulario()) return;
 
     const statusVal = document.getElementById('portalInputStatus').value;
@@ -78,20 +94,21 @@ document.addEventListener('DOMContentLoaded', function () {
           nome:                resp.nome  || u.nome  || payload.nome,
           email:               resp.email || u.email || payload.email,
           telefone:            payload.telefone,
+          endereco:            dadosOriginais.endereco,
           status_profissional: payload.status_profissional || dadosOriginais.status_profissional,
           programa_ingresso:   dadosOriginais.programa_ingresso,
           data_ingresso:       dadosOriginais.data_ingresso,
         };
         dadosOriginais = Object.assign({}, atualizado);
-        preencherIdentidade(atualizado);
+        preencherView(atualizado);
 
-        // Mantém o nome sincronizado na sessão JWT local
         const sessao = Auth.getUsuario();
         if (sessao) {
           sessao.nome = payload.nome;
-          Auth.setSession(Auth.getToken(), sessao);
+          Auth.setSession(sessao);
         }
 
+        sairModoEdicao();
         mostrarFeedback('sucesso');
       })
       .catch(function (err) {
@@ -106,13 +123,43 @@ document.addEventListener('DOMContentLoaded', function () {
       });
   });
 
-  // Restaura os valores originais no formulário e oculta os feedbacks
-  btnCancel.addEventListener('click', function () {
-    preencherFormulario(dadosOriginais);
-    ocultarFeedbacks();
-  });
+  // Volta para visualização: mostra <p>, esconde inputs e erros, troca footer
+  function sairModoEdicao() {
+    document.querySelectorAll('.campo-view').forEach(function (el) { el.style.display = ''; });
+    document.querySelectorAll('.campo-edit').forEach(function (el) { el.style.display = 'none'; });
+    document.querySelectorAll('.form-erro').forEach(function (el) { el.textContent = ''; el.style.display = 'none'; });
+    show('view-footer');
+    hide('edit-footer');
+  }
 
-  // Valida nome e e-mail; exibe mensagens de erro inline e retorna false se inválido
+  // Entra em edição: esconde <p>, mostra inputs, troca footer
+  function entrarModoEdicao() {
+    document.querySelectorAll('.campo-view').forEach(function (el) { el.style.display = 'none'; });
+    document.querySelectorAll('.campo-edit').forEach(function (el) { el.style.display = ''; });
+    hide('view-footer');
+    show('edit-footer');
+  }
+
+  // Preenche os cards de visualização com os dados do aluno
+  function preencherView(aluno) {
+    setText('viewNome',      aluno.nome);
+    setText('viewEmail',     aluno.email);
+    setText('viewTelefone',  aluno.telefone || '—');
+    setText('viewEndereco',  aluno.endereco || '—');
+    setText('viewStatus',    aluno.status_profissional || '—');
+    setText('portalRoPrograma', aluno.programa_ingresso);
+    setText('portalRoIngresso', formatarData(aluno.data_ingresso));
+  }
+
+  // Preenche os inputs do formulário de edição
+  function preencherFormulario(aluno) {
+    setValue('portalInputNome',     aluno.nome);
+    setValue('portalInputEmail',    aluno.email);
+    setValue('portalInputTelefone', aluno.telefone);
+    setValue('portalInputEndereco', aluno.endereco || '');
+    setSelectValue('portalInputStatus', aluno.status_profissional);
+  }
+
   function validarFormulario() {
     let valido = true;
     const erroNome  = document.getElementById('erroNome');
@@ -124,34 +171,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const email = document.getElementById('portalInputEmail').value.trim();
 
     if (!nome) {
-      if (erroNome) erroNome.textContent = 'O nome é obrigatório.';
+      if (erroNome) { erroNome.textContent = 'O nome é obrigatório.'; erroNome.style.display = 'block'; }
       valido = false;
     }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      if (erroEmail) erroEmail.textContent = 'Informe um e-mail válido.';
+      if (erroEmail) { erroEmail.textContent = 'Informe um e-mail válido.'; erroEmail.style.display = 'block'; }
       valido = false;
     }
     return valido;
   }
 
-  // Preenche os inputs editáveis do formulário com os dados do objeto aluno
-  function preencherFormulario(aluno) {
-    setValue('portalInputNome',     aluno.nome);
-    setValue('portalInputEmail',    aluno.email);
-    setValue('portalInputTelefone', aluno.telefone);
-    setSelectValue('portalInputStatus', aluno.status_profissional);
-    setValue('portalRoPrograma', aluno.programa_ingresso);
-    setValue('portalRoIngresso', formatarData(aluno.data_ingresso));
-  }
-
-  // Atualiza os campos de exibição (nome, email, telefone) no cabeçalho do perfil
-  function preencherIdentidade(aluno) {
-    setText('portalNome',      aluno.nome);
-    setText('portalEmailInfo', aluno.email);
-    setText('portalTelInfo',   aluno.telefone || '—');
-  }
-
-  // Exibe o banner de sucesso (auto-oculta após 4s) ou o de erro com a mensagem recebida
   function mostrarFeedback(tipo, msg) {
     ocultarFeedbacks();
     if (tipo === 'sucesso') {
@@ -170,7 +199,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // Oculta todos os banners de feedback
   function ocultarFeedbacks() {
     ['feedbackSucesso', 'feedbackErro'].forEach(function (id) {
       const el = document.getElementById(id);
@@ -178,20 +206,27 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Define o value de um input pelo ID
+  function show(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = '';
+  }
+
+  function hide(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  }
+
   function setValue(id, val) {
     const el = document.getElementById(id);
     if (el) el.value = val || '';
   }
 
-  // Seleciona a opção correta num <select> pelo valor
   function setSelectValue(id, val) {
     const el = document.getElementById(id);
     if (!el) return;
     Array.from(el.options).forEach(opt => { opt.selected = opt.value === val; });
   }
 
-  // Define o textContent de um elemento pelo ID
   function setText(id, val) {
     const el = document.getElementById(id);
     if (el) el.textContent = val || '—';
@@ -199,14 +234,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 
-// Formata data ISO para o padrão brasileiro DD/MM/YYYY (usada inline no HTML)
 function formatarData(isoDate) {
   if (!isoDate) return '';
   const d = new Date(isoDate + 'T00:00:00');
   return d.toLocaleDateString('pt-BR');
 }
 
-// Aplica máscara progressiva: (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
 function mascaraTelefone(valor) {
   const d = valor.replace(/\D/g, '').substring(0, 11);
   if (d.length === 0)  return '';
@@ -216,14 +249,68 @@ function mascaraTelefone(valor) {
   return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
 }
 
-// Pré-visualiza a foto selecionada no elemento #portalFoto
 function previewFoto(input) {
-  if (input.files && input.files[0]) {
-    const reader = new FileReader();
-    reader.onload = function (e) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement('canvas');
+      const max = 300;
+      let w = img.width, h = img.height;
+      if (w > h) { h = Math.round(h * max / w); w = max; }
+      else       { w = Math.round(w * max / h); h = max; }
+      canvas.width  = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
       const foto = document.getElementById('portalFoto');
-      if (foto) foto.src = e.target.result;
+      if (foto) foto.src = dataUrl;
+
+      document.querySelectorAll('.sidebar__avatar').forEach(function (el) {
+        el.src = dataUrl;
+      });
+
+      const btnRemover = document.getElementById('btnRemoverFoto');
+      if (btnRemover) btnRemover.style.display = '';
+
+      try { localStorage.setItem('fotoPerfil', dataUrl); } catch (_) {}
+
+      const u = Auth.getUsuario();
+      const id = u ? u.id_usuario : localStorage.getItem('idAluno');
+      if (id) {
+        Auth.fetch('/alunos/' + id + '/portal', {
+          method: 'PUT',
+          body: JSON.stringify({ foto_url: dataUrl }),
+        }).catch(function () {});
+      }
     };
-    reader.readAsDataURL(input.files[0]);
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function limparFotoAluno() {
+  localStorage.removeItem('fotoPerfil');
+  const avatar = '../assets/images/avatar.png';
+
+  const foto = document.getElementById('portalFoto');
+  if (foto) foto.src = avatar;
+
+  document.querySelectorAll('.sidebar__avatar').forEach(function (el) {
+    el.src = avatar;
+  });
+
+  const btnRemover = document.getElementById('btnRemoverFoto');
+  if (btnRemover) btnRemover.style.display = 'none';
+
+  const u = Auth.getUsuario();
+  const id = u ? u.id_usuario : localStorage.getItem('idAluno');
+  if (id) {
+    Auth.fetch('/alunos/' + id + '/portal', {
+      method: 'PUT',
+      body: JSON.stringify({ foto_url: null }),
+    }).catch(function () {});
   }
 }

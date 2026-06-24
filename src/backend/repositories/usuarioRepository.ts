@@ -15,7 +15,7 @@ export interface Usuario {
   email: string;
   senha?: string;
   cpf: string;
-  foto_url?: string;
+  foto_url?: string | null;
   coordenador?: CoordData | null;
 }
 
@@ -24,7 +24,7 @@ export interface CreateUsuarioData {
   email: string;
   senha: string;
   cpf: string;
-  foto_url?: string;
+  foto_url?: string | null;
 }
 
 /** SELECT * FROM usuario ORDER BY id_usuario. */

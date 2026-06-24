@@ -145,6 +145,7 @@ export interface UpdatePortalData {
   email?: string;
   senha?: string;
   cpf?: string;
+  foto_url?: string | null;
   telefone?: string;
   status_profissional?: string;
   empresa_atual?: string | null;
@@ -165,7 +166,7 @@ export interface UpdatePortalData {
 export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // TODO(auth): verificar que o solicitante é o próprio aluno antes de prosseguir
 
-  const { nome, email, cpf, senha } = data;
+  const { nome, email, cpf, senha, foto_url } = data;
   const { telefone, status_profissional, empresa_atual, cargo_atual, area_interesse, disponibilidade_mentoria } = data;
 
   const algumCampoAluno =
@@ -179,7 +180,7 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // rejeita requisição sem nenhum campo antes de consultar o banco
   if (
     nome === undefined && email === undefined && cpf === undefined &&
-    senha === undefined && !algumCampoAluno
+    senha === undefined && foto_url === undefined && !algumCampoAluno
   ) {
     throw new BadRequestError('Nenhum campo para atualizar foi informado');
   }
@@ -225,11 +226,12 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // 2) Dados pessoais (tabela `usuario`) — senha criptografada antes de persistir.
   // Retorna o `usuario` (contrato existente); o front-end recarrega o perfil
   // completo via GET após salvar, refletindo o estado real do banco.
-  const usuarioPayload: { nome?: string; email?: string; cpf?: string; senha?: string } = {};
+  const usuarioPayload: { nome?: string; email?: string; cpf?: string; senha?: string; foto_url?: string | null } = {};
   if (nome !== undefined) usuarioPayload.nome = nome;
   if (email !== undefined) usuarioPayload.email = email;
   if (cpf !== undefined) usuarioPayload.cpf = cpf;
   if (senha !== undefined) usuarioPayload.senha = await bcrypt.hash(senha, 10);
+  if (foto_url !== undefined) usuarioPayload.foto_url = foto_url ?? null;
 
   if (Object.keys(usuarioPayload).length > 0) {
     return usuarioSvc.atualizarDadosPessoais(id, usuarioPayload);
