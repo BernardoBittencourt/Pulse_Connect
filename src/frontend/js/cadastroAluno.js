@@ -10,6 +10,38 @@ document.addEventListener('DOMContentLoaded', function() {
   const nomeCoord = document.getElementById('nomeCoord');
   if (nomeCoord) nomeCoord.textContent = nomeUsuario;
 
+  // Nascimento e ingresso são datas históricas: não faz sentido aceitar anos futuros
+  const hojeIso = new Date().toISOString().split('T')[0];
+  const campoDataNascimento = document.getElementById('dataNascimento');
+  const campoDataIngresso   = document.getElementById('dataIngresso');
+  if (campoDataNascimento) campoDataNascimento.max = hojeIso;
+  if (campoDataIngresso)   campoDataIngresso.max   = hojeIso;
+
+  // Aplica a máscara 000.000.000-00 ao CPF conforme o usuário digita
+  function aplicarMascaraCpf(valor) {
+    const digitos = valor.replace(/\D/g, '').slice(0, 11);
+    let resultado = digitos.slice(0, 3);
+    if (digitos.length > 3)  resultado += '.' + digitos.slice(3, 6);
+    if (digitos.length > 6)  resultado += '.' + digitos.slice(6, 9);
+    if (digitos.length > 9)  resultado += '-' + digitos.slice(9, 11);
+    return resultado;
+  }
+
+  // Aplica a máscara (00) 0000-0000 / (00) 00000-0000 ao telefone conforme o usuário digita
+  function aplicarMascaraTelefone(valor) {
+    const digitos = valor.replace(/\D/g, '').slice(0, 11);
+    if (digitos.length === 0)  return '';
+    if (digitos.length <= 2)   return '(' + digitos;
+    if (digitos.length <= 6)   return '(' + digitos.slice(0, 2) + ') ' + digitos.slice(2);
+    if (digitos.length <= 10)  return '(' + digitos.slice(0, 2) + ') ' + digitos.slice(2, 6) + '-' + digitos.slice(6);
+    return '(' + digitos.slice(0, 2) + ') ' + digitos.slice(2, 7) + '-' + digitos.slice(7);
+  }
+
+  const campoCpf      = document.getElementById('cpf');
+  const campoTelefone = document.getElementById('telefone');
+  if (campoCpf)      campoCpf.addEventListener('input', function () { campoCpf.value = aplicarMascaraCpf(campoCpf.value); });
+  if (campoTelefone) campoTelefone.addEventListener('input', function () { campoTelefone.value = aplicarMascaraTelefone(campoTelefone.value); });
+
   const form              = document.getElementById('formCadastro');
   const btnCadastrar      = document.getElementById('btnCadastrar');
   const inputFoto         = document.getElementById('fotoPerfil');
@@ -63,11 +95,30 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ---- Seção condicional de Mentoria ----
+  // ---- Programa (carregado do banco) + seção condicional de Mentoria ----
   const selectPrograma   = document.getElementById('programa');
   const secaoMentoria    = document.getElementById('secaoMentoria');
   const selectMentor     = document.getElementById('mentorVinculado');
   let mentoresCarregados = false;
+
+  // Busca os programas cadastrados via GET /programas e popula o select.
+  // Nenhuma opção fica fixa no HTML — tudo vem do banco (sem hardcode).
+  async function carregarProgramas() {
+    try {
+      const response = await fetch('/programas');
+      if (!response.ok) throw new Error('Falha ao carregar programas');
+      const programas = await response.json();
+
+      selectPrograma.innerHTML = '<option value="">Selecione...</option>' +
+        programas.map(function (p) {
+          return '<option value="' + p.id_programa + '" data-tipo="' + (p.tipo || 'Pulse Mais') + '">' + p.titulo + '</option>';
+        }).join('');
+    } catch (error) {
+      console.error('Erro ao carregar programas:', error);
+      selectPrograma.innerHTML = '<option value="">Erro ao carregar programas</option>';
+    }
+  }
+  carregarProgramas();
 
   // Busca os mentores ativos na API e popula o select (apenas uma vez).
   async function carregarMentores() {
@@ -89,15 +140,52 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Exibe/oculta a seção de mentor conforme o programa selecionado.
+  // Exibe/oculta a seção de mentor conforme o TIPO do programa selecionado
+  // (não mais pelo texto do título, que agora vem dinâmico do banco).
   if (selectPrograma) {
     selectPrograma.addEventListener('change', function() {
-      if (this.value === 'Programa de Mentoria') {
+      const opcaoSelecionada = this.options[this.selectedIndex];
+      const tipoSelecionado = opcaoSelecionada ? opcaoSelecionada.dataset.tipo : '';
+
+      if (tipoSelecionado === 'Mentoria') {
         secaoMentoria.style.display = '';
         carregarMentores();
       } else {
         secaoMentoria.style.display = 'none';
         if (selectMentor) selectMentor.value = '';
+      }
+    });
+  }
+
+  // ---- Cidade depende do Estado selecionado ----
+  const selectEstado = document.getElementById('estado');
+  const selectCidade  = document.getElementById('cidade');
+
+  // Busca as cidades do estado escolhido via GET /localidades/cidades/:uf e popula o select
+  if (selectEstado && selectCidade) {
+    selectEstado.addEventListener('change', async function () {
+      const uf = this.value;
+
+      if (!uf) {
+        selectCidade.innerHTML = '<option value="">Selecione o estado primeiro</option>';
+        selectCidade.disabled = true;
+        return;
+      }
+
+      selectCidade.disabled = true;
+      selectCidade.innerHTML = '<option value="">Carregando cidades...</option>';
+
+      try {
+        const response = await fetch('/localidades/cidades/' + uf);
+        if (!response.ok) throw new Error('Falha ao carregar cidades');
+        const cidades = await response.json();
+
+        selectCidade.innerHTML = '<option value="">Selecione...</option>' +
+          cidades.map(function (nome) { return '<option value="' + nome + '">' + nome + '</option>'; }).join('');
+        selectCidade.disabled = false;
+      } catch (error) {
+        console.error('Erro ao carregar cidades:', error);
+        selectCidade.innerHTML = '<option value="">Erro ao carregar cidades</option>';
       }
     });
   }
@@ -137,6 +225,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const formData = new FormData(form);
 
+    // Validação: nome completo (nome e sobrenome), cada palavra com a primeira letra maiúscula
+    const nomeValue = (formData.get('nome') || '').trim();
+    const palavrasNome = nomeValue.split(/\s+/).filter(Boolean);
+    const comecaComMaiuscula = /^\p{Lu}/u;
+    if (palavrasNome.length < 2 || !palavrasNome.every(function (p) { return comecaComMaiuscula.test(p); })) {
+      mostrarFeedback('erro', 'Nome Inválido', 'Informe o nome completo (nome e sobrenome), com a primeira letra de cada palavra em maiúscula. Ex: Maria Silva.');
+      return;
+    }
+
     const dataIngressoValue   = formData.get('dataIngresso');
     const dataNascimentoValue = formData.get('dataNascimento');
     const hoje = new Date();
@@ -168,6 +265,19 @@ document.addEventListener('DOMContentLoaded', function() {
     btnCadastrar.disabled = true;
     btnCadastrar.textContent = 'Salvando no Banco de Dados...';
 
+    // O select de programa guarda o id_programa como value; o título (para o campo
+    // de texto programa_ingresso) vem do texto da opção selecionada.
+    const idProgramaSelecionado = formData.get('programa');
+    const opcaoProgramaSelecionada = selectPrograma.options[selectPrograma.selectedIndex];
+    const tituloPrograma = opcaoProgramaSelecionada ? opcaoProgramaSelecionada.textContent : '';
+
+    if (!idProgramaSelecionado) {
+      mostrarFeedback('erro', 'Programa Obrigatório', 'Selecione o programa atual do aluno antes de continuar.');
+      btnCadastrar.disabled = false;
+      btnCadastrar.textContent = 'Cadastrar Aluno';
+      return;
+    }
+
     // Constrói o objeto conforme esperado pela API (CreateAlunoData)
     const dadosParaAPI = {
       nome:                 formData.get('nome'),
@@ -177,7 +287,9 @@ document.addEventListener('DOMContentLoaded', function() {
       data_nascimento:      dataNascimentoValue,
       cidade_nascimento:    formData.get('cidade'),
       estado_nascimento:    formData.get('estado'),
-      programa_ingresso:    formData.get('programa'),
+      programa_ingresso:    tituloPrograma,
+      id_programa:          Number(idProgramaSelecionado),
+      estagio_jornada:      formData.get('estagioJornada') || 'conectado',
       data_ingresso:        dataIngressoValue,
       escolaridade:         formData.get('escolaridade'),
       status_profissional:  formData.get('statusProfissional'),

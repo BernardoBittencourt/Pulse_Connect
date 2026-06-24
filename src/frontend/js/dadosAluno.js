@@ -16,6 +16,10 @@ document.addEventListener('DOMContentLoaded', function () {
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nomeMentor;
 
+  // O relatório registra uma mentoria que já ocorreu: data futura não faz sentido aqui
+  const campoDataMentoria = document.getElementById('campoDataMentoria');
+  if (campoDataMentoria) campoDataMentoria.max = new Date().toISOString().split('T')[0];
+
   const params  = new URLSearchParams(window.location.search);
   const idAluno = params.get('id');
 

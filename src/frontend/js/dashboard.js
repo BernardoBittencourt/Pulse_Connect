@@ -73,13 +73,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Busca os dados estáticos de concluintes via GET /dashboard e renderiza o gráfico de barras
+  // Busca os dados estáticos de alunos por programa via GET /dashboard e renderiza o gráfico de barras
   async function carregarBarrasEstatico() {
     try {
       const res = await fetch("/dashboard");
       if (!res.ok) throw new Error("Erro " + res.status);
       const data = await res.json();
-      renderizarBarras(data.concluintes_por_programa ?? []);
+      renderizarBarras(data.alunos_por_programa ?? []);
     } catch (err) {
       console.error("Erro ao carregar dashboard:", err);
     }
@@ -206,29 +206,29 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Renderiza o gráfico de barras com a contagem de concluintes por programa
-  function renderizarBarras(concluintes) {
+  // Renderiza o gráfico de barras com a contagem de alunos matriculados por programa
+  function renderizarBarras(porPrograma) {
     const wrapper = document.getElementById("graficoBarrasWrapper");
     const ctx = document.getElementById("graficoBarras");
     if (!ctx || !wrapper) return;
 
-    if (!concluintes || concluintes.length === 0) {
+    if (!porPrograma || porPrograma.length === 0) {
       wrapper.innerHTML =
-        '<p style="color:var(--color-text-support);font-size:14px;text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;">Nenhum programa concluído ainda.</p>';
+        '<p style="color:var(--color-text-support);font-size:14px;text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;">Nenhum aluno matriculado em programas ainda.</p>';
       return;
     }
 
     new Chart(ctx.getContext("2d"), {
       type: "bar",
       data: {
-        labels: concluintes.map(function (p) {
+        labels: porPrograma.map(function (p) {
           return p.nome_programa;
         }),
         datasets: [
           {
-            label: "Alunos Concluintes",
-            data: concluintes.map(function (p) {
-              return p.total_concluintes;
+            label: "Alunos Matriculados",
+            data: porPrograma.map(function (p) {
+              return p.total_alunos;
             }),
             backgroundColor: "#25B057",
             borderRadius: 4,

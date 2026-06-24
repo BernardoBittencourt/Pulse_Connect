@@ -2,10 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   const fotoSalva = localStorage.getItem('fotoCoord');
   if (fotoSalva) {
-    const perfilFoto = document.getElementById('perfilFoto');
-    if (perfilFoto) perfilFoto.src = fotoSalva;
-    const sidebarAvatar = document.querySelector('.sidebar__avatar');
-    if (sidebarAvatar) sidebarAvatar.src = fotoSalva;
+    aplicarFotoCoord(fotoSalva);
     const btnRemover = document.getElementById('btnRemoverFoto');
     if (btnRemover) btnRemover.style.display = '';
   }
@@ -38,6 +35,16 @@ document.addEventListener('DOMContentLoaded', function() {
         cidade:   c.cidade_nascimento || 'Não informado',
         estado:   c.estado_nascimento || 'Não informado'
       };
+
+      // O banco é a fonte de verdade da foto: sincroniza o cache local e a tela com o que
+      // está salvo no servidor (sem isso, limpar o navegador ou logar em outra máquina
+      // perdia a foto, já que antes ela só existia em localStorage).
+      if (data.foto_url) {
+        try { localStorage.setItem('fotoCoord', data.foto_url); } catch (_) {}
+        aplicarFotoCoord(data.foto_url);
+        const btnRemover = document.getElementById('btnRemoverFoto');
+        if (btnRemover) btnRemover.style.display = '';
+      }
 
       preencherDados();
     } catch (error) {
@@ -99,9 +106,11 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('coordEstado').innerHTML   = inp('text',  'editEstado',   naoInfo(coordenador.estado));
   }
 
-  // Gera a string HTML de um input genérico para uso no modo de edição
+  // Gera a string HTML de um input genérico para uso no modo de edição.
+  // Campos de data ganham max = hoje: são todos datas históricas (ex: admissão).
   function inp(type, id, value) {
-    return '<input type="' + type + '" id="' + id + '" value="' + esc(value) + '" class="form-input-edit">';
+    var maxAttr = type === 'date' ? ' max="' + new Date().toISOString().split('T')[0] + '"' : '';
+    return '<input type="' + type + '" id="' + id + '" value="' + esc(value) + '"' + maxAttr + ' class="form-input-edit">';
   }
 
   // Escapa aspas duplas para uso seguro em atributos HTML
@@ -167,7 +176,30 @@ document.addEventListener('DOMContentLoaded', function() {
 
 });
 
-// Comprime a imagem selecionada (máx. 300px, JPEG 85%) e salva em localStorage e na tela
+// Aplica a foto informada ao avatar do perfil e da sidebar
+function aplicarFotoCoord(src) {
+  const perfilFoto = document.getElementById('perfilFoto');
+  if (perfilFoto) perfilFoto.src = src;
+  const sidebarAvatar = document.querySelector('.sidebar__avatar');
+  if (sidebarAvatar) sidebarAvatar.src = src;
+}
+
+// Persiste a foto (ou remoção) do coordenador via PUT /usuarios/:id, sem exigir
+// que o usuário entre no modo de edição e clique em "Salvar Alterações".
+function salvarFotoCoordNoServidor(fotoUrl) {
+  const coordId = localStorage.getItem('usuarioId');
+  if (!coordId) return;
+  fetch('/usuarios/' + coordId, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ foto_url: fotoUrl })
+  }).catch(function () {
+    alert('A foto foi atualizada na tela, mas não foi possível salvá-la no servidor. Tente novamente.');
+  });
+}
+
+// Comprime a imagem selecionada (máx. 300px, JPEG 85%), aplica na tela, salva em
+// localStorage (cache rápido entre páginas) e persiste no banco via PUT /usuarios/:id.
 function previewFotoCoord(input) {
   if (!input.files || !input.files[0]) return;
   const reader = new FileReader();
@@ -183,29 +215,26 @@ function previewFotoCoord(input) {
       const compressed = canvas.toDataURL('image/jpeg', 0.85);
 
       try { localStorage.setItem('fotoCoord', compressed); } catch (_) {}
-
-      const perfilFoto = document.getElementById('perfilFoto');
-      if (perfilFoto) perfilFoto.src = compressed;
-      const sidebarAvatar = document.querySelector('.sidebar__avatar');
-      if (sidebarAvatar) sidebarAvatar.src = compressed;
+      aplicarFotoCoord(compressed);
       const btnRemover = document.getElementById('btnRemoverFoto');
       if (btnRemover) btnRemover.style.display = '';
+
+      salvarFotoCoordNoServidor(compressed);
     };
     img.src = e.target.result;
   };
   reader.readAsDataURL(input.files[0]);
 }
 
-// Remove a foto do coordenador do localStorage e restaura o avatar padrão
+// Remove a foto do coordenador do localStorage, restaura o avatar padrão e
+// persiste a remoção no banco (foto_url = null) via PUT /usuarios/:id.
 function limparFotoCoord() {
   localStorage.removeItem('fotoCoord');
-  const avatar = '../assets/images/avatar.png';
-  const perfilFoto = document.getElementById('perfilFoto');
-  if (perfilFoto) perfilFoto.src = avatar;
-  const sidebarAvatar = document.querySelector('.sidebar__avatar');
-  if (sidebarAvatar) sidebarAvatar.src = avatar;
+  aplicarFotoCoord('../assets/images/avatar.png');
   const btnRemover = document.getElementById('btnRemoverFoto');
   if (btnRemover) btnRemover.style.display = 'none';
+
+  salvarFotoCoordNoServidor(null);
 }
 
 // Remove a sessão do coordenador e redireciona para o login; preserva a foto local

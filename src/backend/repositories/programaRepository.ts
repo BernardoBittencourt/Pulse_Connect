@@ -5,12 +5,16 @@ export interface Programa {
   titulo: string;
   inicio: string;
   fim: string;
+  // Opcional no tipo: a coluna tem DEFAULT 'Pulse Mais' no banco, então registros
+  // antigos/mocks de teste sem o campo continuam válidos.
+  tipo?: 'Pulse Mais' | 'Mentoria';
 }
 
 export interface CreateProgramaData {
   titulo: string;
   inicio: string;
   fim: string;
+  tipo?: 'Pulse Mais' | 'Mentoria';
 }
 
 /** SELECT * FROM programa ORDER BY id_programa. */

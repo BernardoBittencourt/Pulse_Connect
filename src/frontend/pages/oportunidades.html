@@ -81,6 +81,68 @@
   </main>
 </div>
 
+<!-- Modal: Detalhes da Oportunidade -->
+<div class="modal-azul" id="modalOportunidade">
+  <div class="modal-azul__content">
+
+    <div class="modal-azul__header">
+      <h3>Detalhes da Oportunidade</h3>
+      <button class="modal-azul__fechar" id="btnFecharModalOport" aria-label="Fechar modal">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-azul__body">
+      <div class="oport-modal__header-info">
+        <div class="oport-modal__logo" id="modalOportLogoWrap">
+          <img id="modalOportLogo" src="" alt="Logo da empresa" style="display:none;">
+          <svg id="modalOportLogoPlaceholder" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="oport-card__tipo" id="modalOportTipo"></span>
+          <h2 class="oport-modal__titulo" id="modalOportTitulo"></h2>
+          <p class="oport-modal__empresa" id="modalOportEmpresa"></p>
+        </div>
+      </div>
+
+      <div class="oport-modal__grid">
+        <div class="oport-modal__grid-item">
+          <span>Modalidade</span>
+          <strong id="modalOportModalidade"></strong>
+        </div>
+        <div class="oport-modal__grid-item">
+          <span>Prazo</span>
+          <strong id="modalOportPrazo"></strong>
+        </div>
+        <div class="oport-modal__grid-item">
+          <span>Cidade</span>
+          <strong id="modalOportCidade"></strong>
+        </div>
+        <div class="oport-modal__grid-item">
+          <span>Nível</span>
+          <strong id="modalOportNivel"></strong>
+        </div>
+      </div>
+
+      <p class="oport-modal__desc-label">Descrição</p>
+      <p class="oport-modal__desc" id="modalOportDescricao"></p>
+
+      <div class="modal-azul__actions">
+        <button class="btn btn--outline" id="btnFecharModalOport2">Fechar</button>
+        <button class="btn btn--accent" id="btnBaixarOportPdf">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Baixar PDF
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 <script src="../js/avatarShared.js"></script>
 <script src="../js/oportunidades.js"></script>
 </body>

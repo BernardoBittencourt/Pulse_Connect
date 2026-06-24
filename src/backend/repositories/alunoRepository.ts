@@ -44,6 +44,7 @@ export interface CreateAlunoData {
   status_profissional?: string;
   observacoes?: string;
   foto_url?: string;
+  estagio_jornada?: string;
 }
 
 export interface AlunoComUsuario extends Aluno {
@@ -217,6 +218,7 @@ export async function create(data: CreateAlunoData): Promise<Aluno> {
   if (data.escolaridade)        insert.escolaridade        = data.escolaridade;
   if (data.status_profissional) insert.status_profissional = data.status_profissional;
   if (data.observacoes)         insert.observacoes         = data.observacoes;
+  if (data.estagio_jornada)     insert.estagio_jornada     = data.estagio_jornada;
 
   const { data: result, error } = await supabase
     .from("aluno")
@@ -297,13 +299,16 @@ export interface Conquista {
   data: string;
   categoria: string;
   descricao: string;
+  arquivo_url?: string | null;
 }
 
 /**
- * Retorna a lista de conquistas de um aluno combinando três fontes em paralelo:
+ * Retorna a lista de conquistas de um aluno combinando quatro fontes em paralelo:
  * 1. SELECT participa_evento JOIN evento(nome, data) WHERE id_aluno = ? → categoria "Evento"
  * 2. SELECT matricula JOIN programa(titulo, fim) WHERE id_aluno = ? AND status_conclusao = 1 → "Certificado"
  * 3. SELECT historico_profissional(cargo, empresa, data_inicio) WHERE id_aluno = ? → "Conquista Profissional"
+ * 4. SELECT conquista_manual WHERE id_aluno = ? → categoria cadastrada manualmente pelo coordenador,
+ *    com arquivo_url opcional (PDF/imagem do certificado em base64)
  * Verifica existência do aluno antes para retornar null em vez de lista vazia quando não encontrado.
  */
 export async function findConquistasById(id: number): Promise<Conquista[] | null> {
@@ -315,7 +320,7 @@ export async function findConquistasById(id: number): Promise<Conquista[] | null
   if (alunoError && alunoError.code !== "PGRST116") throw alunoError;
   if (!alunoData) return null;
 
-  const [eventosRes, certificadosRes, historicoRes] = await Promise.all([
+  const [eventosRes, certificadosRes, historicoRes, manuaisRes] = await Promise.all([
     supabase
       .from("participa_evento")
       .select("evento(nome, data)")
@@ -329,11 +334,16 @@ export async function findConquistasById(id: number): Promise<Conquista[] | null
       .from("historico_profissional")
       .select("cargo, empresa, data_inicio")
       .eq("id_aluno", id),
+    supabase
+      .from("conquista_manual")
+      .select("titulo, categoria, data, descricao, arquivo_url")
+      .eq("id_aluno", id),
   ]);
 
   if (eventosRes.error) throw eventosRes.error;
   if (certificadosRes.error) throw certificadosRes.error;
   if (historicoRes.error) throw historicoRes.error;
+  if (manuaisRes.error) throw manuaisRes.error;
 
   const conquistas: Conquista[] = [];
 
@@ -368,6 +378,16 @@ export async function findConquistasById(id: number): Promise<Conquista[] | null
       data: row.data_inicio ? String(row.data_inicio).slice(0, 10) : "",
       categoria: "Conquista Profissional",
       descricao: `Iniciou como ${cargo} na ${empresa}.`,
+    });
+  }
+
+  for (const row of (manuaisRes.data ?? []) as any[]) {
+    conquistas.push({
+      titulo: row.titulo,
+      data: row.data ? String(row.data).slice(0, 10) : "",
+      categoria: row.categoria || "Certificado",
+      descricao: row.descricao || "",
+      arquivo_url: row.arquivo_url ?? null,
     });
   }
 

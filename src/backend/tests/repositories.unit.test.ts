@@ -262,11 +262,11 @@ describe('dashboardRepository', () => {
     await expect(dashboardRepo.countAlunosComHistorico()).resolves.toBe(3);
   });
 
-  it('concluintesPorPrograma', async () => {
+  it('alunosPorPrograma', async () => {
     supabase.__setResult({ data: null, error: dbErr });
-    await expect(dashboardRepo.concluintesPorPrograma()).rejects.toThrow();
+    await expect(dashboardRepo.alunosPorPrograma()).rejects.toThrow();
     supabase.__setResult({ data: [], error: null });
-    await expect(dashboardRepo.concluintesPorPrograma()).resolves.toEqual([]);
+    await expect(dashboardRepo.alunosPorPrograma()).resolves.toEqual([]);
     supabase.__setResult({
       data: [
         { id_programa: 1, programa: { id_programa: 1, titulo: 'P1' } },
@@ -275,8 +275,8 @@ describe('dashboardRepository', () => {
       ],
       error: null,
     });
-    const result = await dashboardRepo.concluintesPorPrograma();
-    expect(result).toEqual([{ id_programa: 1, nome_programa: 'P1', total_concluintes: 2 }]);
+    const result = await dashboardRepo.alunosPorPrograma();
+    expect(result).toEqual([{ id_programa: 1, nome_programa: 'P1', total_alunos: 2 }]);
   });
 });
 

@@ -23,6 +23,7 @@
         <a href="homepage.html" class="sidebar__link">Homepage</a>
         <a href="alunos.html" class="sidebar__link ativo">Alunos</a>
         <a href="dashboard.html" class="sidebar__link">Dashboard</a>
+        <a href="oportunidadesCoordenador.html" class="sidebar__link">Oportunidades</a>
       </nav>
     </div>
 
@@ -80,12 +81,18 @@
 
         <!-- Lista de aulas -->
         <div style="margin-top: 32px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+          <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:16px;">
             <h3 style="font-size:14px; font-weight:700; color:var(--color-primary); text-transform: uppercase; letter-spacing: 0.05em;">Lista de Aulas</h3>
+            <div class="form-group" style="min-width:260px; margin-bottom:0;">
+              <label for="selectCurso">Curso</label>
+              <select id="selectCurso" class="combo-busca" disabled>
+                <option value="">Carregando programa do aluno...</option>
+              </select>
+            </div>
           </div>
 
           <div class="lista-aulas" id="listaAulas">
-            <!-- Preenchido pelo JS -->
+            <p class="estado-carregando">Selecione um curso para ver as aulas.</p>
           </div>
         </div>
 
@@ -102,6 +109,7 @@
   </main>
 </div>
 
+<script src="../js/comboBox.js"></script>
 <script src="../js/frequencia.js"></script>
 </body>
 </html>

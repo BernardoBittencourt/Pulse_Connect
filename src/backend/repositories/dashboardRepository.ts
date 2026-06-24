@@ -1,9 +1,9 @@
 import { supabase } from '../db/supabaseClient';
 
-export interface ConcluintePorPrograma {
+export interface AlunoPorPrograma {
   id_programa: number;
   nome_programa: string;
-  total_concluintes: number;
+  total_alunos: number;
 }
 
 /** SELECT COUNT(*) FROM aluno WHERE ativo = true. */
@@ -54,27 +54,28 @@ export async function countAlunosComHistorico(): Promise<number> {
 }
 
 /**
- * SELECT matricula JOIN programa WHERE status_conclusao = 1.
- * Agrupa os resultados em memória por programa e retorna a contagem de concluintes por programa.
+ * SELECT matricula JOIN programa, agrupado por programa.
+ * Conta todos os alunos matriculados em cada programa (independente de conclusão),
+ * já que `status_conclusao` ainda não é marcado por nenhuma funcionalidade da
+ * plataforma — uma contagem de "concluintes" ficaria sempre zerada.
  */
-export async function concluintesPorPrograma(): Promise<ConcluintePorPrograma[]> {
+export async function alunosPorPrograma(): Promise<AlunoPorPrograma[]> {
   const { data, error } = await supabase
     .from('matricula')
-    .select('id_programa, programa(id_programa, titulo)')
-    .eq('status_conclusao', 1);
+    .select('id_programa, programa(id_programa, titulo)');
   if (error) throw error;
 
-  const mapa = new Map<number, ConcluintePorPrograma>();
+  const mapa = new Map<number, AlunoPorPrograma>();
   for (const row of data ?? []) {
     const prog = (row.programa as unknown) as { id_programa: number; titulo: string } | null;
     if (!prog) continue;
     if (mapa.has(prog.id_programa)) {
-      mapa.get(prog.id_programa)!.total_concluintes++;
+      mapa.get(prog.id_programa)!.total_alunos++;
     } else {
       mapa.set(prog.id_programa, {
         id_programa: prog.id_programa,
         nome_programa: prog.titulo,
-        total_concluintes: 1,
+        total_alunos: 1,
       });
     }
   }

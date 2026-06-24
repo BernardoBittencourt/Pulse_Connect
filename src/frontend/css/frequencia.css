@@ -8,6 +8,12 @@
   margin-right: 48px;
 }
 
+.estado-carregando {
+  padding: 16px;
+  color: var(--color-text-support);
+  font-size: 14px;
+}
+
 /* Estilos específicos da tela de frequência */
 .freq-header {
   background: var(--color-gray);

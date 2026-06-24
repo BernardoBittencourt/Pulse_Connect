@@ -26,6 +26,6 @@ export const importarAlunos = asyncHandler(async (req: Request, res: Response) =
   if (resultado.conflitos.length > 0) {
     res.status(207).json(resultado);
   } else {
-    res.status(200).json({ importados: resultado.importados });
+    res.status(200).json(resultado);
   }
 });

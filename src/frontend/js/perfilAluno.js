@@ -24,18 +24,22 @@ document.addEventListener("DOMContentLoaded", function () {
   let fotoAlterada = false;
   let novaFotoBase64 = undefined; // undefined = não tocada; null = removida; string = nova foto
 
-  // Busca o perfil completo do aluno e suas frequências em paralelo via API
+  // Busca o perfil completo do aluno, suas frequências e sua matrícula atual em paralelo via API
   async function carregarPerfil() {
     try {
-      const [perfilRes, freqRes] = await Promise.all([
+      const [perfilRes, freqRes, matriculasRes] = await Promise.all([
         fetch("/alunos/" + alunoId + "/perfil"),
         fetch("/frequencia?id_aluno=" + alunoId),
+        fetch("/matriculas/aluno/" + alunoId),
       ]);
 
       if (!perfilRes.ok) throw new Error("Aluno não encontrado");
 
       const data = await perfilRes.json();
       const frequencias = freqRes.ok ? await freqRes.json() : [];
+      const matriculas = matriculasRes.ok ? await matriculasRes.json() : [];
+      // A mais recente (ordenada por data_ingresso DESC pela API) é o programa atual
+      const matriculaAtual = matriculas.length > 0 ? matriculas[0] : null;
 
       // Normaliza a resposta para o objeto interno de exibição
       aluna = {
@@ -49,6 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
         cidade: data.cidade_nascimento || "",
         estado: data.estado_nascimento || "",
         programa: data.programa_ingresso || "Não informado",
+        idPrograma: matriculaAtual ? matriculaAtual.id_programa : null,
         estagioJornada: data.estagio_jornada || "conectado",
         dataIngresso: data.data_ingresso || "",
         escolaridade: data.escolaridade || "Não informado",
@@ -237,7 +242,10 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("perfilCidade").textContent = aluna.cidade;
     document.getElementById("perfilEstado").textContent = aluna.estado;
 
-    document.getElementById("perfilPrograma").textContent = aluna.programa;
+    // A tag verde representa o ESTÁGIO DA JORNADA do aluno (não o programa)
+    const ROTULOS_ESTAGIO = { conectado: "Conectado", capacitado: "Capacitado", transformado: "Transformado", mentor: "Mentor" };
+    document.getElementById("perfilPrograma").textContent =
+      ROTULOS_ESTAGIO[aluna.estagioJornada] || "Conectado";
     const elProgramaAtual = document.getElementById("perfilProgramaAtual");
     if (elProgramaAtual) elProgramaAtual.textContent = aluna.programa;
     document.getElementById("perfilDataIngresso").textContent = formatarData(
@@ -342,39 +350,29 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("perfilTelefone").innerHTML =
       `<input type="text" id="editTelefone" value="${aluna.telefone}" class="form-input-edit">`;
     document.getElementById("perfilDataNascimento").innerHTML =
-      `<input type="date" id="editDataNascimento" value="${aluna.dataNascimento ? aluna.dataNascimento.split("T")[0] : ""}" class="form-input-edit">`;
+      `<input type="date" id="editDataNascimento" value="${aluna.dataNascimento ? aluna.dataNascimento.split("T")[0] : ""}" max="${new Date().toISOString().split("T")[0]}" class="form-input-edit">`;
     document.getElementById("perfilCidade").innerHTML =
       `<input type="text" id="editCidade" value="${aluna.cidade}" class="form-input-edit">`;
     document.getElementById("perfilEstado").innerHTML =
       `<input type="text" id="editEstado" value="${aluna.estado}" class="form-input-edit">`;
 
-    const progAtual = (aluna.programa || "").toLowerCase();
+    // A tag verde edita o ESTÁGIO DA JORNADA (não mais o nome do programa,
+    // que agora vem da matrícula e é exibido apenas como leitura em "Programa Atual")
     document.getElementById("perfilPrograma").innerHTML =
-      '<input type="text" id="editPrograma" value="' +
-      aluna.programa +
-      '" class="form-input-edit" placeholder="Nome da turma (ex: Conectadas 2025.1)">';
-    var divEstagio = document.createElement("div");
-    divEstagio.innerHTML =
       '<select id="editEstagio" class="form-input-edit">' +
-      '<option value="conectado"' +
-      (aluna.estagioJornada === "conectado" ? " selected" : "") +
-      ">Conectado</option>" +
-      '<option value="capacitado"' +
-      (aluna.estagioJornada === "capacitado" ? " selected" : "") +
-      ">Capacitado</option>" +
-      '<option value="transformado"' +
-      (aluna.estagioJornada === "transformado" ? " selected" : "") +
-      ">Transformado</option>" +
-      '<option value="mentor"' +
-      (aluna.estagioJornada === "mentor" ? " selected" : "") +
-      ">Mentor</option>" +
+      '<option value="conectado"' + (aluna.estagioJornada === "conectado" ? " selected" : "") + ">Conectado</option>" +
+      '<option value="capacitado"' + (aluna.estagioJornada === "capacitado" ? " selected" : "") + ">Capacitado</option>" +
+      '<option value="transformado"' + (aluna.estagioJornada === "transformado" ? " selected" : "") + ">Transformado</option>" +
+      '<option value="mentor"' + (aluna.estagioJornada === "mentor" ? " selected" : "") + ">Mentor</option>" +
       "</select>";
-    document
-      .getElementById("perfilEstagioJornada")
-      .replaceWith(divEstagio.firstChild);
+
+    // "Programa atual" passa a ser um select com os programas existentes no banco
+    document.getElementById("perfilProgramaAtual").innerHTML =
+      '<select id="editProgramaAtual" class="form-input-edit combo-busca"><option value="">Carregando programas...</option></select>';
+    carregarProgramasParaEdicao();
 
     document.getElementById("perfilDataIngresso").innerHTML =
-      `<input type="date" id="editDataIngresso" value="${aluna.dataIngresso ? aluna.dataIngresso.split("T")[0] : ""}" class="form-input-edit">`;
+      `<input type="date" id="editDataIngresso" value="${aluna.dataIngresso ? aluna.dataIngresso.split("T")[0] : ""}" max="${new Date().toISOString().split("T")[0]}" class="form-input-edit">`;
     document.getElementById("perfilEscolaridade").innerHTML =
       `<input type="text" id="editEscolaridade" value="${aluna.escolaridade}" class="form-input-edit">`;
     document.getElementById("perfilStatusProfissional").innerHTML =
@@ -384,15 +382,41 @@ document.addEventListener("DOMContentLoaded", function () {
       `<textarea id="editObservacoes" class="form-input-edit" style="height:200px;">${aluna.observacoes}</textarea>`;
   }
 
+  // Busca os programas cadastrados via GET /programas e popula o select de "Programa atual",
+  // pré-selecionando o programa em que o aluno já está matriculado.
+  async function carregarProgramasParaEdicao() {
+    const select = document.getElementById("editProgramaAtual");
+    if (!select) return;
+    try {
+      const response = await fetch("/programas");
+      if (!response.ok) throw new Error("Falha ao carregar programas");
+      const programas = await response.json();
+
+      select.innerHTML = '<option value="">Selecione...</option>' +
+        programas.map(function (p) {
+          const selecionado = aluna.idPrograma === p.id_programa ? " selected" : "";
+          return '<option value="' + p.id_programa + '"' + selecionado + ">" + p.titulo + "</option>";
+        }).join("");
+    } catch (error) {
+      console.error("Erro ao carregar programas:", error);
+      select.innerHTML = '<option value="">Erro ao carregar programas</option>';
+    }
+  }
+
   // Coleta os dados dos inputs e envia via PUT /alunos/:id; atualiza a tela em caso de sucesso
   async function salvarAlteracoes() {
+    const selectProgramaAtual = document.getElementById("editProgramaAtual");
+    const idProgramaSelecionado = selectProgramaAtual ? selectProgramaAtual.value : "";
+    const tituloProgramaSelecionado = selectProgramaAtual && selectProgramaAtual.selectedIndex >= 0
+      ? selectProgramaAtual.options[selectProgramaAtual.selectedIndex].textContent
+      : aluna.programa;
+
     const dadosAtualizados = {
       nome: document.getElementById("editNome").value,
       telefone: document.getElementById("editTelefone").value,
       data_nascimento: document.getElementById("editDataNascimento").value,
       cidade_nascimento: document.getElementById("editCidade").value,
       estado_nascimento: document.getElementById("editEstado").value,
-      programa_ingresso: document.getElementById("editPrograma").value,
       estagio_jornada: document.getElementById("editEstagio")
         ? document.getElementById("editEstagio").value
         : aluna.estagioJornada,
@@ -402,6 +426,12 @@ document.addEventListener("DOMContentLoaded", function () {
         .value,
       observacoes: document.getElementById("editObservacoes").value,
     };
+
+    // Inclui o programa apenas se um foi selecionado (cria/garante a matrícula no backend)
+    if (idProgramaSelecionado) {
+      dadosAtualizados.id_programa = Number(idProgramaSelecionado);
+      dadosAtualizados.programa_ingresso = tituloProgramaSelecionado;
+    }
 
     // Inclui foto_url apenas se foi alterada (null = remover, string = nova foto)
     if (fotoAlterada) {
@@ -427,13 +457,17 @@ document.addEventListener("DOMContentLoaded", function () {
         dataNascimento: dadosAtualizados.data_nascimento,
         cidade: dadosAtualizados.cidade_nascimento,
         estado: dadosAtualizados.estado_nascimento,
-        programa: dadosAtualizados.programa_ingresso,
         estagioJornada: dadosAtualizados.estagio_jornada,
         dataIngresso: dadosAtualizados.data_ingresso,
         escolaridade: dadosAtualizados.escolaridade,
         statusProfissional: dadosAtualizados.status_profissional,
         observacoes: dadosAtualizados.observacoes,
       });
+
+      if (idProgramaSelecionado) {
+        aluna.idPrograma = Number(idProgramaSelecionado);
+        aluna.programa = tituloProgramaSelecionado;
+      }
 
       if (fotoAlterada) aluna.foto_url = novaFotoBase64;
 
