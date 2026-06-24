@@ -14,8 +14,72 @@ document.addEventListener('DOMContentLoaded', function() {
   const hojeIso = new Date().toISOString().split('T')[0];
   const campoDataNascimento = document.getElementById('dataNascimento');
   const campoDataIngresso   = document.getElementById('dataIngresso');
-  if (campoDataNascimento) campoDataNascimento.max = hojeIso;
-  if (campoDataIngresso)   campoDataIngresso.max   = hojeIso;
+  if (campoDataNascimento) { campoDataNascimento.max = hojeIso; campoDataNascimento.min = '1900-01-01'; }
+  if (campoDataIngresso)   { campoDataIngresso.max   = hojeIso; campoDataIngresso.min   = '2022-01-01'; }
+
+  // Valida data de nascimento em tempo real — retorna mensagem de erro ou ''
+  function validarDataNascimento(valor) {
+    if (!valor) return '';
+    const d = new Date(valor + 'T12:00:00');
+    const hoje = new Date();
+    if (d > hoje) return 'A data de nascimento não pode ser futura.';
+    if (d.getFullYear() < 1900) return 'Ano de nascimento impossível (anterior a 1900).';
+    let idade = hoje.getFullYear() - d.getFullYear();
+    const m = hoje.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && hoje.getDate() < d.getDate())) idade--;
+    if (idade < 15) return 'O aluno deve ter no mínimo 15 anos.';
+    if (idade >= 26) return 'O aluno deve ter menos de 26 anos.';
+    return '';
+  }
+
+  // Valida data de ingresso em tempo real — retorna mensagem de erro ou ''
+  function validarDataIngresso(valor) {
+    if (!valor) return '';
+    const d = new Date(valor + 'T12:00:00');
+    const hoje = new Date();
+    if (d > hoje) return 'A data de ingresso não pode ser futura.';
+    if (d.getFullYear() < 2022) return 'A data de ingresso não pode ser anterior a 2022.';
+    return '';
+  }
+
+  // Aplica ou remove o estado de erro visualmente no campo e no wrapper do datePicker
+  function aplicarErro(campo, erroEl, mensagem) {
+    const wrapper = campo.closest('.date-picker-wrapper');
+    const trigger = wrapper && wrapper.querySelector('.date-picker-trigger');
+    if (mensagem) {
+      campo.classList.add('input--erro');
+      if (trigger) trigger.classList.add('date-picker-trigger--erro');
+      erroEl.textContent = mensagem;
+      erroEl.classList.add('visivel');
+    } else {
+      campo.classList.remove('input--erro');
+      if (trigger) trigger.classList.remove('date-picker-trigger--erro');
+      erroEl.textContent = '';
+      erroEl.classList.remove('visivel');
+    }
+  }
+
+  const erroDatNasc     = document.getElementById('erroDatNasc');
+  const erroDataIngresso = document.getElementById('erroDataIngresso');
+
+  if (campoDataNascimento && erroDatNasc) {
+    campoDataNascimento.addEventListener('change', function () {
+      const emErro = campoDataNascimento.classList.contains('input--erro');
+      const erro = validarDataNascimento(this.value);
+      if (emErro || erro) aplicarErro(campoDataNascimento, erroDatNasc, erro);
+    });
+    // datePicker só dispara 'input' (não 'change') ao apagar — limpa o erro quando vazio
+    campoDataNascimento.addEventListener('input', function () {
+      if (!this.value) aplicarErro(campoDataNascimento, erroDatNasc, '');
+    });
+  }
+  if (campoDataIngresso && erroDataIngresso) {
+    campoDataIngresso.addEventListener('change', function () {
+      const emErro = campoDataIngresso.classList.contains('input--erro');
+      const erro = validarDataIngresso(this.value);
+      if (emErro || erro) aplicarErro(campoDataIngresso, erroDataIngresso, erro);
+    });
+  }
 
   // Aplica a máscara 000.000.000-00 ao CPF conforme o usuário digita
   function aplicarMascaraCpf(valor) {
@@ -238,27 +302,20 @@ document.addEventListener('DOMContentLoaded', function() {
     const dataNascimentoValue = formData.get('dataNascimento');
     const hoje = new Date();
 
-    // Validação: data de ingresso não pode ser futura
-    if (dataIngressoValue) {
-      const dIng = new Date(dataIngressoValue);
-      if (dIng > hoje) {
-        mostrarFeedback('erro', 'Data de Ingresso Inválida', 'A data de ingresso não pode ser uma data futura. Por favor, corrija o campo.');
-        return;
-      }
+    // Validação visual + bloqueio: data de nascimento
+    const erroNasc = validarDataNascimento(dataNascimentoValue);
+    if (erroNasc) {
+      aplicarErro(campoDataNascimento, erroDatNasc, erroNasc);
+      campoDataNascimento.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
     }
 
-    // Validação: aluno deve ter no mínimo 15 anos
-    if (dataNascimentoValue) {
-      const dNasc = new Date(dataNascimentoValue);
-      let idade = hoje.getFullYear() - dNasc.getFullYear();
-      const m = hoje.getMonth() - dNasc.getMonth();
-      if (m < 0 || (m === 0 && hoje.getDate() < dNasc.getDate())) {
-        idade--;
-      }
-      if (idade < 15) {
-        mostrarFeedback('erro', 'Idade Mínima Não Atingida', 'O aluno deve ter no mínimo 15 anos de idade para ser cadastrado na plataforma.');
-        return;
-      }
+    // Validação visual + bloqueio: data de ingresso
+    const erroIng = validarDataIngresso(dataIngressoValue);
+    if (erroIng) {
+      aplicarErro(campoDataIngresso, erroDataIngresso, erroIng);
+      campoDataIngresso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
     }
 
     // Desabilita o botão para evitar duplo envio

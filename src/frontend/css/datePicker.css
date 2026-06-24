@@ -41,8 +41,11 @@
   box-shadow: 0 0 0 3px rgba(0, 56, 112, 0.12);
 }
 
-.date-picker-trigger--erro {
-  border-color: var(--color-danger);
+.date-picker-trigger--erro,
+.date-picker-trigger--erro:hover,
+.date-picker-trigger--erro:has(.date-picker-trigger__input:focus) {
+  border-color: var(--color-danger) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
 }
 
 .date-picker-trigger--desabilitado {
