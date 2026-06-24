@@ -138,6 +138,24 @@
   word-break: break-all;
 }
 
+/* Campos no modo edição (substituem o texto dentro de .perfil-section p).
+   Compartilhado entre perfilAluno.html, perfilCoordenador.html e perfilExAluno.html. */
+.form-input-edit {
+  width: 100%;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-white);
+}
+
+.form-input-edit:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
 /* Responsivo */
 
 @media (max-width: 768px) {

@@ -22,6 +22,8 @@ import { oportunidadeRoutes } from './routes/oportunidadeRoutes';
 import { frequenciaRoutes } from './routes/frequenciaRoutes';
 import { authRoutes } from './routes/authRoutes';
 import { localidadeRoutes } from './routes/localidadeRoutes';
+import { cursoRoutes } from './routes/cursoRoutes';
+import { aulaRoutes } from './routes/aulaRoutes';
 import { apiDocsHtml } from './docs/apiDocs';
 
 const app = express();
@@ -66,6 +68,8 @@ app.use('/anotacoes', anotacaoPrivadaRoutes);
 app.use('/oportunidades', oportunidadeRoutes);
 app.use('/frequencia', frequenciaRoutes);
 app.use('/localidades', localidadeRoutes);
+app.use('/cursos', cursoRoutes);
+app.use('/aulas', aulaRoutes);
 
 app.get('/docs', (_req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

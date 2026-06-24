@@ -44,6 +44,7 @@ export interface CreateAlunoData {
   status_profissional?: string;
   observacoes?: string;
   foto_url?: string;
+  estagio_jornada?: string;
 }
 
 export interface AlunoComUsuario extends Aluno {
@@ -217,6 +218,7 @@ export async function create(data: CreateAlunoData): Promise<Aluno> {
   if (data.escolaridade)        insert.escolaridade        = data.escolaridade;
   if (data.status_profissional) insert.status_profissional = data.status_profissional;
   if (data.observacoes)         insert.observacoes         = data.observacoes;
+  if (data.estagio_jornada)     insert.estagio_jornada     = data.estagio_jornada;
 
   const { data: result, error } = await supabase
     .from("aluno")

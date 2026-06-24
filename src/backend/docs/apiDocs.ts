@@ -843,7 +843,7 @@ const MODULES: ApiModule[] = [
           {
             code: '200',
             description: 'Indicadores agregados.',
-            body: '{\n  "total_alunos_ativos": integer,\n  "taxa_empregabilidade": float,\n  "concluintes_por_programa": [\n    { "id_programa": integer, "titulo": string, "total": integer }\n  ]\n}',
+            body: '{\n  "total_alunos_ativos": integer,\n  "taxa_empregabilidade": float,\n  "alunos_por_programa": [\n    { "id_programa": integer, "nome_programa": string, "total_alunos": integer }\n  ]\n}',
           },
         ],
         rf: 'RF008',

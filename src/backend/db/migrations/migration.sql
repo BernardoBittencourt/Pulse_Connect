@@ -382,3 +382,41 @@ CREATE TABLE IF NOT EXISTS conquista_manual (
 
 CREATE INDEX IF NOT EXISTS idx_conquista_manual_id_aluno ON conquista_manual (id_aluno);
 
+-- MIGRATION 007: hierarquia Programa -> Curso -> Aula -> Presença e tipo de programa.
+-- Idempotente: pode ser executada novamente sem erro mesmo se já aplicada manualmente.
+ALTER TABLE programa ADD COLUMN IF NOT EXISTS tipo VARCHAR(20) NOT NULL DEFAULT 'Pulse Mais';
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_programa_tipo') THEN
+    ALTER TABLE programa ADD CONSTRAINT chk_programa_tipo CHECK (tipo IN ('Pulse Mais', 'Mentoria'));
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS curso (
+  id_curso    SERIAL       PRIMARY KEY,
+  id_programa INT          NOT NULL,
+  titulo      VARCHAR(200) NOT NULL,
+  ordem       INT          NOT NULL DEFAULT 1,
+  CONSTRAINT fk_curso_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_curso_id_programa ON curso (id_programa);
+
+ALTER TABLE aula ADD COLUMN IF NOT EXISTS id_curso INT;
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fk_aula_curso') THEN
+    ALTER TABLE aula ADD CONSTRAINT fk_aula_curso FOREIGN KEY (id_curso)
+      REFERENCES curso (id_curso) ON DELETE CASCADE;
+  END IF;
+END $$;
+CREATE INDEX IF NOT EXISTS idx_aula_id_curso ON aula (id_curso);
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fk_presenca_aula') THEN
+    ALTER TABLE presenca ADD CONSTRAINT fk_presenca_aula FOREIGN KEY (id_aula)
+      REFERENCES aula (id_aula) ON DELETE CASCADE;
+  END IF;
+END $$;
+
