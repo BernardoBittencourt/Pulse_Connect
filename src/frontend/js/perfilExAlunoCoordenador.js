@@ -9,6 +9,14 @@ document.addEventListener('DOMContentLoaded', function () {
   const params = new URLSearchParams(window.location.search);
   const idExAluno = params.get('id');
 
+  // Datas de início/fim de emprego e de certificado são sempre retroativas: anos
+  // futuros não fazem sentido nesses campos do modal "Adicionar Conquista".
+  var hojeIsoConquista = new Date().toISOString().split('T')[0];
+  ['conqDataInicio', 'conqDataFim', 'conqDataCert'].forEach(function (id) {
+    var campo = document.getElementById(id);
+    if (campo) campo.max = hojeIsoConquista;
+  });
+
   let conquistasAtuais = [];
 
   if (!idExAluno) {

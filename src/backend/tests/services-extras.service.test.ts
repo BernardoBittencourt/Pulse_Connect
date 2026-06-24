@@ -149,8 +149,8 @@ describe('Service — happy paths complementares (cobertura)', () => {
       // Arrange — 100 ativos, 73 com historico -> taxa 73.00
       mocked(dashboardRepo.countAlunosAtivos).mockResolvedValue(100);
       mocked(dashboardRepo.countAlunosComHistorico).mockResolvedValue(73);
-      mocked(dashboardRepo.concluintesPorPrograma).mockResolvedValue([
-        { id_programa: 1, nome_programa: 'P', total_concluintes: 12 },
+      mocked(dashboardRepo.alunosPorPrograma).mockResolvedValue([
+        { id_programa: 1, nome_programa: 'P', total_alunos: 12 },
       ]);
 
       // Act
@@ -159,14 +159,14 @@ describe('Service — happy paths complementares (cobertura)', () => {
       // Assert
       expect(dash.total_alunos_ativos).toBe(100);
       expect(dash.taxa_empregabilidade).toBe(73);
-      expect(dash.concluintes_por_programa).toHaveLength(1);
+      expect(dash.alunos_por_programa).toHaveLength(1);
     });
 
     it('retorna taxa 0 quando nao ha alunos ativos (divisao por zero)', async () => {
       // Arrange
       mocked(dashboardRepo.countAlunosAtivos).mockResolvedValue(0);
       mocked(dashboardRepo.countAlunosComHistorico).mockResolvedValue(0);
-      mocked(dashboardRepo.concluintesPorPrograma).mockResolvedValue([]);
+      mocked(dashboardRepo.alunosPorPrograma).mockResolvedValue([]);
 
       // Act
       const dash = await dashboardSvc.getDashboard();

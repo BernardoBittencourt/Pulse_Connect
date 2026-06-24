@@ -87,22 +87,8 @@
   background-color: #1e8e46 !important;
 }
 
-/* Campos no modo edição (substituem o texto dentro de .perfil-section p) */
-.form-input-edit {
-  width: 100%;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 6px 10px;
-  font-size: 14px;
-  font-family: inherit;
-  color: var(--color-text);
-  background: var(--color-white);
-}
-
-.form-input-edit:focus {
-  outline: none;
-  border-color: var(--color-primary);
-}
+/* .form-input-edit (campos no modo edição) está definido em perfil.css,
+   importado acima — compartilhado com perfilAluno.html e perfilCoordenador.html. */
 
 /* Foto do perfil sempre quadrada (mesmo recorte usado no avatar da sidebar),
    independente da proporção da imagem enviada. */

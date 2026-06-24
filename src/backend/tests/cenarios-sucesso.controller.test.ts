@@ -640,6 +640,7 @@ describe('Cenarios de sucesso 200/201 — black-box via Supertest', () => {
       // Arrange
       mocked(importacaoSvc.importarAlunos).mockResolvedValue({
         importados: 3,
+        ignorados: 0,
         conflitos: [],
       });
 
@@ -668,8 +669,8 @@ describe('Cenarios de sucesso 200/201 — black-box via Supertest', () => {
       const agregado = {
         total_alunos_ativos: 42,
         taxa_empregabilidade: 0.73,
-        concluintes_por_programa: [
-          { id_programa: 1, titulo: 'P1', total: 12 },
+        alunos_por_programa: [
+          { id_programa: 1, nome_programa: 'P1', total_alunos: 12 },
         ],
       };
       mocked(dashboardSvc.getDashboard).mockResolvedValue(agregado as any);

@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import * as repo from '../repositories/alunoRepository';
 import { CreateAlunoData, AlunoFiltros, PerfilAluno, Conquista } from '../repositories/alunoRepository';
 import * as conquistaManualRepo from '../repositories/conquistaManualRepository';
+import * as matriculaRepo from '../repositories/matriculaRepository';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
@@ -44,6 +45,8 @@ export interface CreateAlunoFormData {
   escolaridade?: string;
   status_profissional?: string;
   observacoes?: string;
+  estagio_jornada?: string;
+  id_programa?: number;
 }
 
 export async function criarAluno(data: CreateAlunoFormData) {
@@ -95,8 +98,26 @@ export async function criarAluno(data: CreateAlunoFormData) {
       escolaridade: data.escolaridade,
       status_profissional: data.status_profissional,
       observacoes: data.observacoes,
+      estagio_jornada: data.estagio_jornada,
     };
-    return await repo.create(alunoData);
+    const aluno = await repo.create(alunoData);
+
+    // 3. Vincula o aluno ao programa escolhido via matrícula (Programa <-> Aluno).
+    // Não bloqueia o cadastro se a matrícula falhar — o aluno já foi criado.
+    if (data.id_programa) {
+      try {
+        await matriculaRepo.create({
+          id_programa: data.id_programa,
+          id_aluno: aluno.id_usuario,
+          status_conclusao: 0,
+          data_ingresso: data.data_ingresso || new Date().toISOString().split('T')[0],
+        });
+      } catch (matriculaErr) {
+        console.error('Aluno criado, mas falhou ao vincular matrícula:', matriculaErr);
+      }
+    }
+
+    return aluno;
   } catch (err: any) {
     // Violação de unique constraint (email ou CPF duplicados)
     if (err?.code === '23505') {
@@ -107,17 +128,38 @@ export async function criarAluno(data: CreateAlunoFormData) {
 }
 
 /**
+ * Garante que o aluno tenha uma matrícula no programa informado, sem duplicar
+ * se já existir. Usado quando o coordenador troca o "programa atual" no perfil.
+ * Nunca bloqueia a atualização do aluno se a matrícula falhar.
+ */
+async function vincularProgramaAoAluno(idAluno: number, idPrograma: number) {
+  try {
+    const existente = await matriculaRepo.findOne(idPrograma, idAluno);
+    if (existente) return;
+    await matriculaRepo.create({
+      id_programa: idPrograma,
+      id_aluno: idAluno,
+      status_conclusao: 0,
+      data_ingresso: new Date().toISOString().split('T')[0],
+    });
+  } catch (err) {
+    console.error('Aluno atualizado, mas falhou ao vincular ao novo programa:', err);
+  }
+}
+
+/**
  * Atualiza dados do aluno pelo coordenador.
  * Campos `nome` e `foto_url` pertencem à tabela `usuario` e são persistidos via usuarioService;
+ * `id_programa` cria/garante a matrícula no novo programa (tabela `matricula`);
  * os demais campos vão para a tabela `aluno`. Lança NotFoundError se o aluno não existir ou estiver inativo.
  */
 export async function atualizarAluno(
   id: number,
-  data: Parameters<typeof repo.update>[1] & { nome?: string; foto_url?: string | null },
+  data: Parameters<typeof repo.update>[1] & { nome?: string; foto_url?: string | null; id_programa?: number },
 ) {
-  // `nome` e `foto_url` pertencem à tabela `usuario`, não à tabela `aluno`.
-  // Extraímos e persistimos separadamente para evitar erro PGRST no Supabase.
-  const { nome, foto_url, ...alunoData } = data as Record<string, unknown>;
+  // `nome` e `foto_url` pertencem à tabela `usuario`; `id_programa` não é coluna
+  // de `aluno` (vira matrícula). Extraímos os três para evitar erro PGRST no Supabase.
+  const { nome, foto_url, id_programa, ...alunoData } = data as Record<string, unknown>;
 
   const usuarioUpdates: Record<string, unknown> = {};
   if (nome !== undefined && nome !== '') usuarioUpdates.nome = String(nome);
@@ -129,6 +171,11 @@ export async function atualizarAluno(
 
   const aluno = await repo.update(id, alunoData as Parameters<typeof repo.update>[1]);
   if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+
+  if (id_programa) {
+    await vincularProgramaAoAluno(id, Number(id_programa));
+  }
+
   return aluno;
 }
 
