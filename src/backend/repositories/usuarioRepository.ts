@@ -9,6 +9,12 @@ export interface CoordData {
   estado_nascimento?: string | null;
 }
 
+export interface MentorData {
+  especialidade?: string | null;
+  tipo_vinculo?: string | null;
+  disponibilidade?: string | null;
+}
+
 export interface Usuario {
   id_usuario: number;
   nome: string;
@@ -17,6 +23,7 @@ export interface Usuario {
   cpf: string;
   foto_url?: string | null;
   coordenador?: CoordData | null;
+  mentor?: MentorData | null;
 }
 
 export interface CreateUsuarioData {
@@ -40,15 +47,18 @@ export async function findAll(): Promise<Usuario[]> {
 // Seleciona campos específicos de coordenador para não expor dados desnecessários
 const COORD_FIELDS = 'area, telefone, cargo, data_admissao, cidade_nascimento, estado_nascimento';
 
+// Seleciona campos específicos de mentor para não expor dados desnecessários
+const MENTOR_FIELDS = 'especialidade, tipo_vinculo, disponibilidade';
+
 /**
- * SELECT usuario JOIN coordenador WHERE id_usuario = id.
- * Inclui dados de coordenador se existirem (LEFT JOIN implícito do PostgREST).
+ * SELECT usuario JOIN coordenador JOIN mentor WHERE id_usuario = id.
+ * Inclui dados de coordenador e/ou mentor se existirem (LEFT JOIN implícito do PostgREST).
  * Retorna null se não encontrado.
  */
 export async function findById(id: number): Promise<Usuario | null> {
   const { data, error } = await supabase
     .from('usuario')
-    .select(`id_usuario, nome, email, cpf, foto_url, coordenador(${COORD_FIELDS})`)
+    .select(`id_usuario, nome, email, cpf, foto_url, coordenador(${COORD_FIELDS}), mentor(${MENTOR_FIELDS})`)
     .eq('id_usuario', id)
     .single();
   if (error && error.code !== 'PGRST116') throw error;
@@ -74,6 +84,15 @@ export async function findCoordByEmail(email: string): Promise<Usuario | null> {
 export async function updateCoord(id: number, fields: Partial<CoordData>): Promise<void> {
   const { error } = await supabase
     .from('coordenador')
+    .update(fields)
+    .eq('id_usuario', id);
+  if (error) throw error;
+}
+
+/** UPDATE mentor WHERE id_usuario = id. Persiste campos específicos do mentor. */
+export async function updateMentor(id: number, fields: Partial<MentorData>): Promise<void> {
+  const { error } = await supabase
+    .from('mentor')
     .update(fields)
     .eq('id_usuario', id);
   if (error) throw error;
