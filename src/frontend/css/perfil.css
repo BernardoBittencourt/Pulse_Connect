@@ -1,5 +1,33 @@
 @import url('../css/global.css');
 
+/* Estado de erro em campos de data (modo edição) */
+.input--erro,
+.input--erro:hover,
+.form-input-edit.input--erro:focus {
+  border-color: var(--color-danger) !important;
+  background: rgba(220, 38, 38, 0.04) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+.campo-erro {
+  display: none;
+  color: var(--color-danger);
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.campo-erro.visivel {
+  display: block;
+}
+
+.campo-hint {
+  display: block;
+  color: var(--color-text-support);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
 /* Grade principal do perfil */
 .perfil-layout {
   display: block;
