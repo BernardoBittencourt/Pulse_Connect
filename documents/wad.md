@@ -1271,7 +1271,7 @@ classDiagram
 
 
     class Usuario {
-        +id_usuario : UUID
+        +id_usuario : Int
         +nome : String
         +email : String
         +senha : String
@@ -1282,6 +1282,11 @@ classDiagram
 
     class Coordenador {
         +area : String
+        +telefone : String
+        +cargo : String
+        +data_admissao : Date
+        +cidade_nascimento : String
+        +estado_nascimento : String
     }
 
 
@@ -1309,6 +1314,7 @@ classDiagram
         +area_interesse : String
         +disponibilidade_mentoria : Boolean
         +data_formatura : Date
+        +estagio_jornada : String
     }
 
 
@@ -1325,7 +1331,7 @@ classDiagram
 
 
     class Programa {
-        +id_programa : UUID
+        +id_programa : Int
         +titulo : String
         +inicio : Date
         +fim : Date
@@ -1333,20 +1339,22 @@ classDiagram
 
 
     class Indicador {
-        +id_indicador : UUID
+        +id_indicador : Int
         +nome : String
         +descricao : String
     }
 
 
     class Atividade {
-        +id_atividade : UUID
-        +status : String
+        +id_atividade : Int
+        +nome : String
+        +descricao : String
+        +data_entrega : Date
     }
 
 
     class Evento {
-        +id_evento : UUID
+        +id_evento : Int
         +nome : String
         +data : Date
         +local : String
@@ -1354,7 +1362,7 @@ classDiagram
 
 
     class Mentoria {
-        +id_mentoria : UUID
+        +id_mentoria : Int
         +tema : String
         +formato : String
         +data : Date
@@ -1363,7 +1371,7 @@ classDiagram
 
 
     class HistoricoProfissional {
-        +id_historico : UUID
+        +id_historico : Int
         +empresa : String
         +cargo : String
         +renda : Float
@@ -1379,7 +1387,7 @@ classDiagram
 
 
     class Oportunidade {
-        +id_oportunidade : UUID
+        +id_oportunidade : Int
         +titulo : String
         +empresa : String
         +tipo : String
@@ -1394,10 +1402,17 @@ classDiagram
 
 
     class Presenca {
-        +id_presenca : UUID
-        +id_aula : Int
+        +id_presenca : Int
         +status : String
         +registrado_em : Date
+    }
+
+
+    class Aula {
+        +id_aula : Int
+        +numero : Int
+        +titulo : String
+        +data_aula : Date
     }
 
 
@@ -1410,7 +1425,7 @@ classDiagram
 
     class Matricula {
         +data_ingresso : Date
-        +status_conclusao : String
+        +status_conclusao : Int
     }
 
 
@@ -1428,6 +1443,10 @@ classDiagram
     }
 
 
+    class Realizacao {
+    }
+
+
     class Acompanhamento {
     }
 
@@ -1437,7 +1456,7 @@ classDiagram
 
 
     class Avaliacao {
-        +id_avaliacao : UUID
+        +id_avaliacao : Int
         +nota : Int
         +data_avaliacao : Date
     }
@@ -1450,7 +1469,7 @@ classDiagram
     %% ============================================
 
 
-    Coordenador "1" o-- "0..*" Mentor : cadastra
+    Coordenador "1" -- "0..*" Mentor : cadastra
     Coordenador "1" -- "0..*" GestaoPrograma : gerencia
     GestaoPrograma "0..*" -- "1" Programa : referencia
 
@@ -1467,6 +1486,7 @@ classDiagram
 
 
     Programa "1" *-- "0..*" Atividade : possui
+    Programa "1" *-- "0..*" Aula : possui
     Programa "1" --> "0..*" Indicador : define
 
 
@@ -1490,6 +1510,7 @@ classDiagram
 
     Aluno "1" *-- "0..*" HistoricoProfissional : possui
     Mentor "0..1" -- "0..1" Aluno : foi_aluno
+    note for Mentor "foi_aluno é conceitual: regra do ex-aluno que se torna mentor. Não há FK no banco; Mentor e Aluno são o mesmo Usuario (mesma id_usuario) por herança."
 
 
     Mentor "1" -- "0..*" Acompanhamento : acompanha
@@ -1504,7 +1525,8 @@ classDiagram
     %% ============================================
 
 
-    Mentor "1" --> "0..*" Mentoria : realiza
+    Mentor "1" -- "0..*" Realizacao : realiza
+    Realizacao "0..*" -- "1" Mentoria : registra
     Aluno "1" -- "0..*" ParticipacaoMentoria : participa
     ParticipacaoMentoria "0..*" -- "1" Mentoria : registra
 
@@ -1550,6 +1572,7 @@ classDiagram
 
 
     Aluno "1" *-- "0..*" Presenca : registra
+    Presenca "0..*" -- "1" Aula : refere_se
     %% Oportunidade é entidade independente (catálogo de vagas/eventos/bolsas),
     %% sem relacionamento estrutural com as demais classes do domínio.
 ```
@@ -1564,7 +1587,7 @@ classDiagram
 >
 > O conceito de ex-aluno é representado de forma não estrutural. Um `Aluno` pode tornar-se ex-aluno ao longo de sua trajetória, mantendo seus registros vinculados à classe `HistoricoProfissional`, responsável por armazenar informações como empresa, cargo, renda, data de início e data de fim. Esse relacionamento é modelado como composição (`Aluno *-- HistoricoProfissional`), pois os registros profissionais pertencem exclusivamente ao aluno e não possuem significado isoladamente.
 >
-> O `Coordenador` é responsável pela gestão dos programas e pelo cadastro dos mentores da organização. O relacionamento entre `Coordenador` e `Mentor` é representado por agregação (`Coordenador o-- Mentor`), indicando que o mentor pode existir independentemente do coordenador ao qual está vinculado. A gestão dos programas é representada pela classe associativa `GestaoPrograma`, que elimina o relacionamento muitos-para-muitos direto entre `Coordenador` e `Programa`.
+> O `Coordenador` é responsável pela gestão dos programas e pelo cadastro dos mentores da organização. O relacionamento entre `Coordenador` e `Mentor` é uma associação obrigatória (`Coordenador "1" -- "0..*" Mentor`): todo mentor está vinculado a exatamente um coordenador (`id_coordenador` é `NOT NULL`), e a exclusão de um coordenador é restringida enquanto houver mentores associados (`ON DELETE RESTRICT`). A gestão dos programas é representada pela classe associativa `GestaoPrograma`, que elimina o relacionamento muitos-para-muitos direto entre `Coordenador` e `Programa`.
 >
 > A classe `Programa` representa os programas desenvolvidos pela Pulse Mais. As atividades são modeladas como composição em relação ao programa (`Programa *-- Atividade`), uma vez que fazem parte da estrutura do programa ao qual pertencem e não possuem existência independente dentro do domínio. Além disso, cada programa pode definir diversos indicadores que serão utilizados posteriormente nos processos de avaliação dos alunos.
 >
@@ -1576,15 +1599,15 @@ classDiagram
 >
 > A classe `Mentor` herda diretamente de `Usuario`, permitindo o cadastro de mentores externos, profissionais parceiros, voluntários ou ex-alunos da organização. O acompanhamento de um aluno por um mentor no contexto de um programa específico é representado pela classe associativa `Acompanhamento`, que resolve o relacionamento ternário entre `Mentor`, `Aluno` e `Programa`, eliminando os relacionamentos muitos-para-muitos diretos entre essas entidades.
 >
-> A relação opcional `foi_aluno` entre `Mentor` e `Aluno` representa a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após adquirirem experiência profissional. Como nem todo mentor necessariamente passou pela instituição, esse relacionamento é modelado como opcional.
+> A relação opcional `foi_aluno` entre `Mentor` e `Aluno` representa a regra de negócio que permite que ex-alunos da Pulse Mais se tornem mentores após adquirirem experiência profissional. Como nem todo mentor necessariamente passou pela instituição, esse relacionamento é modelado como opcional. Trata-se de uma relação **conceitual**: não há chave estrangeira correspondente no banco, pois `Mentor` e `Aluno` especializam o mesmo `Usuario` (mesma `id_usuario`) por herança.
 >
-> As mentorias realizadas são registradas pela classe `Mentoria`, que armazena informações como tema, formato, data e duração. A participação dos alunos nessas mentorias é registrada por meio da classe associativa `ParticipacaoMentoria`, responsável por eliminar o relacionamento muitos-para-muitos entre `Aluno` e `Mentoria` e permitir futuras extensões da modelagem caso seja necessário registrar atributos específicos dessa participação.
+> As mentorias realizadas são registradas pela classe `Mentoria`, que armazena informações como tema, formato, data e duração. A condução de cada mentoria por um ou mais mentores é representada pela classe associativa `Realizacao`, que resolve o relacionamento muitos-para-muitos entre `Mentor` e `Mentoria`, espelhando a tabela `realiza` do banco. A participação dos alunos nessas mentorias é registrada por meio da classe associativa `ParticipacaoMentoria`, responsável por eliminar o relacionamento muitos-para-muitos entre `Aluno` e `Mentoria` e permitir futuras extensões da modelagem caso seja necessário registrar atributos específicos dessa participação.
 >
 > A classe `AnotacaoPrivada` armazena observações qualitativas realizadas pelos mentores sobre alunos específicos, visíveis apenas ao Coordenador e ao Mentor autor do relato. Essas anotações contribuem para a preservação da memória institucional da organização e auxiliam no acompanhamento individual dos participantes ao longo de sua trajetória.
 >
-> O suporte ao Portal do Ex-Aluno (RF005) é refletido em dois pontos da modelagem. A classe `Aluno` foi estendida com os atributos `empresa_atual`, `cargo_atual`, `area_interesse`, `disponibilidade_mentoria` e `data_formatura`, que caracterizam a situação profissional do egresso e sua disposição em atuar como mentor. A classe `Oportunidade` representa o catálogo de vagas, eventos, estágios e bolsas de estudo divulgados aos ex-alunos; trata-se de uma entidade independente, sem relacionamento estrutural obrigatório com as demais classes do domínio, cujo atributo `tipo` é restrito aos valores `Vaga`, `Evento`, `Estágio` e `Bolsa de Estudo`.
+> O suporte ao Portal do Ex-Aluno (RF005) é refletido em dois pontos da modelagem. A classe `Aluno` foi estendida com os atributos `empresa_atual`, `cargo_atual`, `area_interesse`, `disponibilidade_mentoria`, `data_formatura` e `estagio_jornada`, que caracterizam a situação profissional do egresso, o estágio em sua jornada (`conectado`, `capacitado`, `transformado` ou `mentor`) e sua disposição em atuar como mentor. A classe `Oportunidade` representa o catálogo de vagas, eventos, estágios e bolsas de estudo divulgados aos ex-alunos; trata-se de uma entidade independente, sem relacionamento estrutural obrigatório com as demais classes do domínio, cujo atributo `tipo` é restrito aos valores `Vaga`, `Evento`, `Estágio` e `Bolsa de Estudo`.
 >
-> Por fim, a classe `Presenca` registra a frequência do aluno por aula, armazenando `id_aula`, `status` (`presente` ou `ausente`) e `registrado_em`. O relacionamento entre `Aluno` e `Presenca` é modelado como composição (`Aluno *-- Presenca`), pois cada registro de presença pertence exclusivamente ao aluno e não possui significado isoladamente. A combinação de aluno e aula é única, impedindo registros duplicados de frequência.
+> Por fim, a classe `Presenca` registra a frequência do aluno por aula, armazenando `status` (`presente` ou `ausente`) e `registrado_em`, e referencia a classe `Aula` — que representa cada aula de um `Programa` (`numero`, `titulo`, `data_aula`). O relacionamento entre `Aluno` e `Presenca` é modelado como composição (`Aluno *-- Presenca`), pois cada registro de presença pertence exclusivamente ao aluno e não possui significado isoladamente. A combinação de aluno e aula é única, impedindo registros duplicados de frequência.
 
 
 #### 3.2.3.1. Diagrama de Classes Arquitetural (sprint 3)
@@ -1764,13 +1787,13 @@ classDiagram
     %% CAMADA MODEL / ENTITY
     %% ============================================
     class Aluno {
-        +id_aluno : UUID
+        +id_aluno : Int
         +ativo : Boolean
     }
 
 
     class Evento {
-        +id_evento : UUID
+        +id_evento : Int
         +nome : String
         +data : Date
         +local : String
@@ -1778,7 +1801,7 @@ classDiagram
 
 
     class Mentor {
-        +id_mentor : UUID
+        +id_mentor : Int
         +especialidade : String
         +disponibilidade : String
         +tipo_vinculo : String
@@ -1787,7 +1810,7 @@ classDiagram
 
 
     class Mentoria {
-        +id_mentoria : UUID
+        +id_mentoria : Int
         +tema : String
         +formato : String
         +data : Date
@@ -1796,7 +1819,7 @@ classDiagram
 
 
     class Programa {
-        +id_programa : UUID
+        +id_programa : Int
         +titulo : String
         +inicio : Date
         +fim : Date
@@ -3441,7 +3464,7 @@ No contexto da Pulse Mais, o Modelo ER é a base para a criação da "Única Fon
 | `mentor` | `tipo_vinculo`, `disponibilidade`, `especialidade`, `ativo` | Especialização de `usuario`; orienta alunos dentro de programas |
 | `aluno` | `ativo`, `telefone`, `data_nascimento`, `cidade_nascimento`, `estado_nascimento`, `programa_ingresso`, `data_ingresso`, `escolaridade`, `status_profissional`, `observacoes`, `empresa_atual`, `cargo_atual`, `area_interesse`, `disponibilidade_mentoria`, `data_formatura` | Especialização de `usuario`; jovem atendido pela ONG. Os últimos cinco atributos suportam o Portal do Ex-Aluno (RF005) |
 | `programa` | `titulo`, `inicio`, `fim` | Trilha formativa oferecida pela ONG com período definido |
-| `atividade` | `status` | Tarefa pertencente a um programa, com estado de execução |
+| `atividade` | `nome`, `descricao`, `data_entrega` | Tarefa pertencente a um programa, com prazo de entrega |
 | `indicador` | `nome`, `descricao` | Critério de avaliação de qualidade vinculado a um programa |
 | `mentoria` | `formato`, `tema`, `duracao`, `data` | Sessão de orientação realizada por um mentor |
 | `evento` | `nome`, `data`, `local` | Atividade aberta para participação dos alunos |
@@ -3571,7 +3594,9 @@ erDiagram
 
     atividade {
         int id_atividade PK
-        varchar status
+        varchar nome
+        text descricao
+        date data_entrega
         int id_programa FK
     }
 
@@ -3756,7 +3781,7 @@ Especialização de `usuario` para os jovens atendidos pela ONG. Vincula-se a `u
 É o curso principal oferecido pela ONG. Armazena o `titulo` e as datas de `inicio` e `fim`. O vínculo com indicadores e atividades é 1:N e fica registrado nas tabelas filhas (`indicador.id_programa` e `atividade.id_programa`), não em FKs de volta no próprio `programa`. Um programa é a estrutura-mãe que organiza atividades, eventos e mentorias.
 
 ##### `atividade`
-Representa as tarefas que compõem um programa. Cada atividade tem um `status` (ex: aberta, encerrada) e pertence a um programa via `id_programa` (FK). As atividades são o elemento mais granular de avaliação do esforço do aluno no dia a dia.
+Representa as tarefas que compõem um programa. Cada atividade tem `nome`, `descricao` e `data_entrega`, e pertence a um programa via `id_programa` (FK). As atividades são o elemento mais granular de avaliação do esforço do aluno no dia a dia.
 
 ##### `indicador`
 Define os critérios de avaliação de qualidade de um programa. O campo `nome` descreve o que está sendo medido (ex: taxa de presença, nota média), `descricao` detalha o critério e `id_programa` vincula o indicador ao seu programa. Os indicadores são a base sobre a qual as avaliações são construídas.
