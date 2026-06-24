@@ -1,93 +1,106 @@
-/* Card principal do perfil */
-.perfil-card {
-  display: flex;
-  gap: 0;
-  align-items: stretch;
-  padding: 0;
-  overflow: hidden;
-  min-height: 420px;
-  grid-column: 2 / 16;
+/* Margens laterais */
+.page-header,
+.perfil-layout {
+  margin-left: 48px;
+  margin-right: 48px;
 }
 
-/* Coluna esquerda: foto e dados de identidade */
+/* Grade 16 colunas igual ao coordenador */
+.perfil-main-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 24px 32px;
+  align-items: start;
+}
+
+/* Coluna da foto — span 4 */
 .perfil-identity {
+  grid-column: span 4;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 40px 28px;
-  min-width: 200px;
-  flex-shrink: 0;
+  gap: 16px;
 }
 
-.perfil-identity__foto {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--color-accent);
-  margin-bottom: 8px;
+/* Coluna dos dados — span 12 */
+.perfil-info-top {
+  grid-column: span 12;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.perfil-identity__nome {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--color-text);
-  text-align: center;
-  line-height: 1.3;
+/* Rows de largura total */
+.perfil-row-cargo,
+.perfil-row-pro,
+.perfil-row-loc {
+  grid-column: 1 / 17;
+  width: 100%;
 }
 
-.perfil-identity__email,
-.perfil-identity__tel {
-  font-size: 12px;
-  color: var(--color-text-support);
-  text-align: center;
-  word-break: break-all;
+.perfil-row-pro,
+.perfil-row-loc {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 
-.btn-editar-foto {
-  margin-top: 8px;
-  padding: 7px 16px;
-  background: var(--color-primary);
-  color: var(--color-white);
-  border: none;
-  border-radius: var(--radius-sm);
+/* Botões de foto */
+.btn-foto {
   font-size: 13px;
   font-weight: 600;
+  color: var(--color-white);
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-family: 'Poppins', sans-serif;
   transition: opacity 0.2s;
+  width: 100%;
+  text-align: center;
 }
 
-.btn-editar-foto:hover { opacity: 0.88; }
+.btn-foto:hover { opacity: 0.88; }
 
-/* Divisor vertical entre as colunas */
-.perfil-divider {
-  width: 1px;
-  background: var(--color-border);
-  flex-shrink: 0;
+.btn-foto--danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
 }
 
-/* Coluna direita: formulário de edição */
-.perfil-form-col {
-  flex: 1;
-  padding: 32px 36px;
+/* Botão verde de ação */
+.btn-verde {
+  background-color: var(--color-accent) !important;
+  color: var(--color-white) !important;
+  border-color: var(--color-accent) !important;
 }
 
-/* Grid de 2 colunas para os inputs */
-.form-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 20px;
-  margin-bottom: 8px;
+.btn-verde:hover {
+  background-color: #1e8e46 !important;
+  opacity: 1 !important;
 }
 
-/* Campo somente leitura — especificidade (0,2,1) supera .form-group input (0,1,1) sem !important */
-.form-group input.input-readonly {
-  background: var(--color-gray);
-  color: var(--color-text-support);
-  cursor: not-allowed;
-  border-color: var(--color-border);
+/* Input dentro dos cards — substitui o <p> no modo edição */
+.perfil-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid #c9cdd4;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: transparent;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.perfil-input:focus {
+  border-bottom-color: var(--color-accent);
 }
 
 /* Mensagem de erro inline */
@@ -95,8 +108,7 @@
   font-size: 12px;
   color: var(--color-danger);
   margin-top: 2px;
-  display: block;
-  min-height: 16px;
+  display: none;
 }
 
 /* Feedbacks de sucesso e erro */
@@ -124,45 +136,33 @@
   border: 1px solid rgba(220, 38, 38, 0.2);
 }
 
-/* Ações do formulário */
-.form-acoes {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding-top: 8px;
-}
-
 /* Responsividade */
 @media (max-width: 1200px) {
-  .perfil-card {
-    grid-column: 1 / -1;
+  .page-header,
+  .perfil-layout {
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 
 @media (max-width: 768px) {
-  .perfil-card {
-    grid-column: 1 / -1;
+  .perfil-main-grid {
+    display: flex;
     flex-direction: column;
+    gap: 24px;
   }
 
-  .perfil-divider {
-    width: 100%;
-    height: 1px;
-  }
-
-  .perfil-form-col {
-    padding: 24px 20px;
-  }
-
-  .form-grid-2 {
+  .perfil-row-pro,
+  .perfil-row-loc,
+  .perfil-info-grid {
     grid-template-columns: 1fr;
   }
 
-  .form-acoes {
+  .perfil-footer {
     flex-direction: column;
   }
 
-  .form-acoes .btn {
+  .perfil-footer .btn {
     width: 100%;
     justify-content: center;
   }
