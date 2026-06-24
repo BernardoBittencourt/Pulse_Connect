@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('./datePicker.css');
+@import url('./comboBox.css');
 
 /* Variáveis globais — usadas em toda a aplicação via var(--nome) */
 :root {
@@ -514,6 +516,14 @@ body {
 .form-group input::placeholder,
 .form-group textarea::placeholder {
   color: var(--color-text-support);
+}
+
+/* Fallback para o <input type="date"> nativo, usado apenas se datePicker.js não
+   carregar — o componente customizado (datePicker.css/js) substitui a experiência
+   normalmente, já que o calendário nativo do navegador não pode ser estilizado. */
+input[type="date"] {
+  min-height: 44px;
+  cursor: pointer;
 }
 
 /* Responsividade mobile */

@@ -1,16 +1,24 @@
+// Escapa caracteres HTML para prevenir XSS ao inserir dados dinâmicos no DOM
+function sanitize(str) {
+  const el = document.createElement('span');
+  el.textContent = str;
+  return el.innerHTML;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 
-  const nome = localStorage.getItem('nomeUsuario') || 'Mentor(a)';
+  // Guard: redireciona se não autenticado ou se não for mentor
+  if (!Auth.isAuthenticated()) { window.location.replace('../index.html'); return; }
+  const sessao = Auth.getUsuario();
+  if (!sessao || sessao.perfil !== 'mentor') { window.location.replace('../index.html'); return; }
+
+  const nome = sessao.nome || 'Mentor(a)';
   const saudacao = document.getElementById('saudacao');
   if (saudacao) saudacao.textContent = `Olá, ${nome}! Bom te ver por aqui.`;
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nome;
 
-  // Prefere o objeto de sessão JWT; usa a chave legada como fallback
-  const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
-  const idMentor = sessao
-    ? String(sessao.id_usuario)
-    : (localStorage.getItem('idAluno') || null);
+  const idMentor = String(sessao.id_usuario);
 
   // Busca os alunos vinculados ao mentor e exibe a tabela e o KPI de alunos ativos
   async function carregarMentorandos() {
@@ -44,16 +52,19 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       tbody.innerHTML = dados.map(aluno => {
-        const nome  = aluno.nome  || '—';
-        const email = aluno.email || '—';
-        const prog  = aluno.programa || '—';
-        const id    = aluno.id_usuario;
+        const nome   = sanitize(aluno.nome  || '—');
+        const email  = sanitize(aluno.email || '—');
+        const prog   = sanitize(aluno.programa || '—');
+        const id     = aluno.id_usuario;
+        const status = aluno.status || 'ativo';
+        const badgeClass = status === 'ativo' ? 'badge--ativo' : 'badge--inativo';
+        const badgeLabel = status.charAt(0).toUpperCase() + status.slice(1);
         return `
           <tr>
             <td><a href="dadosAluno.html?id=${id}" class="nome-link">${nome}</a></td>
             <td>${email}</td>
             <td>${prog}</td>
-            <td><span class="badge badge--ativo">Ativo</span></td>
+            <td><span class="badge ${badgeClass}">${badgeLabel}</span></td>
           </tr>`;
       }).join('');
 
@@ -96,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (kpiProxima) {
         if (futuras.length > 0) {
           const proxData = new Date(futuras[0].data);
-          kpiProxima.textContent = proxData.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+          kpiProxima.textContent = proxData.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
         } else {
           kpiProxima.textContent = 'Sem agenda';
         }

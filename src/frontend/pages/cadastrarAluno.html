@@ -22,6 +22,7 @@
         <a href="homepage.html" class="sidebar__link">Homepage</a>
         <a href="alunos.html" class="sidebar__link ativo">Alunos</a>
         <a href="dashboard.html" class="sidebar__link">Dashboard</a>
+        <a href="oportunidadesCoordenador.html" class="sidebar__link">Oportunidades</a>
       </nav>
     </div>
 
@@ -120,7 +121,7 @@
 
             <div class="form-group col-span-8">
               <label for="estado">Estado de Nascimento</label>
-              <select id="estado" name="estado">
+              <select id="estado" name="estado" class="combo-busca">
                 <option value="">Selecione...</option>
                 <option value="AC">Acre</option>
                 <option value="AL">Alagoas</option>
@@ -153,7 +154,9 @@
             </div>
             <div class="form-group col-span-8">
               <label for="cidade">Cidade de nascimento</label>
-              <input type="text" id="cidade" name="cidade" placeholder="Digite a cidade">
+              <select id="cidade" name="cidade" class="combo-busca" disabled>
+                <option value="">Selecione o estado primeiro</option>
+              </select>
             </div>
 
             <!-- SEÇÃO: Dados Acadêmicos -->
@@ -162,11 +165,9 @@
             </div>
 
             <div class="form-group col-span-8">
-              <label for="programa">Programa atual</label>
-              <select id="programa" name="programa">
-                <option value="">Selecione...</option>
-                <option value="Programa Pulse Mais">Programa Pulse Mais</option>
-                <option value="Programa de Mentoria">Programa de Mentoria</option>
+              <label for="programa">Programa atual *</label>
+              <select id="programa" name="programa" class="combo-busca" required>
+                <option value="">Carregando programas...</option>
               </select>
             </div>
             <div class="form-group col-span-8">
@@ -174,7 +175,17 @@
               <input type="date" id="dataIngresso" name="dataIngresso">
             </div>
 
-            <!-- Seção condicional: aparece apenas quando "Programa de Mentoria" é selecionado -->
+            <div class="form-group col-span-8">
+              <label for="estagioJornada">Estágio da jornada *</label>
+              <select id="estagioJornada" name="estagioJornada" required>
+                <option value="conectado">Conectado</option>
+                <option value="capacitado">Capacitado</option>
+                <option value="transformado">Transformado</option>
+                <option value="mentor">Mentor</option>
+              </select>
+            </div>
+
+            <!-- Seção condicional: aparece apenas quando o programa selecionado é do tipo "Mentoria" -->
             <div class="form-group col-span-16" id="secaoMentoria" style="display:none;">
               <label for="mentorVinculado">Mentor responsável</label>
               <select id="mentorVinculado" name="mentorVinculado">
@@ -184,11 +195,27 @@
 
             <div class="form-group col-span-8">
               <label for="escolaridade">Escolaridade</label>
-              <input type="text" id="escolaridade" name="escolaridade" placeholder="Ex: Superior Completo">
+              <select id="escolaridade" name="escolaridade">
+                <option value="">Selecione...</option>
+                <option value="Ensino Fundamental Incompleto">Ensino Fundamental Incompleto</option>
+                <option value="Ensino Fundamental Completo">Ensino Fundamental Completo</option>
+                <option value="Ensino Médio Incompleto">Ensino Médio Incompleto</option>
+                <option value="Ensino Médio Completo">Ensino Médio Completo</option>
+                <option value="Ensino Superior Incompleto">Ensino Superior Incompleto</option>
+                <option value="Ensino Superior Completo">Ensino Superior Completo</option>
+                <option value="Pós-graduação">Pós-graduação</option>
+              </select>
             </div>
             <div class="form-group col-span-8">
               <label for="statusProfissional">Status profissional</label>
-              <input type="text" id="statusProfissional" name="statusProfissional" placeholder="Ex: Empregada">
+              <select id="statusProfissional" name="statusProfissional">
+                <option value="">Selecione...</option>
+                <option value="Estudante">Estudante</option>
+                <option value="Estagiário(a)">Estagiário(a)</option>
+                <option value="CLT">CLT</option>
+                <option value="Freelancer">Freelancer</option>
+                <option value="Desempregado(a)">Desempregado(a)</option>
+              </select>
             </div>
 
             <div class="form-group col-span-16">
@@ -224,6 +251,8 @@
   </div>
 </div>
 
+<script src="../js/datePicker.js"></script>
+<script src="../js/comboBox.js"></script>
 <script src="../js/cadastroAluno.js"></script>
 </body>
 </html>

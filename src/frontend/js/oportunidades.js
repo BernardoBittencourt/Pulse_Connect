@@ -98,7 +98,118 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       `;
     }).join('');
+
+    // Abre o modal de detalhes ao clicar em um card; o índice isola os dados de cada oportunidade
+    grid.querySelectorAll('.oport-card').forEach(function (card, index) {
+      card.addEventListener('click', function () {
+        abrirModalOport(lista[index]);
+      });
+    });
   }
+
+  // ===== MODAL DE DETALHES DA OPORTUNIDADE =====
+  let oportunidadeAtual = null;
+  const modalOport        = document.getElementById('modalOportunidade');
+  const btnFecharOport1   = document.getElementById('btnFecharModalOport');
+  const btnFecharOport2   = document.getElementById('btnFecharModalOport2');
+  const btnBaixarOportPdf = document.getElementById('btnBaixarOportPdf');
+
+  // Preenche os campos do modal com os dados da oportunidade clicada e o exibe
+  function abrirModalOport(oportunidade) {
+    if (!modalOport || !oportunidade) return;
+    oportunidadeAtual = oportunidade;
+
+    const logoImg = document.getElementById('modalOportLogo');
+    const logoPlaceholder = document.getElementById('modalOportLogoPlaceholder');
+    if (oportunidade.foto_url) {
+      logoImg.src = oportunidade.foto_url;
+      logoImg.style.display = 'block';
+      if (logoPlaceholder) logoPlaceholder.style.display = 'none';
+    } else {
+      logoImg.style.display = 'none';
+      if (logoPlaceholder) logoPlaceholder.style.display = '';
+    }
+
+    document.getElementById('modalOportTipo').textContent       = oportunidade.tipo || '';
+    document.getElementById('modalOportTitulo').textContent     = oportunidade.titulo || '';
+    document.getElementById('modalOportEmpresa').textContent    = oportunidade.empresa || '';
+    document.getElementById('modalOportModalidade').textContent = oportunidade.modalidade || '—';
+    document.getElementById('modalOportPrazo').textContent      = formatarData(oportunidade.prazo) || '—';
+    document.getElementById('modalOportCidade').textContent     = oportunidade.cidade || '—';
+    document.getElementById('modalOportNivel').textContent      = oportunidade.nivel || '—';
+    document.getElementById('modalOportDescricao').textContent  = oportunidade.descricao || 'Sem descrição disponível.';
+
+    modalOport.classList.add('aberto');
+  }
+
+  // Fecha o modal de detalhes
+  function fecharModalOport() {
+    if (modalOport) modalOport.classList.remove('aberto');
+  }
+
+  // Gera e baixa um PDF simples no cliente com os dados da oportunidade aberta (sem chamada ao servidor)
+  function baixarOportunidadePdf() {
+    if (!oportunidadeAtual) return;
+    const o = oportunidadeAtual;
+
+    function esc(texto) {
+      return String(texto || '').replace(/[\\()]/g, function (c) { return '\\' + c; });
+    }
+
+    const linhas = [
+      'BT /F1 18 Tf 50 770 Td (' + esc(o.tipo + ' - ' + o.titulo) + ') Tj ET',
+      'BT /F1 13 Tf 50 740 Td (' + esc('Empresa: ' + o.empresa) + ') Tj ET',
+      'BT /F1 11 Tf 50 715 Td (' + esc('Modalidade: ' + (o.modalidade || '-') + '   Cidade: ' + (o.cidade || '-')) + ') Tj ET',
+      'BT /F1 11 Tf 50 695 Td (' + esc('Nivel: ' + (o.nivel || '-') + '   Prazo: ' + (formatarData(o.prazo) || '-')) + ') Tj ET',
+      'BT /F1 11 Tf 50 665 Td (' + esc((o.descricao || '').slice(0, 110)) + ') Tj ET',
+    ].join('\n');
+
+    const objs = [];
+    objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+    objs[2] = '<< /Type /Pages /Kids [3 0 R] /Count 1 >>';
+    objs[3] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>';
+    objs[4] = '<< /Length ' + linhas.length + ' >>\nstream\n' + linhas + '\nendstream';
+    objs[5] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+
+    let pdf = '%PDF-1.4\n';
+    const offsets = [];
+    for (let i = 1; i < objs.length; i++) {
+      offsets[i] = pdf.length;
+      pdf += i + ' 0 obj\n' + objs[i] + '\nendobj\n';
+    }
+    const xref = pdf.length;
+    pdf += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+    for (let j = 1; j < objs.length; j++) {
+      pdf += String(offsets[j]).padStart(10, '0') + ' 00000 n \n';
+    }
+    pdf += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+
+    const blob = new Blob([pdf], { type: 'application/pdf' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url;
+    a.download = (o.titulo || 'oportunidade').replace(/[^\w]+/g, '_') + '.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  if (btnFecharOport1)   btnFecharOport1.addEventListener('click', fecharModalOport);
+  if (btnFecharOport2)   btnFecharOport2.addEventListener('click', fecharModalOport);
+  if (btnBaixarOportPdf) btnBaixarOportPdf.addEventListener('click', baixarOportunidadePdf);
+
+  // Clicar fora do conteúdo do modal (no overlay) também fecha
+  if (modalOport) {
+    modalOport.addEventListener('click', function (e) {
+      if (e.target === modalOport) fecharModalOport();
+    });
+  }
+
+  // Tecla Esc fecha o modal
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') fecharModalOport();
+  });
 
   // Atualiza o texto do contador de resultados exibidos
   function atualizarContador(filtrado, total) {

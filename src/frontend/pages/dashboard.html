@@ -23,6 +23,7 @@
         <a href="homepage.html" class="sidebar__link">Homepage</a>
         <a href="alunos.html" class="sidebar__link">Alunos</a>
         <a href="dashboard.html" class="sidebar__link ativo">Dashboard</a>
+        <a href="oportunidadesCoordenador.html" class="sidebar__link">Oportunidades</a>
       </nav>
     </div>
 
@@ -48,9 +49,21 @@
       <h2>Dashboard</h2>
     </div>
 
-    <div class="page-header">
-      <h1>Dashboard Institucional</h1>
-      <p>Acompanhamento de impacto e engajamento dos alunos Pulse Mais.</p>
+    <div class="page-header" style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+      <div>
+        <h1>Dashboard Institucional</h1>
+        <p>Acompanhamento de impacto e engajamento dos alunos Pulse Mais.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button type="button" class="btn btn--outline" id="btnImportarPlanilha">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"/></svg>
+          Importar Planilha
+        </button>
+        <button type="button" class="btn btn--accent" id="btnGerenciarProgramas">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s4.832.477 6 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Gerenciar Programas, Cursos e Aulas
+        </button>
+      </div>
     </div>
 
     <!-- Filtros -->
@@ -100,7 +113,7 @@
             </div>
           </div>
           <div class="grafico-card">
-            <h3>Concluintes por Programa</h3>
+            <h3>Alunos por Programa</h3>
             <div id="graficoBarrasWrapper" style="position:relative; height:300px;">
               <canvas id="graficoBarras"></canvas>
             </div>
@@ -134,6 +147,168 @@
   </main>
 </div>
 
+<!-- MODAL: Gerenciar Programas, Cursos e Aulas -->
+<div class="modal-azul" id="modalGerenciarProgramas">
+  <div class="modal-azul__content" style="max-width:760px;">
+
+    <div class="modal-azul__header">
+      <h3 id="tituloModalGerenciar">Gerenciar Programas</h3>
+      <button class="modal-azul__fechar" id="btnFecharGerenciar" aria-label="Fechar modal">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <div class="modal-azul__body">
+
+      <!-- VISTA: PROGRAMAS -->
+      <div id="vistaProgramas">
+        <form id="formPrograma" class="gerenciar-form-row">
+          <input type="hidden" id="programaEditId">
+          <div class="form-group" style="flex:2 1 220px;">
+            <label for="programaTitulo">Título *</label>
+            <input type="text" id="programaTitulo" placeholder="Ex: Pulse Mais 2025.1" required>
+          </div>
+          <div class="form-group" style="flex:1 1 140px;">
+            <label for="programaTipo">Tipo *</label>
+            <select id="programaTipo" required>
+              <option value="Pulse Mais">Pulse Mais</option>
+              <option value="Mentoria">Mentoria</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex:1 1 130px;">
+            <label for="programaInicio">Início *</label>
+            <input type="date" id="programaInicio" required>
+          </div>
+          <div class="form-group" style="flex:1 1 130px;">
+            <label for="programaFim">Fim *</label>
+            <input type="date" id="programaFim" required>
+          </div>
+          <div class="gerenciar-form-acoes">
+            <button type="button" class="btn btn--outline" id="btnCancelarEdicaoPrograma" style="display:none;">Cancelar</button>
+            <button type="submit" class="btn btn--accent" id="btnSalvarPrograma">+ Adicionar Programa</button>
+          </div>
+        </form>
+
+        <p id="erroPrograma" class="gerenciar-erro" style="display:none;"></p>
+        <div id="listaProgramasGerenciar"><p class="estado-carregando">Carregando programas...</p></div>
+      </div>
+
+      <!-- VISTA: CURSOS -->
+      <div id="vistaCursos" style="display:none;">
+        <button type="button" class="gerenciar-voltar" id="btnVoltarProgramas">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+          Voltar aos Programas
+        </button>
+        <h4 id="subtituloCursos" class="gerenciar-subtitulo"></h4>
+
+        <form id="formCurso" class="gerenciar-form-row">
+          <input type="hidden" id="cursoEditId">
+          <div class="form-group" style="flex:2 1 220px;">
+            <label for="cursoTitulo">Título do curso *</label>
+            <input type="text" id="cursoTitulo" placeholder="Ex: Desenvolvimento Web" required>
+          </div>
+          <div class="form-group" style="flex:0 1 100px;">
+            <label for="cursoOrdem">Ordem</label>
+            <input type="number" id="cursoOrdem" min="1" value="1">
+          </div>
+          <div class="gerenciar-form-acoes">
+            <button type="button" class="btn btn--outline" id="btnCancelarEdicaoCurso" style="display:none;">Cancelar</button>
+            <button type="submit" class="btn btn--accent" id="btnSalvarCurso">+ Adicionar Curso</button>
+          </div>
+        </form>
+
+        <p id="erroCurso" class="gerenciar-erro" style="display:none;"></p>
+        <div id="listaCursosGerenciar"></div>
+      </div>
+
+      <!-- VISTA: AULAS -->
+      <div id="vistaAulas" style="display:none;">
+        <button type="button" class="gerenciar-voltar" id="btnVoltarCursos">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+          Voltar aos Cursos
+        </button>
+        <h4 id="subtituloAulas" class="gerenciar-subtitulo"></h4>
+
+        <form id="formAula" class="gerenciar-form-row">
+          <input type="hidden" id="aulaEditId">
+          <div class="form-group" style="flex:0 1 90px;">
+            <label for="aulaNumero">Número *</label>
+            <input type="number" id="aulaNumero" min="1" required>
+          </div>
+          <div class="form-group" style="flex:2 1 220px;">
+            <label for="aulaTitulo">Título da aula *</label>
+            <input type="text" id="aulaTitulo" placeholder="Ex: Introdução ao HTML" required>
+          </div>
+          <div class="form-group" style="flex:1 1 140px;">
+            <label for="aulaData">Data</label>
+            <input type="date" id="aulaData">
+          </div>
+          <div class="gerenciar-form-acoes">
+            <button type="button" class="btn btn--outline" id="btnCancelarEdicaoAula" style="display:none;">Cancelar</button>
+            <button type="submit" class="btn btn--accent" id="btnSalvarAula">+ Adicionar Aula</button>
+          </div>
+        </form>
+
+        <p id="erroAula" class="gerenciar-erro" style="display:none;"></p>
+        <div id="listaAulasGerenciar"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Importar Planilha de Alunos -->
+<div class="modal-azul" id="modalImportarPlanilha">
+  <div class="modal-azul__content" style="max-width:640px;">
+
+    <div class="modal-azul__header">
+      <h3>Importar Planilha de Alunos</h3>
+      <button class="modal-azul__fechar" id="btnFecharImportar" aria-label="Fechar modal">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <div class="modal-azul__body">
+      <p style="font-size:13px; color:var(--color-text-support); margin-bottom:16px;">
+        Envie um arquivo <strong>.csv</strong> ou <strong>.xlsx</strong> com os dados dos alunos. Diferente do cadastro manual, <strong>nenhuma coluna é obrigatória</strong> — preencha apenas o que tiver disponível e os alunos serão adicionados ao Dashboard e à listagem automaticamente.
+      </p>
+
+      <details style="margin-bottom:20px;">
+        <summary style="cursor:pointer; font-size:13px; font-weight:600; color:var(--color-primary);">Ver colunas reconhecidas</summary>
+        <ul style="font-size:13px; color:var(--color-text-support); margin-top:8px; padding-left:20px; line-height:1.7;">
+          <li><strong>Nome</strong> — ex: "Nome" ou "Nome completo"</li>
+          <li><strong>Email</strong></li>
+          <li><strong>CPF</strong></li>
+          <li><strong>Telefone</strong></li>
+          <li><strong>Data de Nascimento</strong></li>
+          <li><strong>Cidade</strong> e <strong>Estado</strong> (de nascimento)</li>
+          <li><strong>Programa</strong> — se o título já existir no sistema, o aluno é matriculado automaticamente</li>
+          <li><strong>Data de Ingresso</strong></li>
+          <li><strong>Escolaridade</strong> e <strong>Status Profissional</strong></li>
+          <li><strong>Estágio da Jornada</strong> — Conectado / Capacitado / Transformado / Mentor</li>
+          <li><strong>Observações</strong></li>
+        </ul>
+      </details>
+
+      <div class="form-group">
+        <label for="inputArquivoPlanilha">Arquivo (.csv ou .xlsx)</label>
+        <input type="file" id="inputArquivoPlanilha" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      </div>
+
+      <p id="erroImportar" class="gerenciar-erro" style="display:none;"></p>
+
+      <div id="resultadoImportar" style="display:none; margin-top:20px;"></div>
+
+      <div class="modal-azul__actions">
+        <button type="button" class="btn btn--accent" id="btnEnviarImportar">Importar Alunos</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/datePicker.js"></script>
+<script src="../js/gerenciarProgramas.js"></script>
+<script src="../js/importarPlanilha.js"></script>
 <script src="../js/dashboard.js"></script>
 </body>
 </html>

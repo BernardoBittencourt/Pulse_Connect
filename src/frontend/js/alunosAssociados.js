@@ -1,4 +1,16 @@
+// Escapa caracteres HTML para prevenir XSS
+function sanitize(str) {
+  const el = document.createElement('span');
+  el.textContent = str;
+  return el.innerHTML;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+
+  // Guard: redireciona se não autenticado ou se não for mentor
+  if (!Auth.isAuthenticated()) { window.location.replace('../index.html'); return; }
+  const sessao = Auth.getUsuario();
+  if (!sessao || sessao.perfil !== 'mentor') { window.location.replace('../index.html'); return; }
 
   const campoBusca  = document.getElementById('campoBusca');
   const listaEl     = document.getElementById('listaAlunos');
@@ -8,9 +20,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const dicaEl      = document.getElementById('dica');
 
   let alunos = [];
-  const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
-  const idMentor = sessao ? String(sessao.id_usuario) : (localStorage.getItem('idAluno') || null);
-  const nomeMentor = sessao ? sessao.nome : (localStorage.getItem('nomeUsuario') || 'Mentor');
+  const idMentor = String(sessao.id_usuario);
+  const nomeMentor = sessao.nome || 'Mentor';
 
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nomeMentor;
@@ -44,6 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
         nome:     item.nome    || '—',
         email:    item.email   || '—',
         programa: item.programa || '—',
+        status:   item.status  || 'ativo',
       }));
 
       renderizarAlunos(alunos);
@@ -88,11 +100,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     lista.forEach(aluno => {
       const tr = document.createElement('tr');
+      const badgeClass = aluno.status === 'ativo' ? 'badge--ativo' : 'badge--inativo';
+      const badgeLabel = aluno.status.charAt(0).toUpperCase() + aluno.status.slice(1);
       tr.innerHTML = `
-        <td><a href="dadosAluno.html?id=${aluno.id}" class="nome-link">${aluno.nome}</a></td>
-        <td>${aluno.email}</td>
-        <td>${aluno.programa}</td>
-        <td><span class="badge badge--ativo">Ativo</span></td>
+        <td><a href="dadosAluno.html?id=${aluno.id}" class="nome-link">${sanitize(aluno.nome)}</a></td>
+        <td>${sanitize(aluno.email)}</td>
+        <td>${sanitize(aluno.programa)}</td>
+        <td><span class="badge ${badgeClass}">${badgeLabel}</span></td>
       `;
       // Torna a linha inteira clicável como alternativa ao link do nome
       tr.style.cursor = 'pointer';

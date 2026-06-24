@@ -226,21 +226,61 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-// Pré-visualiza a foto selecionada e salva no localStorage para sincronizar com avatarShared.js
+// Comprime a foto selecionada (máx. 400px, JPEG 85%), aplica o preview local (via
+// localStorage + avatarShared.js) e persiste no banco via PUT /alunos/:id/portal.
+// Sem o PUT, a foto nunca refletia na listagem de ex-alunos do coordenador — ficava
+// só no localStorage deste navegador.
 function previewFoto(input) {
-  if (input.files && input.files[0]) {
-    const reader = new FileReader();
-    reader.onload = function (e) {
-      try { localStorage.setItem('fotoUsuario', e.target.result); } catch (err) { /* ignora */ }
+  if (!input.files || !input.files[0]) return;
+
+  const idAluno = localStorage.getItem('idAluno');
+  const feedback = document.getElementById('feedbackPerfil');
+  const reader = new FileReader();
+
+  reader.onload = function (e) {
+    const img = new Image();
+    img.onload = function () {
+      const MAX = 400;
+      const ratio = Math.min(MAX / img.width, MAX / img.height, 1);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * ratio);
+      canvas.height = Math.round(img.height * ratio);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const base64Foto = canvas.toDataURL('image/jpeg', 0.85);
+
+      try { localStorage.setItem('fotoUsuario', base64Foto); } catch (err) { /* ignora */ }
       if (typeof window.aplicarFotoUsuario === 'function') {
         window.aplicarFotoUsuario();
       } else {
         const foto = document.getElementById('perfilFoto');
-        if (foto) foto.src = e.target.result;
+        if (foto) foto.src = base64Foto;
       }
+
+      if (!idAluno) return;
+
+      fetch('/alunos/' + idAluno + '/portal', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ foto_url: base64Foto })
+      })
+        .then(function (r) {
+          if (!r.ok) return r.json().then(function (b) { throw new Error(b.error || b.message || 'Erro ao salvar foto'); });
+        })
+        .then(function () {
+          if (!feedback) return;
+          feedback.textContent = 'Foto atualizada com sucesso!';
+          feedback.className = 'perfil-feedback perfil-feedback--ok';
+          setTimeout(function () { feedback.textContent = ''; feedback.className = 'perfil-feedback'; }, 4000);
+        })
+        .catch(function (err) {
+          if (!feedback) return;
+          feedback.textContent = 'A foto foi pré-visualizada, mas não foi salva no servidor: ' + err.message;
+          feedback.className = 'perfil-feedback perfil-feedback--erro';
+        });
     };
-    reader.readAsDataURL(input.files[0]);
-  }
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(input.files[0]);
 }
 
 // Remove a sessão do usuário e redireciona para o login

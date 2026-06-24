@@ -1,9 +1,24 @@
+// Escapa caracteres HTML para prevenir XSS
+function sanitize(str) {
+  const el = document.createElement('span');
+  el.textContent = str;
+  return el.innerHTML;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 
-  const sessao = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
-  const nomeMentor = sessao ? sessao.nome : (localStorage.getItem('nomeUsuario') || 'Mentor');
+  // Guard: redireciona se não autenticado ou se não for mentor
+  if (!Auth.isAuthenticated()) { window.location.replace('../index.html'); return; }
+  const sessao = Auth.getUsuario();
+  if (!sessao || sessao.perfil !== 'mentor') { window.location.replace('../index.html'); return; }
+
+  const nomeMentor = sessao.nome || 'Mentor';
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nomeMentor;
+
+  // O relatório registra uma mentoria que já ocorreu: data futura não faz sentido aqui
+  const campoDataMentoria = document.getElementById('campoDataMentoria');
+  if (campoDataMentoria) campoDataMentoria.max = new Date().toISOString().split('T')[0];
 
   const params  = new URLSearchParams(window.location.search);
   const idAluno = params.get('id');
@@ -46,7 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (campoNome)     campoNome.textContent      = nomeAlunoAtual;
       if (campoEmail)    campoEmail.textContent     = aluno.email      || '—';
       if (campoPrograma) campoPrograma.textContent  = dados.programa_ingresso || aluno.programa || '—';
-      if (campoTelefone) campoTelefone.textContent  = aluno.telefone   || '—';
+      // telefone vem no nível raiz do perfil (dados.telefone), não dentro de `usuario`;
+      // mantém aluno.telefone como fallback caso a API retorne um objeto achatado
+      if (campoTelefone) campoTelefone.textContent  = dados.telefone || aluno.telefone || '—';
 
       if (campoAlunoModal) campoAlunoModal.value = nomeAlunoAtual;
 
@@ -84,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     listaHistorico.innerHTML = lista.map(m => {
       const data  = m.data ? new Date(m.data).toLocaleDateString('pt-BR') : '—';
-      const tema  = m.tema || '—';
+      const tema  = sanitize(m.tema || '—');
       const id    = m.id_mentoria;
       return `
         <tr>

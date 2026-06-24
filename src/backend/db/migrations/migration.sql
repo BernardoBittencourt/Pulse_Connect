@@ -363,3 +363,66 @@ ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS data_admissao       DATE;
 ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS cidade_nascimento   VARCHAR(100);
 ALTER TABLE coordenador ADD COLUMN IF NOT EXISTS estado_nascimento   VARCHAR(2);
 
+-- MIGRATION 006: conquistas cadastradas manualmente pelo coordenador (certificados
+-- com arquivo anexado), somadas às conquistas derivadas de evento/matricula/historico
+-- em findConquistasById. arquivo_url guarda o PDF/imagem em base64 (mesmo padrão de
+-- usuario.foto_url), já que o projeto não usa um serviço de storage externo.
+CREATE TABLE IF NOT EXISTS conquista_manual (
+  id_conquista SERIAL        PRIMARY KEY,
+  id_aluno     INT           NOT NULL,
+  titulo       VARCHAR(200)  NOT NULL,
+  categoria    VARCHAR(50)   NOT NULL DEFAULT 'Certificado',
+  data         DATE          NOT NULL,
+  descricao    TEXT,
+  arquivo_url  TEXT,
+  criado_em    TIMESTAMP              DEFAULT NOW(),
+  CONSTRAINT fk_conquista_manual_aluno FOREIGN KEY (id_aluno)
+    REFERENCES aluno (id_usuario) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_conquista_manual_id_aluno ON conquista_manual (id_aluno);
+
+-- MIGRATION 007: hierarquia Programa -> Curso -> Aula -> Presença e tipo de programa.
+-- Idempotente: pode ser executada novamente sem erro mesmo se já aplicada manualmente.
+ALTER TABLE programa ADD COLUMN IF NOT EXISTS tipo VARCHAR(20) NOT NULL DEFAULT 'Pulse Mais';
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_programa_tipo') THEN
+    ALTER TABLE programa ADD CONSTRAINT chk_programa_tipo CHECK (tipo IN ('Pulse Mais', 'Mentoria'));
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS curso (
+  id_curso    SERIAL       PRIMARY KEY,
+  id_programa INT          NOT NULL,
+  titulo      VARCHAR(200) NOT NULL,
+  ordem       INT          NOT NULL DEFAULT 1,
+  CONSTRAINT fk_curso_programa FOREIGN KEY (id_programa)
+    REFERENCES programa (id_programa) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_curso_id_programa ON curso (id_programa);
+
+ALTER TABLE aula ADD COLUMN IF NOT EXISTS id_curso INT;
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fk_aula_curso') THEN
+    ALTER TABLE aula ADD CONSTRAINT fk_aula_curso FOREIGN KEY (id_curso)
+      REFERENCES curso (id_curso) ON DELETE CASCADE;
+  END IF;
+END $$;
+CREATE INDEX IF NOT EXISTS idx_aula_id_curso ON aula (id_curso);
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fk_presenca_aula') THEN
+    ALTER TABLE presenca ADD CONSTRAINT fk_presenca_aula FOREIGN KEY (id_aula)
+      REFERENCES aula (id_aula) ON DELETE CASCADE;
+  END IF;
+END $$;
+
+-- MIGRATION 008: campos de relatório de mentoria usados pelas telas do mentor
+-- (Agenda de Mentorias envia `observacoes`; Dados do Aluno envia `relatorio` e
+-- `encaminhamentos`). Sem estas colunas o POST /mentorias falha no PostgREST.
+ALTER TABLE mentoria ADD COLUMN IF NOT EXISTS relatorio       TEXT;
+ALTER TABLE mentoria ADD COLUMN IF NOT EXISTS encaminhamentos TEXT;
+ALTER TABLE mentoria ADD COLUMN IF NOT EXISTS observacoes     TEXT;
