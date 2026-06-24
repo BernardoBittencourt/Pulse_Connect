@@ -5642,7 +5642,152 @@ Os CTs abaixo foram selecionados por concentrarem as RNs centrais do projeto (RN
 
 ### 5.2.1. Relatório de testes de guerrilha
 
-*Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização).*
+#### Contexto da aplicação
+
+Os testes de guerrilha foram conduzidos durante um ateliê do Inteli, com participantes recrutados entre colegas de outras turmas presentes na ocasião. A aplicação ocorreu de forma presencial, com cada participante interagindo individualmente com o protótipo do **PulseConnect**, acompanhado por um observador da equipe que registrava o comportamento por etapa. Quando necessário, o facilitador prestou auxílio mínimo para destravar o participante e seguir o roteiro — esses momentos foram registrados explicitamente como dificuldade para não inflar o sucesso percebido.
+
+Foram exercitados **quatro cenários**, cada um associado a um dos perfis de usuário do sistema (Coordenador, Aluno Ativo, Mentor e Ex-Aluno). Cada cenário foi testado com **no mínimo três participantes**, atendendo ao critério de aceite do Artefato 15.
+
+#### Generalização do público e fatores ambientais
+
+O público recrutado é composto por **estudantes do Inteli** (turmas T24 e T28), o que configura um perfil **familiarizado com sistemas digitais** — distinto da persona-alvo real da Pulse Mais (jovens de 17 a 26 anos, alunos ou ex-alunos de programas sociais, com graus variados de letramento digital). Essa generalização tem duas implicações que devem ser consideradas na leitura dos resultados:
+
+1. **Viés de familiaridade técnica.** Os participantes lêem rótulos de botões, formulários e estados de sistema com mais fluência do que a persona real. Os fracassos observados, portanto, tendem a ser **conservadores** — em campo real, a taxa de dificuldade tende a ser maior.
+2. **Viés de ambiente.** A aplicação ocorreu em sala de ateliê, com presença de outros colegas e do observador. Esse contexto pode induzir o participante a "se esforçar para entregar a tarefa", reduzindo a probabilidade de desistência voluntária — ou seja, mascarando potenciais fracassos que ocorreriam em uso solitário.
+
+Como contrapeso, os achados qualitativos (sugestões, hesitações, comentários espontâneos) foram registrados verbatim, e são especialmente valiosos justamente porque vêm de usuários técnicos que conseguem articular onde a interface não está clara.
+
+---
+
+#### Cenário 1 — Perfil Coordenador
+
+| Campo                   | Conteúdo                                                                                                                                  |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Enunciado**           | "Cadastrar alunos, visualizar resultados, registrar frequência e consultar/editar o próprio perfil."                                       |
+| **Etapas previstas**    | 1) Cadastrar um novo aluno · 2) Editar dados de um aluno existente · 3) Registrar frequência · 4) Editar o próprio perfil de coordenador. |
+| **Persona alvo**        | Camila Rocha (Coordenadora de projetos da Pulse Mais).                                                                                    |
+| **Total de participantes** | 5                                                                                                                                       |
+
+| Participante              | Origem               | Etapa 1 — Cadastrar aluno                                                                                          | Etapa 2 — Editar dados do aluno                                                                                | Etapa 3 — Registrar frequência                                                                | Etapa 4 — Editar próprio perfil                                                       | Resultado global |
+| ------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------- |
+| **P1 — Enzo Ferreira**    | T28, ateliê 9/11      | ✅ Achou o botão de "inserir novo aluno" com facilidade e começou a inserir os dados.                              | ✅ Localizou o botão de editar dados do aluno com facilidade.                                                    | ✅ Registrou a frequência dos alunos com facilidade.                                            | ✅ Editou o próprio perfil com facilidade e apertou em "salvar".                        | **Sucesso**      |
+| **P2 — Guilherme**        | T28                   | ✅ Testou cidades e estados diferentes durante o cadastro — explorou variantes do formulário.                      | ⚠️ Sugeriu que houvesse uma descrição auxiliar nos indicadores de situação do aluno; concluiu a edição.        | ✅ Registrou e salvou a frequência dos alunos de forma intuitiva.                              | ✅ Acessou o perfil de forma intuitiva e salvou as alterações.                          | **Sucesso**      |
+| **P3 — Pedro Leal**       | T28, ateliê 9/11      | ✅ Cadastrou um aluno com facilidade, encontrando de primeira o botão.                                              | ⚠️ Demorou um pouco para localizar o botão de editar os dados do aluno.                                        | ✅ Registrou 5 presenças e 3 ausências com facilidade e salvou os dados.                       | ⚠️ Etapa não documentada na sessão (não chegou a executar ou observador não anotou).  | **Sucesso parcial** |
+| **P4 — Samuel**           | T28, ateliê 9/11      | ✅ Inseriu dados inválidos por engano; o sistema alertou e ele corrigiu o erro — fluxo de validação confirmado.    | ✅ Editou dados de alunos tranquilamente.                                                                       | ✅ Registrou a frequência com facilidade.                                                      | ✅ Editou o perfil com facilidade.                                                     | **Sucesso**      |
+| **P5 — Eduardo Amaral**   | Externo à T28         | ⚠️ Concluiu o cadastro, mas observou que **o campo "programa de ingresso" deveria ser uma lista de opções (dropdown)** e não uma caixa de texto livre. | ❌ Abriu a aba de editar perfis, **mas não chegou a editar os dados de fato** — não ficou claro o que ele queria mudar nem como.                | _Etapa não exercitada nesta sessão._                                                          | _Etapa não exercitada nesta sessão._                                                  | **Sucesso parcial / fracasso pontual** |
+
+**Sugestões espontâneas registradas neste cenário:**
+
+- **(P2)** Adicionar descrição/tooltip nos indicadores de situação do aluno para reduzir ambiguidade de interpretação.
+- **(P5)** Substituir o campo de texto livre de "programa de ingresso" por um seletor (dropdown) com as opções pré-cadastradas — evita erros de digitação e padroniza os dados.
+- **(observação cruzada)** Em mais de um participante, foi sugerido **um ícone de lápis sobreposto à foto do perfil** para sinalizar que ela é editável (a sugestão também apareceu no Cenário 2 — ver abaixo).
+
+---
+
+#### Cenário 2 — Perfil Aluno Ativo
+
+| Campo                   | Conteúdo                                                                                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Enunciado**           | "Acompanhar o próprio progresso no programa, acessar e atualizar dados cadastrais, consultar cursos ativos e visualizar atividades."                       |
+| **Etapas previstas**    | 1) Consultar o progresso do projeto · 2) Acessar dados cadastrais · 3) Atualizar/editar perfil próprio · 4) Acessar o dashboard de desempenho.            |
+| **Persona alvo**        | Luana (Aluna ativa).                                                                                                                                       |
+| **Total de participantes** | 4                                                                                                                                                       |
+
+| Participante              | Origem               | Etapa 1 — Progresso do projeto                                                              | Etapa 2 — Acessar dados cadastrais                                                                 | Etapa 3 — Editar perfil                                            | Etapa 4 — Dashboard de desempenho                                                            | Resultado global |
+| ------------------------- | -------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ---------------- |
+| **P1 — Guilherme**        | T28                   | ⚠️ Etapa não detalhada pelo observador (anotação ficou no placeholder do template).        | ✅ Conseguiu acessar dados cadastrais.                                                              | ✅ Atualizou os dados com sucesso.                                  | ❌ **Acessou a aba do dashboard, porém nada foi exibido** — tela em branco / sem dados.       | **Sucesso parcial** |
+| **P2 — Pedro Leal**       | T28                   | _Etapas individuais não detalhadas._                                                        | _Etapas individuais não detalhadas._                                                                | _Etapas individuais não detalhadas._                                | _Etapas individuais não detalhadas._                                                          | **Sucesso (sem detalhamento)** |
+| **P3 — Samuel**           | T28, ateliê 9/11      | _Etapas individuais não detalhadas._                                                        | _Etapas individuais não detalhadas._                                                                | _Etapas individuais não detalhadas._                                | _Etapas individuais não detalhadas._                                                          | **❌ Fracasso** (observador marcou "Failed" sem detalhar a etapa em que a falha ocorreu) |
+| **P4 — Eduardo Amaral**   | Externo à T28         | _Não exercitado._                                                                            | ⚠️ Conseguiu acessar os dados cadastrais **com ajuda do facilitador** — não conseguiu sozinho.   | ✅ Editou o perfil; sugeriu **um ícone de lápis no canto da foto** para sinalizar editabilidade. | ❌ **Acessou a aba do dashboard, porém nada foi exibido.**                                    | **Sucesso parcial** |
+
+**Achados principais deste cenário:**
+
+- ❌ **Dashboard do aluno em branco** foi observado em **dois participantes independentes** (P1 e P4) — fracasso reproduzível, não-anedótico. Indica que a tela existe no protótipo mas não está consumindo dados, ou que a fonte de dados não estava populada na sessão de teste.
+- ⚠️ **Acessar dados cadastrais não é totalmente autônomo** — P4 só conseguiu com auxílio. Reforça que a navegação até "Meu perfil" não está suficientemente sinalizada na home do aluno.
+- ⚠️ **Editabilidade da foto de perfil não está visualmente clara** — sugestão repetida do ícone de lápis (vinda também do Cenário 1).
+- ❌ **Fracasso de P3 (Samuel)** ficou sem causa raiz documentada — gap de observação que limita a análise causal deste cenário.
+
+---
+
+#### Cenário 3 — Perfil Mentor
+
+| Campo                   | Conteúdo                                                                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Enunciado**           | "Consultar os alunos associados (mentorandos), revisar mentorias passadas, consultar o calendário de mentorias e registrar uma nova mentoria."         |
+| **Etapas previstas**    | 1) Consultar alunos associados · 2) Registrar nova mentoria · 3) Consultar calendário/relatórios de mentorias passadas.                                |
+| **Persona alvo**        | Fabrício (Mentor da rede).                                                                                                                            |
+| **Total de participantes** | 4                                                                                                                                                    |
+
+| Participante              | Origem               | Etapa 1 — Consultar alunos associados                                                                                       | Etapa 2 — Registrar nova mentoria                                                                                                                  | Etapa 3 — Consultar calendário de mentorias                                                  | Resultado global |
+| ------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------- |
+| **P1 — Guilherme**        | T28                   | ✅ Conseguiu consultar; comentou sobre o **nível de segurança percebido durante o login** (achado paralelo de autenticação). | ❌ **Não conseguiu registrar mentorias.** Observou que **o formato da data está em padrão americano (MM/DD/AAAA)** em vez do brasileiro (DD/MM/AAAA). | ✅ Conseguiu consultar as datas das mentorias; sugeriu um **indicador visual do dia atual** no calendário. | **Sucesso parcial** |
+| **P2 — Pedro Leal**       | T28, ateliê 9/11      | ❌ **Buscou alunos associados mas não localizou nenhum** — a base de dados de teste não tinha alunos cadastrados para esse mentor. | ❌ **Tentou registrar mentoria mas encontrou dificuldades** — relatou que "não cadastra aluno" no fluxo de mentoria.                                  | _Não exercitado._                                                                            | **❌ Fracasso**   |
+| **P3 — Eduardo Amaral**   | Externo à T28         | ✅ Conseguiu consultar os alunos associados.                                                                                | ❌ **Tentou realizar o registro de mentoria, mas não conseguiu** — fluxo não permitiu concluir.                                                       | ✅ Consultou os relatórios de mentorias de forma **intuitiva e fácil**.                       | **Sucesso parcial** |
+| **P4 — Arthur Loyola**    | T24, ateliê 1         | ✅ Conseguiu consultar os alunos associados.                                                                                | _Não exercitado nesta sessão._                                                                                                                       | ✅ Consultou as datas das mentorias; sugeriu **melhor sinalização da data atual** no calendário (sugestão repetida — ver P1). | **Sucesso parcial** |
+
+**Achados principais deste cenário:**
+
+- ❌ **Registrar mentoria é o ponto crítico de fracasso do perfil Mentor.** Três participantes independentes (P1, P2, P3) tentaram e nenhum concluiu — falha reproduzível com causas distintas: formato de data inválido (P1), ausência de aluno associado para vincular (P2) e fluxo travando sem feedback claro (P3).
+- ❌ **Formato de data em padrão americano** (MM/DD/AAAA) é um erro objetivo de localização — o produto é em pt-BR e o público é brasileiro.
+- ⚠️ **Indicador do dia atual no calendário** foi sugerido por dois participantes (P1 e P4) — sinal forte de que a affordance de "hoje" não está visualmente destacada.
+- ⚠️ **Base de teste vazia** (P2 não encontrou nenhum mentorando) prejudicou a avaliação do fluxo principal — não é falha do produto, mas é uma **limitação de setup do teste** que deve ser corrigida em rodadas futuras (popular a base com dados-fixture).
+
+---
+
+#### Cenário 4 — Perfil Ex-Aluno
+
+| Campo                   | Conteúdo                                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Enunciado**           | "Consultar eventos passados em que participou, ver oportunidades de emprego disponíveis, conferir programas concluídos e acessar certificados."   |
+| **Etapas previstas**    | 1) Consultar eventos passados · 2) Consultar oportunidades de emprego · 3) Consultar programas concluídos · 4) Acessar certificados.              |
+| **Persona alvo**        | Pedro (Ex-Aluno egresso da Pulse Mais).                                                                                                            |
+| **Total de participantes** | ≥3 (todos com resultado "Success" na planilha original, mas detalhamento por etapa ausente — ver nota abaixo).                                  |
+
+| Resultado global por participante | Detalhamento por etapa |
+| --------------------------------- | ----------------------- |
+| **P1 — Sucesso**                  | _Dados de etapa não consolidados pelo observador._ |
+| **P2 — Sucesso**                  | _Dados de etapa não consolidados pelo observador._ |
+| **P3 — Sucesso**                  | _Dados de etapa não consolidados pelo observador._ |
+
+> 📝 **Nota de débito.** O Cenário 4 atingiu o critério mínimo de **3 participantes com resultado registrado**, mas o detalhamento qualitativo por etapa não foi consolidado durante a sessão. Em rodadas futuras de teste de guerrilha, será priorizado o preenchimento por etapa também para este perfil, especialmente porque o ex-aluno é uma persona-chave para os indicadores de impacto (RF010 — empregabilidade) e a ausência de dificuldades relatadas pode ser real ou pode ser um **falso positivo** por ausência de observação rigorosa.
+
+---
+
+#### Síntese geral dos achados
+
+**O que funcionou bem (sucessos consistentes em 3+ participantes):**
+
+- Cadastro de aluno pelo Coordenador — botão de "novo aluno" é visualmente óbvio (P1, P3, P4 do Cenário 1 acharam de primeira).
+- Registro de frequência — fluxo concluído com facilidade por todos os participantes do Cenário 1 que chegaram nessa etapa.
+- Validação de input no cadastro — o sistema alertou P4 (Cenário 1) quando ele inseriu dados inválidos, demonstrando que as regras de validação estão ativas e visíveis.
+
+**Onde apareceram dificuldades (≥2 participantes):**
+
+- Localizar o botão de "editar dados do aluno" no perfil Coordenador (P3 Cenário 1; o próprio P5 abandonou nessa etapa).
+- Acessar dados cadastrais no Portal do Aluno sem ajuda externa (P4 Cenário 2 precisou de facilitador).
+- Identificar que a foto de perfil é editável — sugestão de ícone de lápis veio repetida em dois cenários distintos.
+
+**Onde houve fracasso reproduzível (≥2 participantes não conseguiram):**
+
+- ❌ **Dashboard do Aluno renderiza em branco** (P1 e P4 do Cenário 2).
+- ❌ **Registrar nova mentoria** no perfil Mentor (P1, P2 e P3 do Cenário 3 — três falhas independentes em uma mesma etapa).
+
+**Sugestões de melhoria coletadas dos participantes:**
+
+1. Dropdown em vez de campo de texto para "programa de ingresso" (P5 Coordenador).
+2. Ícone de lápis sobreposto à foto de perfil para sinalizar editabilidade (P4 Aluno + observação no Coordenador).
+3. Descrição/tooltip nos indicadores de situação do aluno (P2 Coordenador).
+4. Corrigir formato de data para padrão brasileiro DD/MM/AAAA (P1 Mentor).
+5. Destacar visualmente o dia atual no calendário de mentorias (P1 e P4 Mentor).
+
+**Limitações desta rodada de teste:**
+
+- **Viés de público** — todos os participantes são alunos do Inteli (técnicos), não representam a persona-alvo real da Pulse Mais. Os resultados são, portanto, um teto otimista; em campo, espera-se taxa de dificuldade maior.
+- **Base de dados de teste vazia ou parcial** prejudicou o Cenário 3 (Mentor sem mentorandos cadastrados para P2).
+- **Detalhamento por etapa ausente** no Cenário 4 (Ex-Aluno) e em alguns participantes individuais (P2 e P3 do Cenário 2) — limita a análise causal e impede afirmações fortes sobre o que esses participantes encontraram pelo caminho.
+- **Presença do observador e do facilitador** em sala pode ter reduzido a desistência voluntária, mascarando potenciais fracassos que ocorreriam em uso solitário.
+
+Os achados desta rodada alimentam diretamente o backlog de correções da próxima sprint, com prioridade para: (i) corrigir o dashboard do aluno; (ii) destravar o fluxo de "registrar mentoria"; (iii) corrigir o formato de data; (iv) revisar a navegação até o perfil próprio em todos os papéis. As sugestões de UI (dropdowns, ícone de lápis, tooltip) entram como melhorias incrementais a serem priorizadas conforme capacidade da equipe.
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
