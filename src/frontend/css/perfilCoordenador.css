@@ -80,3 +80,27 @@
 .btn-verde:hover {
   background-color: #1e8e46 !important;
 }
+
+/* Modo de edição estilizado igual ao "Meu Perfil" do aluno ativo: campos sem
+   caixa, só com linha inferior, que fica verde (cor de destaque) no foco. */
+.perfil-card .form-input-edit {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid #c9cdd4;
+  border-radius: 0;
+  padding: 0 0 4px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: transparent;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.perfil-card .form-input-edit:focus {
+  border-bottom-color: var(--color-accent);
+}

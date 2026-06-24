@@ -300,6 +300,11 @@ export interface Conquista {
   categoria: string;
   descricao: string;
   arquivo_url?: string | null;
+  // Presentes apenas em conquistas que correspondem a uma linha real e excluível
+  // (conquista_manual ou historico_profissional). Conquistas derivadas de eventos
+  // ou de matrícula concluída não têm uma linha própria para apagar.
+  id_conquista?: number;
+  id_historico?: number;
 }
 
 /**
@@ -332,11 +337,11 @@ export async function findConquistasById(id: number): Promise<Conquista[] | null
       .eq("status_conclusao", 1),
     supabase
       .from("historico_profissional")
-      .select("cargo, empresa, data_inicio")
+      .select("id_historico, cargo, empresa, data_inicio")
       .eq("id_aluno", id),
     supabase
       .from("conquista_manual")
-      .select("titulo, categoria, data, descricao, arquivo_url")
+      .select("id_conquista, titulo, categoria, data, descricao, arquivo_url")
       .eq("id_aluno", id),
   ]);
 
@@ -378,6 +383,7 @@ export async function findConquistasById(id: number): Promise<Conquista[] | null
       data: row.data_inicio ? String(row.data_inicio).slice(0, 10) : "",
       categoria: "Conquista Profissional",
       descricao: `Iniciou como ${cargo} na ${empresa}.`,
+      id_historico: row.id_historico,
     });
   }
 
@@ -387,6 +393,7 @@ export async function findConquistasById(id: number): Promise<Conquista[] | null
       data: row.data ? String(row.data).slice(0, 10) : "",
       categoria: row.categoria || "Certificado",
       descricao: row.descricao || "",
+      id_conquista: row.id_conquista,
       arquivo_url: row.arquivo_url ?? null,
     });
   }

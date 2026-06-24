@@ -76,6 +76,18 @@
   border-color: #1e8e46;
 }
 
+.btn-foto--danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  margin-top: 8px;
+}
+
+.btn-foto--danger:hover {
+  opacity: 0.88;
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
 /* Botão verde de ação (Editar / Salvar) */
 .btn-verde {
   background-color: var(--color-accent) !important;
@@ -87,8 +99,31 @@
   background-color: #1e8e46 !important;
 }
 
-/* .form-input-edit (campos no modo edição) está definido em perfil.css,
-   importado acima — compartilhado com perfilAluno.html e perfilCoordenador.html. */
+/* Modo de edição estilizado igual ao "Meu Perfil" do aluno ativo: campos sem
+   caixa, só com linha inferior, que fica verde (cor de destaque) no foco.
+   Sobrescreve .form-input-edit (definido em perfil.css, importado acima) só
+   nesta página — não afeta perfilAluno.html nem perfilCoordenador.html. */
+.perfil-card .form-input-edit {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid #c9cdd4;
+  border-radius: 0;
+  padding: 0 0 4px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: transparent;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.perfil-card .form-input-edit:focus {
+  border-bottom-color: var(--color-accent);
+}
 
 /* Foto do perfil sempre quadrada (mesmo recorte usado no avatar da sidebar),
    independente da proporção da imagem enviada. */
