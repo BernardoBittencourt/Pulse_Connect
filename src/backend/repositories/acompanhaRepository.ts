@@ -18,6 +18,7 @@ export interface MentorandoResumo {
   email: string;
   id_programa: number;
   programa: string;
+  status: "ativo" | "inativo";
 }
 
 type UsuarioJoin = {
@@ -26,6 +27,7 @@ type UsuarioJoin = {
 };
 
 type AlunoJoin = {
+  ativo: boolean;
   usuario: UsuarioJoin | UsuarioJoin[];
 };
 
@@ -134,7 +136,7 @@ export async function findMentorandosByMentorId(
 ): Promise<MentorandoResumo[]> {
   const { data, error } = await supabase
     .from("acompanha")
-    .select("id_aluno, id_programa, aluno!inner(usuario!inner(nome, email)), programa!inner(titulo)")
+    .select("id_aluno, id_programa, aluno!inner(ativo, usuario!inner(nome, email)), programa!inner(titulo)")
     .eq("id_mentor", idMentor)
     .order("id_aluno");
   if (error) throw error;
@@ -155,6 +157,7 @@ export async function findMentorandosByMentorId(
         email: usuario.email,
         id_programa: row.id_programa,
         programa: prog?.titulo ?? '—',
+        status: aluno.ativo === false ? 'inativo' : 'ativo',
       };
     })
     .filter((row): row is MentorandoResumo => row !== null);

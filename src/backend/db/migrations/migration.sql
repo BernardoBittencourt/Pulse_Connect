@@ -420,3 +420,9 @@ BEGIN
   END IF;
 END $$;
 
+-- MIGRATION 008: campos de relatório de mentoria usados pelas telas do mentor
+-- (Agenda de Mentorias envia `observacoes`; Dados do Aluno envia `relatorio` e
+-- `encaminhamentos`). Sem estas colunas o POST /mentorias falha no PostgREST.
+ALTER TABLE mentoria ADD COLUMN IF NOT EXISTS relatorio       TEXT;
+ALTER TABLE mentoria ADD COLUMN IF NOT EXISTS encaminhamentos TEXT;
+ALTER TABLE mentoria ADD COLUMN IF NOT EXISTS observacoes     TEXT;

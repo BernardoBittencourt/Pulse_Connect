@@ -61,7 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (campoNome)     campoNome.textContent      = nomeAlunoAtual;
       if (campoEmail)    campoEmail.textContent     = aluno.email      || '—';
       if (campoPrograma) campoPrograma.textContent  = dados.programa_ingresso || aluno.programa || '—';
-      if (campoTelefone) campoTelefone.textContent  = aluno.telefone   || '—';
+      // telefone vem no nível raiz do perfil (dados.telefone), não dentro de `usuario`;
+      // mantém aluno.telefone como fallback caso a API retorne um objeto achatado
+      if (campoTelefone) campoTelefone.textContent  = dados.telefone || aluno.telefone || '—';
 
       if (campoAlunoModal) campoAlunoModal.value = nomeAlunoAtual;
 
