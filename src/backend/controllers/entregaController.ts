@@ -15,7 +15,7 @@ export const listar = asyncHandler(async (req: Request, res: Response) => {
 
 /**
  * POST /alunos/:id/entregas — registra a entrega de uma atividade pelo aluno.
- * Validação: aluno deve existir; RN04: `data_realizacao` não pode ser futura.
+ * Validação: aluno deve existir; RN04: `data_entrega` não pode ser futura.
  * Retorna 201 com Entrega criada; 400 se data inválida; 404 se aluno não encontrado.
  */
 export const registrar = asyncHandler(async (req: Request, res: Response) => {
@@ -26,7 +26,7 @@ export const registrar = asyncHandler(async (req: Request, res: Response) => {
 
 /**
  * PUT /alunos/:id/entregas/:id_atividade — atualiza uma entrega existente.
- * RN04: se `data_realizacao` for enviada, não pode ser futura.
+ * RN04: se `data_entrega` for enviada, não pode ser futura.
  * Retorna 200 com Entrega atualizada; 400 se data inválida; 404 se aluno ou entrega não encontrados.
  */
 export const atualizar = asyncHandler(async (req: Request, res: Response) => {

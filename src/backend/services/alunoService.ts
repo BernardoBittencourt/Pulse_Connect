@@ -3,6 +3,7 @@ import * as repo from '../repositories/alunoRepository';
 import { CreateAlunoData, AlunoFiltros, PerfilAluno, Conquista } from '../repositories/alunoRepository';
 import * as conquistaManualRepo from '../repositories/conquistaManualRepository';
 import * as matriculaRepo from '../repositories/matriculaRepository';
+import * as acompanhaSvc from './acompanhaService';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
@@ -47,6 +48,7 @@ export interface CreateAlunoFormData {
   observacoes?: string;
   estagio_jornada?: string;
   id_programa?: number;
+  id_mentor_vinculado?: number | string;
 }
 
 export async function criarAluno(data: CreateAlunoFormData) {
@@ -114,6 +116,20 @@ export async function criarAluno(data: CreateAlunoFormData) {
         });
       } catch (matriculaErr) {
         console.error('Aluno criado, mas falhou ao vincular matrícula:', matriculaErr);
+      }
+    }
+
+    // 4. Vincula o aluno ao mentor escolhido (programa de Mentoria) via acompanha
+    // (Mentor <-> Aluno <-> Programa). Não bloqueia o cadastro se o vínculo falhar.
+    if (data.id_mentor_vinculado && data.id_programa) {
+      try {
+        await acompanhaSvc.criarAcompanha({
+          id_mentor: Number(data.id_mentor_vinculado),
+          id_aluno: aluno.id_usuario,
+          id_programa: data.id_programa,
+        });
+      } catch (acompanhaErr) {
+        console.error('Aluno criado, mas falhou ao vincular mentor:', acompanhaErr);
       }
     }
 

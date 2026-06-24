@@ -81,8 +81,8 @@ describe('GET /alunos/:id/entregas — controller', () => {
 
   it('200 — retorna lista de entregas do aluno', async () => {
     const entregas = [
-      { id_aluno: 1, id_atividade: 1, data_realizacao: '2026-05-01', nota: 8.5 },
-      { id_aluno: 1, id_atividade: 2, data_realizacao: '2026-05-10', nota: null },
+      { id_aluno: 1, id_atividade: 1, data_entrega: '2026-05-01' },
+      { id_aluno: 1, id_atividade: 2, data_entrega: '2026-05-10' },
     ];
 
     listarSpy = jest
@@ -119,18 +119,18 @@ describe('POST /alunos/:id/entregas — controller (RN04)', () => {
     registrarSpy?.mockRestore();
   });
 
-  it('400 — data_realizacao futura retorna 400 (RN04)', async () => {
+  it('400 — data_entrega futura retorna 400 (RN04)', async () => {
     registrarSpy = jest
       .spyOn(entregaSvc, 'registrarEntrega')
-      .mockRejectedValue(new BadRequestError('A data de realização não pode ser futura (RN04)'));
+      .mockRejectedValue(new BadRequestError('A data de entrega não pode ser futura (RN04)'));
 
     const res = await request(app).post('/alunos/1/entregas').send({
       id_atividade: 1,
-      data_realizacao: '2099-12-31',
+      data_entrega: '2099-12-31',
     });
 
     expect(res.status).toBe(400);
-    expect(res.body).toEqual({ error: 'A data de realização não pode ser futura (RN04)' });
+    expect(res.body).toEqual({ error: 'A data de entrega não pode ser futura (RN04)' });
     expect(registrarSpy).toHaveBeenCalledTimes(1);
   });
 
@@ -138,8 +138,7 @@ describe('POST /alunos/:id/entregas — controller (RN04)', () => {
     const entregaCriada = {
       id_aluno: 1,
       id_atividade: 1,
-      data_realizacao: '2026-05-20',
-      nota: null,
+      data_entrega: '2026-05-20',
     };
 
     registrarSpy = jest
@@ -148,7 +147,7 @@ describe('POST /alunos/:id/entregas — controller (RN04)', () => {
 
     const res = await request(app).post('/alunos/1/entregas').send({
       id_atividade: 1,
-      data_realizacao: '2026-05-20',
+      data_entrega: '2026-05-20',
     });
 
     expect(res.status).toBe(201);
@@ -171,12 +170,12 @@ describe('entregaService.registrarEntrega — RN04', () => {
     alunoRepoMock.mockResolvedValue({ id_usuario: 1, ativo: true });
   });
 
-  it('lança BadRequestError para data_realizacao futura', async () => {
+  it('lança BadRequestError para data_entrega futura', async () => {
     await expect(
       entregaSvc.registrarEntrega({
         id_aluno: 1,
         id_atividade: 1,
-        data_realizacao: '2099-12-31',
+        data_entrega: '2099-12-31',
       })
     ).rejects.toThrow(BadRequestError);
   });
@@ -188,7 +187,7 @@ describe('entregaService.registrarEntrega — RN04', () => {
       entregaSvc.registrarEntrega({
         id_aluno: 999,
         id_atividade: 1,
-        data_realizacao: '2026-05-01',
+        data_entrega: '2026-05-01',
       })
     ).rejects.toThrow(NotFoundError);
   });
@@ -200,15 +199,14 @@ describe('entregaService.registrarEntrega — RN04', () => {
     const entregaEsperada = {
       id_aluno: 1,
       id_atividade: 1,
-      data_realizacao: '2026-05-01',
-      nota: null,
+      data_entrega: '2026-05-01',
     };
     createMock.mockResolvedValue(entregaEsperada);
 
     const resultado = await entregaSvc.registrarEntrega({
       id_aluno: 1,
       id_atividade: 1,
-      data_realizacao: '2026-05-01',
+      data_entrega: '2026-05-01',
     });
 
     expect(resultado).toEqual(entregaEsperada);

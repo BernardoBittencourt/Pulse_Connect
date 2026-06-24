@@ -98,22 +98,35 @@ document.addEventListener("DOMContentLoaded", function () {
     if (elEventos) elEventos.textContent = (data.eventos || []).length;
   }
 
+  // Mostra o estado "sem mentor" no card de exibição (modo leitura)
+  function exibirSemMentor() {
+    const elNome = document.getElementById("mentorPerfilNome");
+    const elDetalhes = document.getElementById("mentorPerfilDetalhes");
+    const elDispLinha = document.getElementById("mentorPerfilDispLinha");
+    const elFoto = document.getElementById("mentorPerfilFoto");
+    if (elNome) elNome.textContent = "Nenhum mentor vinculado";
+    if (elDetalhes) elDetalhes.style.display = "none";
+    if (elDispLinha) elDispLinha.style.display = "none";
+    if (elFoto) elFoto.src = "../assets/images/avatar.png";
+  }
+
   // Encadeia GET /acompanha/aluno/:id → GET /mentores/:id → GET /usuarios/:id para
-  // exibir o mentor vinculado ao aluno. Se não houver vínculo ou alguma chamada
-  // falhar, a seção permanece oculta e a página não quebra.
+  // exibir o mentor vinculado ao aluno. Guarda o id em aluna.idMentor para uso na edição.
+  // Se não houver vínculo, exibe o estado vazio (a seção continua sempre visível).
   async function carregarMentorVinculado(id) {
     const secao = document.getElementById("secaoMentorPerfil");
     if (!secao) return;
 
     try {
       const acompanhaRes = await fetch("/acompanha/aluno/" + id);
-      if (!acompanhaRes.ok) return;
+      const vinculos = acompanhaRes.ok ? await acompanhaRes.json() : [];
+      const idMentor = Array.isArray(vinculos) && vinculos.length > 0 ? vinculos[0].id_mentor : null;
+      aluna.idMentor = idMentor || null;
 
-      const vinculos = await acompanhaRes.json();
-      if (!Array.isArray(vinculos) || vinculos.length === 0) return;
-
-      const idMentor = vinculos[0].id_mentor;
-      if (!idMentor) return;
+      if (!idMentor) {
+        exibirSemMentor();
+        return;
+      }
 
       // Mentor (especialidade, disponibilidade) e usuário (nome, foto) em paralelo
       const [mentorRes, usuarioRes] = await Promise.all([
@@ -121,7 +134,10 @@ document.addEventListener("DOMContentLoaded", function () {
         fetch("/usuarios/" + idMentor),
       ]);
 
-      if (!mentorRes.ok || !usuarioRes.ok) return;
+      if (!mentorRes.ok || !usuarioRes.ok) {
+        exibirSemMentor();
+        return;
+      }
 
       const mentor = await mentorRes.json();
       const usuario = await usuarioRes.json();
@@ -130,18 +146,18 @@ document.addEventListener("DOMContentLoaded", function () {
       const elEsp = document.getElementById("mentorPerfilEspecialidade");
       const elDisp = document.getElementById("mentorPerfilDisponibilidade");
       const elFoto = document.getElementById("mentorPerfilFoto");
+      const elDetalhes = document.getElementById("mentorPerfilDetalhes");
+      const elDispLinha = document.getElementById("mentorPerfilDispLinha");
 
       if (elNome) elNome.textContent = usuario.nome || "Não informado";
       if (elEsp) elEsp.textContent = mentor.especialidade || "Não informada";
       if (elDisp) elDisp.textContent = mentor.disponibilidade || "Não informada";
-      if (elFoto && usuario.foto_url) {
-        elFoto.src = usuario.foto_url;
-      }
-
-      secao.style.display = "";
+      if (elDetalhes) elDetalhes.style.display = "";
+      if (elDispLinha) elDispLinha.style.display = "";
+      if (elFoto) elFoto.src = usuario.foto_url || "../assets/images/avatar.png";
     } catch (error) {
       console.error("Erro ao carregar mentor vinculado:", error);
-      // Mantém a seção oculta; a página continua funcional.
+      exibirSemMentor();
     }
   }
 
@@ -380,6 +396,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("perfilObservacoes").innerHTML =
       `<textarea id="editObservacoes" class="form-input-edit" style="height:200px;">${aluna.observacoes}</textarea>`;
+
+    // Card do mentor vinculado também vira um select com os mentores ativos
+    const cardMentor = document.getElementById("mentorPerfilCard");
+    if (cardMentor) {
+      cardMentor.innerHTML =
+        '<select id="editMentor" class="form-input-edit combo-busca" style="width:100%;"><option value="">Carregando mentores...</option></select>';
+      carregarMentoresParaEdicao();
+    }
   }
 
   // Busca os programas cadastrados via GET /programas e popula o select de "Programa atual",
@@ -403,8 +427,47 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Busca os mentores ativos via GET /mentores e popula o select de "Mentor vinculado",
+  // pré-selecionando o mentor atual do aluno (aluna.idMentor, já carregado por carregarMentorVinculado).
+  async function carregarMentoresParaEdicao() {
+    const select = document.getElementById("editMentor");
+    if (!select) return;
+    try {
+      const response = await fetch("/mentores");
+      if (!response.ok) throw new Error("Falha ao carregar mentores");
+      const mentores = await response.json();
+
+      select.innerHTML = '<option value="">Nenhum mentor vinculado</option>' +
+        mentores.map(function (m) {
+          const selecionado = aluna.idMentor === m.id_usuario ? " selected" : "";
+          return '<option value="' + m.id_usuario + '"' + selecionado + ">" + m.nome + "</option>";
+        }).join("");
+    } catch (error) {
+      console.error("Erro ao carregar mentores:", error);
+      select.innerHTML = '<option value="">Erro ao carregar mentores</option>';
+    }
+  }
+
+  // Reconstrói o card de mentor no estado de exibição (some quando a edição troca por um <select>)
+  function restaurarCardMentor() {
+    const cardMentor = document.getElementById("mentorPerfilCard");
+    if (!cardMentor) return;
+    cardMentor.innerHTML =
+      '<img id="mentorPerfilFoto" src="../assets/images/avatar.png" alt="Foto do mentor" style="width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0;">' +
+      '<div>' +
+        '<p id="mentorPerfilNome" style="font-weight:600; margin:0;">Nenhum mentor vinculado</p>' +
+        '<p id="mentorPerfilDetalhes" style="margin:4px 0 0; font-size:13px; color:var(--color-text-support);">Especialidade: <span id="mentorPerfilEspecialidade"></span></p>' +
+        '<p id="mentorPerfilDispLinha" style="margin:2px 0 0; font-size:13px; color:var(--color-text-support);">Disponibilidade: <span id="mentorPerfilDisponibilidade"></span></p>' +
+      '</div>';
+  }
+
   // Coleta os dados dos inputs e envia via PUT /alunos/:id; atualiza a tela em caso de sucesso
   async function salvarAlteracoes() {
+    // Snapshot do programa ANTES de qualquer alteração — necessário para remover
+    // corretamente o vínculo de mentor antigo, cuja chave usa o programa em que foi criado.
+    const idProgramaAntigo = aluna.idPrograma;
+    const idMentorAntigo = aluna.idMentor;
+
     const selectProgramaAtual = document.getElementById("editProgramaAtual");
     const idProgramaSelecionado = selectProgramaAtual ? selectProgramaAtual.value : "";
     const tituloProgramaSelecionado = selectProgramaAtual && selectProgramaAtual.selectedIndex >= 0
@@ -471,6 +534,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (fotoAlterada) aluna.foto_url = novaFotoBase64;
 
+      // Atualiza o vínculo de mentor (tabela acompanha) se a seleção mudou
+      const selectMentor = document.getElementById("editMentor");
+      if (selectMentor) {
+        const novoIdMentor = selectMentor.value ? Number(selectMentor.value) : null;
+        const idProgramaNovo = dadosAtualizados.id_programa || idProgramaAntigo;
+
+        if (novoIdMentor !== idMentorAntigo) {
+          if (novoIdMentor && !idProgramaNovo) {
+            alert("Não foi possível vincular o mentor: defina primeiro o programa do aluno.");
+          } else {
+            try {
+              if (idMentorAntigo) {
+                await fetch(`/acompanha/mentor/${idMentorAntigo}/aluno/${alunoId}/programa/${idProgramaAntigo}`, { method: "DELETE" });
+              }
+              if (novoIdMentor) {
+                await fetch("/acompanha", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ id_mentor: novoIdMentor, id_aluno: Number(alunoId), id_programa: idProgramaNovo }),
+                });
+              }
+              aluna.idMentor = novoIdMentor;
+            } catch (mentorErr) {
+              console.error("Erro ao atualizar mentor vinculado:", mentorErr);
+              alert("Dados do aluno salvos, mas houve um erro ao atualizar o mentor vinculado.");
+            }
+          }
+        }
+      }
+
       modoEdicao = false;
       fotoAlterada = false;
       novaFotoBase64 = undefined;
@@ -481,6 +574,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (fotoEditAcoes) fotoEditAcoes.style.display = "none";
 
       preencherDados();
+      restaurarCardMentor();
+      carregarMentorVinculado(alunoId);
       alert("Alterações sincronizadas com o banco de dados!");
     } catch (error) {
       console.error(error);

@@ -346,7 +346,7 @@ describe('Cenarios 404 — recurso nao encontrado', () => {
         entregaSvc.registrarEntrega({
           id_aluno: ID_INEXISTENTE,
           id_atividade: 1,
-          data_realizacao: '2026-01-01',
+          data_entrega: '2026-01-01',
         } as any),
       ).rejects.toThrow(NotFoundError);
     });

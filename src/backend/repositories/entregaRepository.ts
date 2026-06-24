@@ -3,15 +3,13 @@ import { supabase } from '../db/supabaseClient';
 export interface Entrega {
   id_aluno: number;
   id_atividade: number;
-  data_realizacao: string;
-  nota: number | null;
+  data_entrega: string;
 }
 
 export interface CreateEntregaData {
   id_aluno: number;
   id_atividade: number;
-  data_realizacao: string;
-  nota?: number | null;
+  data_entrega: string;
 }
 
 /**

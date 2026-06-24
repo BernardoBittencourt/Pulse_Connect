@@ -81,13 +81,57 @@
 
 .gerenciar-item__acoes {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .gerenciar-item__acoes .btn {
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.15s;
+}
+
+.gerenciar-item__acoes .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+/* Botões secundários (Editar, Ver Entregas, Registrar Presença...) preenchidos
+   em vez de outline — o estilo "branco com borda" ficava sem destaque ao lado
+   dos botões de ação (verde) e exclusão (vermelho). */
+.gerenciar-item__acoes .btn--outline {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Botões de ação do cabeçalho do Dashboard (Importar, Gerenciar, Atividades, Eventos) */
+.page-header .btn {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.15s;
+}
+
+.page-header .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16);
+}
+
+/* Mesmo motivo: os botões secundários do cabeçalho (Importar Planilha, Atividades
+   dos Alunos, Presença em Eventos) ficam preenchidos em vez de outline. */
+.page-header .btn--outline {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Checkbox de presença em eventos */
+.checkbox-presenca {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
 }
 
 .gerenciar-item__badge {
