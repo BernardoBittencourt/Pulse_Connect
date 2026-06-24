@@ -10,7 +10,7 @@
 
 
 <p align="center">
-<img src="assets/logoPulseConnect.jpg" alt="Pulse Mais" height="90">
+<img src="./documents/others/assets/logoPulseConnect.png" alt="Pulse Mais" height="90">
 </p>
 
 
@@ -69,26 +69,9 @@ Por ser uma aplicação web, a PulseConnect pode ser acessada por diferentes per
 
 O desenvolvimento do projeto ocorre ao longo de 10 semanas e é realizado por uma equipe multidisciplinar de estudantes do Inteli, em parceria com a Pulse Mais. O principal diferencial da solução está na capacidade de consolidar informações dispersas em um ambiente único e confiável, permitindo uma visão longitudinal da trajetória dos jovens atendidos e fortalecendo a gestão baseada em dados. Dessa forma, a PulseConnect contribui diretamente para ampliar a eficiência operacional da organização e potencializar seu impacto social.
 
-
-### 🏗 Diagrama de arquitetura
-
-
-A arquitetura segue o padrão em camadas **Rotas → Controllers → Services → Repositories**, com o back-end em Node.js/Express + TypeScript e persistência no PostgreSQL gerenciado pelo Supabase.
-
-
-<p align="center">
-<img src="documents/others/assets/diagramaArquitetura.png" alt="Diagrama de arquitetura da aplicação Pulse Mais" width="720">
-</p>
-
-
-> Imagem em alta resolução: [`documents/others/assets/diagramaArquitetura.png`](documents/others/assets/diagramaArquitetura.png). O detalhamento de cada camada está na seção de arquitetura do [WAD](documents/wad.md).
-
-
-## 🎬 Link de demonstração e deploy
-
+## 🎬 Link de demonstração
 
 - **Vídeo de demonstração:** _em breve_ (link será adicionado quando o vídeo for gravado).
-- **Ambiente de deploy:** _em breve_ (URL pública será adicionada após a publicação).
 
 ## 📁 Estrutura de pastas
 
@@ -132,24 +115,9 @@ g01/
 └── README.md                  # Documentação principal do projeto
 ```
 
+## 💻 Configuração e execução
 
-| Camada | Tecnologias |
-| --- | --- |
-| **Linguagem** | TypeScript |
-| **Runtime** | Node.js (v18+) |
-| **Servidor web** | Express 4 |
-| **Banco de dados** | PostgreSQL (gerenciado via Supabase) |
-| **Acesso a dados** | `pg` (Pool) e cliente `@supabase/supabase-js` |
-| **Views / templates** | EJS + páginas HTML estáticas |
-| **Importação de planilhas** | `csv-parser`, `xlsx`, `multer` (upload) |
-| **E-mail** | `nodemailer` (SMTP) |
-| **Autenticação / hashing** | `bcryptjs` |
-| **Configuração** | `dotenv` |
-| **Testes** | Jest, `ts-jest`, Supertest |
-| **Dev tooling** | `tsx` (hot reload), `tsc`, Husky + Commitlint (Conventional Commits) |
-
-
-## ✅ Pré-requisitos
+### ✅ Pré-requisitos
 
 
 Antes de começar, verifique se você tem instalado:
@@ -160,9 +128,6 @@ Antes de começar, verifique se você tem instalado:
 - **Git** → [git-scm.com](https://git-scm.com/) — verifique com `git -v`
 - **VSCode** (recomendado) → [code.visualstudio.com](https://code.visualstudio.com/)
 - Acesso ao projeto no **[Supabase](https://supabase.com/)** (ou um banco PostgreSQL próprio) para obter as credenciais do `.env`.
-
-
-## 💻 Configuração e execução
 
 
 ### Passo a passo
@@ -284,52 +249,6 @@ npm run test:connection
 | `npm run test:connection` | Testa apenas a conexão com o PostgreSQL |
 | `npm run test:watch` | Roda os testes observando mudanças |
 | `npm run test:coverage` | Roda os testes e mostra a cobertura de código |
-
-
-## 🧪 Testes
-
-
-A suíte é executada com **Jest + ts-jest + Supertest** e cobre as três camadas (services, controllers e integração end-to-end). A execução completa de `npm test` (com o `.env` apontando para o Supabase de testes) resulta em:
-
-
-```
-Test Suites: 31 passed, 31 total
-Tests:       439 passed, 439 total
-```
-
-
-- **Testes determinísticos** (`*.test.ts`) — 14 arquivos / 309 testes, com repositórios e cliente Supabase mockados; rodam sem rede nem banco. Para executá-los isoladamente: `npx jest --testMatch='**/tests/**/*.test.ts'`.
-- **Testes black-box / integração** (`*.spec.ts`, `integration/*.spec.ts`) — exercitam os endpoints via Supertest contra um Supabase de testes real; exigem o `.env` configurado.
-
-
-A cobertura da camada Service fica em ~85 % de statements. O detalhamento por caso de teste (CT01–CT32), o mapeamento CT → RN → RF e o relatório de cobertura estão na seção **5.1 do [WAD](documents/wad.md)** e na **Matriz de Rastreabilidade (seção 3.9)**.
-
-
-## 🔑 Variáveis de ambiente
-
-
-Todas as variáveis ficam no arquivo `.env` na raiz do projeto. Use o `.env.example` como modelo. **Os exemplos abaixo são fictícios — nunca exponha valores reais de produção.**
-
-
-| Variável | Obrigatória | Descrição | Exemplo |
-| --- | --- | --- | --- |
-| `SUPABASE_URL` | Sim | URL base do projeto no Supabase | `https://abcdefgh.supabase.co` |
-| `SUPABASE_ANON_KEY` | Sim* | Chave pública (anon). Segura para o front-end com RLS habilitado | `eyJhbGciOiJIUz...` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Recomendada | Chave secreta (service_role). **Somente back-end — nunca expor no front-end.** Recomendada para testes com escrita | `eyJhbGciOiJIUz...` |
-| `SUPABASE_KEY` | Opcional | Alternativa a `SUPABASE_ANON_KEY` (mesma função) | `eyJhbGciOiJIUz...` |
-| `DATABASE_URL` | Sim (migrações/testes) | String de conexão direta ao PostgreSQL, usada pelo pool `pg` e pelas migrações | `postgresql://postgres:senha@db.abcdefgh.supabase.co:5432/postgres` |
-| `PORT` | Não (padrão `3000`) | Porta em que o servidor Express roda | `3000` |
-| `SMTP_HOST` | Não | Servidor SMTP para envio de e-mails. Em branco no dev → e-mails só são logados no console | `smtp.exemplo.com` |
-| `SMTP_PORT` | Não | Porta do servidor SMTP | `587` |
-| `SMTP_USER` | Não | Usuário de autenticação SMTP | `seu_usuario@exemplo.com` |
-| `SMTP_PASS` | Não | Senha de autenticação SMTP | `sua_senha_smtp` |
-| `SMTP_FROM` | Não | Remetente exibido nos e-mails enviados | `noreply@pulsemais.com.br` |
-
-
-> \* É necessário ao menos **uma** chave do Supabase. A aplicação tenta, nesta ordem: `SUPABASE_SERVICE_ROLE_KEY` → `SUPABASE_KEY` → `SUPABASE_ANON_KEY`.
-
-
-**Onde encontrar as chaves do Supabase:** Acesse [supabase.com](https://supabase.com) → abra o projeto → **Settings** (engrenagem) → **API Keys** → seção **Legacy anon, service_role API keys**. Copie a `URL`, o `anon`/`publishable` e o `service_role`. A `DATABASE_URL` fica em **Settings → Database → Connection string**.
 
 
 ## 🐛 Problemas comuns
