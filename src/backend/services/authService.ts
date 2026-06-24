@@ -1,19 +1,3 @@
-/**
- * authService.ts
- *
- * Autenticação passwordless do Pulse Mais (acesso por e-mail):
- *  1. Frontend envia { email } para POST /auth/login
- *  2. Backend localiza o e-mail na tabela `usuario` (Supabase)
- *  3. Backend determina o perfil do usuário (aluno | exaluno | mentor | coordenador)
- *     verificando as tabelas `aluno` e `mentor`
- *  4. Backend assina um JWT com os dados do usuário (validade: 7 dias)
- *  5. Frontend armazena o token e o usa em todas as chamadas autenticadas
- *
- * Nota: o sistema adota autenticação sem senha (magic-link simplificado).
- * Acesso é restrito a e-mails previamente cadastrados pela coordenação.
- */
-
-import jwt from 'jsonwebtoken';
 import { supabase } from '../db/supabaseClient';
 import * as usuarioRepo from '../repositories/usuarioRepository';
 import { UnauthorizedError, BadRequestError } from '../errors/AppError';
@@ -35,7 +19,6 @@ async function determinarPerfil(id_usuario: number): Promise<Perfil> {
     .eq('id_usuario', id_usuario)
     .single();
 
-  // PGRST116 = "no rows returned" — usuário não é aluno, continua verificando
   if (alunoError && alunoError.code !== 'PGRST116') throw alunoError;
 
   if (aluno !== null) {
@@ -58,12 +41,12 @@ async function determinarPerfil(id_usuario: number): Promise<Perfil> {
 }
 
 /**
- * Valida as credenciais do usuário e retorna um JWT + dados públicos.
- * Lança UnauthorizedError se as credenciais forem inválidas.
+ * Valida as credenciais do usuário e retorna os dados públicos da sessão.
+ * Lança UnauthorizedError se o e-mail não estiver cadastrado.
  */
 export async function login(
   email: string,
-): Promise<{ token: string; usuario: AuthPayload }> {
+): Promise<{ usuario: AuthPayload }> {
   if (!email) {
     throw new BadRequestError('E-mail é obrigatório');
   }
@@ -83,29 +66,5 @@ export async function login(
     perfil,
   };
 
-  const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    throw new Error('JWT_SECRET não configurado nas variáveis de ambiente');
-  }
-
-  const token = jwt.sign(payload, secret, { expiresIn: '7d' });
-
-  return { token, usuario: payload };
-}
-
-/**
- * Verifica e decodifica um JWT.
- * Lança UnauthorizedError se o token for inválido ou expirado.
- */
-export function verificarToken(token: string): AuthPayload {
-  const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    throw new Error('JWT_SECRET não configurado nas variáveis de ambiente');
-  }
-
-  try {
-    return jwt.verify(token, secret) as AuthPayload;
-  } catch {
-    throw new UnauthorizedError('Sessão inválida ou expirada');
-  }
+  return { usuario: payload };
 }

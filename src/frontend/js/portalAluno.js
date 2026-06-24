@@ -14,8 +14,21 @@
   }
 }());
 
+// Aplica a foto de perfil salva no localStorage em todos os avatares da página
+function carregarFotoSalva() {
+  const foto = localStorage.getItem('fotoPerfil');
+  document.querySelectorAll('.sidebar__avatar').forEach(function (el) {
+    el.src = foto || '../assets/images/avatar.png';
+  });
+  const portalFoto = document.getElementById('portalFoto');
+  if (portalFoto) portalFoto.src = foto || '../assets/images/avatar.png';
+  const btnRemover = document.getElementById('btnRemoverFoto');
+  if (btnRemover) btnRemover.style.display = foto ? '' : 'none';
+}
+
 // Configura o toggle da sidebar mobile e o botão de logout declarativo no HTML
 document.addEventListener('DOMContentLoaded', function () {
+  carregarFotoSalva();
   const toggle  = document.querySelector('.menu-toggle');
   const sidebar = document.querySelector('.sidebar');
   const overlay = document.querySelector('.sidebar-overlay');

@@ -209,7 +209,7 @@ export interface UpdatePortalData {
   email?: string;
   senha?: string;
   cpf?: string;
-  foto_url?: string;
+  foto_url?: string | null;
   telefone?: string;
   status_profissional?: string;
   empresa_atual?: string | null;
@@ -290,12 +290,12 @@ export async function atualizarPortalAluno(id: number, data: UpdatePortalData) {
   // 2) Dados pessoais (tabela `usuario`) — senha criptografada antes de persistir.
   // Retorna o `usuario` (contrato existente); o front-end recarrega o perfil
   // completo via GET após salvar, refletindo o estado real do banco.
-  const usuarioPayload: { nome?: string; email?: string; cpf?: string; senha?: string; foto_url?: string } = {};
+  const usuarioPayload: { nome?: string; email?: string; cpf?: string; senha?: string; foto_url?: string | null } = {};
   if (nome !== undefined) usuarioPayload.nome = nome;
   if (email !== undefined) usuarioPayload.email = email;
   if (cpf !== undefined) usuarioPayload.cpf = cpf;
   if (senha !== undefined) usuarioPayload.senha = await bcrypt.hash(senha, 10);
-  if (foto_url !== undefined) usuarioPayload.foto_url = foto_url;
+  if (foto_url !== undefined) usuarioPayload.foto_url = foto_url ?? null;
 
   if (Object.keys(usuarioPayload).length > 0) {
     return usuarioSvc.atualizarDadosPessoais(id, usuarioPayload);
