@@ -178,8 +178,8 @@ body {
 }
 
 .sidebar__avatar {
-  width: clamp(80px, 15vh, 140px);
-  height: clamp(80px, 15vh, 140px);
+  width: 160px;
+  height: 160px;
   border-radius: var(--radius-md);
   object-fit: cover;
   border: none;
