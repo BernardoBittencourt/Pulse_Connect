@@ -68,16 +68,38 @@
       <input type="text" id="dashSearch" placeholder="Buscar atividades, eventos e mais..." aria-label="Buscar atividades">
     </div>
 
-    <!-- Card de desempenho -->
-    <div class="card dash-card">
-      <div class="dash-card__header">
-        <h2>DASHBOARD DE DESEMPENHO</h2>
-        <p class="dash-card__sub">Acompanhe suas evoluções ao longo dos programas do Pulse Mais.</p>
+    <!-- Cards de resumo (KPIs) -->
+    <div class="kpi-row">
+      <div class="kpi-card card">
+        <svg id="kpiFrequenciaIcon" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" class="kpi-card__icon kpi-card__icon--green"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span class="kpi-card__valor" id="kpiFrequencia">—</span>
+        <span class="kpi-card__label">Frequência</span>
+        <span class="kpi-card__sub" id="kpiFrequenciaSub"></span>
       </div>
+      <div class="kpi-card card">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" class="kpi-card__icon"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="kpi-card__valor" id="kpiMentorias">—</span>
+        <span class="kpi-card__label" id="kpiMentoriasLabel">Encontros</span>
+        <span class="kpi-card__sub" id="kpiMentoriasSub">participados</span>
+      </div>
+      <div class="kpi-card card">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" class="kpi-card__icon"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="kpi-card__valor" id="kpiEventos">—</span>
+        <span class="kpi-card__label">Eventos</span>
+        <span class="kpi-card__sub">participados</span>
+      </div>
+    </div>
 
-      <!-- Barras de soft skills preenchidas via JS -->
-      <div id="programaBars" class="programa-bars">
-      </div>
+    <!-- Minhas Aulas por Curso (Pulse Mais) -->
+    <div class="card proximas-card" id="minhasAulasCard" style="display:none">
+      <h3>Minhas Aulas</h3>
+      <div id="minhasAulasBars" class="programa-bars"></div>
+    </div>
+
+    <!-- Meus Mentores -->
+    <div class="card mentores-card" id="mentoresCard" style="display:none">
+      <h3>Meus Mentores</h3>
+      <div id="mentoresList" class="mentores-list"></div>
     </div>
 
     <!-- Próximas atividades -->

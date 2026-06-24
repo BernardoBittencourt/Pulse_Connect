@@ -158,8 +158,15 @@
 .calendario-legenda {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 20px;
   margin-top: 16px;
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .legenda-cor {

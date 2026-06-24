@@ -1,10 +1,10 @@
 // Dashboard de Desempenho do Aluno.
 // Carrega dados reais do backend:
-//   GET /alunos/:id/perfil  → avaliações mapeadas como soft skills
+//   GET /alunos/:id/perfil  → soft skills + mentorias, eventos, programas para os KPIs
 //   GET /atividades         → tabela de próximas atividades
+//   GET /frequencia?id_aluno=<id> → % de presença nas aulas
 // Depende de: auth.js, portalAluno.js (carregados antes)
 
-// Normaliza string para comparação: minúsculas e sem acentos
 function normalizar(str) {
   return String(str || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', function () {
   carregarPerfil(idAluno);
   carregarAtividades();
 
-  // Filtra a tabela de atividades em tempo real pelo nome ou tipo
   const searchInput = document.getElementById('dashSearch');
   if (searchInput) {
     searchInput.addEventListener('input', function () {
@@ -33,35 +32,44 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Busca as avaliações do aluno via GET /alunos/:id/perfil e renderiza as barras de soft skills
   async function carregarPerfil(id) {
-    const container = document.getElementById('programaBars');
-    if (!container) return;
-
     if (!id) {
-      renderProgramaBars([]);
+      carregarFrequencia(null, 'mentoria');
       return;
     }
-
-    container.innerHTML = '<p class="estado-carregando">Carregando...</p>';
 
     try {
       const perfil = await Auth.fetch('/alunos/' + id + '/perfil');
       if (!perfil) return;
 
-      // Avaliações retornam { nota, indicador } → mapeamos para { nome, valor }
-      const softSkills = (perfil.avaliacoes || [])
-        .filter(a => a.indicador && a.nota !== null && a.nota !== undefined)
-        .map(a => ({ nome: a.indicador, valor: Number(a.nota) || 0 }));
+      const programaIngresso = (perfil.programa_ingresso || '').toLowerCase();
+      const tipo = programaIngresso.includes('pulse mais') ? 'curso' : 'mentoria';
 
-      renderProgramaBars(softSkills);
+      const kpiEventos = document.getElementById('kpiEventos');
+      if (kpiEventos) kpiEventos.textContent = String((perfil.eventos || []).length);
+
+      if (tipo === 'mentoria') {
+        renderMentores(perfil.mentorias || []);
+      } else {
+        // curso: troca label para "Aulas / participadas", esconde mentores, mostra barras por curso
+        const labelEl = document.getElementById('kpiMentoriasLabel');
+        const subEl   = document.getElementById('kpiMentoriasSub');
+        if (labelEl) labelEl.textContent = 'Aulas';
+        if (subEl)   subEl.textContent   = 'participadas';
+
+        const mentoresCard = document.getElementById('mentoresCard');
+        if (mentoresCard) mentoresCard.style.display = 'none';
+
+        carregarAulasPorCurso(idAluno, perfil.programas || []);
+      }
+
+      carregarFrequencia(idAluno, tipo);
+
     } catch (err) {
-      container.innerHTML = '<p class="estado-vazio">Não foi possível carregar as avaliações.</p>';
       console.error('Erro ao carregar perfil:', err);
     }
   }
 
-  // Busca as próximas atividades via GET /atividades e popula a tabela
   async function carregarAtividades() {
     const tabela = document.getElementById('tabelaAtividades');
     if (!tabela) return;
@@ -73,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       todasAtividades = (dados || []).map(a => ({
         nome:   a.nome   || a.titulo      || 'Atividade',
-        data:   a.data   || a.data_inicio || '',
+        data:   a.data   || a.data_inicio || a.data_entrega || '',
         tipo:   a.tipo   || 'Aula',
         status: a.status || 'pendente',
       }));
@@ -85,7 +93,159 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // Renderiza as barras de progresso das soft skills normalizando a nota para escala 0-100%
+  async function carregarFrequencia(id, tipo) {
+    const el  = document.getElementById('kpiFrequencia');
+    const sub = document.getElementById('kpiFrequenciaSub');
+    if (!el) return;
+    if (!id) { el.textContent = '—'; return; }
+
+    try {
+      const registros = await Auth.fetch('/frequencia?id_aluno=' + id);
+      // total = apenas registros marcados pelo coordenador (presente OU ausente)
+      const total     = (registros || []).length;
+      const presentes = (registros || []).filter(r => r.status === 'presente').length;
+
+      const kpiMid = document.getElementById('kpiMentorias');
+
+      if (total === 0) {
+        el.textContent = '—';
+        if (sub) sub.textContent = '';
+        if (kpiMid) kpiMid.textContent = '0';
+      } else {
+        const pct = Math.round((presentes / total) * 100);
+        el.textContent = pct + '%';
+        const cor = pct >= 75
+          ? 'var(--color-accent)'
+          : pct >= 50
+            ? 'var(--color-warning)'
+            : 'var(--color-danger)';
+        el.style.color = cor;
+        const icon = document.getElementById('kpiFrequenciaIcon');
+        if (icon) icon.style.color = cor;
+
+        // mentoria: sub da frequência removido; curso: mostra fração de aulas
+        if (tipo === 'curso') {
+          if (sub) sub.textContent = presentes + ' de ' + total + ' aulas';
+        } else {
+          if (sub) sub.textContent = '';
+        }
+
+        // card do meio sempre mostra o nº de presenças
+        if (kpiMid) kpiMid.textContent = String(presentes);
+      }
+    } catch (err) {
+      if (el) el.textContent = '—';
+      console.error('Erro ao carregar frequência:', err);
+    }
+  }
+
+  async function carregarAulasPorCurso(idAluno, programas) {
+    const card = document.getElementById('minhasAulasCard');
+    const bars = document.getElementById('minhasAulasBars');
+    if (!card || !bars) return;
+
+    const comId = (programas || []).filter(function (p) { return p.id_programa; });
+    if (comId.length === 0) return;
+
+    card.style.display = '';
+    bars.innerHTML = '<p class="estado-carregando">Carregando...</p>';
+
+    // 1. Presença do aluno (uma única chamada)
+    var presencaMap = {};
+    try {
+      var registros = await Auth.fetch('/frequencia?id_aluno=' + idAluno) || [];
+      registros.forEach(function (r) { presencaMap[r.id_aula] = r.status; });
+    } catch (e) {}
+
+    // 2. Para cada programa → GET /programas/:id/cursos → para cada curso → GET /cursos/:id/aulas
+    var cursos = [];
+    for (var pi = 0; pi < comId.length; pi++) {
+      var prog = comId[pi];
+      var listaCursos = [];
+      try { listaCursos = await Auth.fetch('/programas/' + prog.id_programa + '/cursos') || []; } catch (e) { continue; }
+      for (var ci = 0; ci < listaCursos.length; ci++) {
+        var c = listaCursos[ci];
+        var aulas = [];
+        try { aulas = await Auth.fetch('/cursos/' + c.id_curso + '/aulas') || []; } catch (e) {}
+        var marcadas  = aulas.filter(function (a) { return presencaMap[a.id_aula] !== undefined; });
+        var presentes = marcadas.filter(function (a) { return presencaMap[a.id_aula] === 'presente'; }).length;
+        cursos.push({ id: c.id_curso, nome: c.titulo, presentes: presentes, total: marcadas.length });
+      }
+    }
+
+    if (cursos.length === 0) {
+      bars.innerHTML = '<p class="estado-vazio">Nenhum curso encontrado.</p>';
+      return;
+    }
+
+    function corDoPct(pct, semDados) {
+      if (semDados) return 'var(--color-text-support)';
+      return pct >= 75 ? 'var(--color-accent)' : pct >= 50 ? 'var(--color-warning)' : 'var(--color-danger)';
+    }
+
+    function renderCursos(idSelecionado) {
+      bars.innerHTML = cursos.map(function (c) {
+        var pct  = c.total > 0 ? Math.round((c.presentes / c.total) * 100) : 0;
+        var cor  = corDoPct(pct, c.total === 0);
+        var ativo = c.id === idSelecionado ? ' curso-row--ativo' : '';
+        return (
+          '<div class="prog-row curso-row' + ativo + '" style="cursor:pointer" data-id="' + c.id + '">' +
+            '<span class="prog-row__label">' + esc(c.nome) + '</span>' +
+            '<div class="prog-row__track">' +
+              '<div class="prog-row__fill" style="width:' + pct + '%; background:' + cor + ';"></div>' +
+            '</div>' +
+            '<span class="prog-row__count">' + c.presentes + ' de ' + c.total + ' aulas</span>' +
+            '<span class="prog-row__pct" style="color:' + cor + '">' + (c.total > 0 ? pct + '%' : '—') + '</span>' +
+          '</div>'
+        );
+      }).join('');
+
+      bars.querySelectorAll('.curso-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+          var id    = Number(this.dataset.id);
+          var curso = cursos.find(function (x) { return x.id === id; });
+          if (!curso) return;
+
+          renderCursos(id);
+
+          var pct = curso.total > 0 ? Math.round((curso.presentes / curso.total) * 100) : 0;
+          var cor = corDoPct(pct, curso.total === 0);
+
+          var elFreq = document.getElementById('kpiFrequencia');
+          var elSub  = document.getElementById('kpiFrequenciaSub');
+          var elIcon = document.getElementById('kpiFrequenciaIcon');
+          var elMid  = document.getElementById('kpiMentorias');
+
+          if (elFreq) { elFreq.textContent = curso.total > 0 ? pct + '%' : '—'; elFreq.style.color = cor; }
+          if (elIcon) elIcon.style.color = cor;
+          if (elSub)  elSub.textContent = curso.presentes + ' de ' + curso.total + ' aulas';
+          if (elMid)  elMid.textContent = String(curso.presentes);
+        });
+      });
+    }
+
+    renderCursos(null);
+  }
+
+  function renderMentores(mentorias) {
+    const card = document.getElementById('mentoresCard');
+    const list = document.getElementById('mentoresList');
+    if (!card || !list) return;
+
+    if (!mentorias || mentorias.length === 0) {
+      card.style.display = 'none';
+      return;
+    }
+
+    card.style.display = '';
+    list.innerHTML = mentorias.map(m =>
+      '<div class="mentor-chip">' +
+        '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>' +
+        esc(m.nome_mentor || 'Mentor') +
+      '</div>'
+    ).join('');
+  }
+
   function renderProgramaBars(skills) {
     const container = document.getElementById('programaBars');
     if (!container) return;
@@ -109,7 +269,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
   }
 
-  // Renderiza as linhas da tabela de atividades com badge de status por cor
   function renderTabelaAtividades(atividades) {
     const tabela = document.getElementById('tabelaAtividades');
     if (!tabela) return;
@@ -119,21 +278,26 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
-    const STATUS_BADGE = {
-      'pendente':  'badge--pendente',
-      'concluido': 'badge--ativo',
-      'cancelado': 'badge--inativo',
-    };
-
-    const STATUS_LABEL = {
-      'pendente':  'Pendente',
-      'concluido': 'Concluído',
-      'cancelado': 'Cancelado',
-    };
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
 
     tabela.innerHTML = atividades.map(a => {
-      const badgeClass = STATUS_BADGE[a.status] || 'badge--pendente';
-      const badgeLabel = STATUS_LABEL[a.status] || esc(a.status);
+      let badgeClass, badgeLabel;
+
+      if (a.status === 'pendente') {
+        const dataEntrega = a.data ? new Date(a.data + 'T00:00:00') : null;
+        const atrasado = dataEntrega && dataEntrega < hoje;
+        badgeClass = atrasado ? 'badge--inativo' : 'badge--pendente';
+        badgeLabel = atrasado ? 'Atrasado' : 'Pendente';
+      } else if (a.status === 'concluido' || a.status === 'entregue') {
+        badgeClass = 'badge--ativo';
+        badgeLabel = 'Entregue';
+      } else if (a.status === 'cancelado') {
+        badgeClass = 'badge--inativo';
+        badgeLabel = 'Cancelado';
+      } else {
+        badgeClass = 'badge--pendente';
+        badgeLabel = esc(a.status);
+      }
       return (
         '<div class="tabela-row">' +
           '<span class="tabela-row__nome">' + esc(a.nome) + '</span>' +

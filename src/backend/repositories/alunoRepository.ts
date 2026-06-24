@@ -409,6 +409,7 @@ export interface PerfilAluno {
   observacoes?: string;
   usuario: { nome: string; email: string; cpf: string; foto_url?: string };
   programas: {
+    id_programa?: number;
     nome: string;
     status_conclusao?: number;
     inicio?: string | null;
@@ -462,7 +463,7 @@ export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
     await Promise.all([
       supabase
         .from("matricula")
-        .select("status_conclusao, programa(titulo, inicio, fim)")
+        .select("id_programa, status_conclusao, programa(titulo, inicio, fim)")
         .eq("id_aluno", id),
       supabase
         .from("participa_evento")
@@ -482,6 +483,7 @@ export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
 
   const programas = (!programasRes.error && programasRes.data)
     ? programasRes.data.map((r: any) => ({
+        id_programa: r.id_programa ?? undefined,
         nome: r.programa?.titulo ?? "",
         status_conclusao: r.status_conclusao,
         inicio: r.programa?.inicio ?? null,
@@ -521,12 +523,38 @@ export async function findPerfilById(id: number): Promise<PerfilAluno | null> {
     }));
   }
 
-  const mentorias = (!mentoriasRes.error && mentoriasRes.data)
-    ? mentoriasRes.data.map((r: any) => ({
-        id_mentoria: r.id_mentoria,
-        nome_mentor: "",
-      }))
-    : [];
+  // Lookup secundário: mentoria → mentor → nome (não-fatal, mesmo padrão do indicador)
+  let mentorias: { id_mentoria: number; nome_mentor: string }[] = [];
+  if (!mentoriasRes.error && mentoriasRes.data && mentoriasRes.data.length > 0) {
+    const mentoriaIds = mentoriasRes.data.map((r: any) => r.id_mentoria).filter(Boolean);
+
+    const nomesMentorByMentoriaId: Record<number, string> = {};
+    if (mentoriaIds.length > 0) {
+      const { data: realizaData } = await supabase
+        .from("realiza")
+        .select("id_mentor, id_mentoria")
+        .in("id_mentoria", mentoriaIds);
+
+      if (realizaData && realizaData.length > 0) {
+        const mentorIds = Array.from(new Set(realizaData.map((r: any) => r.id_mentor).filter(Boolean)));
+        const { data: usuariosData } = await supabase
+          .from("usuario")
+          .select("id_usuario, nome")
+          .in("id_usuario", mentorIds);
+
+        const nomeByMentorId: Record<number, string> = {};
+        (usuariosData ?? []).forEach((u: any) => { nomeByMentorId[u.id_usuario] = u.nome; });
+        realizaData.forEach((r: any) => {
+          nomesMentorByMentoriaId[r.id_mentoria] = nomeByMentorId[r.id_mentor] ?? "";
+        });
+      }
+    }
+
+    mentorias = mentoriasRes.data.map((r: any) => ({
+      id_mentoria: r.id_mentoria,
+      nome_mentor: nomesMentorByMentoriaId[r.id_mentoria] ?? "",
+    }));
+  }
 
   const historico_profissional = (!historicoRes.error && historicoRes.data)
     ? historicoRes.data.map((r: any) => ({
