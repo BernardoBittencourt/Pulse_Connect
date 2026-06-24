@@ -61,16 +61,17 @@
 
 /* Barras de programas */
 .programa-bars {
-  padding: 24px 28px;
+  padding: 16px 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 4px;
 }
 
 .prog-row {
   display: flex;
   align-items: center;
   gap: 14px;
+  padding: 6px 12px;
   border-left: 3px solid transparent;
   border-radius: var(--radius-sm);
   transition: background 0.18s, border-left-color 0.18s;
@@ -93,8 +94,11 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--color-text);
-  min-width: 160px;
+  width: 200px;
   flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 0.18s;
 }
 
@@ -124,6 +128,24 @@
   min-width: 40px;
   text-align: right;
   transition: color 0.18s;
+}
+
+.prog-row__count {
+  font-size: 12px;
+  color: var(--color-text-support);
+  min-width: 90px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.curso-row--ativo {
+  background: rgba(0, 56, 112, 0.07);
+  border-left-color: var(--color-primary);
+}
+
+.curso-row--ativo .prog-row__label {
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 /* Próximas atividades */
@@ -211,16 +233,129 @@
   font-size: 14px;
 }
 
+/* KPI cards */
+.kpi-row {
+  grid-column: 2 / 16;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 16px 16px;
+  gap: 3px;
+}
+
+.kpi-card__icon {
+  color: var(--color-primary);
+  opacity: 0.65;
+  margin-bottom: 8px;
+}
+
+.kpi-card__icon--green {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+.kpi-card__valor {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.kpi-card__label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-support);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.kpi-card__sub {
+  font-size: 11px;
+  color: var(--color-text-support);
+}
+
+/* Curso atual */
+.curso-atual-card {
+  grid-column: 2 / 16;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(0, 56, 112, 0.05);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.curso-atual-card__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-support);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.curso-atual-card__nome {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* Mentores */
+.mentores-card {
+  grid-column: 2 / 16;
+}
+
+.mentores-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.mentores-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mentor-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0, 56, 112, 0.06);
+  border-radius: 20px;
+  border: 1px solid rgba(0, 56, 112, 0.14);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
 /* Responsividade */
 @media (max-width: 1200px) {
   .dash-search,
   .dash-card,
+  .kpi-row,
+  .mentores-card,
   .proximas-card {
     grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 768px) {
+  .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .prog-row__label {
     min-width: 100px;
     font-size: 12px;
