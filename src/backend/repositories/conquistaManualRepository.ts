@@ -40,3 +40,18 @@ export async function create(data: CreateConquistaManualData): Promise<Conquista
   if (error) throw error;
   return result;
 }
+
+/**
+ * DELETE FROM conquista_manual WHERE id_conquista = ? AND id_aluno = ?.
+ * Filtra também por id_aluno para impedir que um id de outro aluno seja removido por engano.
+ * Retorna true se a linha existia e foi removida.
+ */
+export async function remove(idConquista: number, idAluno: number): Promise<boolean> {
+  const { error, count } = await supabase
+    .from('conquista_manual')
+    .delete({ count: 'exact' })
+    .eq('id_conquista', idConquista)
+    .eq('id_aluno', idAluno);
+  if (error) throw error;
+  return (count ?? 0) > 0;
+}

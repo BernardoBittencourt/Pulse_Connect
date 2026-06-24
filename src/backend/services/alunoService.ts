@@ -350,6 +350,19 @@ export async function criarConquistaManual(id: number, data: CreateConquistaManu
   });
 }
 
+/**
+ * Remove uma conquista cadastrada manualmente (ex.: certificado anexado pelo coordenador).
+ * Inclui inativos: o coordenador também gerencia conquistas de ex-alunos.
+ * @throws {NotFoundError} se o aluno ou a conquista não forem encontrados
+ */
+export async function deletarConquistaManual(id: number, idConquista: number) {
+  const aluno = await repo.findByIdIncludeInactive(id);
+  if (!aluno) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+
+  const removida = await conquistaManualRepo.remove(idConquista, id);
+  if (!removida) throw new NotFoundError(`Conquista com id ${idConquista} não encontrada para este aluno`);
+}
+
 /** Autentica aluno ou ex-aluno pelo e-mail. Retorna id, ativo, nome e e-mail; null se não encontrado. */
 export async function loginAluno(email: string): Promise<{ id_usuario: number; ativo: boolean; nome: string; email: string } | null> {
   const usuario = await usuarioSvc.buscarPorEmail(email.toLowerCase().trim());

@@ -88,7 +88,12 @@ body {
   left: 0;
   height: 100vh;
   z-index: 100;
-  overflow: hidden;
+  /* overflow-y:auto (não hidden): em zoom/escala alta o 100vh efetivo encolhe,
+     mas o conteúdo (avatar 160px + N links de 44px) não acompanha — sem isso,
+     o excesso era cortado silenciosamente (sem barra de rolagem) em vez de
+     ficar acessível. */
+  overflow-y: auto;
+  overflow-x: hidden;
   background-image: url('../assets/images/wave-top.png'), url('../assets/images/wave-bottom.png');
   background-position: top center, bottom center;
   background-repeat: no-repeat;
@@ -179,13 +184,14 @@ body {
 }
 
 .sidebar__avatar {
-  width: 160px;
-  height: 160px;
+  width: clamp(90px, 16vh, 160px);
+  height: clamp(90px, 16vh, 160px);
   border-radius: var(--radius-md);
   object-fit: cover;
   border: none;
   transition: opacity 0.15s;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .sidebar__name {
@@ -221,7 +227,7 @@ body {
   border: 2px solid var(--color-primary);
   background: var(--color-white);
   width: 160px;
-  height: 44px;
+  height: clamp(36px, 5.5vh, 44px);
   text-align: center;
   position: relative;
   flex-shrink: 0;
@@ -276,7 +282,13 @@ body {
 .main-content {
   margin-left: var(--sidebar-width);
   flex: 1;
-  padding: 100px 32px 32px;
+  /* min-width:0 evita que filhos com largura intrínseca grande (tabelas, grids)
+     forcem o item flex a ultrapassar o espaço disponível e sobrepor a sidebar. */
+  min-width: 0;
+  /* 112px dá uma margem de segurança acima da altura mínima da topbar fixa
+     (64px + padding), evitando que o conteúdo fique colado ou sobreposto se
+     o título quebrar texto ou a fonte renderizar maior em algum computador. */
+  padding: 112px 32px 32px;
   height: 100%;
   overflow-y: auto;
 }
@@ -314,6 +326,7 @@ body {
   right: 0;
   z-index: 10;
   width: calc(100% - var(--sidebar-width));
+  min-height: 64px;
   margin: 0;
   background: #FDFCFF;
   padding: 20px 24px;
@@ -321,10 +334,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .page-topbar h2 {
   margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 22px;
   font-weight: 700;
   color: var(--color-primary);
