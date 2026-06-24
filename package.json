@@ -17,13 +17,11 @@
   "dependencies": {
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.105.4",
-    "@types/jsonwebtoken": "^9.0.10",
     "bcryptjs": "^3.0.3",
     "csv-parser": "^3.2.1",
     "dotenv": "^16.6.1",
     "ejs": "^5.0.2",
     "express": "^4.22.2",
-    "jsonwebtoken": "^9.0.3",
     "l": "^0.6.0",
     "multer": "^2.1.1",
     "nodemailer": "^8.0.9",

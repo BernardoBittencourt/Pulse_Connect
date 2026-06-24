@@ -1,6 +1,6 @@
 // Autenticação passwordless do Portal Pulse Mais.
 // Fluxo: verifica sessão ativa → usuário informa e-mail → POST /auth/login
-// → backend retorna { token, usuario } → Auth.setSession() → redirecionamento por perfil.
+// → backend retorna { usuario } → Auth.setSession() → redirecionamento por perfil.
 // Fallback do mentor: enquanto mentor@pulsemais.org.br não estiver no Supabase, usa mock local (ver bloco catch).
 // Depende de: auth.js (carregado antes deste arquivo)
 
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const mensagemErro = document.getElementById('mensagemErro');
   const btnEntrar    = document.getElementById('btnEntrar');
 
-  // Se já houver sessão JWT válida, restaura as chaves legadas e redireciona sem exibir o formulário
+  // Se já houver sessão ativa, restaura as chaves legadas e redireciona sem exibir o formulário
   if (Auth.isAuthenticated()) {
     const sessao = Auth.getUsuario();
     if (sessao) {
@@ -48,8 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
         throw new Error(data.error || 'E-mail não encontrado. Verifique e tente novamente.');
       }
 
-      // Persiste sessão JWT e chaves legadas, depois redireciona por perfil
-      Auth.setSession(data.token, data.usuario);
+      Auth.setSession(data.usuario);
       restaurarChavesLegadas(data.usuario);
       redirecionarPorPerfil(data.usuario.perfil);
 
