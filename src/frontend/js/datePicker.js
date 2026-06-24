@@ -372,6 +372,14 @@
       campoTexto.focus();
     });
 
+    // Resincroniza o texto visível quando código externo define input.value diretamente
+    // e dispara 'input' (ex: preencher um formulário de edição) — sem isso o gatilho
+    // customizado ficaria mostrando o valor antigo (vazio, na maioria dos casos).
+    input.addEventListener('input', function () {
+      atualizarTrigger(trigger, input);
+      trigger.classList.remove('date-picker-trigger--erro');
+    });
+
     trigger.appendChild(campoTexto);
     trigger.appendChild(btnIcone);
     wrapper.appendChild(trigger);

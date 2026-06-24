@@ -214,7 +214,7 @@ describe('Cenarios de sucesso 200/201 — black-box via Supertest', () => {
     it('GET /alunos/:id/entregas retorna 200 com lista', async () => {
       // Arrange
       const entregas = [
-        { id_aluno: 1, id_atividade: 1, data_realizacao: '2026-01-01', nota: 5 },
+        { id_aluno: 1, id_atividade: 1, data_entrega: '2026-01-01' },
       ];
       mocked(entregaSvc.listarEntregas).mockResolvedValue(entregas as any);
 
@@ -231,15 +231,14 @@ describe('Cenarios de sucesso 200/201 — black-box via Supertest', () => {
       const criada = {
         id_aluno: 1,
         id_atividade: 5,
-        data_realizacao: '2026-01-01',
-        nota: 5,
+        data_entrega: '2026-01-01',
       };
       mocked(entregaSvc.registrarEntrega).mockResolvedValue(criada as any);
 
       // Act
       const res = await request(app)
         .post('/alunos/1/entregas')
-        .send({ id_atividade: 5, data_realizacao: '2026-01-01', nota: 5 });
+        .send({ id_atividade: 5, data_entrega: '2026-01-01' });
 
       // Assert
       expect(res.status).toBe(201);
@@ -653,10 +652,10 @@ describe('Cenarios de sucesso 200/201 — black-box via Supertest', () => {
           { filename: 'alunos.csv', contentType: 'text/csv' },
         );
 
-      // Assert — quando nao ha conflitos, o controller retorna apenas
-      // { importados }, sem incluir o array vazio de conflitos.
+      // Assert — quando nao ha conflitos, o controller retorna o resultado completo
+      // (importados, ignorados, conflitos) com status 200.
       expect(res.status).toBe(200);
-      expect(res.body).toEqual({ importados: 3 });
+      expect(res.body).toEqual({ importados: 3, ignorados: 0, conflitos: [] });
     });
   });
 

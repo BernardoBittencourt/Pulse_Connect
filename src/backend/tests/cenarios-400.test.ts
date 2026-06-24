@@ -238,7 +238,7 @@ describe('Cenarios 400 — falha de validacao / regra de negocio violada', () =>
   // ENTREGAS (RN04)
   // --------------------------------------------------------------------------
   describe('POST /alunos/:id/entregas (entregaService.registrarEntrega) — RN04', () => {
-    it('rejeita quando data_realizacao e futura', async () => {
+    it('rejeita quando data_entrega e futura', async () => {
       mocked(alunoRepo.findById).mockResolvedValue({
         id_usuario: 1,
         ativo: true,
@@ -248,7 +248,7 @@ describe('Cenarios 400 — falha de validacao / regra de negocio violada', () =>
         entregaSvc.registrarEntrega({
           id_aluno: 1,
           id_atividade: 1,
-          data_realizacao: futuroLongo,
+          data_entrega: futuroLongo,
         } as any),
       ).rejects.toThrow(BadRequestError);
     });

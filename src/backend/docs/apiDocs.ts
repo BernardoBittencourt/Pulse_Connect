@@ -261,7 +261,7 @@ const MODULES: ApiModule[] = [
         summary: 'Lista todas as entregas de atividades do aluno.',
         pathParams: [{ name: 'id', type: 'integer' }],
         responses: [
-          { code: '200', description: 'Lista de entregas.', body: 'Array<{ id_aluno, id_atividade, data_realizacao, nota }>' },
+          { code: '200', description: 'Lista de entregas.', body: 'Array<{ id_aluno, id_atividade, data_entrega }>' },
           { code: '404', description: 'Aluno não encontrado.' },
         ],
         rf: 'RF003',
@@ -271,7 +271,7 @@ const MODULES: ApiModule[] = [
         path: '/alunos/:id/entregas',
         summary: 'Registra entrega de atividade para o aluno.',
         pathParams: [{ name: 'id', type: 'integer' }],
-        body: '{ "id_atividade": integer, "data_realizacao": "YYYY-MM-DD", "nota": number (opcional) }',
+        body: '{ "id_atividade": integer, "data_entrega": "YYYY-MM-DD" }',
         responses: [
           { code: '201', description: 'Entrega criada.', body: 'objeto entrega criado' },
           { code: '400', description: 'Data futura (RN04) ou aluno não encontrado.' },
@@ -281,12 +281,12 @@ const MODULES: ApiModule[] = [
       {
         method: 'PUT',
         path: '/alunos/:id/entregas/:id_atividade',
-        summary: 'Atualiza uma entrega de atividade do aluno (ex.: data de realização ou nota).',
+        summary: 'Atualiza uma entrega de atividade do aluno (data de entrega).',
         pathParams: [
           { name: 'id', type: 'integer', description: 'ID do aluno' },
           { name: 'id_atividade', type: 'integer', description: 'ID da atividade' },
         ],
-        body: 'Qualquer subconjunto de { data_realizacao: "YYYY-MM-DD", nota: number }',
+        body: '{ data_entrega: "YYYY-MM-DD" }',
         responses: [
           { code: '200', description: 'Entrega atualizada.', body: 'objeto entrega atualizado' },
           { code: '400', description: 'Data futura (RN04).' },

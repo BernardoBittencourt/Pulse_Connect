@@ -283,8 +283,8 @@ describe('dashboardRepository', () => {
 // ── entregaRepository ─────────────────────────────────────────────────────────
 
 describe('entregaRepository', () => {
-  const item = { id_aluno: 1, id_atividade: 1, data_realizacao: '2026-01-01', nota: null };
-  const createData = { id_aluno: 1, id_atividade: 1, data_realizacao: '2026-01-01' };
+  const item = { id_aluno: 1, id_atividade: 1, data_entrega: '2026-01-01' };
+  const createData = { id_aluno: 1, id_atividade: 1, data_entrega: '2026-01-01' };
 
   it('findAllByAluno', () => testaLista(() => entregaRepo.findAllByAluno(1), item));
   it('create', () => testaCria(() => entregaRepo.create(createData), item));

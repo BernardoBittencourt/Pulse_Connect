@@ -175,18 +175,18 @@
           </div>
         </div>
 
-        <!-- Seção do mentor vinculado — exibida apenas quando há registro em `acompanha` -->
-        <div id="secaoMentorPerfil" style="display:none;">
+        <!-- Seção do mentor vinculado — sempre visível; mostra vínculo atual ou estado vazio -->
+        <div id="secaoMentorPerfil">
           <h3>Mentor vinculado</h3>
-          <div class="card" style="display:flex; align-items:center; gap:16px; padding:16px;">
+          <div class="card" id="mentorPerfilCard" style="display:flex; align-items:center; gap:16px; padding:16px;">
             <img id="mentorPerfilFoto" src="../assets/images/avatar.png" alt="Foto do mentor"
                  style="width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0;">
             <div>
-              <p id="mentorPerfilNome" style="font-weight:600; margin:0;"></p>
-              <p style="margin:4px 0 0; font-size:13px; color:var(--color-text-support);">
+              <p id="mentorPerfilNome" style="font-weight:600; margin:0;">Nenhum mentor vinculado</p>
+              <p id="mentorPerfilDetalhes" style="margin:4px 0 0; font-size:13px; color:var(--color-text-support);">
                 Especialidade: <span id="mentorPerfilEspecialidade"></span>
               </p>
-              <p style="margin:2px 0 0; font-size:13px; color:var(--color-text-support);">
+              <p id="mentorPerfilDispLinha" style="margin:2px 0 0; font-size:13px; color:var(--color-text-support);">
                 Disponibilidade: <span id="mentorPerfilDisponibilidade"></span>
               </p>
             </div>

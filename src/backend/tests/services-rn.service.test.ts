@@ -179,7 +179,7 @@ describe('Testes unitarios de Service vinculados a RNs', () => {
   //       informada for igual ou anterior a data atual.
   // ==========================================================================
   describe('CT04 → RN04 — entregaService.registrarEntrega (data nao futura)', () => {
-    it('cria entrega quando data_realizacao e igual ou anterior a hoje', async () => {
+    it('cria entrega quando data_entrega e igual ou anterior a hoje', async () => {
       // Arrange — aluno ativo, data no passado
       mocked(alunoRepo.findById).mockResolvedValue({
         id_usuario: 1,
@@ -189,8 +189,7 @@ describe('Testes unitarios de Service vinculados a RNs', () => {
       const criada = {
         id_aluno: 1,
         id_atividade: 2,
-        data_realizacao: '2025-01-01',
-        nota: 5,
+        data_entrega: '2025-01-01',
       };
       mocked(entregaRepo.create).mockResolvedValue(criada as any);
 
@@ -198,8 +197,7 @@ describe('Testes unitarios de Service vinculados a RNs', () => {
       const resultado = await entregaSvc.registrarEntrega({
         id_aluno: 1,
         id_atividade: 2,
-        data_realizacao: '2025-01-01',
-        nota: 5,
+        data_entrega: '2025-01-01',
       } as any);
 
       // Assert

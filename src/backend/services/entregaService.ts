@@ -14,17 +14,17 @@ async function validarAluno(id_aluno: number) {
 }
 
 /**
- * RN04 — valida que a data de realização não é futura.
+ * RN04 — valida que a data de entrega não é futura.
  * @throws {BadRequestError} se a data for posterior à data atual
  */
-function validarDataRealizacao(data_realizacao: string) {
-  const dataEntrega = new Date(data_realizacao);
+function validarDataEntrega(data_entrega: string) {
+  const dataEntrega = new Date(data_entrega);
   const hoje = new Date();
   // zera a hora para comparar apenas a data
   hoje.setHours(23, 59, 59, 999);
   if (dataEntrega > hoje) {
     throw new BadRequestError(
-      'A data de realização não pode ser futura (RN04)'
+      'A data de entrega não pode ser futura (RN04)'
     );
   }
 }
@@ -40,19 +40,19 @@ export async function listarEntregas(id_aluno: number) {
 
 /**
  * Registra a entrega de uma atividade por um aluno.
- * RN04: `data_realizacao` não pode ser futura.
+ * RN04: `data_entrega` não pode ser futura.
  * @throws {NotFoundError} se o aluno não for encontrado
  * @throws {BadRequestError} se a data for futura
  */
 export async function registrarEntrega(data: CreateEntregaData) {
   await validarAluno(data.id_aluno);
-  validarDataRealizacao(data.data_realizacao);
+  validarDataEntrega(data.data_entrega);
   return repo.create(data);
 }
 
 /**
  * Atualiza uma entrega existente.
- * RN04: se `data_realizacao` for enviada, não pode ser futura.
+ * RN04: se `data_entrega` for enviada, não pode ser futura.
  * @throws {NotFoundError} se o aluno ou a entrega não forem encontrados
  */
 export async function atualizarEntrega(
@@ -62,8 +62,8 @@ export async function atualizarEntrega(
 ) {
   await validarAluno(id_aluno);
 
-  if (data.data_realizacao !== undefined) {
-    validarDataRealizacao(data.data_realizacao);
+  if (data.data_entrega !== undefined) {
+    validarDataEntrega(data.data_entrega);
   }
 
   const entrega = await repo.update(id_aluno, id_atividade, data);
