@@ -149,7 +149,53 @@ document.addEventListener("DOMContentLoaded", function () {
     if (elNome) elNome.textContent = "Nenhum mentor vinculado";
     if (elDetalhes) elDetalhes.style.display = "none";
     if (elDispLinha) elDispLinha.style.display = "none";
-    if (elFoto) elFoto.src = "../assets/avatar.png";
+    if (elFoto) elFoto.src = "/assets/avatar.png";
+  }
+
+  function isPulseMais() {
+    return (aluna.programa || '').toLowerCase().includes('pulse mais');
+  }
+
+  function mascararCpf(v) {
+    const d = (v || '').replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return d.slice(0, 3) + '.' + d.slice(3);
+    if (d.length <= 9) return d.slice(0, 3) + '.' + d.slice(3, 6) + '.' + d.slice(6);
+    return d.slice(0, 3) + '.' + d.slice(3, 6) + '.' + d.slice(6, 9) + '-' + d.slice(9, 11);
+  }
+
+  function mascararTelefone(v) {
+    const d = (v || '').replace(/\D/g, '').slice(0, 11);
+    if (d.length === 0) return '';
+    if (d.length <= 2)  return '(' + d;
+    if (d.length <= 7)  return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7, 11);
+  }
+
+  function telefoneValido(val) {
+    const d = (val || '').replace(/\D/g, '');
+    return d.length === 0 || d.length === 11;
+  }
+
+  // Mostra ou oculta a seção de mentor de acordo com o programa atualmente selecionado
+  // no select de edição. Cria o select de mentor se ele ainda não existir.
+  function atualizarSecaoMentor(select) {
+    const sel = select.options[select.selectedIndex];
+    const texto = (sel ? sel.textContent : '').toLowerCase();
+    const ehPulseMaisAgora = texto.includes('pulse mais');
+    const secao = document.getElementById('secaoMentorPerfil');
+
+    if (ehPulseMaisAgora) {
+      if (secao) secao.style.display = 'none';
+    } else if (sel && sel.value) {
+      if (secao) secao.style.display = '';
+      const cardMentor = document.getElementById('mentorPerfilCard');
+      if (cardMentor && !document.getElementById('editMentor')) {
+        cardMentor.innerHTML =
+          '<select id="editMentor" class="form-input-edit combo-busca" style="width:100%;"><option value="">Carregando mentores...</option></select>';
+        carregarMentoresParaEdicao();
+      }
+    }
   }
 
   // Encadeia GET /acompanha/aluno/:id → GET /mentores/:id → GET /usuarios/:id para
@@ -158,6 +204,12 @@ document.addEventListener("DOMContentLoaded", function () {
   async function carregarMentorVinculado(id) {
     const secao = document.getElementById("secaoMentorPerfil");
     if (!secao) return;
+
+    // Alunos do Pulse Mais não têm modelo de mentoria individual
+    if (isPulseMais()) {
+      secao.style.display = 'none';
+      return;
+    }
 
     try {
       const acompanhaRes = await fetch("/acompanha/aluno/" + id);
@@ -196,7 +248,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (elDisp) elDisp.textContent = mentor.disponibilidade || "Não informada";
       if (elDetalhes) elDetalhes.style.display = "";
       if (elDispLinha) elDispLinha.style.display = "";
-      if (elFoto) elFoto.src = usuario.foto_url || "../assets/avatar.png";
+      if (elFoto) elFoto.src = usuario.foto_url || "/assets/avatar.png";
     } catch (error) {
       console.error("Erro ao carregar mentor vinculado:", error);
       exibirSemMentor();
@@ -291,14 +343,16 @@ document.addEventListener("DOMContentLoaded", function () {
   // Preenche todos os campos de texto com os dados do objeto aluna
   function preencherDados() {
     document.getElementById("perfilNome").textContent = aluna.nome;
-    document.getElementById("perfilCpf").textContent = aluna.cpf;
+    document.getElementById("perfilCpf").textContent = mascararCpf(aluna.cpf);
     document.getElementById("perfilEmail").textContent = aluna.email;
-    document.getElementById("perfilTelefone").textContent = aluna.telefone;
+    document.getElementById("perfilTelefone").textContent = mascararTelefone(aluna.telefone);
     document.getElementById("perfilDataNascimento").textContent = formatarData(
       aluna.dataNascimento,
     );
     document.getElementById("perfilCidade").textContent = aluna.cidade;
     document.getElementById("perfilEstado").textContent = aluna.estado;
+    const natRow = document.getElementById("perfilCidade").parentElement;
+    if (natRow) natRow.classList.remove("naturalidade-edit");
 
     // A tag verde representa o ESTÁGIO DA JORNADA do aluno (não o programa)
     const ROTULOS_ESTAGIO = { conectado: "Conectado", capacitado: "Capacitado", transformado: "Transformado", mentor: "Mentor" };
@@ -385,7 +439,7 @@ document.addEventListener("DOMContentLoaded", function () {
       fotoAlterada = true;
       const perfilFoto = document.getElementById("perfilFoto");
       if (perfilFoto) {
-        perfilFoto.src = "../assets/avatar.png";
+        perfilFoto.src = "/assets/avatar.png";
         perfilFoto.style.objectFit = "";
       }
       if (inputFotoPerfil) inputFotoPerfil.value = "";
@@ -406,13 +460,15 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("perfilNome").innerHTML =
       `<input type="text" id="editNome" value="${aluna.nome}" class="form-input-edit">`;
     document.getElementById("perfilTelefone").innerHTML =
-      `<input type="text" id="editTelefone" value="${aluna.telefone}" class="form-input-edit">`;
+      `<input type="text" id="editTelefone" value="${mascararTelefone(aluna.telefone)}" maxlength="15" class="form-input-edit"><small class="campo-erro" id="erroTelEdit"></small>`;
     document.getElementById("perfilDataNascimento").innerHTML =
       `<input type="date" id="editDataNascimento" value="${aluna.dataNascimento ? aluna.dataNascimento.split("T")[0] : ""}" min="1900-01-01" max="${hojeIso}" class="form-input-edit"><small class="campo-erro" id="erroDatNascEdit"></small>`;
     document.getElementById("perfilCidade").innerHTML =
       `<input type="text" id="editCidade" value="${aluna.cidade}" class="form-input-edit">`;
     document.getElementById("perfilEstado").innerHTML =
       `<input type="text" id="editEstado" value="${aluna.estado}" class="form-input-edit">`;
+    const natRow = document.getElementById("perfilCidade").parentElement;
+    if (natRow && natRow.tagName === "P") natRow.classList.add("naturalidade-edit");
 
     // A tag verde edita o ESTÁGIO DA JORNADA (não mais o nome do programa,
     // que agora vem da matrícula e é exibido apenas como leitura em "Programa Atual")
@@ -431,17 +487,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("perfilDataIngresso").innerHTML =
       `<input type="date" id="editDataIngresso" value="${aluna.dataIngresso ? aluna.dataIngresso.split("T")[0] : ""}" min="2022-01-01" max="${hojeIso}" class="form-input-edit"><small class="campo-erro" id="erroDataIngressoEdit"></small><small class="campo-hint">A data de ingresso deve ser a partir de 01/01/2022.</small>`;
+    const _escOpts = ['Ensino Fundamental Incompleto','Ensino Fundamental Completo','Ensino Médio Incompleto','Ensino Médio Completo','Ensino Superior Incompleto','Ensino Superior Completo','Pós-graduação'];
     document.getElementById("perfilEscolaridade").innerHTML =
-      `<input type="text" id="editEscolaridade" value="${aluna.escolaridade}" class="form-input-edit">`;
+      '<select id="editEscolaridade" class="form-input-edit"><option value="">Selecione...</option>' +
+      _escOpts.map(function(v){ return '<option value="' + v + '"' + (aluna.escolaridade === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') +
+      '</select>';
+
+    const _statusOpts = ['Estudante','Estagiário(a)','CLT','Freelancer','Desempregado(a)'];
     document.getElementById("perfilStatusProfissional").innerHTML =
-      `<input type="text" id="editStatusProfissional" value="${aluna.statusProfissional}" class="form-input-edit">`;
+      '<select id="editStatusProfissional" class="form-input-edit"><option value="">Selecione...</option>' +
+      _statusOpts.map(function(v){ return '<option value="' + v + '"' + (aluna.statusProfissional === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') +
+      '</select>';
 
     document.getElementById("perfilObservacoes").innerHTML =
       `<textarea id="editObservacoes" class="form-input-edit" style="height:200px;">${aluna.observacoes}</textarea>`;
 
-    // Card do mentor vinculado também vira um select com os mentores ativos
+    // Card do mentor vinculado: só disponível para programas que usam mentoria individual
     const cardMentor = document.getElementById("mentorPerfilCard");
-    if (cardMentor) {
+    if (cardMentor && !isPulseMais()) {
       cardMentor.innerHTML =
         '<select id="editMentor" class="form-input-edit combo-busca" style="width:100%;"><option value="">Carregando mentores...</option></select>';
       carregarMentoresParaEdicao();
@@ -472,10 +535,65 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!this.value) aplicarErroEdit(editDatIng, erroDataIngressoEdit, '');
       });
     }
+
+    // Nome: sem números e inicial de cada palavra em maiúscula
+    const editNome = document.getElementById('editNome');
+    if (editNome) {
+      editNome.addEventListener('input', function () {
+        const s = this.selectionStart;
+        const novo = this.value
+          .replace(/[0-9]/g, '')
+          .replace(/(^|\s)([^\s])/g, function (m, sep, c) { return sep + c.toUpperCase(); });
+        if (this.value !== novo) {
+          this.value = novo;
+          this.setSelectionRange(s, s);
+        }
+      });
+    }
+
+    // Telefone: máscara progressiva + validação de comprimento (somente celular, 11 dígitos)
+    const editTelefoneEl = document.getElementById('editTelefone');
+    const erroTelEdit    = document.getElementById('erroTelEdit');
+    if (editTelefoneEl) {
+      editTelefoneEl.addEventListener('input', function () {
+        this.value = mascararTelefone(this.value);
+        if (erroTelEdit && telefoneValido(this.value)) {
+          this.classList.remove('input--erro');
+          erroTelEdit.textContent = '';
+          erroTelEdit.classList.remove('visivel');
+        }
+      });
+      editTelefoneEl.addEventListener('blur', function () {
+        if (!erroTelEdit) return;
+        if (!telefoneValido(this.value)) {
+          this.classList.add('input--erro');
+          erroTelEdit.textContent = 'Telefone incompleto. Use (XX) XXXXX-XXXX.';
+          erroTelEdit.classList.add('visivel');
+        } else {
+          this.classList.remove('input--erro');
+          erroTelEdit.textContent = '';
+          erroTelEdit.classList.remove('visivel');
+        }
+      });
+    }
+
+    // Campos de texto que não aceitam dígitos
+    ['editCidade', 'editEstado'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        const s = this.selectionStart;
+        const novo = this.value.replace(/[0-9]/g, '');
+        if (this.value !== novo) { this.value = novo; this.setSelectionRange(s, s); }
+      });
+    });
   }
 
   // Busca os programas cadastrados via GET /programas e popula o select de "Programa atual",
   // pré-selecionando o programa em que o aluno já está matriculado.
+  // Após carregar as opções, aplica o estado inicial da seção de mentor e registra
+  // o listener de troca de programa — feito aqui (após o await) para garantir que
+  // o elemento já existe e as opções estão disponíveis quando o handler roda.
   async function carregarProgramasParaEdicao() {
     const select = document.getElementById("editProgramaAtual");
     if (!select) return;
@@ -489,6 +607,12 @@ document.addEventListener("DOMContentLoaded", function () {
           const selecionado = aluna.idPrograma === p.id_programa ? " selected" : "";
           return '<option value="' + p.id_programa + '"' + selecionado + ">" + p.titulo + "</option>";
         }).join("");
+
+      // Estado inicial: oculta ou exibe mentor conforme o programa pré-selecionado
+      atualizarSecaoMentor(select);
+
+      // Reage a qualquer troca de programa feita pelo coordenador
+      select.addEventListener('change', function () { atualizarSecaoMentor(this); });
     } catch (error) {
       console.error("Erro ao carregar programas:", error);
       select.innerHTML = '<option value="">Erro ao carregar programas</option>';
@@ -521,7 +645,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const cardMentor = document.getElementById("mentorPerfilCard");
     if (!cardMentor) return;
     cardMentor.innerHTML =
-      '<img id="mentorPerfilFoto" src="../assets/avatar.png" alt="Foto do mentor" style="width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0;">' +
+      '<img id="mentorPerfilFoto" src="/assets/avatar.png" alt="Foto do mentor" style="width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0;">' +
       '<div>' +
         '<p id="mentorPerfilNome" style="font-weight:600; margin:0;">Nenhum mentor vinculado</p>' +
         '<p id="mentorPerfilDetalhes" style="margin:4px 0 0; font-size:13px; color:var(--color-text-support);">Especialidade: <span id="mentorPerfilEspecialidade"></span></p>' +
@@ -540,6 +664,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const erroIng  = validarDataIng(editDatIng  ? editDatIng.value  : '');
     if (erroNasc) { aplicarErroEdit(editDatNasc, erroDatNascEdit, erroNasc); editDatNasc.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (erroIng)  { aplicarErroEdit(editDatIng,  erroDataIngressoEdit, erroIng);  editDatIng.scrollIntoView({  behavior: 'smooth', block: 'center' }); return; }
+
+    // Validação: telefone deve estar vazio ou ter 11 dígitos (celular)
+    const editTelSave   = document.getElementById('editTelefone');
+    const erroTelSave   = document.getElementById('erroTelEdit');
+    if (editTelSave && !telefoneValido(editTelSave.value)) {
+      editTelSave.classList.add('input--erro');
+      if (erroTelSave) { erroTelSave.textContent = 'Telefone incompleto. Use (XX) XXXXX-XXXX.'; erroTelSave.classList.add('visivel'); }
+      editTelSave.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
 
     // Snapshot do programa ANTES de qualquer alteração — necessário para remover
     // corretamente o vínculo de mentor antigo, cuja chave usa o programa em que foi criado.
@@ -612,31 +746,46 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (fotoAlterada) aluna.foto_url = novaFotoBase64;
 
-      // Atualiza o vínculo de mentor (tabela acompanha) se a seleção mudou
-      const selectMentor = document.getElementById("editMentor");
-      if (selectMentor) {
-        const novoIdMentor = selectMentor.value ? Number(selectMentor.value) : null;
-        const idProgramaNovo = dadosAtualizados.id_programa || idProgramaAntigo;
+      // Atualiza o vínculo de mentor (tabela acompanha) conforme o programa escolhido
+      const ehPulseMaisAgora = tituloProgramaSelecionado.toLowerCase().includes('pulse mais');
+      const idProgramaNovo = dadosAtualizados.id_programa || idProgramaAntigo;
 
-        if (novoIdMentor !== idMentorAntigo) {
-          if (novoIdMentor && !idProgramaNovo) {
-            alert("Não foi possível vincular o mentor: defina primeiro o programa do aluno.");
-          } else {
-            try {
-              if (idMentorAntigo) {
-                await fetch(`/acompanha/mentor/${idMentorAntigo}/aluno/${alunoId}/programa/${idProgramaAntigo}`, { method: "DELETE" });
+      if (ehPulseMaisAgora) {
+        // Pulse Mais não usa mentor individual — remove o vínculo existente, se houver
+        if (idMentorAntigo) {
+          try {
+            await fetch(`/acompanha/mentor/${idMentorAntigo}/aluno/${alunoId}/programa/${idProgramaAntigo}`, { method: "DELETE" });
+            aluna.idMentor = null;
+          } catch (mentorErr) {
+            console.error("Erro ao remover mentor vinculado:", mentorErr);
+          }
+        }
+      } else {
+        // Programa com mentoria individual — aplica a seleção do select de mentor
+        const selectMentor = document.getElementById("editMentor");
+        if (selectMentor) {
+          const novoIdMentor = selectMentor.value ? Number(selectMentor.value) : null;
+
+          if (novoIdMentor !== idMentorAntigo) {
+            if (novoIdMentor && !idProgramaNovo) {
+              alert("Não foi possível vincular o mentor: defina primeiro o programa do aluno.");
+            } else {
+              try {
+                if (idMentorAntigo) {
+                  await fetch(`/acompanha/mentor/${idMentorAntigo}/aluno/${alunoId}/programa/${idProgramaAntigo}`, { method: "DELETE" });
+                }
+                if (novoIdMentor) {
+                  await fetch("/acompanha", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ id_mentor: novoIdMentor, id_aluno: Number(alunoId), id_programa: idProgramaNovo }),
+                  });
+                }
+                aluna.idMentor = novoIdMentor;
+              } catch (mentorErr) {
+                console.error("Erro ao atualizar mentor vinculado:", mentorErr);
+                alert("Dados do aluno salvos, mas houve um erro ao atualizar o mentor vinculado.");
               }
-              if (novoIdMentor) {
-                await fetch("/acompanha", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ id_mentor: novoIdMentor, id_aluno: Number(alunoId), id_programa: idProgramaNovo }),
-                });
-              }
-              aluna.idMentor = novoIdMentor;
-            } catch (mentorErr) {
-              console.error("Erro ao atualizar mentor vinculado:", mentorErr);
-              alert("Dados do aluno salvos, mas houve um erro ao atualizar o mentor vinculado.");
             }
           }
         }

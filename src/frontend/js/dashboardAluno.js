@@ -225,6 +225,40 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     renderCursos(null);
+
+    // Tooltip flutuante para mostrar nome completo do curso e progresso
+    var dashTooltip = document.createElement('div');
+    dashTooltip.className = 'dash-tooltip';
+    document.body.appendChild(dashTooltip);
+
+    bars.addEventListener('mouseover', function (e) {
+      var row = e.target.closest('.curso-row');
+      if (!row) { dashTooltip.classList.remove('visivel'); return; }
+      var id  = Number(row.dataset.id);
+      var c   = cursos.find(function (x) { return x.id === id; });
+      if (!c) return;
+      var pct = c.total > 0 ? Math.round((c.presentes / c.total) * 100) : 0;
+      var cor = corDoPct(pct, c.total === 0);
+      dashTooltip.innerHTML =
+        '<span class="dash-tooltip__nome">' + esc(c.nome) + '</span>' +
+        '<span class="dash-tooltip__detalhe" style="color:' + cor + '">' +
+          c.presentes + ' de ' + c.total + ' aulas — ' + (c.total > 0 ? pct + '%' : '—') +
+        '</span>';
+      dashTooltip.classList.add('visivel');
+    });
+
+    bars.addEventListener('mousemove', function (e) {
+      var x = e.clientX + 14;
+      var y = e.clientY + 14;
+      var w = dashTooltip.offsetWidth;
+      var h = dashTooltip.offsetHeight;
+      dashTooltip.style.left = (x + w > window.innerWidth  ? e.clientX - w - 6 : x) + 'px';
+      dashTooltip.style.top  = (y + h > window.innerHeight ? e.clientY - h - 6 : y) + 'px';
+    });
+
+    bars.addEventListener('mouseleave', function () {
+      dashTooltip.classList.remove('visivel');
+    });
   }
 
   function renderMentores(mentorias) {
