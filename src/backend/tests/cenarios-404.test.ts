@@ -112,9 +112,16 @@ describe('Cenarios 404 — recurso nao encontrado', () => {
       ).rejects.toThrow(NotFoundError);
     });
 
-    it('DELETE /alunos/:id lanca NotFoundError quando id nao existe', async () => {
+    it('PATCH /alunos/:id/tornar-ex-aluno lanca NotFoundError quando id nao existe', async () => {
       mocked(alunoRepo.inactivate).mockResolvedValue(false);
-      await expect(alunoSvc.deletarAluno(ID_INEXISTENTE)).rejects.toThrow(
+      await expect(alunoSvc.tornarExAluno(ID_INEXISTENTE)).rejects.toThrow(
+        NotFoundError,
+      );
+    });
+
+    it('DELETE /alunos/:id lanca NotFoundError quando id nao existe', async () => {
+      mocked(alunoRepo.hardDelete).mockResolvedValue(false);
+      await expect(alunoSvc.excluirAlunoPermanentemente(ID_INEXISTENTE)).rejects.toThrow(
         NotFoundError,
       );
     });

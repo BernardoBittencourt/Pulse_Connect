@@ -3,7 +3,9 @@ import * as repo from '../repositories/alunoRepository';
 import { CreateAlunoData, AlunoFiltros, PerfilAluno, Conquista } from '../repositories/alunoRepository';
 import * as conquistaManualRepo from '../repositories/conquistaManualRepository';
 import * as matriculaRepo from '../repositories/matriculaRepository';
+import * as acompanhaRepo from '../repositories/acompanhaRepository';
 import * as acompanhaSvc from './acompanhaService';
+import * as usuarioRepo from '../repositories/usuarioRepository';
 import * as usuarioSvc from './usuarioService';
 import { BadRequestError, NotFoundError, ConflictError } from '../errors/AppError';
 
@@ -195,10 +197,38 @@ export async function atualizarAluno(
   return aluno;
 }
 
-/** Inativação lógica do aluno (RN13 por analogia: nunca exclui fisicamente). Lança NotFoundError se não existir ou já estiver inativo. */
-export async function deletarAluno(id: number) {
+/**
+ * RN02: torna o aluno ex-aluno por inativação lógica (nunca exclui fisicamente).
+ * Desfaz o vínculo do aluno com todos os programas (matricula) e mentores (acompanha),
+ * já que um ex-aluno não deve permanecer associado a nenhum programa. A limpeza de
+ * vínculos é non-blocking — falhas nela não impedem a transição de estado, mesmo
+ * padrão usado em `vincularProgramaAoAluno`.
+ * Lança NotFoundError se o aluno não existir ou já estiver inativo.
+ */
+export async function tornarExAluno(id: number) {
   const inativado = await repo.inactivate(id);
   if (!inativado) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+
+  try {
+    await matriculaRepo.removeByAluno(id);
+    await acompanhaRepo.removeByAlunoId(id);
+  } catch (err) {
+    console.error(`Aluno ${id} tornou-se ex-aluno, mas falhou ao desvincular programas/mentores:`, err);
+  }
+}
+
+/**
+ * RN17: exclui permanentemente o perfil do aluno do banco de dados (hard delete).
+ * Usado pelo coordenador para corrigir um cadastro feito por engano — diferente de
+ * `tornarExAluno`, este caminho remove o registro e todos os dados vinculados de
+ * forma irreversível (matricula, historico_profissional, acompanha, avaliacao etc.
+ * são removidos em cascata pelo banco). Também remove o `usuario` base associado.
+ * Lança NotFoundError se o aluno não existir.
+ */
+export async function excluirAlunoPermanentemente(id: number) {
+  const excluido = await repo.hardDelete(id);
+  if (!excluido) throw new NotFoundError(`Aluno com id ${id} não encontrado`);
+  await usuarioRepo.remove(id);
 }
 
 // Campos do Portal (RF005): dados do `usuario` (nome/email/senha/cpf) e dados

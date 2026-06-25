@@ -22,6 +22,7 @@ jest.mock('../repositories/indicadorRepository');
 jest.mock('../repositories/atividadeRepository');
 jest.mock('../repositories/entregaRepository');
 jest.mock('../repositories/acompanhaRepository');
+jest.mock('../repositories/matriculaRepository');
 
 import * as usuarioSvc from '../services/usuarioService';
 import * as alunoSvc from '../services/alunoService';
@@ -43,6 +44,7 @@ import * as indicadorRepo from '../repositories/indicadorRepository';
 import * as atividadeRepo from '../repositories/atividadeRepository';
 import * as entregaRepo from '../repositories/entregaRepository';
 import * as acompanhaRepo from '../repositories/acompanhaRepository';
+import * as matriculaRepo from '../repositories/matriculaRepository';
 
 const mocked = <T extends (...args: any[]) => any>(fn: T) =>
   fn as jest.MockedFunction<T>;
@@ -88,24 +90,49 @@ describe('Testes unitarios de Service vinculados a RNs', () => {
   });
 
   // ==========================================================================
-  // CT02 → RN02 — alunoService.deletarAluno (exclusao logica)
-  // RN02: A exclusao de um aluno nao deve remover seus dados do banco.
-  //       O registro deve ser marcado como inativo (exclusao logica),
-  //       preservando o historico institucional.
+  // CT02 → RN02 — alunoService.tornarExAluno (exclusao logica)
+  // RN02: A transicao de um aluno para ex-aluno nao deve remover seus dados
+  //       do banco. O registro deve ser marcado como inativo (exclusao
+  //       logica), preservando o historico institucional, e o aluno deixa
+  //       de estar associado a qualquer programa ou mentor.
   // ==========================================================================
-  describe('CT02 → RN02 — alunoService.deletarAluno (soft delete)', () => {
-    it('chama repo.inactivate (nao repo.remove) e nao apaga dados', async () => {
+  describe('CT02 → RN02 — alunoService.tornarExAluno (soft delete)', () => {
+    it('chama repo.inactivate (nao repo.hardDelete) e desvincula programas/mentores', async () => {
       // Arrange — repo.inactivate retorna true (registro encontrado e inativado)
       mocked(alunoRepo.inactivate).mockResolvedValue(true);
+      mocked(matriculaRepo.removeByAluno).mockResolvedValue(1);
+      mocked(acompanhaRepo.removeByAlunoId).mockResolvedValue(1);
 
       // Act
-      await alunoSvc.deletarAluno(1);
+      await alunoSvc.tornarExAluno(1);
 
-      // Assert — confirma soft delete: o servico chama `inactivate`. A
-      // propria ausencia de uma funcao `remove` exportada em alunoRepository
-      // (verificada por inspecao do modulo) ja garante que nao ha caminho
-      // de exclusao fisica disponivel a partir do service.
+      // Assert — confirma soft delete: o servico chama `inactivate` e desfaz
+      // os vinculos de matricula e acompanha do aluno.
       expect(mocked(alunoRepo.inactivate)).toHaveBeenCalledWith(1);
+      expect(mocked(matriculaRepo.removeByAluno)).toHaveBeenCalledWith(1);
+      expect(mocked(acompanhaRepo.removeByAlunoId)).toHaveBeenCalledWith(1);
+    });
+  });
+
+  // ==========================================================================
+  // CT-W20 → RN17 — alunoService.excluirAlunoPermanentemente (hard delete)
+  // RN17: O coordenador pode excluir permanentemente um perfil de aluno
+  //       cadastrado por engano, removendo o registro e os dados vinculados
+  //       do banco de forma irreversivel.
+  // ==========================================================================
+  describe('CT-W20 → RN17 — alunoService.excluirAlunoPermanentemente (hard delete)', () => {
+    it('chama repo.hardDelete e remove o usuario base', async () => {
+      // Arrange — repo.hardDelete retorna true (registro encontrado e removido)
+      mocked(alunoRepo.hardDelete).mockResolvedValue(true);
+      mocked(usuarioRepo.remove).mockResolvedValue(true);
+
+      // Act
+      await alunoSvc.excluirAlunoPermanentemente(1);
+
+      // Assert — confirma hard delete: o servico chama `hardDelete` e depois
+      // remove o `usuario` base associado.
+      expect(mocked(alunoRepo.hardDelete)).toHaveBeenCalledWith(1);
+      expect(mocked(usuarioRepo.remove)).toHaveBeenCalledWith(1);
     });
   });
 

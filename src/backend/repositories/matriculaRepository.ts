@@ -112,3 +112,18 @@ export async function remove(
   if (error) throw error;
   return (count ?? 0) > 0;
 }
+
+/**
+ * DELETE FROM matricula WHERE id_aluno = id_aluno.
+ * Remove todos os vínculos de programa do aluno — usado ao torná-lo ex-aluno,
+ * já que um ex-aluno não deve permanecer associado a nenhum programa.
+ * Retorna a quantidade de matrículas removidas.
+ */
+export async function removeByAluno(id_aluno: number): Promise<number> {
+  const { error, count } = await supabase
+    .from("matricula")
+    .delete({ count: "exact" })
+    .eq("id_aluno", id_aluno);
+  if (error) throw error;
+  return count ?? 0;
+}

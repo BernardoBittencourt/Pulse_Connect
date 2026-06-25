@@ -276,20 +276,38 @@ export async function updateDadosPortal(
 }
 
 /**
- * UPDATE aluno SET ativo = false WHERE id_usuario = ? AND ativo = true.
+ * UPDATE aluno SET ativo = false, estagio_jornada = 'transformado' WHERE id_usuario = ? AND ativo = true.
  * Inativação lógica (soft delete) — nunca exclui o registro fisicamente.
+ * Todo ex-aluno é considerado "transformado" na jornada (RN02).
  * Retorna true se o aluno foi inativado, false se já estava inativo ou não existia.
  */
 export async function inactivate(id: number): Promise<boolean> {
   const { data, error } = await supabase
     .from("aluno")
-    .update({ ativo: false })
+    .update({ ativo: false, estagio_jornada: "transformado" })
     .eq("id_usuario", id)
     .eq("ativo", true)
     .select()
     .single();
   if (error && error.code !== "PGRST116") throw error;
   return data !== null;
+}
+
+/**
+ * DELETE FROM aluno WHERE id_usuario = ?.
+ * Exclusão física (hard delete) — usada apenas para corrigir cadastros feitos por
+ * engano (RN17). Diferente de `inactivate`, remove o registro permanentemente.
+ * As tabelas dependentes (matricula, historico_profissional, acompanha, avaliacao etc.)
+ * têm FK com ON DELETE CASCADE e são removidas automaticamente pelo banco.
+ * Retorna true se o aluno existia e foi removido.
+ */
+export async function hardDelete(id: number): Promise<boolean> {
+  const { error, count } = await supabase
+    .from("aluno")
+    .delete({ count: "exact" })
+    .eq("id_usuario", id);
+  if (error) throw error;
+  return (count ?? 0) > 0;
 }
 
 // ── Conquistas do Ex-Aluno ──────────────────────────────────────────────────

@@ -72,11 +72,23 @@ export const atualizar = asyncHandler(async (req: Request, res: Response) => {
 });
 
 /**
- * DELETE /alunos/:id — inativa logicamente o aluno (seta ativo=false).
+ * PATCH /alunos/:id/tornar-ex-aluno — torna o aluno ex-aluno (inativação lógica, RN02).
+ * Desvincula o aluno de todos os programas e mentores.
  * Retorna 204 sem corpo; 404 se não encontrado.
  */
-export const deletar = asyncHandler(async (req: Request, res: Response) => {
-  await svc.deletarAluno(Number(req.params.id));
+export const tornarExAluno = asyncHandler(async (req: Request, res: Response) => {
+  await svc.tornarExAluno(Number(req.params.id));
+  res.status(204).send();
+});
+
+/**
+ * DELETE /alunos/:id — exclui permanentemente o perfil do aluno do banco (RN17).
+ * Usado para corrigir cadastros feitos por engano; remove o registro e todos os
+ * dados vinculados de forma irreversível.
+ * Retorna 204 sem corpo; 404 se não encontrado.
+ */
+export const excluirPermanente = asyncHandler(async (req: Request, res: Response) => {
+  await svc.excluirAlunoPermanentemente(Number(req.params.id));
   res.status(204).send();
 });
 
