@@ -1,16 +1,36 @@
+function mascararTelefoneCoordenador(valor) {
+  var d = String(valor || '').replace(/\D/g, '').substring(0, 11);
+  if (d.length === 0) return '';
+  if (d.length <= 2)  return '(' + d;
+  if (d.length <= 6)  return '(' + d.slice(0,2) + ') ' + d.slice(2);
+  if (d.length <= 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
+  return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+}
+
+function telefoneCoordenadorValido(val) {
+  var d = String(val || '').replace(/\D/g, '');
+  return d.length === 0 || d.length === 11;
+}
+
 document.addEventListener('DOMContentLoaded', function() {
 
+  // ── Auth guard ──────────────────────────────────────────────────────────
+  if (!Auth.isAuthenticated()) {
+    window.location.href = '../index.html';
+    return;
+  }
+  const sessao = Auth.getUsuario();
+  if (sessao.perfil !== 'coordenador') {
+    window.location.href = '../index.html';
+    return;
+  }
+
+  const coordId = sessao.id_usuario;
+
+  // Restaura foto do cache local (exibição imediata enquanto o GET carrega)
   const fotoSalva = localStorage.getItem('fotoCoord');
   if (fotoSalva) {
     aplicarFotoCoord(fotoSalva);
-    const btnRemover = document.getElementById('btnRemoverFoto');
-    if (btnRemover) btnRemover.style.display = '';
-  }
-
-  const coordId = localStorage.getItem('usuarioId');
-  if (!coordId) {
-    window.location.href = '../index.html';
-    return;
   }
 
   let coordenador = {};
@@ -19,10 +39,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Busca os dados do coordenador logado via GET /usuarios/:id e preenche a tela
   async function carregarPerfil() {
     try {
-      const response = await fetch('/usuarios/' + coordId);
-      if (!response.ok) throw new Error('Erro ao carregar dados');
-
-      const data = await response.json();
+      const data = await Auth.fetch('/usuarios/' + coordId);
       const c = data.coordenador || {};
 
       coordenador = {
@@ -42,8 +59,6 @@ document.addEventListener('DOMContentLoaded', function() {
       if (data.foto_url) {
         try { localStorage.setItem('fotoCoord', data.foto_url); } catch (_) {}
         aplicarFotoCoord(data.foto_url);
-        const btnRemover = document.getElementById('btnRemoverFoto');
-        if (btnRemover) btnRemover.style.display = '';
       }
 
       preencherDados();
@@ -76,9 +91,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (sidebarName) sidebarName.textContent = coordenador.nome;
   }
 
-  const btnEditar = document.getElementById('btnEditarCoord');
+  const btnEditar   = document.getElementById('btnEditarCoord');
+  const btnCancelar = document.getElementById('btnCancelarCoord');
 
-  // Alterna entre modo de visualização e modo de edição ao clicar no botão
   btnEditar.addEventListener('click', function() {
     if (!modoEdicao) {
       entrarModoEdicao();
@@ -87,12 +102,36 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  if (btnCancelar) {
+    btnCancelar.addEventListener('click', function () {
+      modoEdicao = false;
+      btnEditar.textContent = 'Editar Perfil';
+      btnEditar.classList.remove('btn--primary');
+      btnEditar.classList.add('btn-verde');
+      btnCancelar.style.display = 'none';
+      var btnEditFoto = document.getElementById('btnEditarFoto');
+      if (btnEditFoto) btnEditFoto.style.display = 'none';
+      var btnRemFoto = document.getElementById('btnRemoverFoto');
+      if (btnRemFoto) btnRemFoto.style.display = 'none';
+      preencherDados();
+    });
+  }
+
   // Substitui os textos estáticos por inputs preenchidos com os valores atuais
   function entrarModoEdicao() {
     modoEdicao = true;
     btnEditar.textContent = 'Salvar Alterações';
-    btnEditar.classList.remove('btn--outline');
-    btnEditar.classList.add('btn--accent');
+    btnEditar.classList.remove('btn--outline', 'btn-verde');
+    btnEditar.classList.add('btn--primary');
+    if (btnCancelar) btnCancelar.style.display = '';
+
+    var btnEditFoto = document.getElementById('btnEditarFoto');
+    if (btnEditFoto) btnEditFoto.style.display = '';
+    var perfilFotoEl = document.getElementById('perfilFoto');
+    var btnRemFoto = document.getElementById('btnRemoverFoto');
+    if (btnRemFoto && perfilFotoEl && !perfilFotoEl.src.includes('avatar')) {
+      btnRemFoto.style.display = '';
+    }
 
     const admissaoVal = coordenador.admissao ? coordenador.admissao.split('T')[0] : '';
 
@@ -104,6 +143,33 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('coordAdmissao').innerHTML = inp('date',  'editAdmissao', admissaoVal);
     document.getElementById('coordCidade').innerHTML   = inp('text',  'editCidade',   naoInfo(coordenador.cidade));
     document.getElementById('coordEstado').innerHTML   = inp('text',  'editEstado',   naoInfo(coordenador.estado));
+
+    var nomeEl = document.getElementById('editNome');
+    if (nomeEl) {
+      nomeEl.addEventListener('input', function () {
+        this.value = this.value
+          .replace(/[0-9]/g, '')
+          .replace(/(^|\s)(\S)/g, function (m, sp, c) { return sp + c.toUpperCase(); });
+      });
+    }
+
+    var telEl = document.getElementById('editTelefone');
+    if (telEl) {
+      telEl.setAttribute('maxlength', '15');
+      telEl.value = mascararTelefoneCoordenador(telEl.value);
+      telEl.addEventListener('input', function () {
+        this.value = mascararTelefoneCoordenador(this.value);
+      });
+    }
+
+    ['editCargo', 'editArea', 'editCidade', 'editEstado'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', function () {
+          this.value = this.value.replace(/[0-9]/g, '');
+        });
+      }
+    });
   }
 
   // Gera a string HTML de um input genérico para uso no modo de edição.
@@ -128,7 +194,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const dados = {
       nome:              document.getElementById('editNome').value,
       email:             document.getElementById('editEmail').value,
-      telefone:          document.getElementById('editTelefone').value,
+      telefone:          document.getElementById('editTelefone').value.trim(),
       cargo:             document.getElementById('editCargo').value,
       area:              document.getElementById('editArea').value,
       data_admissao:     document.getElementById('editAdmissao').value || null,
@@ -136,17 +202,19 @@ document.addEventListener('DOMContentLoaded', function() {
       estado_nascimento: document.getElementById('editEstado').value
     };
 
+    if (!telefoneCoordenadorValido(dados.telefone)) {
+      alert('Telefone incompleto. Use (XX) XXXXX-XXXX.');
+      return;
+    }
+
     btnEditar.textContent = 'Salvando...';
     btnEditar.disabled = true;
 
     try {
-      const response = await fetch('/usuarios/' + coordId, {
+      await Auth.fetch('/usuarios/' + coordId, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(dados)
       });
-
-      if (!response.ok) throw new Error('Erro ao salvar');
 
       coordenador.nome     = dados.nome;
       coordenador.email    = dados.email;
@@ -160,8 +228,13 @@ document.addEventListener('DOMContentLoaded', function() {
       modoEdicao = false;
       btnEditar.disabled = false;
       btnEditar.textContent = 'Editar Perfil';
-      btnEditar.classList.remove('btn--accent');
+      btnEditar.classList.remove('btn--primary');
       btnEditar.classList.add('btn-verde');
+      if (btnCancelar) btnCancelar.style.display = 'none';
+      var btnEditFoto = document.getElementById('btnEditarFoto');
+      if (btnEditFoto) btnEditFoto.style.display = 'none';
+      var btnRemFoto = document.getElementById('btnRemoverFoto');
+      if (btnRemFoto) btnRemFoto.style.display = 'none';
 
       preencherDados();
     } catch (error) {
@@ -187,11 +260,10 @@ function aplicarFotoCoord(src) {
 // Persiste a foto (ou remoção) do coordenador via PUT /usuarios/:id, sem exigir
 // que o usuário entre no modo de edição e clique em "Salvar Alterações".
 function salvarFotoCoordNoServidor(fotoUrl) {
-  const coordId = localStorage.getItem('usuarioId');
-  if (!coordId) return;
-  fetch('/usuarios/' + coordId, {
+  if (!Auth.isAuthenticated()) return;
+  const coordId = Auth.getUsuario().id_usuario;
+  Auth.fetch('/usuarios/' + coordId, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ foto_url: fotoUrl })
   }).catch(function () {
     alert('A foto foi atualizada na tela, mas não foi possível salvá-la no servidor. Tente novamente.');
@@ -230,7 +302,7 @@ function previewFotoCoord(input) {
 // persiste a remoção no banco (foto_url = null) via PUT /usuarios/:id.
 function limparFotoCoord() {
   localStorage.removeItem('fotoCoord');
-  aplicarFotoCoord('../assets/avatar.png');
+  aplicarFotoCoord('/assets/avatar.png');
   const btnRemover = document.getElementById('btnRemoverFoto');
   if (btnRemover) btnRemover.style.display = 'none';
 
@@ -241,7 +313,7 @@ function limparFotoCoord() {
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     const foto = localStorage.getItem('fotoCoord');
-    localStorage.clear();
+    Auth.clearSession();
     if (foto) localStorage.setItem('fotoCoord', foto);
     window.location.href = '../index.html';
   }
