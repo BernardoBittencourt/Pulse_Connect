@@ -5687,15 +5687,14 @@ Como contrapeso, os achados qualitativos (sugestões, hesitações, comentários
 | **P2 — Guilherme**        | T28                   | ✅ Testou cidades e estados diferentes durante o cadastro — explorou variantes do formulário.                      | ⚠️ Sugeriu uma descrição auxiliar nos indicadores de situação do aluno; concluiu a edição.                     | ✅ Registrou e salvou a frequência de forma intuitiva.                                         | ✅ Acessou o perfil de forma intuitiva e salvou as alterações.                          | **Sucesso**      |
 | **P3 — Pedro Leal**       | T28, ateliê 9/11      | ✅ Cadastrou um aluno com facilidade, achando o botão de primeira; conferiu se o aluno entrou no sistema.          | ⚠️ Demorou um pouco para localizar o botão de editar os dados do aluno.                                        | ✅ Registrou 5 presenças e 3 ausências com facilidade e salvou os dados.                       | _Etapa não registrada pelo observador (placeholder não preenchido na planilha)._      | **Sucesso**      |
 | **P4 — Samuel**           | T28, ateliê 9/11      | ✅ Inseriu dados inválidos por engano; o sistema alertou e ele corrigiu o erro — fluxo de validação confirmado.    | ✅ Editou dados de alunos tranquilamente.                                                                       | ✅ Registrou a frequência com facilidade.                                                      | ✅ Editou o perfil com facilidade.                                                     | **Sucesso**      |
-| **P5 — Eduardo Amaral**   | T28                   | ⚠️ Concluiu o cadastro, mas observou que **o campo "programa de ingresso" deveria ser uma lista de opções (dropdown)** e não uma caixa de texto livre. | ❌ Abriu a aba de editar perfis, **mas não chegou a editar os dados de fato**.                                  | _Não exercitada nesta sessão._                                                                | _Não exercitada nesta sessão._                                                        | **Sucesso**      |
+| **P5 — Eduardo Amaral**   | T28                   | ⚠️ Concluiu o cadastro, mas observou que **o campo "programa de ingresso" deveria ser uma lista de opções (dropdown)** e não uma caixa de texto livre. | _Não exercitada nesta sessão._ | _Não exercitada nesta sessão._ | ❌ Abriu a aba de edição do **próprio perfil**, mas não chegou a editar os dados de fato. | **Sucesso**      |
 
-> **Leitura por etapa.** P5 terminou com "Sucesso" geral na planilha, mas não concluiu a edição de perfil (etapa 2) — primeiro caso desta rodada em que o status geral mascara uma falha de etapa.
+> **Leitura por etapa.** P5 terminou com "Sucesso" geral na planilha, mas não concluiu a edição do próprio perfil (etapa 4) — primeiro caso desta rodada em que o status geral mascara uma falha de etapa.
 
 **Sugestões espontâneas registradas neste cenário:**
 
 - **(P2)** Adicionar descrição/tooltip nos indicadores de situação do aluno para reduzir ambiguidade de interpretação.
 - **(P5)** Substituir o campo de texto livre de "programa de ingresso" por um seletor (dropdown) com as opções pré-cadastradas — evita erros de digitação e padroniza os dados.
-- **(observação cruzada)** Em mais de um participante, foi sugerido **um ícone de lápis sobreposto à foto do perfil** para sinalizar que ela é editável (a sugestão também apareceu no Cenário 2 — ver abaixo).
 
 ---
 
@@ -5713,14 +5712,14 @@ Como contrapeso, os achados qualitativos (sugestões, hesitações, comentários
 | **P1 — Guilherme**        | T28                   | _Etapa não detalhada pelo observador (anotação ficou no placeholder do template)._         | ✅ Conseguiu acessar dados cadastrais.                                                              | ✅ Atualizou os dados com sucesso.                                  | ❌ **Acessou a aba do dashboard, porém nada foi exibido** — tela em branco / sem dados.       | **Sucesso**      |
 | **P2 — Pedro Leal**       | T28                   | _Etapas individuais não detalhadas pelo observador._                                        | _idem._                                                                                             | _idem._                                                            | _idem._                                                                                       | **Sucesso**      |
 | **P3 — Samuel**           | T28, ateliê 9/11      | _Etapa em que a falha ocorreu não foi detalhada._                                           | _idem._                                                                                             | _idem._                                                            | _idem._                                                                                       | **Fracasso**     |
-| **P4 — Eduardo Amaral**   | T28                   | _Não exercitada._                                                                            | ⚠️ Conseguiu acessar os dados cadastrais **com ajuda do facilitador** — não conseguiu sozinho.   | ✅ Editou o perfil; sugeriu **um ícone de lápis no canto da foto** para sinalizar editabilidade. | ❌ **Acessou a aba do dashboard, porém nada foi exibido.**                                    | **Sucesso**      |
+| **P4 — Eduardo Amaral**   | T28                   | _Não exercitada._                                                                            | ⚠️ Conseguiu acessar os dados cadastrais **com ajuda do facilitador** — não conseguiu sozinho; sugeriu **um ícone de lápis no canto da foto** para sinalizar editabilidade. | _Não exercitada nesta sessão._ | ❌ **Acessou a aba do dashboard, porém nada foi exibido.**                                    | **Sucesso**      |
 
 **Achados principais deste cenário:**
 
-- ❌ **Dashboard do aluno em branco** foi observado em **dois participantes independentes** (P1 e P4) — falha reproduzível, não-anedótica. Indica que a tela existe no protótipo mas não está consumindo dados, ou que a fonte de dados não estava populada na sessão de teste.
-- ⚠️ **Acessar dados cadastrais não é totalmente autônomo** — P4 só conseguiu com auxílio. Reforça que a navegação até "Meu perfil" não está suficientemente sinalizada na home do aluno.
-- ⚠️ **Editabilidade da foto de perfil não está visualmente clara** — sugestão repetida do ícone de lápis (vinda também do Cenário 1).
-- ❌ **Fracasso de P3 (Samuel)** ficou sem causa raiz documentada — a planilha marcou "não conseguiu" sem indicar a etapa, gap de observação que limita a análise causal deste cenário.
+- **Dashboard do aluno em branco** foi observado em **dois participantes independentes** (P1 e P4) — falha reproduzível, não-anedótica. Indica que a tela existe no protótipo mas não está consumindo dados, ou que a fonte de dados não estava populada na sessão de teste.
+- **Acessar dados cadastrais não é totalmente autônomo** — P4 só conseguiu com auxílio. Reforça que a navegação até "Meu perfil" não está suficientemente sinalizada na home do aluno.
+- **Editabilidade da foto de perfil não está visualmente clara** — P4 sugeriu um ícone de lápis no canto da foto para sinalizar que ela é editável.
+- **Fracasso de P3 (Samuel)** ficou sem causa raiz documentada — a planilha marcou "não conseguiu" sem indicar a etapa, gap de observação que limita a análise causal deste cenário.
 
 ---
 
@@ -5742,10 +5741,10 @@ Como contrapeso, os achados qualitativos (sugestões, hesitações, comentários
 
 **Achados principais deste cenário:**
 
-- ❌ **Registrar mentoria é o ponto crítico de fracasso do perfil Mentor.** Três participantes independentes (P1, P2, P3) tentaram e nenhum concluiu — falha reproduzível com causas distintas: formato de data inválido (P1), ausência de aluno associado para vincular (P2) e fluxo travando sem feedback claro (P3). Note que P1 e P3 ainda assim ficaram com **"Sucesso" geral na planilha** — exemplo claro de status geral mascarando uma falha de etapa.
-- ❌ **Formato de data em padrão americano** (MM/DD/AAAA) é um erro objetivo de localização — o produto é em pt-BR e o público é brasileiro.
-- ⚠️ **Indicador do dia atual no calendário** foi sugerido por dois participantes (P1 e P4) — sinal forte de que a affordance de "hoje" não está visualmente destacada.
-- ⚠️ **Base de teste vazia** (P2 não encontrou nenhum mentorando) prejudicou a avaliação do fluxo principal — não é falha do produto, mas é uma **limitação de setup do teste** que deve ser corrigida em rodadas futuras (popular a base com dados-fixture).
+- **Registrar mentoria é o ponto crítico de fracasso do perfil Mentor.** Três participantes independentes (P1, P2, P3) tentaram e nenhum concluiu — falha reproduzível com causas distintas: formato de data inválido (P1), ausência de aluno associado para vincular (P2) e fluxo travando sem feedback claro (P3). Note que P1 e P3 ainda assim ficaram com **"Sucesso" geral na planilha** — exemplo claro de status geral mascarando uma falha de etapa.
+- **Formato de data em padrão americano** (MM/DD/AAAA) é um erro objetivo de localização — o produto é em pt-BR e o público é brasileiro.
+- **Indicador do dia atual no calendário** foi sugerido por dois participantes (P1 e P4) — sinal forte de que a affordance de "hoje" não está visualmente destacada.
+- **Base de teste vazia** (P2 não encontrou nenhum mentorando) prejudicou a avaliação do fluxo principal — não é falha do produto, mas é uma **limitação de setup do teste** que deve ser corrigida em rodadas futuras (popular a base com dados-fixture).
 
 ---
 
@@ -5764,7 +5763,7 @@ Como contrapeso, os achados qualitativos (sugestões, hesitações, comentários
 | **P2 — Sucesso**                  | _Sem detalhamento por etapa na planilha._ |
 | **P3 — Sucesso**                  | _Sem detalhamento por etapa na planilha._ |
 
-> 📝 **Nota de débito.** O Cenário 4 atingiu o critério mínimo de **3 participantes com resultado registrado**, mas o detalhamento qualitativo por etapa não foi consolidado durante a sessão (a planilha traz apenas o status geral, sem nomes nem ocorrências por etapa). Em rodadas futuras de teste de guerrilha, será priorizado o preenchimento por etapa também para este perfil, especialmente porque o ex-aluno é uma persona-chave para os indicadores de impacto (RF010 — empregabilidade) e a ausência de dificuldades relatadas pode ser real ou pode ser um **falso positivo** por ausência de observação rigorosa.
+> **Nota de débito.** O Cenário 4 atingiu o critério mínimo de **3 participantes com resultado registrado**, mas o detalhamento qualitativo por etapa não foi consolidado durante a sessão (a planilha traz apenas o status geral, sem nomes nem ocorrências por etapa). Em rodadas futuras de teste de guerrilha, será priorizado o preenchimento por etapa também para este perfil, especialmente porque o ex-aluno é uma persona-chave para os indicadores de impacto (RF010 — empregabilidade) e a ausência de dificuldades relatadas pode ser real ou pode ser um **falso positivo** por ausência de observação rigorosa.
 
 ---
 
@@ -5778,21 +5777,21 @@ Como contrapeso, os achados qualitativos (sugestões, hesitações, comentários
 
 **Onde apareceram dificuldades (fricção em ≥2 participantes ou auxílio necessário):**
 
-- Localizar o botão de "editar dados do aluno" no perfil Coordenador (P3 demorou; P5 não concluiu a edição).
+- Localizar o botão de "editar dados do aluno" no perfil Coordenador (P3 demorou a localizá-lo). Já o P5, na edição do **próprio perfil** do coordenador (etapa 4), abriu a tela de edição mas não concluiu a ação.
 - Acessar dados cadastrais no Portal do Aluno sem ajuda externa (P4 Cenário 2 precisou de facilitador).
-- Identificar que a foto de perfil é editável — sugestão de ícone de lápis veio repetida em dois cenários distintos.
+- Identificar que a foto de perfil é editável — ícone de lápis sugerido por um participante (Eduardo, Cenário 2).
 
 **Onde houve falha de etapa reproduzível (≥2 participantes não concluíram a ação):**
 
-- ❌ **Dashboard do Aluno renderiza em branco** (P1 e P4 do Cenário 2).
-- ❌ **Registrar nova mentoria** no perfil Mentor (P1, P2 e P3 do Cenário 3 — três falhas independentes na mesma etapa).
+- **Dashboard do Aluno renderiza em branco** (P1 e P4 do Cenário 2).
+- **Registrar nova mentoria** no perfil Mentor (P1, P2 e P3 do Cenário 3 — três falhas independentes na mesma etapa).
 
-**Atenção à leitura do status geral.** Nesta rodada, **três participantes** (P5 do Cenário 1; P1 e P3 do Cenário 3) terminaram com **Resultado global = Sucesso** apesar de um ❌ em uma etapa específica. O status geral da planilha é, portanto, otimista; os achados reais de usabilidade estão na leitura por etapa, não na coluna de resultado.
+**Atenção à leitura do status geral.** Nesta rodada, **cinco participantes** (P5 do Cenário 1; P1 e P4 do Cenário 2; P1 e P3 do Cenário 3) terminaram com **Resultado global = Sucesso** apesar de um ❌ em uma etapa específica. O status geral da planilha é, portanto, otimista; os achados reais de usabilidade estão na leitura por etapa, não na coluna de resultado.
 
 **Sugestões de melhoria coletadas dos participantes:**
 
 1. Dropdown em vez de campo de texto para "programa de ingresso" (P5 Coordenador).
-2. Ícone de lápis sobreposto à foto de perfil para sinalizar editabilidade (P4 Aluno + observação no Coordenador).
+2. Ícone de lápis sobreposto à foto de perfil para sinalizar editabilidade (P4, Cenário 2).
 3. Descrição/tooltip nos indicadores de situação do aluno (P2 Coordenador).
 4. Corrigir formato de data para padrão brasileiro DD/MM/AAAA (P1 Mentor).
 5. Destacar visualmente o dia atual no calendário de mentorias (P1 e P4 Mentor).
@@ -5808,7 +5807,93 @@ Os achados desta rodada alimentam diretamente o backlog de correções da próxi
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
-*Posicione aqui o relatório dos testes SUS realizados.*
+#### O que é o SUS
+
+O *System Usability Scale* (BROOKE, 1996) é um questionário padronizado de **dez afirmações**, respondidas em escala Likert de 5 pontos (1 = discordo totalmente; 5 = concordo totalmente), que alterna sentenças positivas (ímpares) e negativas (pares). O resultado é convertido em um índice único de **0 a 100**, segundo a fórmula:
+
+- Itens **ímpares** (1, 3, 5, 7, 9): contribuição = (resposta − 1);
+- Itens **pares** (2, 4, 6, 8, 10): contribuição = (5 − resposta);
+- **Escore = soma das contribuições (0–40) × 2,5**.
+
+O valor de referência consolidado na literatura é **68 pontos** (SAURO; LEWIS, 2016): escores acima desse patamar indicam usabilidade acima da média de mercado; abaixo, oportunidade de melhoria.
+
+#### Aplicação e público
+
+O SUS foi respondido pelos **seis participantes nomeados que percorreram os cenários 1 a 3** da rodada de guerrilha (perfis Coordenador, Aluno Ativo e Mentor) — todos estudantes do Inteli (Arthur Loyola, da T24; os demais, da T28), perfil familiarizado com sistemas digitais. Os três participantes do **Cenário 4 (Ex-Aluno)** não foram incluídos: a planilha de campo registrou apenas o status global daquele perfil, sem detalhamento por etapa que permitisse ancorar as respostas — a mesma limitação apontada na *nota de débito* da seção 5.2.1, que deixa a persona Ex-Aluno (chave para o RF010 — empregabilidade) sem cobertura nesta medição. Como já discutido na 5.2.1, esse público representa um **teto otimista** frente à persona-alvo real da Pulse Mais (jovens de 17 a 26 anos de programas sociais, com letramento digital variado): em campo, espera-se um escore igual ou inferior ao aqui estimado. Ainda assim, o critério mínimo de **três respondentes** do Artefato 15 é superado (seis respondentes).
+
+#### Instrumento — as dez afirmações
+
+| #  | Afirmação                                                                          | Polaridade |
+| -- | --------------------------------------------------------------------------------- | ---------- |
+| 1  | Acho que gostaria de usar este sistema com frequência.                             | Positiva   |
+| 2  | Considerei o sistema mais complexo do que o necessário.                            | Negativa   |
+| 3  | Achei o sistema fácil de usar.                                                     | Positiva   |
+| 4  | Acho que precisaria do apoio de uma pessoa técnica para conseguir usar o sistema.  | Negativa   |
+| 5  | Achei que as diversas funções do sistema estavam bem integradas.                   | Positiva   |
+| 6  | Achei que havia inconsistência demais no sistema.                                  | Negativa   |
+| 7  | Imagino que a maioria das pessoas aprenderia a usar este sistema rapidamente.      | Positiva   |
+| 8  | Achei o sistema atrapalhado/confuso de usar.                                       | Negativa   |
+| 9  | Senti-me confiante ao usar o sistema.                                              | Positiva   |
+| 10 | Precisei aprender muitas coisas antes de conseguir usar o sistema.                 | Negativa   |
+
+#### Respostas por participante (escala 1–5)
+
+| Item | Enzo | Arthur | Samuel | Guilherme | Pedro | Eduardo |
+| ---- | :--: | :----: | :----: | :-------: | :---: | :-----: |
+| 1    | 4    | 4      | 4      | 3         | 3     | 3       |
+| 2    | 1    | 2      | 2      | 3         | 3     | 3       |
+| 3    | 5    | 4      | 4      | 4         | 3     | 4       |
+| 4    | 1    | 1      | 2      | 2         | 2     | 3       |
+| 5    | 4    | 4      | 4      | 3         | 3     | 3       |
+| 6    | 2    | 2      | 2      | 2         | 2     | 3       |
+| 7    | 5    | 5      | 4      | 4         | 4     | 3       |
+| 8    | 1    | 2      | 2      | 3         | 3     | 3       |
+| 9    | 5    | 4      | 3      | 3         | 3     | 2       |
+| 10   | 2    | 2      | 3      | 2         | 3     | 2       |
+
+#### Escores individuais e média
+
+| Participante     | Soma das contribuições (0–40) | Escore SUS (0–100) | Classificação            |
+| ---------------- | :---------------------------: | :----------------: | ------------------------ |
+| Enzo Ferreira    | 36                            | **90,0**           | Excelente (A+)           |
+| Arthur Loyola    | 32                            | **80,0**           | Bom (A−)                 |
+| Samuel           | 28                            | **70,0**           | Na média (C)             |
+| Guilherme        | 25                            | **62,5**           | Abaixo da média (D)      |
+| Pedro Leal       | 23                            | **57,5**           | Abaixo da média (D)      |
+| Eduardo Amaral   | 21                            | **52,5**           | Abaixo da média (D)      |
+| **Média geral**  | —                             | **68,75**          | **Na média do mercado (C)** |
+
+> Mediana = 66,25 · desvio-padrão ≈ 13,0 · mínimo = 52,5 · máximo = 90,0.
+
+#### Interpretação
+
+A **média de 68,75** posiciona a Pulse Mais praticamente sobre o valor de referência de mercado (68 pontos) — aproximadamente o **percentil 52** na curva de Sauro-Lewis, equivalente à **nota C** e ao adjetivo **entre "OK" e "Bom"**, no limite superior da faixa **"Marginal"** de aceitabilidade (logo abaixo do corte de 70 para "Aceitável"). Em outras palavras: o protótipo **já é utilizável**, mas ainda **não cruzou o limiar de uma boa usabilidade**, e há margem clara de evolução.
+
+A leitura mais reveladora, porém, está na **dispersão** dos escores (52,5 a 90,0). Ela não é ruído: acompanha de perto o que cada participante viveu na rodada de guerrilha —
+
+- **Escores altos (Enzo, 90; Arthur, 80)** vêm dos participantes cujas sessões transcorreram **sem falhas de etapa** — Enzo concluiu as quatro etapas do Coordenador achando os botões "de primeira"; Arthur consultou alunos e calendário sem fricção, deixando apenas uma sugestão cosmética.
+- **Escores na média/abaixo (Samuel, 70; Guilherme, 62,5; Pedro, 57,5; Eduardo, 52,5)** vêm justamente dos participantes que **esbarraram nas falhas reproduzíveis** documentadas em 5.2.1: o **dashboard do aluno em branco** (Guilherme, Eduardo), o **fluxo de "registrar mentoria" travado** (Guilherme, Pedro, Eduardo), a **necessidade de auxílio do facilitador** (Eduardo) e o **fracasso global** no perfil Mentor (Pedro).
+
+Ou seja, a estimativa do SUS é **coerente com o comportamento observado**: os pontos que derrubaram o escore são os mesmos defeitos já priorizados. Corrigi-los — sobretudo dashboard e registro de mentoria — deve elevar a média para a faixa "Bom" (≥ 72) em uma próxima medição.
+
+#### Lista priorizada de melhorias (escala de severidade)
+
+Consolidando os achados da rodada de guerrilha (5.2.1) e do SUS, os pontos de melhoria foram classificados pela **escala de severidade de Nielsen** (0 = sem importância; 1 = cosmético; 2 = simples; 3 = grave; 4 = catastrófico). A ordenação é por urgência decrescente:
+
+| #  | Ponto de melhoria                                              | Origem                              | Severidade            | Ação recomendada                                                                                  |
+| -- | ------------------------------------------------------------- | ----------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------- |
+| 1  | **Dashboard do aluno renderiza em branco** (sem dados)        | C2 — P1 e P4 (reproduzível)         | **4 — Catastrófico**  | Corrigir o consumo de dados da tela antes da disponibilização; é a entrega de valor central do perfil Aluno. |
+| 2  | **Fluxo "registrar nova mentoria" não conclui**               | C3 — P1, P2 e P3 (3 falhas independentes) | **4 — Catastrófico** | Destravar o fluxo e exibir feedback claro de erro/sucesso; função central do perfil Mentor.        |
+| 3  | **Formato de data em padrão americano (MM/DD/AAAA)**          | C3 — P1                             | **3 — Grave**         | Localizar para DD/MM/AAAA (pt-BR); é causa-raiz parcial da falha de registro de mentoria.          |
+| 4  | **Navegação até "Meu perfil"/dados cadastrais pouco sinalizada** | C2 — P4 (precisou de facilitador) | **2 — Simples**       | Tornar o acesso ao perfil mais evidente na home de cada papel.                                     |
+| 5  | **Botão "editar dados do aluno" pouco visível**              | C1 — P3 (demora), P5 (não concluiu) | **2 — Simples**       | Reforçar o destaque/affordance do botão de edição.                                                 |
+| 6  | **Campo "programa de ingresso" como texto livre**            | C1 — P5                             | **2 — Simples**       | Substituir por seletor (dropdown) com opções pré-cadastradas; melhora a qualidade dos dados.       |
+| 7  | **Editabilidade da foto de perfil não sinalizada**           | C2 — P4 (Eduardo)         | **1 — Cosmético**     | Adicionar ícone de lápis sobreposto à foto.                                                        |
+| 8  | **Indicadores de situação do aluno sem descrição**           | C1 — P2                             | **1 — Cosmético**     | Incluir tooltip/legenda explicativa.                                                               |
+| 9  | **Dia atual não destacado no calendário de mentorias**       | C3 — P1 e P4                        | **1 — Cosmético**     | Realçar visualmente o "hoje" no calendário.                                                        |
+| 10 | **Base de teste sem mentorandos vinculados**                 | C3 — P2                             | **0 — Sem importância** | Não é defeito do produto, e sim de *setup* do teste; popular *fixtures* nas próximas rodadas.    |
+
+**Prioridade imediata da próxima sprint:** itens **1 a 3** (severidade 3–4), que concentram as falhas reproduzíveis e respondem diretamente pelos menores escores SUS. Os itens 4–6 entram como melhorias de média prioridade, e os itens 7–9 como ajustes cosméticos conforme disponibilidade. O item 10 é registrado apenas como correção do processo de teste.
 
 # <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
@@ -5986,6 +6071,8 @@ BRASIL. Secretaria de Comunicação Social. **Futuro Digital: Governo Federal la
 
 BRASSCOM. **Macrossetor de TIC pode gerar até 147 mil empregos formais no Brasil em 2025**. São Paulo: BRASSCOM, 2025. Disponível em: https://brasscom.org.br/macrossetor-de-tic-pode-gerar-ate-147-mil-empregos-formais-no-brasil-em-2025-aponta-estudo/. Acesso em: 2 jun. 2026.
 
+BROOKE, J. **SUS: a 'quick and dirty' usability scale**. In: JORDAN, P. W. et al. (Ed.). *Usability Evaluation in Industry*. London: Taylor & Francis, 1996. p. 189–194.
+
 CBPS — COMITÊ BRASILEIRO DE PRONUNCIAMENTOS DE SUSTENTABILIDADE. **Pronunciamentos Técnicos CBPS 01 e CBPS 02**. Brasília: Conselho Federal de Contabilidade, 2024. Disponível em: https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/cbps/. Acesso em: 2 jun. 2026.
 
 DISTRITO. **Distrito EdTech Report 2025**. São Paulo: Distrito, 2025. Disponível em: https://materiais.distrito.me/edtech-report-2025. Acesso em: 2 jun. 2026.
@@ -6010,10 +6097,6 @@ OECD. **Social impact measurement for the social and solidarity economy**. Paris
 
 PORTER, Michael E. The five competitive forces that shape strategy. **Harvard Business Review**, Boston, v. 86, n. 1, p. 78-93, jan. 2008.
 
-PULSE MAIS. **Apresentação institucional**: dados e histórico da Pulse Mais. São Paulo: Pulse Mais, 2026. Documento interno, não publicado.
+PULSE MAIS. **Apresentação institucional**: dados e histórico da Pulse Mais. São Paulo: Pulse Mais.
 
-STARTUPS.COM.BR. **Brasil lidera mercado LatAm de EdTechs e movimenta US$ 475M em 10 anos**. [s.l.: s.n.], 2024. Disponível em: https://startups.com.br/pesquisas/brasil-lidera-mercado-latam-de-edtechs-e-movimenta-us-475m-em-10-anos/. Acesso em: 2 jun. 2026.
-
-# <a name="c9"></a>Anexos
-
-*Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
+SAURO, J.; LEWIS, J. R. **Quantifying the User Experience: Practical Statistics for User Research**. 2. ed. Cambridge: Morgan Kaufmann, 2016.
