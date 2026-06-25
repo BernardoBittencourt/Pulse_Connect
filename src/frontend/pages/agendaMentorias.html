@@ -16,13 +16,10 @@
   <aside class="sidebar">
 
     <div class="sidebar__top">
-      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-        <img src="../assets/avatar.png" class="sidebar__avatar" id="sidebarAvatar" alt="Foto do mentor">
-        <a href="perfilMentor.html">
-          <img src="../assets/avatar.png" class="sidebar__avatar" id="sidebarAvatar" alt="Meu Perfil">
-        </a>
-        <p class="sidebar__name" id="sidebarNome">Mentor</p>
-      </div>
+      <a href="perfilMentor.html" class="sidebar__avatar-link" aria-label="Meu Perfil">
+        <img src="../assets/avatar.png" class="sidebar__avatar" id="sidebarAvatar" alt="Meu Perfil">
+        <span class="sidebar__avatar-hint">Meu Perfil</span>
+      </a>
 
       <nav class="sidebar__nav">
         <a href="homepageMentor.html" class="sidebar__link">
@@ -41,7 +38,7 @@
 
     <div class="sidebar__bottom">
       <div class="sidebar__logo">
-        <img src="../assets/logoAzul.png" alt="Pulse Mais">
+        <img src="/assets/logoAzul.png" alt="Pulse Mais">
       </div>
       <div class="sidebar__logout">
         <button class="sidebar__link" onclick="logout()">

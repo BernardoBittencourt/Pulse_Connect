@@ -94,10 +94,18 @@
   gap: 12px;
 }
 
+.perfil-info-grid > article {
+  min-width: 0;
+}
+
 .perfil-info-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+}
+
+.perfil-info-grid-3 > article {
+  min-width: 0;
 }
 
 .perfil-card__foto {
@@ -163,7 +171,8 @@
   color: var(--color-text);
   font-weight: 500;
   margin: 0;
-  word-break: break-all;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* Campos no modo edição (substituem o texto dentro de .perfil-section p).

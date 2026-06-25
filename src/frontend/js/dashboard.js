@@ -222,33 +222,37 @@ document.addEventListener("DOMContentLoaded", function () {
       type: "bar",
       data: {
         labels: porPrograma.map(function (p) {
-          return p.nome_programa;
+          return p.nome_programa.replace(/^Programa\s+/i, "");
         }),
         datasets: [
           {
-            label: "Alunos Matriculados",
+            label: "Alunos",
             data: porPrograma.map(function (p) {
               return p.total_alunos;
             }),
             backgroundColor: "#25B057",
             borderRadius: 4,
-            barThickness: 50,
+            barThickness: 28,
           },
         ],
       },
       options: {
+        indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          y: {
+          x: {
             beginAtZero: true,
             grid: { color: "rgba(0,0,0,0.05)" },
-            ticks: { font: { family: "Poppins", size: 11 } },
+            ticks: {
+              font: { family: "Poppins", size: 12 },
+              precision: 0,
+            },
           },
-          x: {
+          y: {
             grid: { display: false },
-            ticks: { font: { family: "Poppins", size: 11 } },
+            ticks: { font: { family: "Poppins", size: 12 } },
           },
         },
       },
@@ -321,20 +325,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return (
           "<tr>" +
-          '<td><div class="aluno-info-cell"><div class="aluno-avatar-mini">' +
+          '<td data-label="Aluno(a)"><div class="aluno-info-cell"><div class="aluno-avatar-mini">' +
           l.ini +
           "</div><span>" +
           l.nome +
           "</span></div></td>" +
-          "<td>" +
+          '<td data-label="Programa">' +
           l.prog +
           "</td>" +
-          '<td><span class="freq-valor" style="color:' +
+          '<td data-label="Frequência"><span class="freq-valor" style="color:' +
           freqCor +
           ';font-weight:600">' +
           freqTexto +
           "</span></td>" +
-          "<td>" +
+          '<td data-label="Priorização">' +
           priorizacao +
           "</td>" +
           "</tr>"

@@ -67,6 +67,8 @@
 .calendario-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: auto;
+  grid-auto-rows: 100px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -83,12 +85,11 @@
 }
 
 .calendario-celula {
-  min-height: 84px;
+  overflow: hidden;
   border-right: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
   padding: 8px 10px;
   background: var(--color-white);
-  vertical-align: top;
   cursor: default;
   transition: background 0.12s;
 }
@@ -118,7 +119,7 @@
 }
 
 .calendario-celula--evento:hover {
-  background: rgba(37, 176, 87, 0.2);
+  filter: brightness(0.94);
 }
 
 .calendario-celula__dia {
@@ -152,6 +153,49 @@
   overflow: hidden;
   text-overflow: ellipsis;
   display: block;
+}
+
+/* Tooltip flutuante de evento */
+.evento-tooltip {
+  position: fixed;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  max-width: 260px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.12s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.evento-tooltip.visivel {
+  opacity: 1;
+}
+
+.evento-tooltip__item + .evento-tooltip__item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.evento-tooltip__tipo {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+
+.evento-tooltip__nome {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: normal;
+  line-height: 1.4;
 }
 
 /* Legenda */
@@ -306,8 +350,11 @@
     min-width: 120px;
   }
 
+  .calendario-grid {
+    grid-auto-rows: 60px;
+  }
+
   .calendario-celula {
-    min-height: 56px;
     padding: 4px 6px;
   }
 

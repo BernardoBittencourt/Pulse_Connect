@@ -1,7 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../assets/logoAzul.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pulse Mais — Meu Perfil</title>
   <link rel="stylesheet" href="../css/perfilCoordenador.css">
@@ -14,7 +15,7 @@
   <aside class="sidebar">
     <div class="sidebar__top">
       <a href="perfilCoordenador.html" class="sidebar__avatar-link sidebar__avatar-link--ativo" aria-label="Meu Perfil (página atual)" aria-current="page">
-        <img src="../assets/avatar.png" class="sidebar__avatar" alt="Foto do coordenador">
+        <img src="/assets/avatar.png" class="sidebar__avatar" alt="Foto do coordenador">
         <span class="sidebar__avatar-hint">Meu Perfil</span>
       </a>
       <nav class="sidebar__nav">
@@ -29,7 +30,7 @@
 
     <div class="sidebar__bottom">
       <div class="sidebar__logo">
-        <img src="../assets/logoAzul.png" alt="Pulse Mais">
+        <img src="/assets/logoAzul.png" alt="Pulse Mais">
       </div>
       <div class="sidebar__logout">
         <button class="sidebar__link" onclick="logout()">
@@ -60,7 +61,7 @@
           <aside class="perfil-identity">
             <div class="perfil-card__foto-container">
               <img src="../assets/avatar.png" class="perfil-card__foto" id="perfilFoto" alt="Avatar do coordenador">
-              <button type="button" class="btn-foto" onclick="document.getElementById('inputFotoCoord').click()">Editar Foto</button>
+              <button type="button" class="btn-foto" id="btnEditarFoto" onclick="document.getElementById('inputFotoCoord').click()" style="display:none;">Editar Foto</button>
               <button type="button" class="btn-foto" id="btnRemoverFoto" onclick="limparFotoCoord()" style="display:none; background:var(--color-danger,#DC2626); border-color:var(--color-danger,#DC2626);">Remover Foto</button>
               <input type="file" id="inputFotoCoord" accept="image/*" style="display:none;" onchange="previewFotoCoord(this)">
             </div>
@@ -120,6 +121,7 @@
         </div>
 
         <div class="perfil-footer" style="justify-content: flex-end; margin-top: 32px;">
+          <button class="btn btn--outline" id="btnCancelarCoord" style="display:none;">Cancelar</button>
           <button class="btn btn-verde" id="btnEditarCoord" style="min-width: 220px;">Editar Perfil</button>
         </div>
       </section>

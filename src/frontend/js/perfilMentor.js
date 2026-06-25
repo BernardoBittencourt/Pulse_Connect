@@ -82,6 +82,21 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('mentorEspecialidade').innerHTML   = inp('text', 'editEspecialidade',   naoInfo(mentorDados.especialidade));
     document.getElementById('mentorTipoVinculo').innerHTML     = inp('text', 'editTipoVinculo',    naoInfo(mentorDados.tipo_vinculo));
     document.getElementById('mentorDisponibilidade').innerHTML = inp('text', 'editDisponibilidade', naoInfo(mentorDados.disponibilidade));
+
+    var nomeEl = document.getElementById('editNome');
+    if (nomeEl) {
+      nomeEl.addEventListener('input', function () {
+        this.value = this.value
+          .replace(/[0-9]/g, '')
+          .replace(/(^|\s)(\S)/g, function (m, sp, c) { return sp + c.toUpperCase(); });
+      });
+    }
+
+    var btnEf = document.getElementById('btnEditarFoto');
+    if (btnEf) btnEf.style.display = '';
+    var fotoEl = document.getElementById('perfilFoto');
+    var btnRf = document.getElementById('btnRemoverFoto');
+    if (btnRf && fotoEl && !fotoEl.src.includes('avatar')) btnRf.style.display = '';
   }
 
   // Gera a string HTML de um input generico para uso no modo de edicao
@@ -131,6 +146,10 @@ document.addEventListener('DOMContentLoaded', function () {
       btnEditar.textContent = 'Editar Perfil';
       btnEditar.classList.remove('btn--accent');
       btnEditar.classList.add('btn-verde');
+      var btnEf = document.getElementById('btnEditarFoto');
+      if (btnEf) btnEf.style.display = 'none';
+      var btnRf = document.getElementById('btnRemoverFoto');
+      if (btnRf) btnRf.style.display = 'none';
 
       preencherDados();
     } catch (error) {
@@ -206,6 +225,11 @@ function aplicarFotoMentor(src) {
   if (perfilFoto) perfilFoto.src = src;
   const sidebarAvatar = document.getElementById('sidebarAvatar');
   if (sidebarAvatar) sidebarAvatar.src = src;
+  if (!src.includes('avatar')) {
+    try { localStorage.setItem('fotoMentor', src); } catch (e) {}
+  } else {
+    localStorage.removeItem('fotoMentor');
+  }
 }
 
 // Persiste a foto (ou remocao) do mentor via PUT /usuarios/:id usando Auth.fetch
@@ -246,7 +270,7 @@ function previewFotoMentor(input) {
 
 // Remove a foto do mentor, restaura o avatar padrao e persiste a remocao no banco
 function limparFotoMentor() {
-  aplicarFotoMentor('../assets/images/avatar.png');
+  aplicarFotoMentor('/assets/images/avatar.png');
   var btnRemover = document.getElementById('btnRemoverFoto');
   if (btnRemover) btnRemover.style.display = 'none';
 
