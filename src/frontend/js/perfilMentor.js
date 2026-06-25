@@ -246,7 +246,7 @@ function previewFotoMentor(input) {
 
 // Remove a foto do mentor, restaura o avatar padrao e persiste a remocao no banco
 function limparFotoMentor() {
-  aplicarFotoMentor('../assets/images/avatar.png');
+  aplicarFotoMentor('/assets/images/avatar.png');
   var btnRemover = document.getElementById('btnRemoverFoto');
   if (btnRemover) btnRemover.style.display = 'none';
 
