@@ -90,7 +90,7 @@ body {
   z-index: 100;
 
   overflow: hidden;
-  background-image: url('../assets/wave-top.png'), url('../assets/wave-bottom.png');
+  background-image: url('/assets/wave-top.png'), url('/assets/wave-bottom.png');
 
   /* overflow-y:auto (não hidden): em zoom/escala alta o 100vh efetivo encolhe,
      mas o conteúdo (avatar 160px + N links de 44px) não acompanha — sem isso,
@@ -98,7 +98,7 @@ body {
      ficar acessível. */
   overflow-y: auto;
   overflow-x: hidden;
-  background-image: url('../assets/wave-top.png'), url('../assets/wave-bottom.png');
+  background-image: url('/assets/wave-top.png'), url('/assets/wave-bottom.png');
   background-position: top center, bottom center;
   background-repeat: no-repeat;
   background-size: 100% auto;

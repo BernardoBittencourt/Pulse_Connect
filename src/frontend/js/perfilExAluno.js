@@ -290,7 +290,7 @@ function limparFotoExAluno() {
 
   const idAluno = localStorage.getItem('idAluno');
   const feedback = document.getElementById('feedbackPerfil');
-  const avatarPadrao = '../assets/images/avatar.png';
+  const avatarPadrao = '/assets/images/avatar.png';
 
   localStorage.removeItem('fotoUsuario');
   document.querySelectorAll('.sidebar__avatar, #perfilFoto').forEach(function (img) {
