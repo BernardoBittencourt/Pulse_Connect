@@ -16,14 +16,10 @@
   <aside class="sidebar">
 
     <div class="sidebar__top">
-      <!-- Avatar do mentor -->
-      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-        <img src="/assets/avatar.png" class="sidebar__avatar" id="sidebarAvatar" alt="Foto do mentor">
-        <a href="perfilMentor.html">
-          <img src="/assets/avatar.png" class="sidebar__avatar" id="sidebarAvatar" alt="Meu Perfil">
-        </a>
-        <p class="sidebar__name" id="sidebarNome">Mentor</p>
-      </div>
+      <a href="perfilMentor.html" class="sidebar__avatar-link" aria-label="Meu Perfil">
+        <img src="../assets/avatar.png" class="sidebar__avatar" id="sidebarAvatar" alt="Meu Perfil">
+        <span class="sidebar__avatar-hint">Meu Perfil</span>
+      </a>
 
       <!-- Navegação -->
       <nav class="sidebar__nav">

@@ -329,7 +329,7 @@ body {
   top: 0;
   left: var(--sidebar-width);
   right: 0;
-  z-index: 10;
+  z-index: 200;
   width: calc(100% - var(--sidebar-width));
   min-height: 64px;
   margin: 0;

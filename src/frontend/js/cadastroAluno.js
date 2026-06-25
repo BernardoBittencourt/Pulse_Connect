@@ -91,13 +91,12 @@ document.addEventListener('DOMContentLoaded', function() {
     return resultado;
   }
 
-  // Aplica a máscara (00) 0000-0000 / (00) 00000-0000 ao telefone conforme o usuário digita
+  // Aplica a máscara (00) 00000-0000 ao telefone (somente celular, 11 dígitos)
   function aplicarMascaraTelefone(valor) {
     const digitos = valor.replace(/\D/g, '').slice(0, 11);
-    if (digitos.length === 0)  return '';
-    if (digitos.length <= 2)   return '(' + digitos;
-    if (digitos.length <= 6)   return '(' + digitos.slice(0, 2) + ') ' + digitos.slice(2);
-    if (digitos.length <= 10)  return '(' + digitos.slice(0, 2) + ') ' + digitos.slice(2, 6) + '-' + digitos.slice(6);
+    if (digitos.length === 0) return '';
+    if (digitos.length <= 2)  return '(' + digitos;
+    if (digitos.length <= 7)  return '(' + digitos.slice(0, 2) + ') ' + digitos.slice(2);
     return '(' + digitos.slice(0, 2) + ') ' + digitos.slice(2, 7) + '-' + digitos.slice(7);
   }
 
@@ -105,6 +104,64 @@ document.addEventListener('DOMContentLoaded', function() {
   const campoTelefone = document.getElementById('telefone');
   if (campoCpf)      campoCpf.addEventListener('input', function () { campoCpf.value = aplicarMascaraCpf(campoCpf.value); });
   if (campoTelefone) campoTelefone.addEventListener('input', function () { campoTelefone.value = aplicarMascaraTelefone(campoTelefone.value); });
+
+  // Nome: sem números e inicial de cada palavra em maiúscula
+  const campoNome = document.getElementById('nome');
+  if (campoNome) {
+    campoNome.addEventListener('input', function () {
+      const s = this.selectionStart;
+      const novo = this.value
+        .replace(/[0-9]/g, '')
+        .replace(/(^|\s)([^\s])/g, function (m, sep, c) { return sep + c.toUpperCase(); });
+      if (this.value !== novo) { this.value = novo; this.setSelectionRange(s, s); }
+    });
+  }
+
+  // Validação de comprimento mínimo — borda vermelha ao sair do campo incompleto
+  const erroCpf      = document.getElementById('erroCpf');
+  const erroTelefone = document.getElementById('erroTelefone');
+
+  function marcarErroFormato(campo, erroEl, valido, msg) {
+    if (!valido) {
+      campo.classList.add('input--erro');
+      if (erroEl) { erroEl.textContent = msg; erroEl.classList.add('visivel'); }
+    } else {
+      campo.classList.remove('input--erro');
+      if (erroEl) { erroEl.textContent = ''; erroEl.classList.remove('visivel'); }
+    }
+  }
+
+  if (campoCpf) {
+    campoCpf.addEventListener('blur', function () {
+      const d = this.value.replace(/\D/g, '');
+      // Vazio deixa para o 'required' nativo; parcial → erro
+      marcarErroFormato(campoCpf, erroCpf, d.length === 0 || d.length === 11, 'CPF incompleto.');
+    });
+    campoCpf.addEventListener('input', function () {
+      if (!campoCpf.classList.contains('input--erro')) return;
+      const d = this.value.replace(/\D/g, '');
+      marcarErroFormato(campoCpf, erroCpf, d.length === 0 || d.length === 11, 'CPF incompleto.');
+    });
+  }
+
+  function telefoneValido(val) {
+    const d = (val || '').replace(/\D/g, '');
+    return d.length === 0 || d.length === 11;
+  }
+
+  if (campoTelefone) {
+    campoTelefone.addEventListener('blur', function () {
+      if (!telefoneValido(this.value)) {
+        marcarErroFormato(campoTelefone, erroTelefone, false, 'Telefone incompleto. Use (XX) XXXX-XXXX ou (XX) XXXXX-XXXX.');
+      } else {
+        marcarErroFormato(campoTelefone, erroTelefone, true, '');
+      }
+    });
+    campoTelefone.addEventListener('input', function () {
+      if (!campoTelefone.classList.contains('input--erro')) return;
+      if (telefoneValido(this.value)) marcarErroFormato(campoTelefone, erroTelefone, true, '');
+    });
+  }
 
   const form              = document.getElementById('formCadastro');
   const btnCadastrar      = document.getElementById('btnCadastrar');
@@ -315,6 +372,23 @@ document.addEventListener('DOMContentLoaded', function() {
     if (erroIng) {
       aplicarErro(campoDataIngresso, erroDataIngresso, erroIng);
       campoDataIngresso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Validação visual + bloqueio: CPF incompleto
+    if (campoCpf) {
+      const dCpf = campoCpf.value.replace(/\D/g, '');
+      if (dCpf.length > 0 && dCpf.length < 11) {
+        marcarErroFormato(campoCpf, erroCpf, false, 'CPF incompleto.');
+        campoCpf.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+    }
+
+    // Validação visual + bloqueio: telefone deve estar vazio ou com 10/11 dígitos
+    if (campoTelefone && !telefoneValido(campoTelefone.value)) {
+      marcarErroFormato(campoTelefone, erroTelefone, false, 'Telefone incompleto. Use (XX) XXXX-XXXX ou (XX) XXXXX-XXXX.');
+      campoTelefone.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
