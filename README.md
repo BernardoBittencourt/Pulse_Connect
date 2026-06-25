@@ -79,40 +79,44 @@ Dentre os arquivos e pastas presentes no projeto, definem-se:
 
 ```txt
 g01/
+├── assets/
+├── documents/
+│   ├── wad.md                  # Web Application Document (WAD)
+│   └── others/
+│       └── assets/             # Diagramas e materiais de apoio
+│
 ├── src/
 │   ├── frontend/
-│   │   ├── assets/            # Imagens e elementos estáticos (logos, ícones, etc.)
-│   │   ├── css/               # Folhas de estilo das páginas
-│   │   ├── js/                # Scripts do front-end
-│   │   ├── pages/             # Páginas HTML da aplicação
-│   │   ├── documents/
-│   │   │   ├── wad.md         # Web Application Document (WAD)
-│   │   │   └── others/
-│   │   │       └── assets/    # Diagramas e materiais de apoio
-│   │   └── index.html         # Página inicial da aplicação
+│   │   ├── assets/             # Imagens e elementos estáticos (logos, ícones, etc.)
+│   │   ├── css/                # Folhas de estilo das páginas
+│   │   ├── js/                 # Scripts do front-end
+│   │   ├── pages/              # Páginas HTML da aplicação
+│   │   └── index.html          # Página inicial da aplicação
 │   │
 │   └── backend/
-│       ├── controllers/       # Recebem requisições HTTP e retornam respostas
-│       ├── services/          # Regras de negócio da aplicação
-│       ├── repositories/      # Acesso e manipulação dos dados
-│       ├── routes/            # Definição das rotas da API
-│       ├── db/                # Configuração do banco de dados e migrações
-│       │   └── migrations/    # Scripts de migração
-│       ├── middlewares/       # Interceptação e tratamento de requisições
-│       ├── helpers/           # Funções utilitárias reutilizáveis
-│       ├── errors/            # Classes e tratamento de erros personalizados
-│       ├── docs/              # Documentação da API
-│       ├── views/             # Templates renderizados pelo servidor
-│       ├── tests/             # Testes unitários e de integração
-│       ├── app.ts             # Configuração principal do Express
-│       ├── server.ts          # Ponto de entrada da aplicação
-│       └── estude_no_inteli.txt
+│       ├── controllers/        # Recebem requisições HTTP e retornam respostas
+│       ├── services/           # Regras de negócio da aplicação
+│       ├── repositories/       # Acesso e manipulação dos dados
+│       ├── routes/             # Definição das rotas da API
+│       ├── db/
+│       │   └── migrations/     # Scripts de migração
+│       ├── middlewares/        # Interceptação e tratamento de requisições
+│       ├── helpers/            # Funções utilitárias reutilizáveis
+│       ├── errors/             # Classes de tratamento de erros personalizados
+│       ├── docs/               # Documentação da API
+│       ├── views/              # Templates renderizados pelo servidor
+│       ├── tests/              # Testes unitários e de integração
+│       ├── app.ts              # Configuração principal do Express
+│       ├── server.ts           # Ponto de entrada da aplicação
+│       └── estudo_no_inteli.txt
 │
-├── .env.example               # Modelo de variáveis de ambiente
-├── package.json               # Dependências e scripts npm
-├── tsconfig.json              # Configuração do TypeScript
-├── jest.config.cjs            # Configuração dos testes
-└── README.md                  # Documentação principal do projeto
+├── .env.example                # Modelo de variáveis de ambiente
+├── .gitattributes              # Configurações de atributos dos arquivos no Git
+├── .gitignore                  # Arquivos e pastas ignorados pelo Git
+├── package.json                # Dependências e scripts npm
+├── tsconfig.json               # Configuração do TypeScript
+├── jest.config.cjs             # Configuração dos testes
+└── README.md                   # Documentação principal do projeto
 ```
 
 ## 💻 Configuração e execução
