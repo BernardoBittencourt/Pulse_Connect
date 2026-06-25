@@ -1,16 +1,31 @@
+// Escapa caracteres perigosos para inserção segura em HTML (previne XSS)
+function sanitize(str) {
+  const el = document.createElement('div');
+  el.textContent = String(str || '');
+  return el.innerHTML;
+}
+
 document.addEventListener('DOMContentLoaded', function() {
 
+  // ── Auth guard ──────────────────────────────────────────────────────────
+  if (!Auth.isAuthenticated()) {
+    window.location.href = '../index.html';
+    return;
+  }
+  const sessao = Auth.getUsuario();
+  if (sessao.perfil !== 'coordenador') {
+    window.location.href = '../index.html';
+    return;
+  }
+
+  const coordId = sessao.id_usuario;
+
+  // Restaura foto do cache local (exibição imediata enquanto o GET carrega)
   const fotoSalva = localStorage.getItem('fotoCoord');
   if (fotoSalva) {
     aplicarFotoCoord(fotoSalva);
     const btnRemover = document.getElementById('btnRemoverFoto');
     if (btnRemover) btnRemover.style.display = '';
-  }
-
-  const coordId = localStorage.getItem('usuarioId');
-  if (!coordId) {
-    window.location.href = '../index.html';
-    return;
   }
 
   let coordenador = {};
@@ -19,10 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Busca os dados do coordenador logado via GET /usuarios/:id e preenche a tela
   async function carregarPerfil() {
     try {
-      const response = await fetch('/usuarios/' + coordId);
-      if (!response.ok) throw new Error('Erro ao carregar dados');
-
-      const data = await response.json();
+      const data = await Auth.fetch('/usuarios/' + coordId);
       const c = data.coordenador || {};
 
       coordenador = {
@@ -140,13 +152,10 @@ document.addEventListener('DOMContentLoaded', function() {
     btnEditar.disabled = true;
 
     try {
-      const response = await fetch('/usuarios/' + coordId, {
+      await Auth.fetch('/usuarios/' + coordId, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(dados)
       });
-
-      if (!response.ok) throw new Error('Erro ao salvar');
 
       coordenador.nome     = dados.nome;
       coordenador.email    = dados.email;
@@ -187,11 +196,10 @@ function aplicarFotoCoord(src) {
 // Persiste a foto (ou remoção) do coordenador via PUT /usuarios/:id, sem exigir
 // que o usuário entre no modo de edição e clique em "Salvar Alterações".
 function salvarFotoCoordNoServidor(fotoUrl) {
-  const coordId = localStorage.getItem('usuarioId');
-  if (!coordId) return;
-  fetch('/usuarios/' + coordId, {
+  if (!Auth.isAuthenticated()) return;
+  const coordId = Auth.getUsuario().id_usuario;
+  Auth.fetch('/usuarios/' + coordId, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ foto_url: fotoUrl })
   }).catch(function () {
     alert('A foto foi atualizada na tela, mas não foi possível salvá-la no servidor. Tente novamente.');
@@ -241,7 +249,7 @@ function limparFotoCoord() {
 function logout() {
   if (confirm('Deseja realmente sair?')) {
     const foto = localStorage.getItem('fotoCoord');
-    localStorage.clear();
+    Auth.clearSession();
     if (foto) localStorage.setItem('fotoCoord', foto);
     window.location.href = '../index.html';
   }
