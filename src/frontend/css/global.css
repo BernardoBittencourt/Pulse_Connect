@@ -88,13 +88,17 @@ body {
   left: 0;
   height: 100vh;
   z-index: 100;
+
+  overflow: hidden;
+  background-image: url('../assets/wave-top.png'), url('../assets/wave-bottom.png');
+
   /* overflow-y:auto (não hidden): em zoom/escala alta o 100vh efetivo encolhe,
      mas o conteúdo (avatar 160px + N links de 44px) não acompanha — sem isso,
      o excesso era cortado silenciosamente (sem barra de rolagem) em vez de
      ficar acessível. */
   overflow-y: auto;
   overflow-x: hidden;
-  background-image: url('../assets/images/wave-top.png'), url('../assets/images/wave-bottom.png');
+  background-image: url('../assets/wave-top.png'), url('../assets/wave-bottom.png');
   background-position: top center, bottom center;
   background-repeat: no-repeat;
   background-size: 100% auto;

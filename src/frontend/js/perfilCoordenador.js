@@ -230,7 +230,7 @@ function previewFotoCoord(input) {
 // persiste a remoção no banco (foto_url = null) via PUT /usuarios/:id.
 function limparFotoCoord() {
   localStorage.removeItem('fotoCoord');
-  aplicarFotoCoord('../assets/images/avatar.png');
+  aplicarFotoCoord('../assets/avatar.png');
   const btnRemover = document.getElementById('btnRemoverFoto');
   if (btnRemover) btnRemover.style.display = 'none';
 
