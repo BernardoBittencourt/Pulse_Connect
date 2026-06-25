@@ -39,15 +39,31 @@ describe('GET /alunos', () => {
   });
 });
 
-describe('DELETE /alunos/:id', () => {
+describe('PATCH /alunos/:id/tornar-ex-aluno', () => {
   it('inativa o aluno (soft delete) e retorna 204', async () => {
     alunoRepo.inactivate.mockResolvedValue(true);
-    const res = await request(app).delete('/alunos/1');
+    const res = await request(app).patch('/alunos/1/tornar-ex-aluno');
     expect(res.status).toBe(204);
   });
 
   it('retorna 404 para id inexistente', async () => {
     alunoRepo.inactivate.mockResolvedValue(false);
+    const res = await request(app).patch('/alunos/999999/tornar-ex-aluno');
+    expect(res.status).toBe(404);
+  });
+});
+
+describe('DELETE /alunos/:id', () => {
+  it('exclui o aluno permanentemente (hard delete) e retorna 204', async () => {
+    alunoRepo.hardDelete.mockResolvedValue(true);
+    usuarioRepo.remove.mockResolvedValue(true);
+    const res = await request(app).delete('/alunos/1');
+    expect(res.status).toBe(204);
+    expect(usuarioRepo.remove).toHaveBeenCalledWith(1);
+  });
+
+  it('retorna 404 para id inexistente', async () => {
+    alunoRepo.hardDelete.mockResolvedValue(false);
     const res = await request(app).delete('/alunos/999999');
     expect(res.status).toBe(404);
   });

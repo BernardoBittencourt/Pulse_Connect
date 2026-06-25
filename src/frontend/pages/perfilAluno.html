@@ -199,7 +199,10 @@
 
         <!-- RODAPÉ DE AÇÕES -->
         <div class="perfil-footer">
-          <button class="btn btn--outline" id="btnEditar">Editar Dados</button>
+          <div class="perfil-footer__group">
+            <button class="btn btn--outline" id="btnEditar">Editar Dados</button>
+            <button class="btn" id="btnTornarExAluno" style="background:var(--color-warning); color:var(--color-white);">Tornar Ex-Aluno</button>
+          </div>
           <button class="btn btn--danger" id="btnExcluir">Excluir Perfil</button>
         </div>
 
@@ -208,19 +211,36 @@
   </main>
 </div>
 
-<!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO -->
+<!-- MODAL DE CONFIRMAÇÃO: TORNAR EX-ALUNO (soft delete) -->
 <div class="modal" id="modalExclusao">
+  <div class="modal__content">
+    <div class="modal__icon" style="background: rgba(245,158,11,0.1);">
+      <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#F59E0B" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+    </div>
+    <h2>Tornar ex-aluno?</h2>
+    <p>Tem certeza que deseja tornar <strong id="nomeExcluir"></strong> ex-aluno? O registro será desativado, desvinculado de todos os programas e mentores, e o estágio de jornada passará a "Transformado".</p>
+    <div class="modal__actions">
+      <button class="btn btn--outline" id="btnCancelarExclusao">Cancelar</button>
+      <button class="btn" id="btnConfirmarExclusao" style="background:var(--color-warning); color:var(--color-white);">Sim, tornar ex-aluno</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE CONFIRMAÇÃO: EXCLUSÃO PERMANENTE (hard delete) -->
+<div class="modal" id="modalExclusaoPermanente">
   <div class="modal__content">
     <div class="modal__icon">
       <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#DC2626" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
     </div>
-    <h2>Excluir perfil?</h2>
-    <p>Tem certeza que deseja excluir o perfil de <strong id="nomeExcluir"></strong>? Esta ação desativará o registro da aluna na plataforma.</p>
+    <h2>Excluir perfil permanentemente?</h2>
+    <p>Esta ação é <strong>irreversível</strong> e apagará todos os dados de <strong id="nomeExcluirPermanente"></strong> do banco de dados, incluindo histórico, matrículas, avaliações e conquistas. Use esta opção apenas para corrigir um cadastro feito por engano.</p>
     <div class="modal__actions">
-      <button class="btn btn--outline" id="btnCancelarExclusao">Cancelar</button>
-      <button class="btn btn--danger" id="btnConfirmarExclusao">Sim, excluir</button>
+      <button class="btn btn--outline" id="btnCancelarExclusaoPermanente">Cancelar</button>
+      <button class="btn btn--danger" id="btnConfirmarExclusaoPermanente">Sim, excluir permanentemente</button>
     </div>
   </div>
 </div>

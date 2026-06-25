@@ -748,7 +748,7 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | ID   | Descrição                                                                                                                                                                                                         | RF associado |
 | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | RN01 | O sistema deve impedir o cadastro de dois alunos com o mesmo CPF                                                                                                                                                  | RF001        |
-| RN02 | A exclusão de um aluno não deve remover seus dados do banco. O registro deve ser marcado como inativo (exclusão lógica), preservando o histórico institucional                                                    | RF001        |
+| RN02 | A transição de um aluno para ex-aluno ("tornar ex-aluno") não remove seus dados do banco. O registro é marcado como inativo (exclusão lógica), o estágio de jornada passa a 'transformado' e os vínculos com programas (matrícula) e mentores (acompanha) são desfeitos, preservando o histórico institucional | RF001        |
 | RN03 | Todo registro de indicadores de acompanhamento deve estar obrigatoriamente vinculado a um programa ou evento previamente cadastrado                                                                               | RF002        |
 | RN04 | Uma atividade só pode ser registrada como entregue se a data informada for igual ou anterior à data atual                                                                                                         | RF003        |
 | RN05 | As edições de dados do aluno só podem ocorrer por meio dos formulários específicos de cada módulo, garantindo rastreabilidade do que foi alterado e em qual contexto                                              | RF004        |
@@ -763,6 +763,7 @@ Como funcionalidades complementares, o sistema permite que o Coordenador importe
 | RN14 | O Mentor só deve visualizar os perfis dos alunos formalmente vinculados a ele como mentorandos. Tentativas de acesso a perfis de outros alunos devem ser bloqueadas pelo back-end, independentemente da interface | RF013        |
 | RN15 | O acesso do Mentor a perfis de alunos é restrito a modo somente leitura. Operações de escrita (criação, edição ou exclusão de registros) são bloqueadas para este perfil                                          | RF013        |
 | RN16 | Observações qualitativas de mentorias não devem ser exibidas para o perfil Aluno em nenhuma circunstância, mesmo quando o aluno consultado for o próprio                                                          | RF013        |
+| RN17 | O coordenador pode excluir permanentemente do banco de dados um perfil de aluno cadastrado por engano (hard delete). Essa exclusão é irreversível e remove o registro e todos os dados vinculados (histórico, matrículas, avaliações, conquistas etc.), diferentemente da transição para ex-aluno (RN02), que preserva os dados | RF001        |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
@@ -4421,7 +4422,8 @@ A tabela a seguir resume os endpoints atualmente expostos pela aplicação. Os d
 | `/alunos/:id`                             | PUT    | Atualiza dados do aluno                                              | RF001                |
 | `/alunos/:id/portal`                      | GET    | Consulta dados cadastrais via Portal do Aluno (somente-leitura)     | RF005, RN09          |
 | `/alunos/:id/portal`                      | PUT    | Atualiza dados via Portal do Aluno                                   | RF005, RN09          |
-| `/alunos/:id`                             | DELETE | Inativa o aluno (exclusão lógica)                                    | RF001, RN02          |
+| `/alunos/:id/tornar-ex-aluno`             | PATCH  | Torna o aluno ex-aluno (exclusão lógica + desvínculo de programas/mentores) | RF001, RN02   |
+| `/alunos/:id`                             | DELETE | Exclui o aluno permanentemente do banco (hard delete)                | RF001, RN17          |
 | `/alunos/:id/entregas`                    | GET    | Lista entregas de atividades do aluno                                | RF003                |
 | `/alunos/:id/entregas`                    | POST   | Registra entrega de atividade                                        | RF003, RN04          |
 | `/alunos/:id/entregas/:id_atividade`      | PUT    | Atualiza entrega de atividade                                        | RF003, RN04          |
@@ -5603,7 +5605,8 @@ A tabela a seguir consolida a cobertura da **suíte determinística white-box** 
 | ID (white-box) | RN     | RF     | Endpoint / Service                              | Cenário verificado                                                    | RTM relacionado | Onde testado                              |
 | -------------- | ------ | ------ | ----------------------------------------------- | --------------------------------------------------------------------- | --------------- | ----------------------------------------- |
 | CT-W01 | RN01   | RF001  | `POST /usuarios` / `usuarioService.criarUsuario`| Cadastro impede CPF e e-mail duplicados                                | CT01 | `cenarios-409.test.ts`, `services-rn.service.test.ts` |
-| CT-W02 | RN02   | RF001  | `DELETE /alunos/:id` / `alunoService.deletarAluno`| Exclusão lógica (soft delete) via `inactivate`, preservando registro  | CT02 | `services-rn.service.test.ts`             |
+| CT-W02 | RN02   | RF001  | `PATCH /alunos/:id/tornar-ex-aluno` / `alunoService.tornarExAluno`| Exclusão lógica (soft delete) via `inactivate`, desvincula matrícula/acompanha, preservando registro  | CT02 | `services-rn.service.test.ts`             |
+| CT-W20 | RN17   | RF001  | `DELETE /alunos/:id` / `alunoService.excluirAlunoPermanentemente`| Exclusão física (hard delete) via `hardDelete`, remove também o `usuario` base | — | `services-rn.service.test.ts`             |
 | CT-W03 | RN03   | RF002  | `POST /indicadores` / `indicadorService`        | Indicador vinculado a programa existente                              | CT03 | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
 | CT-W04 | RN10   | RF002  | `POST /avaliacoes` / `avaliacaoService`         | Nota dentro da escala 1-5; rejeita 0, 6, -1, 100                      | CT04 | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
 | CT-W05 | RN04   | RF003  | `POST /alunos/:id/entregas` / `entregaService`  | Data de realização ≤ hoje; rejeita data futura                        | CT05 | `cenarios-400.test.ts`, `services-rn.service.test.ts` |
@@ -5635,13 +5638,13 @@ Os CTs abaixo foram selecionados por concentrarem as RNs centrais do projeto (RN
 - **RN coberta.** RN01 — "O sistema deve impedir o cadastro de dois alunos com o mesmo CPF".
 - **Caminho de falha.** CPF previamente existente → `ConflictError` → HTTP 409 (validado em `cenarios-409.test.ts`).
 
-##### CT02 — `DELETE /alunos/:id` (RN02, RF001) — exclusão lógica
+##### CT02 — `PATCH /alunos/:id/tornar-ex-aluno` (RN02, RF001) — exclusão lógica
 
-- **Arrange.** Mocka `alunoRepository.inactivate` para retornar `true` (registro encontrado e marcado como inativo). Nenhum método `remove` é exportado em `alunoRepository`, garantindo estruturalmente que não há caminho de hard delete.
-- **Act.** Chama `alunoService.deletarAluno(id)`.
-- **Assert.** Verifica que `inactivate` foi chamado exatamente uma vez com o id correto. A ausência da função `remove` no módulo é citada explicitamente nos comentários do teste como prova adicional do soft delete.
-- **Determinismo.** Apenas um mock síncrono de retorno booleano; sem rede, sem relógio, sem ordem.
-- **RN coberta.** RN02 — "A exclusão de um aluno não deve remover seus dados do banco; o registro deve ser marcado como inativo".
+- **Arrange.** Mocka `alunoRepository.inactivate` para retornar `true` (registro encontrado e marcado como inativo), e `matriculaRepository.removeByAluno`/`acompanhaRepository.removeByAlunoId` para confirmar o desvínculo de programas e mentores.
+- **Act.** Chama `alunoService.tornarExAluno(id)`.
+- **Assert.** Verifica que `inactivate` foi chamado exatamente uma vez com o id correto, seguido de `removeByAluno` e `removeByAlunoId` — provando soft delete com desvínculo, sem caminho de exclusão física nesta função (essa é responsabilidade de `excluirAlunoPermanentemente`, RN17).
+- **Determinismo.** Apenas mocks síncronos de retorno booleano/numérico; sem rede, sem relógio, sem ordem.
+- **RN coberta.** RN02 — "A transição de um aluno para ex-aluno não remove seus dados do banco; o registro é marcado como inativo e desvinculado de programas/mentores".
 - **Caminho de falha.** `inactivate` retornando `false` (id inexistente) → `NotFoundError` → HTTP 404 (validado em `cenarios-404.test.ts`).
 
 ##### CT04 — `POST /avaliacoes` (RN10, RF002) — escala 1-5

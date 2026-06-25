@@ -164,6 +164,14 @@ describe('matriculaRepository', () => {
   it('create', () => testaCria(() => matriculaRepo.create(createData), item));
   it('update', () => testaAtualiza(() => matriculaRepo.update(1, 1, {}), item));
   it('remove', () => testaRemove(() => matriculaRepo.remove(1, 1)));
+  it('removeByAluno', async () => {
+    supabase.__setResult({ data: null, error: dbErr });
+    await expect(matriculaRepo.removeByAluno(1)).rejects.toThrow();
+    supabase.__setResult({ data: null, error: null, count: 0 });
+    await expect(matriculaRepo.removeByAluno(1)).resolves.toBe(0);
+    supabase.__setResult({ data: null, error: null, count: 2 });
+    await expect(matriculaRepo.removeByAluno(1)).resolves.toBe(2);
+  });
 });
 
 // ── participaEventoRepository ─────────────────────────────────────────────────
@@ -360,6 +368,15 @@ describe('acompanhaRepository', () => {
     expect(result).toHaveLength(1);
     expect(result[0].nome).toBe('A');
   });
+
+  it('removeByAlunoId', async () => {
+    supabase.__setResult({ data: null, error: dbErr });
+    await expect(acompanhaRepo.removeByAlunoId(1)).rejects.toThrow();
+    supabase.__setResult({ data: null, error: null, count: 0 });
+    await expect(acompanhaRepo.removeByAlunoId(1)).resolves.toBe(0);
+    supabase.__setResult({ data: null, error: null, count: 1 });
+    await expect(acompanhaRepo.removeByAlunoId(1)).resolves.toBe(1);
+  });
 });
 
 // ── eventoRepository ──────────────────────────────────────────────────────────
@@ -457,6 +474,8 @@ describe('alunoRepository', () => {
     supabase.__setResult({ data: { ativo: false }, error: null });
     await expect(alunoRepo.inactivate(1)).resolves.toBe(true);
   });
+
+  it('hardDelete', () => testaRemove(() => alunoRepo.hardDelete(1)));
 
   it('findPerfilById — error e null', async () => {
     supabase.__setResult({ data: null, error: otherErr });

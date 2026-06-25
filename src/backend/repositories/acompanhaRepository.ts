@@ -124,6 +124,21 @@ export async function findByAlunoId(idAluno: number): Promise<Acompanha[]> {
 }
 
 /**
+ * DELETE FROM acompanha WHERE id_aluno = ?.
+ * Remove todos os vínculos de mentoria do aluno — usado ao torná-lo ex-aluno,
+ * já que cada vínculo referencia um programa do qual o aluno deixou de fazer parte.
+ * Retorna a quantidade de vínculos removidos.
+ */
+export async function removeByAlunoId(idAluno: number): Promise<number> {
+  const { error, count } = await supabase
+    .from("acompanha")
+    .delete({ count: "exact" })
+    .eq("id_aluno", idAluno);
+  if (error) throw error;
+  return count ?? 0;
+}
+
+/**
  * SELECT acompanha JOIN aluno!inner JOIN usuario!inner(nome, email) JOIN programa!inner(titulo)
  * WHERE id_mentor = ? ORDER BY id_aluno.
  * Usa INNER JOIN (!) para garantir que só retorna vínculos com aluno e programa cadastrados.

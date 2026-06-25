@@ -230,6 +230,12 @@
     gap: 12px;
   }
 
+  .perfil-footer__group {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
   .perfil-footer .btn {
     width: 100%;
   }
@@ -323,6 +329,12 @@
   align-items: center;
   gap: 12px;
   margin-top: 8px;
+}
+
+.perfil-footer__group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .perfil-footer .btn {

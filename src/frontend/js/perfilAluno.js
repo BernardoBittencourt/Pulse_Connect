@@ -371,6 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("perfilObservacoes").textContent =
       aluna.observacoes;
     document.getElementById("nomeExcluir").textContent = aluna.nome;
+    document.getElementById("nomeExcluirPermanente").textContent = aluna.nome;
 
     if (aluna.foto_url) {
       const img = document.getElementById("perfilFoto");
@@ -813,42 +814,79 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const modal              = document.getElementById('modalExclusao');
+  const modalPermanente    = document.getElementById('modalExclusaoPermanente');
   const modalFeedback      = document.getElementById('modalFeedbackExclusao');
-  const btnExcluir         = document.getElementById('btnExcluir');
+  const btnTornarExAluno   = document.getElementById('btnTornarExAluno');
   const btnCancelar        = document.getElementById('btnCancelarExclusao');
   const btnConfirmar       = document.getElementById('btnConfirmarExclusao');
+  const btnExcluir         = document.getElementById('btnExcluir');
+  const btnCancelarPermanente  = document.getElementById('btnCancelarExclusaoPermanente');
+  const btnConfirmarPermanente = document.getElementById('btnConfirmarExclusaoPermanente');
 
-  // Abre e fecha o modal de confirmação de exclusão (soft delete)
-  btnExcluir.addEventListener('click', function () { modal.classList.add('aberto'); });
+  // Abre e fecha o modal de confirmação de "Tornar Ex-Aluno" (soft delete)
+  btnTornarExAluno.addEventListener('click', function () { modal.classList.add('aberto'); });
   btnCancelar.addEventListener('click', function () { modal.classList.remove('aberto'); });
 
-  // Executa o soft delete via DELETE /alunos/:id e exibe o modal de feedback com o resultado
+  // Executa a transição para ex-aluno via PATCH /alunos/:id/tornar-ex-aluno e exibe o feedback
   btnConfirmar.addEventListener('click', async function () {
-    btnConfirmar.textContent = 'Desativando...';
+    btnConfirmar.textContent = 'Processando...';
     btnConfirmar.disabled = true;
 
     try {
-      const response = await fetch("/alunos/" + alunoId, { method: "DELETE" });
+      const response = await fetch("/alunos/" + alunoId + "/tornar-ex-aluno", { method: "PATCH" });
       if (!response.ok) throw new Error("Erro " + response.status);
 
       modal.classList.remove("aberto");
       mostrarFeedbackExclusao(
         "sucesso",
-        "Perfil desativado!",
-        "O perfil de " +
-          aluna.nome +
-          " foi desativado com sucesso na plataforma.",
+        "Aluno tornou-se ex-aluno!",
+        aluna.nome +
+          " foi desvinculado(a) de todos os programas e mentores e agora está na lista de ex-alunos.",
       );
     } catch (error) {
       console.error(error);
       modal.classList.remove("aberto");
       mostrarFeedbackExclusao(
         "erro",
-        "Falha na exclusão",
-        "Não foi possível desativar o perfil. Tente novamente ou contate o suporte.",
+        "Falha na operação",
+        "Não foi possível tornar o aluno ex-aluno. Tente novamente ou contate o suporte.",
       );
       btnConfirmar.disabled = false;
-      btnConfirmar.textContent = "Sim, excluir";
+      btnConfirmar.textContent = "Sim, tornar ex-aluno";
+    }
+  });
+
+  // Abre e fecha o modal de confirmação de exclusão permanente (hard delete)
+  btnExcluir.addEventListener('click', function () { modalPermanente.classList.add('aberto'); });
+  btnCancelarPermanente.addEventListener('click', function () { modalPermanente.classList.remove('aberto'); });
+
+  // Executa o delete real via DELETE /alunos/:id e exibe o modal de feedback com o resultado
+  btnConfirmarPermanente.addEventListener('click', async function () {
+    btnConfirmarPermanente.textContent = 'Excluindo...';
+    btnConfirmarPermanente.disabled = true;
+
+    try {
+      const response = await fetch("/alunos/" + alunoId, { method: "DELETE" });
+      if (!response.ok) throw new Error("Erro " + response.status);
+
+      modalPermanente.classList.remove("aberto");
+      mostrarFeedbackExclusao(
+        "sucesso",
+        "Perfil excluído!",
+        "O perfil de " +
+          aluna.nome +
+          " foi excluído permanentemente do banco de dados.",
+      );
+    } catch (error) {
+      console.error(error);
+      modalPermanente.classList.remove("aberto");
+      mostrarFeedbackExclusao(
+        "erro",
+        "Falha na exclusão",
+        "Não foi possível excluir o perfil. Tente novamente ou contate o suporte.",
+      );
+      btnConfirmarPermanente.disabled = false;
+      btnConfirmarPermanente.textContent = "Sim, excluir permanentemente";
     }
   });
 
