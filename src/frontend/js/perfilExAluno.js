@@ -1,3 +1,17 @@
+function mascararTelefoneEx(valor) {
+  var d = String(valor || '').replace(/\D/g, '').substring(0, 11);
+  if (d.length === 0) return '';
+  if (d.length <= 2)  return '(' + d;
+  if (d.length <= 6)  return '(' + d.slice(0,2) + ') ' + d.slice(2);
+  if (d.length <= 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
+  return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+}
+
+function telefoneExValido(val) {
+  var d = String(val || '').replace(/\D/g, '');
+  return d.length === 0 || d.length === 11;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 
   // ID do ex-aluno logado (gravado no login); sem ID não há como buscar dados reais
@@ -103,10 +117,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
     setInput('exNome', 'editNome', exAluno.nome, 'text');
     setInput('exEmail', 'editEmail', exAluno.email, 'email');
-    setInput('exTelefone', 'editTelefone', exAluno.telefone, 'tel');
+    setInput('exTelefone', 'editTelefone', mascararTelefoneEx(exAluno.telefone), 'tel');
     setInput('exCargo', 'editCargo', exAluno.cargo_atual, 'text');
     setInput('exEmpresa', 'editEmpresa', exAluno.empresa_atual, 'text');
     setInput('exArea', 'editArea', exAluno.area_interesse, 'text');
+
+    var nomeEl = document.getElementById('editNome');
+    if (nomeEl) {
+      nomeEl.addEventListener('input', function () {
+        this.value = this.value
+          .replace(/[0-9]/g, '')
+          .replace(/(^|\s)(\S)/g, function (m, sp, c) { return sp + c.toUpperCase(); });
+      });
+    }
+
+    var telEl = document.getElementById('editTelefone');
+    if (telEl) {
+      telEl.setAttribute('maxlength', '15');
+      telEl.addEventListener('input', function () {
+        this.value = mascararTelefoneEx(this.value);
+      });
+      telEl.addEventListener('blur', function () {
+        if (!telefoneExValido(this.value)) {
+          erro('Telefone incompleto. Use (XX) XXXXX-XXXX.');
+        }
+      });
+    }
 
     const sel = exAluno.disponibilidade_mentoria === 'Sim' ? 'Sim' : 'Não';
     document.getElementById('exMentoria').innerHTML =
@@ -116,6 +152,12 @@ document.addEventListener('DOMContentLoaded', function () {
       '</select>';
 
     // data_formatura permanece somente leitura (dado institucional)
+
+    var btnEf = document.getElementById('btnEditarFoto');
+    if (btnEf) btnEf.style.display = '';
+    var fotoEl = document.getElementById('perfilFoto');
+    var btnRf = document.getElementById('btnRemoverFoto');
+    if (btnRf && fotoEl && !fotoEl.src.includes('avatar')) btnRf.style.display = '';
   }
 
   // Valida, envia via PUT /alunos/:id/portal e salva no cache local ao concluir
@@ -132,6 +174,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!dados.nome) { erro('O nome é obrigatório.'); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email)) { erro('Informe um e-mail válido.'); return; }
+    if (!telefoneExValido(dados.telefone)) { erro('Telefone incompleto. Use (XX) XXXXX-XXXX.'); return; }
 
     btnEditar.disabled = true;
     btnEditar.textContent = 'Salvando...';
@@ -147,6 +190,10 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function (resp) {
         modoEdicao = false;
         btnEditar.textContent = 'Editar Perfil';
+        var btnEf = document.getElementById('btnEditarFoto');
+        if (btnEf) btnEf.style.display = 'none';
+        var btnRf = document.getElementById('btnRemoverFoto');
+        if (btnRf) btnRf.style.display = 'none';
         if (resp.ok) {
           // Guarda os campos profissionais no cache local como fallback antes da migration
           salvarCache({
@@ -166,6 +213,10 @@ document.addEventListener('DOMContentLoaded', function () {
       .catch(function () {
         modoEdicao = false;
         btnEditar.textContent = 'Editar Perfil';
+        var btnEf = document.getElementById('btnEditarFoto');
+        if (btnEf) btnEf.style.display = 'none';
+        var btnRf = document.getElementById('btnRemoverFoto');
+        if (btnRf) btnRf.style.display = 'none';
         preencherDados();
         erro('Erro de conexão com o servidor.');
       })
@@ -290,7 +341,7 @@ function limparFotoExAluno() {
 
   const idAluno = localStorage.getItem('idAluno');
   const feedback = document.getElementById('feedbackPerfil');
-  const avatarPadrao = '../assets/images/avatar.png';
+  const avatarPadrao = '/assets/images/avatar.png';
 
   localStorage.removeItem('fotoUsuario');
   document.querySelectorAll('.sidebar__avatar, #perfilFoto').forEach(function (img) {

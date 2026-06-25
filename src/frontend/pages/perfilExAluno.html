@@ -57,8 +57,8 @@
           <aside class="perfil-identity">
             <div class="perfil-card__foto-container">
               <img src="../assets/avatar.png" class="perfil-card__foto" id="perfilFoto" alt="Foto do ex-aluno">
-              <button class="btn-foto" type="button" onclick="document.getElementById('inputFoto').click()">Editar Foto</button>
-              <button class="btn-foto btn-foto--danger" type="button" id="btnRemoverFoto" onclick="limparFotoExAluno()">Remover Foto</button>
+              <button class="btn-foto" type="button" id="btnEditarFoto" onclick="document.getElementById('inputFoto').click()" style="display:none;">Editar Foto</button>
+              <button class="btn-foto btn-foto--danger" type="button" id="btnRemoverFoto" onclick="limparFotoExAluno()" style="display:none;">Remover Foto</button>
               <input type="file" id="inputFoto" accept="image/*" style="display:none;" onchange="previewFoto(this)">
             </div>
           </aside>
