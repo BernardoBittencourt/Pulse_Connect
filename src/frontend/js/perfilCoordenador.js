@@ -5,6 +5,22 @@ function sanitize(str) {
   return el.innerHTML;
 }
 
+// Formata telefone no padrão (XX) XXXXX-XXXX conforme o usuário digita
+function mascararTelefoneCoordenador(valor) {
+  var d = String(valor || '').replace(/\D/g, '').substring(0, 11);
+  if (d.length === 0) return '';
+  if (d.length <= 2)  return '(' + d;
+  if (d.length <= 6)  return '(' + d.slice(0,2) + ') ' + d.slice(2);
+  if (d.length <= 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
+  return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+}
+
+// Valida telefone: aceita vazio ou 11 dígitos completos
+function telefoneCoordenadorValido(val) {
+  var d = String(val || '').replace(/\D/g, '');
+  return d.length === 0 || d.length === 11;
+}
+
 document.addEventListener('DOMContentLoaded', function() {
 
   // ── Auth guard ──────────────────────────────────────────────────────────
@@ -297,7 +313,7 @@ function previewFotoCoord(input) {
 // persiste a remoção no banco (foto_url = null) via PUT /usuarios/:id.
 function limparFotoCoord() {
   localStorage.removeItem('fotoCoord');
-  aplicarFotoCoord('/assets/avatar.png');
+  aplicarFotoCoord('../assets/avatar.png');
   const btnRemover = document.getElementById('btnRemoverFoto');
   if (btnRemover) btnRemover.style.display = 'none';
 
