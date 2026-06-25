@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', function () {
   let todosEventos = [];
   let tipoAluno = 'mentoria';
 
-  const sessao   = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
-  const idAluno  = sessao ? String(sessao.id_usuario) : null;
+  const sessao  = Auth.getUsuario();
+  const idAluno = sessao ? String(sessao.id_usuario) : null;
 
   const tituloMesEl    = document.getElementById('tituloMes');
   const calendarioGrid = document.getElementById('calendarioGrid');
@@ -28,6 +28,39 @@ document.addEventListener('DOMContentLoaded', function () {
     aula:      { bg: 'rgba(0,56,112,0.09)',    border: 'rgba(0,56,112,0.25)',   texto: 'var(--color-primary)', rotulo: 'Aula' },
     atividade: { bg: 'rgba(245,158,11,0.12)',  border: 'rgba(245,158,11,0.3)', texto: 'var(--color-warning)', rotulo: 'Atividade' },
   };
+
+  // Tooltip flutuante para exibir detalhes completos dos eventos
+  const tooltip = document.createElement('div');
+  tooltip.className = 'evento-tooltip';
+  document.body.appendChild(tooltip);
+
+  calendarioGrid.addEventListener('mouseover', function (e) {
+    const cel = e.target.closest('.calendario-celula--evento');
+    if (!cel || !cel.dataset.eventos) { tooltip.classList.remove('visivel'); return; }
+    const evs = JSON.parse(cel.dataset.eventos);
+    tooltip.innerHTML = evs.map(function (ev) {
+      const cor = TIPOS[ev.tipo] || TIPOS.evento;
+      const detalhe = ev.subtitulo || ev.nome || '';
+      return '<div class="evento-tooltip__item">'
+        + '<span class="evento-tooltip__tipo" style="color:' + cor.texto + '">' + cor.rotulo + '</span>'
+        + (detalhe ? '<span class="evento-tooltip__nome">' + esc(detalhe) + '</span>' : '')
+        + '</div>';
+    }).join('');
+    tooltip.classList.add('visivel');
+  });
+
+  calendarioGrid.addEventListener('mousemove', function (e) {
+    const x = e.clientX + 14;
+    const y = e.clientY + 14;
+    const w = tooltip.offsetWidth;
+    const h = tooltip.offsetHeight;
+    tooltip.style.left = (x + w > window.innerWidth  ? e.clientX - w - 6 : x) + 'px';
+    tooltip.style.top  = (y + h > window.innerHeight ? e.clientY - h - 6 : y) + 'px';
+  });
+
+  calendarioGrid.addEventListener('mouseleave', function () {
+    tooltip.classList.remove('visivel');
+  });
 
   function eventosNoDia(dia) {
     return todosEventos.filter(function (ev) {
@@ -70,6 +103,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const evs = eventosNoDia(celula.dia);
         if (evs.length > 0) {
           div.classList.add('calendario-celula--evento');
+          div.dataset.eventos = JSON.stringify(evs);
           const primeiroCor = TIPOS[evs[0].tipo] || TIPOS.evento;
           div.style.background   = primeiroCor.bg;
           div.style.borderColor  = primeiroCor.border;
