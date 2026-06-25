@@ -1,5 +1,10 @@
 /* Listagem de oportunidades do coordenador — reaproveita .oport-card e .toolbar/.search-box */
 
+/* Restaura o border-radius padrão do avatar (oportunidades.css aumenta para radius-lg para o ex-aluno) */
+.sidebar__avatar {
+  border-radius: var(--radius-md);
+}
+
 #listaOportunidadesCoord.oport-grid {
   margin-left: 48px;
   margin-right: 48px;
