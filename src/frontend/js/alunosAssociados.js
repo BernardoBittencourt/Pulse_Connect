@@ -26,6 +26,19 @@ document.addEventListener('DOMContentLoaded', function () {
   const sidebarNome = document.getElementById('sidebarNome');
   if (sidebarNome) sidebarNome.textContent = nomeMentor;
 
+  (function () {
+    var foto = localStorage.getItem('fotoMentor');
+    var el = document.getElementById('sidebarAvatar');
+    if (foto && el) el.src = foto;
+    Auth.fetch('/usuarios/' + sessao.id_usuario)
+      .then(function (dados) {
+        if (dados && dados.foto_url) {
+          if (el) el.src = dados.foto_url;
+          try { localStorage.setItem('fotoMentor', dados.foto_url); } catch (e) {}
+        }
+      }).catch(function () {});
+  })();
+
   // Busca os alunos vinculados ao mentor logado via GET /mentores/:id/mentorandos
   async function carregarAlunos() {
     contadorEl.textContent = 'Carregando alunos...';
