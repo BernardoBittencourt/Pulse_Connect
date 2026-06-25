@@ -14,7 +14,7 @@
   <aside class="sidebar">
     <div class="sidebar__top">
       <a href="perfilMentor.html" class="sidebar__avatar-link sidebar__avatar-link--ativo" aria-label="Meu Perfil (página atual)" aria-current="page">
-        <img src="../assets/images/avatar.png" class="sidebar__avatar" id="sidebarAvatar" alt="Meu Perfil">
+        <img src="../assets/avatar.png" class="sidebar__avatar" id="sidebarAvatar" alt="Meu Perfil">
         <span class="sidebar__avatar-hint">Meu Perfil</span>
       </a>
       <nav class="sidebar__nav">
@@ -109,25 +109,24 @@
         </div>
       </section>
 
-      <!-- HISTORICO DE MENTORIAS -->
+      <!-- ALUNOS ACOMPANHADOS -->
       <section class="perfil-card perfil-card--historico">
         <div class="registration-section-header registration-section-header--green">
-          <span>Historico de Mentorias</span>
+          <span>Alunos Acompanhados</span>
         </div>
         <p class="historico-descricao">
-          Mentorias realizadas e agendadas. Esses dados correspondem ao historico exibido no perfil de cada aluno associado.
+          Alunos vinculados a voce pela tabela de acompanhamento. Clique no nome para ver o historico completo.
         </p>
         <div class="tabela-wrapper">
           <table class="tabela-mentor">
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Aluno</th>
-                <th>Tema</th>
-                <th>Status</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Programa</th>
               </tr>
             </thead>
-            <tbody id="tabelaHistoricoMentorias">
+            <tbody id="tabelaMentorandos">
               <!-- Preenchido pelo JS -->
             </tbody>
           </table>

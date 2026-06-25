@@ -215,8 +215,82 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  // ========================================================================
+  // ENCONTROS DO PROGRAMA
+  // Busca matriculas do aluno, cursos, aulas e frequencia para montar
+  // a tabela de encontros com status de presenca.
+  // ========================================================================
+  async function carregarEncontros() {
+    const tbody = document.getElementById('listaEncontros');
+    try {
+      // 1) Matriculas do aluno → programas
+      const matriculas = await Auth.fetch('/matriculas/aluno/' + idAluno) || [];
+      if (matriculas.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="historico-vazio">Nenhuma matricula encontrada.</td></tr>';
+        return;
+      }
+
+      // 2) Frequencia do aluno (mapa id_aula → status)
+      let freqMap = {};
+      try {
+        const freq = await Auth.fetch('/frequencia?id_aluno=' + idAluno) || [];
+        freq.forEach(function (r) { freqMap[r.id_aula] = r.status; });
+      } catch (e) { /* tabela pode nao existir ainda */ }
+
+      // 3) Para cada programa, buscar cursos e aulas
+      const linhas = [];
+      for (let i = 0; i < matriculas.length; i++) {
+        const idProg = matriculas[i].id_programa;
+        if (!idProg) continue;
+        try {
+          const cursos = await Auth.fetch('/programas/' + idProg + '/cursos') || [];
+          for (let c = 0; c < cursos.length; c++) {
+            try {
+              const aulas = await Auth.fetch('/cursos/' + cursos[c].id_curso + '/aulas') || [];
+              aulas.forEach(function (a) {
+                const status = freqMap[a.id_aula] || freqMap[a.id] || '—';
+                linhas.push({
+                  data: a.data_aula || '',
+                  curso: cursos[c].titulo || cursos[c].nome || 'Curso',
+                  aula: (a.numero ? 'Aula ' + a.numero : '') + (a.titulo ? ' — ' + a.titulo : ''),
+                  status: status,
+                });
+              });
+            } catch (e) {}
+          }
+        } catch (e) {}
+      }
+
+      if (linhas.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="historico-vazio">Nenhum encontro registrado.</td></tr>';
+        return;
+      }
+
+      // Ordena por data
+      linhas.sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
+
+      tbody.innerHTML = linhas.map(function (l) {
+        const dataStr = l.data ? new Date(l.data).toLocaleDateString('pt-BR') : '—';
+        const badgeClass = l.status === 'presente' ? 'badge--ativo' : (l.status === 'ausente' ? 'badge--inativo' : '');
+        const statusLabel = l.status === 'presente' ? 'Presente' : (l.status === 'ausente' ? 'Ausente' : '—');
+
+        return '<tr>' +
+          '<td>' + dataStr + '</td>' +
+          '<td>' + sanitize(l.curso) + '</td>' +
+          '<td>' + sanitize(l.aula) + '</td>' +
+          '<td>' + (badgeClass ? '<span class="badge ' + badgeClass + '">' + statusLabel + '</span>' : statusLabel) + '</td>' +
+          '</tr>';
+      }).join('');
+
+    } catch (err) {
+      console.error('Erro ao carregar encontros:', err);
+      tbody.innerHTML = '<tr><td colspan="4" class="historico-vazio">Nao foi possivel carregar os encontros.</td></tr>';
+    }
+  }
+
   carregarDadosAluno();
   carregarHistorico();
+  carregarEncontros();
 
 });
 

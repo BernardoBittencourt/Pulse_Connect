@@ -80,8 +80,12 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('mentorNome').innerHTML            = inp('text', 'editNome',            mentorDados.nome);
     document.getElementById('mentorEmail').innerHTML           = inp('email', 'editEmail',          mentorDados.email);
     document.getElementById('mentorEspecialidade').innerHTML   = inp('text', 'editEspecialidade',   naoInfo(mentorDados.especialidade));
-    document.getElementById('mentorTipoVinculo').innerHTML     = inp('text', 'editTipoVinculo',    naoInfo(mentorDados.tipo_vinculo));
-    document.getElementById('mentorDisponibilidade').innerHTML = inp('text', 'editDisponibilidade', naoInfo(mentorDados.disponibilidade));
+    document.getElementById('mentorTipoVinculo').innerHTML     = sel('editTipoVinculo',
+      [['interno','Interno'],['externo','Externo'],['voluntario','Voluntário']],
+      naoInfo(mentorDados.tipo_vinculo));
+    document.getElementById('mentorDisponibilidade').innerHTML = sel('editDisponibilidade',
+      [['disponivel','Disponível'],['indisponivel','Indisponível'],['manha','Manhã']],
+      naoInfo(mentorDados.disponibilidade));
 
     var nomeEl = document.getElementById('editNome');
     if (nomeEl) {
@@ -102,6 +106,17 @@ document.addEventListener('DOMContentLoaded', function () {
   // Gera a string HTML de um input generico para uso no modo de edicao
   function inp(type, id, value) {
     return '<input type="' + type + '" id="' + id + '" value="' + esc(value) + '" class="form-input-edit">';
+  }
+
+  // Gera a string HTML de um select para campos com opcoes fixas
+  function sel(id, opcoes, valorAtual) {
+    var html = '<select id="' + id + '" class="form-input-edit">';
+    opcoes.forEach(function (op) {
+      var selected = (op[0] === valorAtual) ? ' selected' : '';
+      html += '<option value="' + esc(op[0]) + '"' + selected + '>' + esc(op[1]) + '</option>';
+    });
+    html += '</select>';
+    return html;
   }
 
   // Escapa aspas duplas para uso seguro em atributos HTML
@@ -161,61 +176,46 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ========================================================================
-  // HISTORICO DE MENTORIAS
-  // Usa o mesmo endpoint GET /mentores/:id/mentorias que a homepage do mentor.
-  // Esse endpoint busca da tabela `mentoria` via `realiza` (tabela de juncao mentor↔mentoria)
-  // e inclui nome_aluno e id_aluno via `participa_mentoria` (tabela de juncao aluno↔mentoria).
-  //
-  // Os dados exibidos aqui sao a MESMA FONTE usada pela tela dadosAluno.js
-  // (que usa GET /mentorias?id_aluno=:id, buscando da mesma tabela `mentoria`
-  // via `participa_mentoria`). Ambas as queries convergem para os mesmos registros
-  // em `mentoria`, garantindo correspondencia entre o historico do mentor e do aluno.
+  // ALUNOS ACOMPANHADOS
+  // Usa GET /mentores/:id/mentorandos que busca da tabela `acompanha`
+  // (juncao mentor↔aluno). Retorna todos os alunos vinculados ao mentor,
+  // independente de terem sessao de mentoria agendada.
   // ========================================================================
-  async function carregarHistoricoMentorias() {
-    const tbody = document.getElementById('tabelaHistoricoMentorias');
+  async function carregarMentorandos() {
+    const tbody = document.getElementById('tabelaMentorandos');
 
     try {
-      const mentorias = await Auth.fetch('/mentores/' + idUsuario + '/mentorias');
+      const alunos = await Auth.fetch('/mentores/' + idUsuario + '/mentorandos');
 
-      if (!mentorias || mentorias.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:28px; color:var(--color-text-support); font-size:13px;">Nenhuma mentoria registrada ainda.</td></tr>';
+      if (!alunos || alunos.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:28px; color:var(--color-text-support); font-size:13px;">Nenhum aluno vinculado ainda.</td></tr>';
         return;
       }
 
-      const hoje = new Date();
-      hoje.setHours(0, 0, 0, 0);
+      tbody.innerHTML = alunos.map(function (a) {
+        const nome = sanitize(a.nome || 'Aluno');
+        const email = sanitize(a.email || '—');
+        const programa = sanitize(a.id_programa ? 'Programa ' + a.id_programa : '—');
 
-      tbody.innerHTML = mentorias.map(function (m) {
-        const dataObj = new Date(m.data);
-        const dataStr = dataObj.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-        const nomeAluno = sanitize(m.nome_aluno || 'Aluno nao identificado');
-        const tema = sanitize(m.tema || '—');
-        const realizada = dataObj <= hoje;
-        const statusLabel = realizada ? 'Realizada' : 'Agendada';
-        const badgeClass = realizada ? 'badge--ativo' : 'badge--agendado';
-
-        // Link para dadosAluno.html permite ao mentor navegar ao perfil do aluno
-        // e ver o MESMO historico de mentorias (cruzamento de dados garantido pela fonte unica)
-        const linkAluno = m.id_aluno
-          ? '<a href="dadosAluno.html?id=' + m.id_aluno + '" class="nome-link">' + nomeAluno + '</a>'
-          : nomeAluno;
+        const linkAluno = a.id_usuario
+          ? '<a href="dadosAluno.html?id=' + a.id_usuario + '" class="nome-link">' + nome + '</a>'
+          : nome;
 
         return '<tr>' +
-          '<td>' + dataStr + '</td>' +
           '<td>' + linkAluno + '</td>' +
-          '<td>' + tema + '</td>' +
-          '<td><span class="badge ' + badgeClass + '">' + statusLabel + '</span></td>' +
+          '<td>' + email + '</td>' +
+          '<td>' + programa + '</td>' +
           '</tr>';
       }).join('');
 
     } catch (err) {
-      console.error('Erro ao carregar historico de mentorias:', err);
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:28px; color:var(--color-text-support); font-size:13px;">Nao foi possivel carregar o historico.</td></tr>';
+      console.error('Erro ao carregar mentorandos:', err);
+      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:28px; color:var(--color-text-support); font-size:13px;">Nao foi possivel carregar os alunos.</td></tr>';
     }
   }
 
   carregarPerfil();
-  carregarHistoricoMentorias();
+  carregarMentorandos();
 
 });
 
@@ -270,7 +270,7 @@ function previewFotoMentor(input) {
 
 // Remove a foto do mentor, restaura o avatar padrao e persiste a remocao no banco
 function limparFotoMentor() {
-  aplicarFotoMentor('/assets/images/avatar.png');
+  aplicarFotoMentor('../assets/avatar.png');
   var btnRemover = document.getElementById('btnRemoverFoto');
   if (btnRemover) btnRemover.style.display = 'none';
 
