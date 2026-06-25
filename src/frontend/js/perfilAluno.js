@@ -24,6 +24,48 @@ document.addEventListener("DOMContentLoaded", function () {
   let fotoAlterada = false;
   let novaFotoBase64 = undefined; // undefined = não tocada; null = removida; string = nova foto
 
+  const hojeIso = new Date().toISOString().split('T')[0];
+
+  function validarDataNasc(valor) {
+    if (!valor) return '';
+    const d = new Date(valor + 'T12:00:00');
+    const hoje = new Date();
+    if (d > hoje) return 'A data de nascimento não pode ser futura.';
+    if (d.getFullYear() < 1900) return 'Ano de nascimento impossível (anterior a 1900).';
+    let idade = hoje.getFullYear() - d.getFullYear();
+    const m = hoje.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && hoje.getDate() < d.getDate())) idade--;
+    if (idade < 15) return 'O aluno deve ter no mínimo 15 anos.';
+    if (idade >= 26) return 'O aluno deve ter menos de 26 anos.';
+    return '';
+  }
+
+  function validarDataIng(valor) {
+    if (!valor) return '';
+    const d = new Date(valor + 'T12:00:00');
+    const hoje = new Date();
+    if (d > hoje) return 'A data de ingresso não pode ser futura.';
+    if (d.getFullYear() < 2022) return 'A data de ingresso não pode ser anterior a 2022.';
+    return '';
+  }
+
+  function aplicarErroEdit(campo, erroEl, mensagem) {
+    if (!campo || !erroEl) return;
+    const wrapper = campo.closest('.date-picker-wrapper');
+    const trigger = wrapper && wrapper.querySelector('.date-picker-trigger');
+    if (mensagem) {
+      campo.classList.add('input--erro');
+      if (trigger) trigger.classList.add('date-picker-trigger--erro');
+      erroEl.textContent = mensagem;
+      erroEl.classList.add('visivel');
+    } else {
+      campo.classList.remove('input--erro');
+      if (trigger) trigger.classList.remove('date-picker-trigger--erro');
+      erroEl.textContent = '';
+      erroEl.classList.remove('visivel');
+    }
+  }
+
   // Busca o perfil completo do aluno, suas frequências e sua matrícula atual em paralelo via API
   async function carregarPerfil() {
     try {
@@ -366,7 +408,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("perfilTelefone").innerHTML =
       `<input type="text" id="editTelefone" value="${aluna.telefone}" class="form-input-edit">`;
     document.getElementById("perfilDataNascimento").innerHTML =
-      `<input type="date" id="editDataNascimento" value="${aluna.dataNascimento ? aluna.dataNascimento.split("T")[0] : ""}" max="${new Date().toISOString().split("T")[0]}" class="form-input-edit">`;
+      `<input type="date" id="editDataNascimento" value="${aluna.dataNascimento ? aluna.dataNascimento.split("T")[0] : ""}" min="1900-01-01" max="${hojeIso}" class="form-input-edit"><small class="campo-erro" id="erroDatNascEdit"></small>`;
     document.getElementById("perfilCidade").innerHTML =
       `<input type="text" id="editCidade" value="${aluna.cidade}" class="form-input-edit">`;
     document.getElementById("perfilEstado").innerHTML =
@@ -388,7 +430,7 @@ document.addEventListener("DOMContentLoaded", function () {
     carregarProgramasParaEdicao();
 
     document.getElementById("perfilDataIngresso").innerHTML =
-      `<input type="date" id="editDataIngresso" value="${aluna.dataIngresso ? aluna.dataIngresso.split("T")[0] : ""}" max="${new Date().toISOString().split("T")[0]}" class="form-input-edit">`;
+      `<input type="date" id="editDataIngresso" value="${aluna.dataIngresso ? aluna.dataIngresso.split("T")[0] : ""}" min="2022-01-01" max="${hojeIso}" class="form-input-edit"><small class="campo-erro" id="erroDataIngressoEdit"></small><small class="campo-hint">A data de ingresso deve ser a partir de 01/01/2022.</small>`;
     document.getElementById("perfilEscolaridade").innerHTML =
       `<input type="text" id="editEscolaridade" value="${aluna.escolaridade}" class="form-input-edit">`;
     document.getElementById("perfilStatusProfissional").innerHTML =
@@ -403,6 +445,32 @@ document.addEventListener("DOMContentLoaded", function () {
       cardMentor.innerHTML =
         '<select id="editMentor" class="form-input-edit combo-busca" style="width:100%;"><option value="">Carregando mentores...</option></select>';
       carregarMentoresParaEdicao();
+    }
+
+    // Validação em tempo real nos campos de data
+    const editDatNasc = document.getElementById('editDataNascimento');
+    const editDatIng  = document.getElementById('editDataIngresso');
+    const erroDatNascEdit    = document.getElementById('erroDatNascEdit');
+    const erroDataIngressoEdit = document.getElementById('erroDataIngressoEdit');
+    if (editDatNasc) {
+      editDatNasc.addEventListener('change', function () {
+        const emErro = editDatNasc.classList.contains('input--erro');
+        const erro = validarDataNasc(this.value);
+        if (emErro || erro) aplicarErroEdit(editDatNasc, erroDatNascEdit, erro);
+      });
+      editDatNasc.addEventListener('input', function () {
+        if (!this.value) aplicarErroEdit(editDatNasc, erroDatNascEdit, '');
+      });
+    }
+    if (editDatIng) {
+      editDatIng.addEventListener('change', function () {
+        const emErro = editDatIng.classList.contains('input--erro');
+        const erro = validarDataIng(this.value);
+        if (emErro || erro) aplicarErroEdit(editDatIng, erroDataIngressoEdit, erro);
+      });
+      editDatIng.addEventListener('input', function () {
+        if (!this.value) aplicarErroEdit(editDatIng, erroDataIngressoEdit, '');
+      });
     }
   }
 
@@ -463,6 +531,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Coleta os dados dos inputs e envia via PUT /alunos/:id; atualiza a tela em caso de sucesso
   async function salvarAlteracoes() {
+    // Validação de datas antes de salvar
+    const editDatNasc = document.getElementById('editDataNascimento');
+    const editDatIng  = document.getElementById('editDataIngresso');
+    const erroDatNascEdit    = document.getElementById('erroDatNascEdit');
+    const erroDataIngressoEdit = document.getElementById('erroDataIngressoEdit');
+    const erroNasc = validarDataNasc(editDatNasc ? editDatNasc.value : '');
+    const erroIng  = validarDataIng(editDatIng  ? editDatIng.value  : '');
+    if (erroNasc) { aplicarErroEdit(editDatNasc, erroDatNascEdit, erroNasc); editDatNasc.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (erroIng)  { aplicarErroEdit(editDatIng,  erroDataIngressoEdit, erroIng);  editDatIng.scrollIntoView({  behavior: 'smooth', block: 'center' }); return; }
+
     // Snapshot do programa ANTES de qualquer alteração — necessário para remover
     // corretamente o vínculo de mentor antigo, cuja chave usa o programa em que foi criado.
     const idProgramaAntigo = aluna.idPrograma;

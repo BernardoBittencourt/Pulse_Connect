@@ -110,6 +110,16 @@ export const criarConquistaManual = asyncHandler(async (req: Request, res: Respo
 });
 
 /**
+ * DELETE /alunos/:id/conquistas-manuais/:id_conquista — remove uma conquista manual
+ * (ex.: certificado anexado pelo coordenador). Inclui ex-alunos.
+ * Retorna 204 sem corpo; 404 se aluno ou conquista não encontrados.
+ */
+export const deletarConquistaManual = asyncHandler(async (req: Request, res: Response) => {
+  await svc.deletarConquistaManual(Number(req.params.id), Number(req.params.id_conquista));
+  res.status(204).send();
+});
+
+/**
  * GET /alunos/:id/portal — retorna dados do Portal do Aluno/Ex-Aluno (RF005, RN07).
  * Inclui inativos para atender ex-alunos (Fluxo Principal 3).
  * Retorna 200; 404 se ID inexistente.

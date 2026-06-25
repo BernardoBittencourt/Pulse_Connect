@@ -283,6 +283,43 @@ function previewFoto(input) {
   reader.readAsDataURL(input.files[0]);
 }
 
+// Remove a foto de perfil: limpa o cache local, restaura o avatar padrão em todas
+// as telas (sidebar + card) e persiste a remoção no banco via PUT /alunos/:id/portal.
+function limparFotoExAluno() {
+  if (!confirm('Remover sua foto de perfil?')) return;
+
+  const idAluno = localStorage.getItem('idAluno');
+  const feedback = document.getElementById('feedbackPerfil');
+  const avatarPadrao = '../assets/images/avatar.png';
+
+  localStorage.removeItem('fotoUsuario');
+  document.querySelectorAll('.sidebar__avatar, #perfilFoto').forEach(function (img) {
+    img.src = avatarPadrao;
+  });
+
+  if (!idAluno) return;
+
+  fetch('/alunos/' + idAluno + '/portal', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ foto_url: null })
+  })
+    .then(function (r) {
+      if (!r.ok) return r.json().then(function (b) { throw new Error(b.error || b.message || 'Erro ao remover foto'); });
+    })
+    .then(function () {
+      if (!feedback) return;
+      feedback.textContent = 'Foto removida com sucesso!';
+      feedback.className = 'perfil-feedback perfil-feedback--ok';
+      setTimeout(function () { feedback.textContent = ''; feedback.className = 'perfil-feedback'; }, 4000);
+    })
+    .catch(function (err) {
+      if (!feedback) return;
+      feedback.textContent = 'A foto foi removida na tela, mas não foi removida no servidor: ' + err.message;
+      feedback.className = 'perfil-feedback perfil-feedback--erro';
+    });
+}
+
 // Remove a sessão do usuário e redireciona para o login
 function logout() {
   if (confirm('Deseja realmente sair?')) {

@@ -203,6 +203,38 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Exclui a conquista aberta no modal de detalhes: certificado manual via
+  // /conquistas-manuais, ou marco profissional via /historico (mesma chave usada
+  // pelo botão "Editar" da Adicionar Conquista, ambos os tipos do mesmo modal).
+  const btnExcluirConquista = document.getElementById('btnExcluirConquistaModal');
+  if (btnExcluirConquista) {
+    btnExcluirConquista.addEventListener('click', async function () {
+      const idConquista = this.dataset.idConquista;
+      const idHistorico = this.dataset.idHistorico;
+      const titulo = this.dataset.titulo || 'esta conquista';
+      if (!idConquista && !idHistorico) return;
+
+      if (!confirm('Excluir "' + titulo + '"? Essa ação não pode ser desfeita.')) return;
+
+      const endpoint = idConquista
+        ? '/alunos/' + idExAluno + '/conquistas-manuais/' + idConquista
+        : '/alunos/' + idExAluno + '/historico/' + idHistorico;
+
+      this.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: 'DELETE' });
+        if (!res.ok && res.status !== 204) throw new Error('Erro ' + res.status);
+        fecharModalConquista();
+        await recarregarConquistas();
+      } catch (error) {
+        console.error('Erro ao excluir conquista:', error);
+        alert('Não foi possível excluir a conquista. Tente novamente.');
+      } finally {
+        this.disabled = false;
+      }
+    });
+  }
+
   // ===== MODAL: ADICIONAR CONQUISTA =====
   const modalAdicionar    = document.getElementById('modalAdicionarConquista');
   const formAdicionar     = document.getElementById('formAdicionarConquista');
@@ -375,6 +407,21 @@ function abrirModalConquista(conquista) {
   } else {
     fotoEl.style.display  = 'none';
     iconeEl.style.display = '';
+  }
+
+  // O botão Excluir só aparece para conquistas que correspondem a uma linha real
+  // (conquista_manual ou historico_profissional) — conquistas derivadas de eventos
+  // ou de matrícula concluída não têm uma linha própria para apagar.
+  const btnExcluir = document.getElementById('btnExcluirConquistaModal');
+  if (conquista.id_conquista || conquista.id_historico) {
+    btnExcluir.style.display = '';
+    btnExcluir.dataset.idConquista = conquista.id_conquista || '';
+    btnExcluir.dataset.idHistorico = conquista.id_historico || '';
+    btnExcluir.dataset.titulo = conquista.titulo || '';
+  } else {
+    btnExcluir.style.display = 'none';
+    delete btnExcluir.dataset.idConquista;
+    delete btnExcluir.dataset.idHistorico;
   }
 
   const iconeDownload = '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>';

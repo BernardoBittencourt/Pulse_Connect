@@ -15,6 +15,34 @@
   font-size: 15px;
 }
 
+/* Estado de erro em campos de data */
+.input--erro,
+.input--erro:hover,
+.form-group input.input--erro:focus {
+  border-color: var(--color-danger) !important;
+  background: rgba(220, 38, 38, 0.04) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+.campo-erro {
+  display: none;
+  color: var(--color-danger);
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.campo-erro.visivel {
+  display: block;
+}
+
+.campo-hint {
+  display: block;
+  color: var(--color-text-support);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
 /* Estilos extras para o formulário de cadastro */
 .form-row {
   display: grid;

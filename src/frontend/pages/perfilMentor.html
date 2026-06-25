@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Mais — Meu Perfil</title>
+  <link rel="stylesheet" href="../css/perfilMentor.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar__top">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <a href="perfilMentor.html">
+          <img src="../assets/images/avatar.png" class="sidebar__avatar" id="sidebarAvatar" alt="Meu Perfil">
+        </a>
+        <p class="sidebar__name" id="sidebarNome">Mentor</p>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="homepageMentor.html" class="sidebar__link">Homepage</a>
+        <a href="alunosAssociados.html" class="sidebar__link">Alunos Associados</a>
+        <a href="agendaMentorias.html" class="sidebar__link">Agendas</a>
+      </nav>
+    </div>
+
+    <div class="sidebar__spacer"></div>
+
+    <div class="sidebar__bottom">
+      <div class="sidebar__logo">
+        <img src="../assets/images/logoAzul.png" alt="Pulse Mais">
+      </div>
+      <div class="sidebar__logout">
+        <button class="sidebar__link" onclick="logout()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Sair
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTEUDO PRINCIPAL -->
+  <main class="main-content">
+
+    <div class="page-topbar">
+      <h2>Meu Perfil</h2>
+    </div>
+
+    <div class="page-header">
+      <h1>Perfil do Mentor</h1>
+      <p>Gerencie suas informacoes pessoais e profissionais.</p>
+    </div>
+
+    <div class="perfil-layout">
+      <section class="perfil-card perfil-card--main">
+        <div class="perfil-main-grid">
+
+          <!-- FOTO -->
+          <aside class="perfil-identity">
+            <div class="perfil-card__foto-container">
+              <img src="../assets/images/avatar.png" class="perfil-card__foto" id="perfilFoto" alt="Avatar do mentor">
+              <button type="button" class="btn-foto" onclick="document.getElementById('inputFotoMentor').click()">Editar Foto</button>
+              <button type="button" class="btn-foto" id="btnRemoverFoto" onclick="limparFotoMentor()" style="display:none; background:var(--color-danger,#DC2626); border-color:var(--color-danger,#DC2626);">Remover Foto</button>
+              <input type="file" id="inputFotoMentor" accept="image/*" style="display:none;" onchange="previewFotoMentor(this)">
+            </div>
+          </aside>
+
+          <!-- IDENTIFICACAO -->
+          <div class="perfil-info-top">
+            <div class="registration-section-header registration-section-header--blue">
+              <span>Identificacao</span>
+            </div>
+            <article class="perfil-section">
+              <h3>Nome Completo</h3>
+              <p id="mentorNome"></p>
+            </article>
+            <article class="perfil-section">
+              <h3>E-mail</h3>
+              <p id="mentorEmail"></p>
+            </article>
+          </div>
+
+          <!-- DADOS PROFISSIONAIS -->
+          <div class="perfil-row-pro">
+            <article class="perfil-section">
+              <h3>Especialidade</h3>
+              <p id="mentorEspecialidade"></p>
+            </article>
+            <article class="perfil-section">
+              <h3>Tipo de Vinculo</h3>
+              <p id="mentorTipoVinculo"></p>
+            </article>
+          </div>
+
+          <!-- DISPONIBILIDADE -->
+          <div class="perfil-row-cargo">
+            <article class="perfil-section">
+              <h3>Disponibilidade</h3>
+              <p id="mentorDisponibilidade"></p>
+            </article>
+          </div>
+
+        </div>
+
+        <div class="perfil-footer" style="justify-content: flex-end; margin-top: 32px;">
+          <button class="btn btn-verde" id="btnEditarMentor" style="min-width: 220px;">Editar Perfil</button>
+        </div>
+      </section>
+
+      <!-- HISTORICO DE MENTORIAS -->
+      <section class="perfil-card perfil-card--historico">
+        <div class="registration-section-header registration-section-header--green">
+          <span>Historico de Mentorias</span>
+        </div>
+        <p class="historico-descricao">
+          Mentorias realizadas e agendadas. Esses dados correspondem ao historico exibido no perfil de cada aluno associado.
+        </p>
+        <div class="tabela-wrapper">
+          <table class="tabela-mentor">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Aluno</th>
+                <th>Tema</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaHistoricoMentorias">
+              <!-- Preenchido pelo JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/perfilMentor.js"></script>
+</body>
+</html>
