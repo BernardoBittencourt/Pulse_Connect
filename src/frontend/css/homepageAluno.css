@@ -5,6 +5,7 @@
   overflow: hidden;
   min-height: 420px;
   grid-column: 2 / 16;
+  margin-top: 60px;
 }
 
 .banner-boas-vindas::after {
@@ -70,6 +71,7 @@
 /* Programas abertos */
 .programas-abertos {
   grid-column: 2 / 16;
+  margin-top: 48px;
 }
 
 /* Título com sublinhado verde apenas embaixo do texto */
@@ -97,6 +99,8 @@
   border-left: 3px solid transparent;
   transition: background 0.18s, border-left-color 0.18s, transform 0.18s;
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
 .programa-item:hover {
@@ -120,15 +124,17 @@
   font-size: 16px;
 }
 
-.programa-item__icone--aula     { background: rgba(0,56,112,0.10);   color: var(--color-primary); }
-.programa-item__icone--workshop { background: rgba(245,158,11,0.12); color: var(--color-warning); }
-.programa-item__icone--mentoria { background: rgba(37,176,87,0.12);  color: var(--color-accent);  }
-.programa-item__icone--evento   { background: rgba(220,38,38,0.10);  color: var(--color-danger);  }
+.programa-item__icone--aula      { background: rgba(0,56,112,0.10);   color: var(--color-primary); }
+.programa-item__icone--workshop  { background: rgba(245,158,11,0.12); color: var(--color-warning); }
+.programa-item__icone--mentoria  { background: rgba(37,176,87,0.12);  color: var(--color-accent);  }
+.programa-item__icone--evento    { background: rgba(220,38,38,0.10);  color: var(--color-danger);  }
+.programa-item__icone--atividade { background: rgba(245,158,11,0.12); color: var(--color-warning); }
 
-.programa-item__badge--aula     { background: rgba(0,56,112,0.12);   color: var(--color-primary); }
-.programa-item__badge--workshop { background: rgba(245,158,11,0.15); color: var(--color-warning); }
-.programa-item__badge--mentoria { background: rgba(37,176,87,0.12);  color: var(--color-accent);  }
-.programa-item__badge--evento   { background: rgba(220,38,38,0.10);  color: var(--color-danger);  }
+.programa-item__badge--aula      { background: rgba(0,56,112,0.12);   color: var(--color-primary); }
+.programa-item__badge--workshop  { background: rgba(245,158,11,0.15); color: var(--color-warning); }
+.programa-item__badge--mentoria  { background: rgba(37,176,87,0.12);  color: var(--color-accent);  }
+.programa-item__badge--evento    { background: rgba(220,38,38,0.10);  color: var(--color-danger);  }
+.programa-item__badge--atividade { background: rgba(245,158,11,0.15); color: var(--color-warning); }
 
 .programa-item__info {
   flex: 1;
@@ -140,10 +146,16 @@
   color: var(--color-text);
 }
 
+.programa-item__subtitulo {
+  font-size: 11px;
+  color: var(--color-text-support);
+  margin-top: 1px;
+}
+
 .programa-item__data {
   font-size: 12px;
   color: var(--color-text-support);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .programa-item__badge {

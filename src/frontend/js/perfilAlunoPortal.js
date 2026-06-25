@@ -23,8 +23,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const inputTel = document.getElementById('portalInputTelefone');
   if (inputTel) {
+    inputTel.setAttribute('maxlength', '15');
     inputTel.addEventListener('input', function () {
       this.value = mascaraTelefone(this.value);
+    });
+    inputTel.addEventListener('blur', function () {
+      if (!telefoneValido(this.value)) {
+        mostrarFeedback('erro', 'Telefone incompleto. Use (XX) XXXXX-XXXX.');
+      }
+    });
+  }
+
+  const inputNome = document.getElementById('portalInputNome');
+  if (inputNome) {
+    inputNome.addEventListener('input', function () {
+      this.value = this.value
+        .replace(/[0-9]/g, '')
+        .replace(/(^|\s)(\S)/g, function (m, sp, c) { return sp + c.toUpperCase(); });
     });
   }
 
@@ -130,6 +145,10 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.form-erro').forEach(function (el) { el.textContent = ''; el.style.display = 'none'; });
     show('view-footer');
     hide('edit-footer');
+    var btnEf = document.getElementById('btnEditarFoto');
+    if (btnEf) btnEf.style.display = 'none';
+    var btnRf = document.getElementById('btnRemoverFoto');
+    if (btnRf) btnRf.style.display = 'none';
   }
 
   // Entra em edição: esconde <p>, mostra inputs, troca footer
@@ -138,6 +157,11 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.campo-edit').forEach(function (el) { el.style.display = ''; });
     hide('view-footer');
     show('edit-footer');
+    var btnEf = document.getElementById('btnEditarFoto');
+    if (btnEf) btnEf.style.display = '';
+    var fotoEl = document.getElementById('portalFoto');
+    var btnRf = document.getElementById('btnRemoverFoto');
+    if (btnRf && fotoEl && !fotoEl.src.includes('avatar')) btnRf.style.display = '';
   }
 
   // Preenche os cards de visualização com os dados do aluno
@@ -169,6 +193,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const nome  = document.getElementById('portalInputNome').value.trim();
     const email = document.getElementById('portalInputEmail').value.trim();
+    const tel   = document.getElementById('portalInputTelefone')
+      ? document.getElementById('portalInputTelefone').value : '';
 
     if (!nome) {
       if (erroNome) { erroNome.textContent = 'O nome é obrigatório.'; erroNome.style.display = 'block'; }
@@ -176,6 +202,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       if (erroEmail) { erroEmail.textContent = 'Informe um e-mail válido.'; erroEmail.style.display = 'block'; }
+      valido = false;
+    }
+    if (!telefoneValido(tel)) {
+      mostrarFeedback('erro', 'Telefone incompleto. Use (XX) XXXXX-XXXX.');
       valido = false;
     }
     return valido;
@@ -238,6 +268,11 @@ function formatarData(isoDate) {
   if (!isoDate) return '';
   const d = new Date(isoDate + 'T00:00:00');
   return d.toLocaleDateString('pt-BR');
+}
+
+function telefoneValido(val) {
+  var d = String(val || '').replace(/\D/g, '');
+  return d.length === 0 || d.length === 11;
 }
 
 function mascaraTelefone(valor) {

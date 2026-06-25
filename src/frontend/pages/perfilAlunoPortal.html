@@ -85,7 +85,7 @@
               <div class="perfil-card__foto-container">
                 <img src="/assets/avatar.png" class="perfil-card__foto" id="portalFoto" alt="Foto do aluno">
               </div>
-              <button type="button" class="btn-foto" onclick="document.getElementById('inputFoto').click()">Editar Foto</button>
+              <button type="button" class="btn-foto" id="btnEditarFoto" onclick="document.getElementById('inputFoto').click()" style="display:none;">Editar Foto</button>
               <button type="button" class="btn-foto btn-foto--danger" id="btnRemoverFoto" onclick="limparFotoAluno()" style="display:none;">Remover Foto</button>
               <input type="file" id="inputFoto" accept="image/*" style="display:none;" onchange="previewFoto(this)">
             </aside>
