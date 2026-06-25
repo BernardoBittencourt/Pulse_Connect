@@ -53,6 +53,9 @@
 
 .perfil-card__foto-container {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* Botão de editar foto */
@@ -68,7 +71,6 @@
   transition: all 0.2s;
   width: 100%;
   text-align: center;
-  margin-top: 12px;
 }
 
 .btn-foto:hover {
