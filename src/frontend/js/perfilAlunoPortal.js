@@ -293,7 +293,7 @@ function previewFoto(input) {
 
 function limparFotoAluno() {
   localStorage.removeItem('fotoPerfil');
-  const avatar = '../assets/images/avatar.png';
+  const avatar = '../assets/avatar.png';
 
   const foto = document.getElementById('portalFoto');
   if (foto) foto.src = avatar;

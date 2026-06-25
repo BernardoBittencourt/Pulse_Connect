@@ -89,7 +89,7 @@ body {
   height: 100vh;
   z-index: 100;
   overflow: hidden;
-  background-image: url('../assets/images/wave-top.png'), url('../assets/images/wave-bottom.png');
+  background-image: url('../assets/wave-top.png'), url('../assets/wave-bottom.png');
   background-position: top center, bottom center;
   background-repeat: no-repeat;
   background-size: 100% auto;

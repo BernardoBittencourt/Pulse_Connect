@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (elNome) elNome.textContent = "Nenhum mentor vinculado";
     if (elDetalhes) elDetalhes.style.display = "none";
     if (elDispLinha) elDispLinha.style.display = "none";
-    if (elFoto) elFoto.src = "../assets/images/avatar.png";
+    if (elFoto) elFoto.src = "../assets/avatar.png";
   }
 
   // Encadeia GET /acompanha/aluno/:id → GET /mentores/:id → GET /usuarios/:id para
@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (elDisp) elDisp.textContent = mentor.disponibilidade || "Não informada";
       if (elDetalhes) elDetalhes.style.display = "";
       if (elDispLinha) elDispLinha.style.display = "";
-      if (elFoto) elFoto.src = usuario.foto_url || "../assets/images/avatar.png";
+      if (elFoto) elFoto.src = usuario.foto_url || "../assets/avatar.png";
     } catch (error) {
       console.error("Erro ao carregar mentor vinculado:", error);
       exibirSemMentor();
@@ -343,7 +343,7 @@ document.addEventListener("DOMContentLoaded", function () {
       fotoAlterada = true;
       const perfilFoto = document.getElementById("perfilFoto");
       if (perfilFoto) {
-        perfilFoto.src = "../assets/images/avatar.png";
+        perfilFoto.src = "../assets/avatar.png";
         perfilFoto.style.objectFit = "";
       }
       if (inputFotoPerfil) inputFotoPerfil.value = "";
@@ -453,7 +453,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const cardMentor = document.getElementById("mentorPerfilCard");
     if (!cardMentor) return;
     cardMentor.innerHTML =
-      '<img id="mentorPerfilFoto" src="../assets/images/avatar.png" alt="Foto do mentor" style="width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0;">' +
+      '<img id="mentorPerfilFoto" src="../assets/avatar.png" alt="Foto do mentor" style="width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0;">' +
       '<div>' +
         '<p id="mentorPerfilNome" style="font-weight:600; margin:0;">Nenhum mentor vinculado</p>' +
         '<p id="mentorPerfilDetalhes" style="margin:4px 0 0; font-size:13px; color:var(--color-text-support);">Especialidade: <span id="mentorPerfilEspecialidade"></span></p>' +

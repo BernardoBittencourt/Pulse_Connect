@@ -18,10 +18,10 @@
 function carregarFotoSalva() {
   const foto = localStorage.getItem('fotoPerfil');
   document.querySelectorAll('.sidebar__avatar').forEach(function (el) {
-    el.src = foto || '../assets/images/avatar.png';
+    el.src = foto || '../assets/avatar.png';
   });
   const portalFoto = document.getElementById('portalFoto');
-  if (portalFoto) portalFoto.src = foto || '../assets/images/avatar.png';
+  if (portalFoto) portalFoto.src = foto || '../assets/avatar.png';
   const btnRemover = document.getElementById('btnRemoverFoto');
   if (btnRemover) btnRemover.style.display = foto ? '' : 'none';
 }
