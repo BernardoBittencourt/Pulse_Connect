@@ -104,11 +104,12 @@ body {
   background-size: 100% auto;
 }
 
-/* Espaçador fixo acima do conteúdo — garante mesma posição em todas as páginas */
+/* Espaçador flexível acima do conteúdo — cresce igual ao sidebar__spacer para centralizar verticalmente */
 .sidebar::before {
   content: '';
   display: block;
-  flex: 0 0 40px;
+  flex: 1;
+  min-height: 100px;
 }
 
 .sidebar__top {
