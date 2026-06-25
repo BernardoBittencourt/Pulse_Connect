@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', function () {
   let todosEventos = [];
   let tipoAluno = 'mentoria';
 
-  const sessao   = (typeof Auth !== 'undefined') ? Auth.getUsuario() : null;
-  const idAluno  = sessao ? String(sessao.id_usuario) : null;
+  const sessao  = Auth.getUsuario();
+  const idAluno = sessao ? String(sessao.id_usuario) : null;
 
   const tituloMesEl    = document.getElementById('tituloMes');
   const calendarioGrid = document.getElementById('calendarioGrid');
